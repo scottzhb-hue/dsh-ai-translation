@@ -1014,7 +1014,18 @@ function LibraryIoModal({
   )
 }
 
-function PresetModal({ t, busy, brief, scope = 'doc', onClose, onSave, learn, onLearn }) {
+function PresetModal({
+  t,
+  busy,
+  brief,
+  scope = 'doc',
+  onClose,
+  onSave,
+  learn,
+  onLearn,
+  onImportPreset,
+  onExportPreset,
+}) {
   const initial = brief || {}
   const [form, setForm] = useState({
     domain: initial.domain || '',
@@ -1027,14 +1038,18 @@ function PresetModal({ t, busy, brief, scope = 'doc', onClose, onSave, learn, on
   const [choices, setChoices] = useState({})
   const [learnMode, setLearnMode] = useState('bilingual')
   const [picked, setPicked] = useState({ source: null, target: null, single: null })
+  const [imported, setImported] = useState(null)
+  const [importError, setImportError] = useState('')
   const learned = learn?.fields || null
-  const learnedFields = learned ? Object.keys(learned) : []
+  const sourceFields = learned || imported?.fields || null
+  const sourceKeys = sourceFields ? Object.keys(sourceFields) : []
+  const learnedFields = sourceKeys
 
   useEffect(() => {
-    if (!learned) return
+    if (!sourceFields) return
     setChoices((prev) => {
       const next = { ...prev }
-      for (const key of learnedFields) {
+      for (const key of sourceKeys) {
         const before = String(initial[key] || '').trim()
         next[key] = next[key] || (before ? 'keep' : 'replace')
       }
@@ -1042,15 +1057,15 @@ function PresetModal({ t, busy, brief, scope = 'doc', onClose, onSave, learn, on
     })
     setForm((prev) => {
       const next = { ...prev }
-      for (const key of learnedFields) {
-        if (!String(initial[key] || '').trim()) next[key] = learned[key]
+      for (const key of sourceKeys) {
+        if (!String(initial[key] || '').trim()) next[key] = sourceFields[key]
       }
       return next
     })
-  }, [learned])
+  }, [learned, imported])
 
   const applyChoice = (key, mode) => {
-    const value = learned?.[key]
+    const value = sourceFields?.[key]
     if (!value) return
     const before = String(initial[key] || '').trim()
     const merged = mode === 'merge' && before ? `${before}\n\n${value}` : value
@@ -1058,7 +1073,8 @@ function PresetModal({ t, busy, brief, scope = 'doc', onClose, onSave, learn, on
     setForm((prev) => ({ ...prev, [key]: mode === 'keep' ? before : merged }))
   }
 
-  const conflictRows = learnedFields.filter((key) => String(initial[key] || '').trim())
+  const conflictRows = sourceKeys.filter((key) => String(initial[key] || '').trim())
+
 
   const canLearn =
     learnMode === 'pair' ? Boolean(picked.source && picked.target) : Boolean(picked.single)
@@ -1087,6 +1103,21 @@ function PresetModal({ t, busy, brief, scope = 'doc', onClose, onSave, learn, on
     const files = learnMode === 'pair' ? [picked.source, picked.target] : [picked.single]
     setPicked({ source: null, target: null, single: null })
     onLearn(files, learnMode)
+  }
+
+  const pickPresetFile = (event) => {
+    const file = event.target.files?.[0] || null
+    event.target.value = ''
+    if (!file || !onImportPreset) return
+    setImportError('')
+    setImported(null)
+    Promise.resolve(onImportPreset(file)).then((result) => {
+      if (!result) {
+        setImportError(t('preset.importFailed'))
+        return
+      }
+      setImported(result)
+    })
   }
 
   const field = (key, label, placeholder, rows) =>
@@ -1173,6 +1204,21 @@ function PresetModal({ t, busy, brief, scope = 'doc', onClose, onSave, learn, on
         ? h('span', { className: 'cait-mt-hint' }, t('preset.learnedFrom', { names: learn.sources.join('、') }))
         : null,
     ),
+    imported
+      ? h(
+          'div',
+          { className: 'cait-preset-imported' },
+          h(
+            'span',
+            { className: 'cait-mt-hint' },
+            t('preset.importedFrom', { name: imported.sourceName || imported.fileName || '' }),
+          ),
+          imported.warnings?.length
+            ? h('span', { className: 'cait-mt-hint is-warn' }, t('preset.importWarnings', { text: imported.warnings.join('；') }))
+            : null,
+        )
+      : null,
+    importError ? h('span', { className: 'cait-mt-error' }, importError) : null,
     conflictRows.length
       ? h(
           'div',
@@ -1215,6 +1261,34 @@ function PresetModal({ t, busy, brief, scope = 'doc', onClose, onSave, learn, on
     h(
       'div',
       { className: 'cait-modal-actions' },
+      h(
+        'div',
+        { className: 'cait-preset-filegroup' },
+        h(
+          'label',
+          { className: 'cait-btn cait-btn-ghost', title: t('preset.importHint') },
+          h(Icon, { name: 'upload', size: 13 }),
+          t('preset.import'),
+          h('input', {
+            type: 'file',
+            accept: '.docx,.xlsx',
+            style: { display: 'none' },
+            disabled: Boolean(busy),
+            onChange: pickPresetFile,
+          }),
+        ),
+        h(
+          'button',
+          {
+            className: 'cait-btn cait-btn-ghost',
+            onClick: () => onExportPreset?.(form),
+            disabled: Boolean(busy),
+            title: t('preset.exportHint'),
+          },
+          h(Icon, { name: 'download', size: 13 }),
+          t('preset.export'),
+        ),
+      ),
       h(
         'button',
         { className: 'cait-btn cait-btn-ghost', onClick: onClose, disabled: Boolean(busy) },

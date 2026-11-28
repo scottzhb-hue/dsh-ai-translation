@@ -78,6 +78,12 @@ manual reload.
 
 ## Features
 
+### Added in 1.2.15
+
+- **Preset files.** Both preset dialogs can export the current preset as a DOCX template — a `CAIT-PRESET v1` marker, bilingual editing rules, and a fixed two-column table (field / content). Import accepts that template or a two-column XLSX (field label, value).
+- Fields are matched by name (Chinese or English alias), unknown rows are listed as a note, missing fields are named too, and a project preset file can be loaded into the document preset dialog (and vice versa).
+- **Imports preview first.** Values are filled into the form; when the form already has content you choose keep / replace / merge per field (keep is the default, merge appends), and nothing is written until you press save. The document-over-project preset precedence is unchanged.
+
 ### Changed in 1.2.14
 
 - **Preset dialog polish.** The "learn from references" block now has a title row (`✦ 从本地参考文件中归纳`) and one fixed summary line describing all three modes, instead of swapping three separate hints as you switch modes.

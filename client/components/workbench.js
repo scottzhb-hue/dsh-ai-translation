@@ -194,6 +194,8 @@ function Workbench({ i18n, translate }) {
     closePreset,
     savePreset,
     learnPreset,
+    importPresetFile,
+    exportPresetFile,
     openSettings,
     projectsState,
     projectPick,
@@ -988,6 +990,8 @@ function Workbench({ i18n, translate }) {
           brief: presetModal.brief,
           learn: presetModal.learn,
           onLearn: learnPreset,
+          onImportPreset: importPresetFile,
+          onExportPreset: (brief) => exportPresetFile(presetModal.scope, brief),
           onClose: closePreset,
           onSave: (brief) => savePreset(presetModal.scope, brief),
         })

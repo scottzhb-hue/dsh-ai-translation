@@ -738,6 +738,9 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-inf
 .cait-preset-line{font-size:12px;color:var(--dsw-alias-label-secondary)}
 .cait-preset-line b{color:var(--dsw-alias-label-primary);font-weight:600;margin-right:4px}
 
+
+.cait-preset-filegroup { display: flex; gap: 8px; flex-wrap: wrap; margin-right: auto; }
+.cait-preset-imported { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 2px; }
 `
 
 // Every fixed pixel length scales through --cait-u; see helpers.js.

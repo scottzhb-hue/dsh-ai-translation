@@ -2350,6 +2350,14 @@ Object.assign(ZH, {
   "preset.savedProject": "已保存项目翻译预设",
   "preset.edit": "编辑翻译预设",
   "preset.empty": "还没有设置翻译预设。",
+  "preset.import": "导入预设文件",
+  "preset.export": "导出预设文件",
+  "preset.importHint": "支持插件导出的 DOCX 或两列 XLSX；项目与文档预设可互相导入，字段按名称匹配。",
+  "preset.importedFrom": "已从「{name}」读取预设内容。",
+  "preset.importWarnings": "提示：{text}",
+  "preset.importFailed": "这个文件读不出来，请确认是插件导出的 DOCX 或 XLSX。",
+  "preset.exported": "预设文件已导出。",
+  "preset.exportHint": "导出为可在 Word 中编辑的 DOCX；字段名与结构固定，只改内容列。",
   "panel.projectPresetHint": "编辑所属项目的翻译预设。",
   "panel.projectDetailHint": "进入本文件所属的项目详情。",
   "qa.title": "检查",
@@ -2526,6 +2534,14 @@ Object.assign(EN, {
   "preset.savedProject": "Project preset saved",
   "preset.edit": "Edit preset",
   "preset.empty": "No translation preset yet.",
+  "preset.import": "Import preset file",
+  "preset.export": "Export preset file",
+  "preset.importHint": "Accepts the DOCX exported here or a two-column XLSX. Project and document presets can import each other; fields match by name.",
+  "preset.importedFrom": "Loaded preset content from “{name}”.",
+  "preset.importWarnings": "Note: {text}",
+  "preset.importFailed": "That file could not be read. Use a DOCX or XLSX exported by the plugin.",
+  "preset.exported": "Preset file exported.",
+  "preset.exportHint": "Exports a DOCX you can edit in Word. Field names and structure are fixed; edit the content column only.",
   "panel.projectPresetHint": "Edit the translation preset of the owning project.",
   "panel.projectDetailHint": "Open the project that owns this document.",
   "qa.title": "Checks",
@@ -2702,6 +2718,14 @@ Object.assign(JA, {
   "preset.savedProject": "プロジェクトプリセットを保存しました",
   "preset.edit": "プリセットを編集",
   "preset.empty": "プリセットは未設定です。",
+  "preset.import": "プリセットを読み込む",
+  "preset.export": "プリセットを書き出す",
+  "preset.importHint": "プラグインが書き出した DOCX か 2 列の XLSX を読み取ります。プロジェクトと文書のプリセットは相互に読み込め、項目は名前で照合します。",
+  "preset.importedFrom": "「{name}」からプリセットを読み込みました。",
+  "preset.importWarnings": "ヒント：{text}",
+  "preset.importFailed": "このファイルを読み取れませんでした。プラグインが書き出した DOCX または XLSX をお使いください。",
+  "preset.exported": "プリセットを書き出しました。",
+  "preset.exportHint": "Word で編集できる DOCX を書き出します。項目名と構造は固定で、内容の列だけを編集してください。",
   "panel.projectPresetHint": "この文書が属するプロジェクトのプリセットを編集します。",
   "panel.projectDetailHint": "この文書が属するプロジェクトを開きます。",
   "qa.title": "チェック",
@@ -4041,6 +4065,9 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-inf
 .cait-preset-line{font-size:12px;color:var(--dsw-alias-label-secondary)}
 .cait-preset-line b{color:var(--dsw-alias-label-primary);font-weight:600;margin-right:4px}
 
+
+.cait-preset-filegroup { display: flex; gap: 8px; flex-wrap: wrap; margin-right: auto; }
+.cait-preset-imported { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 2px; }
 `;
 var CSS_SCALED = scaleCssLengths(CSS, CAIT_UNIT_VAR);
 
@@ -10341,7 +10368,18 @@ function LibraryIoModal({
     )
   );
 }
-function PresetModal({ t, busy, brief, scope = "doc", onClose, onSave, learn, onLearn }) {
+function PresetModal({
+  t,
+  busy,
+  brief,
+  scope = "doc",
+  onClose,
+  onSave,
+  learn,
+  onLearn,
+  onImportPreset,
+  onExportPreset
+}) {
   const initial = brief || {};
   const [form, setForm] = useState({
     domain: initial.domain || "",
@@ -10354,13 +10392,17 @@ function PresetModal({ t, busy, brief, scope = "doc", onClose, onSave, learn, on
   const [choices, setChoices] = useState({});
   const [learnMode, setLearnMode] = useState("bilingual");
   const [picked, setPicked] = useState({ source: null, target: null, single: null });
+  const [imported, setImported] = useState(null);
+  const [importError, setImportError] = useState("");
   const learned = learn?.fields || null;
-  const learnedFields = learned ? Object.keys(learned) : [];
+  const sourceFields = learned || imported?.fields || null;
+  const sourceKeys = sourceFields ? Object.keys(sourceFields) : [];
+  const learnedFields = sourceKeys;
   useEffect(() => {
-    if (!learned) return;
+    if (!sourceFields) return;
     setChoices((prev) => {
       const next = { ...prev };
-      for (const key of learnedFields) {
+      for (const key of sourceKeys) {
         const before = String(initial[key] || "").trim();
         next[key] = next[key] || (before ? "keep" : "replace");
       }
@@ -10368,14 +10410,14 @@ function PresetModal({ t, busy, brief, scope = "doc", onClose, onSave, learn, on
     });
     setForm((prev) => {
       const next = { ...prev };
-      for (const key of learnedFields) {
-        if (!String(initial[key] || "").trim()) next[key] = learned[key];
+      for (const key of sourceKeys) {
+        if (!String(initial[key] || "").trim()) next[key] = sourceFields[key];
       }
       return next;
     });
-  }, [learned]);
+  }, [learned, imported]);
   const applyChoice = (key, mode) => {
-    const value = learned?.[key];
+    const value = sourceFields?.[key];
     if (!value) return;
     const before = String(initial[key] || "").trim();
     const merged = mode === "merge" && before ? `${before}
@@ -10384,7 +10426,7 @@ ${value}` : value;
     setChoices((prev) => ({ ...prev, [key]: mode }));
     setForm((prev) => ({ ...prev, [key]: mode === "keep" ? before : merged }));
   };
-  const conflictRows = learnedFields.filter((key) => String(initial[key] || "").trim());
+  const conflictRows = sourceKeys.filter((key) => String(initial[key] || "").trim());
   const canLearn = learnMode === "pair" ? Boolean(picked.source && picked.target) : Boolean(picked.single);
   const pickerInput = (slot, labelKey) => h(
     "label",
@@ -10408,6 +10450,20 @@ ${value}` : value;
     const files = learnMode === "pair" ? [picked.source, picked.target] : [picked.single];
     setPicked({ source: null, target: null, single: null });
     onLearn(files, learnMode);
+  };
+  const pickPresetFile = (event) => {
+    const file = event.target.files?.[0] || null;
+    event.target.value = "";
+    if (!file || !onImportPreset) return;
+    setImportError("");
+    setImported(null);
+    Promise.resolve(onImportPreset(file)).then((result) => {
+      if (!result) {
+        setImportError(t("preset.importFailed"));
+        return;
+      }
+      setImported(result);
+    });
   };
   const field = (key, label, placeholder, rows) => h(
     "label",
@@ -10487,6 +10543,17 @@ ${value}` : value;
       learn?.error ? h("span", { className: "cait-mt-error" }, learn.error) : null,
       learn?.sources?.length ? h("span", { className: "cait-mt-hint" }, t("preset.learnedFrom", { names: learn.sources.join("、") })) : null
     ),
+    imported ? h(
+      "div",
+      { className: "cait-preset-imported" },
+      h(
+        "span",
+        { className: "cait-mt-hint" },
+        t("preset.importedFrom", { name: imported.sourceName || imported.fileName || "" })
+      ),
+      imported.warnings?.length ? h("span", { className: "cait-mt-hint is-warn" }, t("preset.importWarnings", { text: imported.warnings.join("；") })) : null
+    ) : null,
+    importError ? h("span", { className: "cait-mt-error" }, importError) : null,
     conflictRows.length ? h(
       "div",
       { className: "cait-preset-conflicts" },
@@ -10527,6 +10594,34 @@ ${value}` : value;
     h(
       "div",
       { className: "cait-modal-actions" },
+      h(
+        "div",
+        { className: "cait-preset-filegroup" },
+        h(
+          "label",
+          { className: "cait-btn cait-btn-ghost", title: t("preset.importHint") },
+          h(Icon, { name: "upload", size: 13 }),
+          t("preset.import"),
+          h("input", {
+            type: "file",
+            accept: ".docx,.xlsx",
+            style: { display: "none" },
+            disabled: Boolean(busy),
+            onChange: pickPresetFile
+          })
+        ),
+        h(
+          "button",
+          {
+            className: "cait-btn cait-btn-ghost",
+            onClick: () => onExportPreset?.(form),
+            disabled: Boolean(busy),
+            title: t("preset.exportHint")
+          },
+          h(Icon, { name: "download", size: 13 }),
+          t("preset.export")
+        )
+      ),
       h(
         "button",
         { className: "cait-btn cait-btn-ghost", onClick: onClose, disabled: Boolean(busy) },
@@ -13918,6 +14013,28 @@ function useWorkbenchController({ i18n, translate }) {
       setPresetModal((prev) => prev ? { ...prev, learn: { busy: false, error: message } } : prev);
     }
   };
+  const importPresetFile = async (file) => {
+    if (!file) return null;
+    try {
+      const content = await fileToBase64(file);
+      const parsed = await rpc("readPresetFile", { fileName: file.name, content });
+      return { ...parsed, fileName: file.name };
+    } catch (error) {
+      report(error);
+      return null;
+    }
+  };
+  const exportPresetFile = async (scope, brief) => {
+    try {
+      const name = scope === "project" ? projectsState?.project?.name || "" : doc?.name || "";
+      const result = await rpc("exportPreset", { scope, brief, name });
+      if (!result?.content) return;
+      downloadFile(result.filename, decodeBase64(result.content), result.mime);
+      notify(t("preset.exported"));
+    } catch (error) {
+      report(error);
+    }
+  };
   const [projectsState, setProjectsState] = useState(null);
   const [projectPick, setProjectPick] = useState(null);
   const [projectTab, setProjectTab] = useState("projects");
@@ -15596,6 +15713,8 @@ function useWorkbenchController({ i18n, translate }) {
     closePreset,
     savePreset,
     learnPreset,
+    importPresetFile,
+    exportPresetFile,
     projectsState,
     projectPick,
     projectDrafts,
@@ -15831,6 +15950,8 @@ function Workbench({ i18n, translate }) {
     closePreset,
     savePreset,
     learnPreset,
+    importPresetFile,
+    exportPresetFile,
     openSettings,
     projectsState,
     projectPick,
@@ -16552,6 +16673,8 @@ function Workbench({ i18n, translate }) {
       brief: presetModal.brief,
       learn: presetModal.learn,
       onLearn: learnPreset,
+      onImportPreset: importPresetFile,
+      onExportPreset: (brief) => exportPresetFile(presetModal.scope, brief),
       onClose: closePreset,
       onSave: (brief) => savePreset(presetModal.scope, brief)
     }) : null,

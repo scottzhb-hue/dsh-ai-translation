@@ -7,6 +7,19 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > 本分支 `dsh-ai-translation` 从 `1.0.1` 起独立编号；`1.1.8` 及更早的条目属于上游 CAIT
 > （作者 Jovi Lecca，Apache-2.0），保留原文以便溯源，已统一放到文件末尾的「Upstream history」。
 
+## [1.2.15] - 2026-11-28
+
+### Added
+
+- 两个翻译预设对话框底部新增「导入预设文件 / 导出预设文件」：导出为 DOCX（首行 `CAIT-PRESET v1` 标记 + 中英使用说明 + 「字段 Field / 内容 Content」两列六行固定表格），可用 Word 直接编辑内容列；导入支持该 DOCX 模板与两列 XLSX（第一列字段名、第二列内容）。
+- 导入按字段名匹配（中英别名均可，如「领域 / Domain」），未知行收集为提示、缺失字段一并列出；项目预设与文档预设的文件可以互导，字段名不一致时自动对齐。
+- 导入结果先回填表单、由「保存…翻译预设」落库：表单原本为空时直接填入；已有内容时逐字段询问「保留 / 替换 / 合并」（默认保留），合并只追加文件里的新内容。
+- 新增错误码：`PRESET_FILE_EMPTY`、`PRESET_FILE_TOO_LARGE`、`PRESET_FILE_INVALID`、`PRESET_TABLE_MISSING`、`PRESET_SCOPE_INVALID`（均为 422/400 用户可读文案）。
+
+### Changed
+
+- 预设文件的导入导出不改变「文档翻译预设覆盖项目翻译预设」的继承顺序；导入只改当前对话框里的表单，不会绕过保存按钮写库。
+
 ## [1.2.14] - 2026-11-28
 
 ### Changed

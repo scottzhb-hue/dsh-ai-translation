@@ -1381,6 +1381,32 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
+  // 预设文件：导入只解析、回填表单；导出把当前表单写成本地 DOCX。两者都不改库，
+  // 保存仍走 savePreset，因此「文档预设覆盖项目预设」的顺序不受影响。
+  const importPresetFile = async (file) => {
+    if (!file) return null
+    try {
+      const content = await fileToBase64(file)
+      const parsed = await rpc('readPresetFile', { fileName: file.name, content })
+      return { ...parsed, fileName: file.name }
+    } catch (error) {
+      report(error)
+      return null
+    }
+  }
+  const exportPresetFile = async (scope, brief) => {
+    try {
+      const name =
+        scope === 'project' ? projectsState?.project?.name || '' : doc?.name || ''
+      const result = await rpc('exportPreset', { scope, brief, name })
+      if (!result?.content) return
+      downloadFile(result.filename, decodeBase64(result.content), result.mime)
+      notify(t('preset.exported'))
+    } catch (error) {
+      report(error)
+    }
+  }
+
   // —— 项目（project）层：多文件共享 brief 与库，按项目汇总、交付、出报告 ——
   const [projectsState, setProjectsState] = useState(null)
   const [projectPick, setProjectPick] = useState(null)
@@ -3253,6 +3279,8 @@ export function useWorkbenchController({ i18n, translate }) {
     closePreset,
     savePreset,
     learnPreset,
+    importPresetFile,
+    exportPresetFile,
     projectsState,
     projectPick,
     projectDrafts,
