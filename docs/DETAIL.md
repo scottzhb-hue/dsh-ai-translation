@@ -56,4 +56,4 @@ All project data stays on this machine under `~/.dsh/cait` (documents, translati
 
 ### Credits
 
-This plugin is a modified fork of **CAIT** (`dsh-cait`) by **Jovi Lecca**, Apache-2.0. The CAT workbench, translation memory, glossary, multi-format import/export and the agent tools are upstream design and implementation; this fork adds the project layer, the delivery and business workflow, the interface rework and the reliability fixes. Many thanks to the original author for open-sourcing such a complete workbench.
+This plugin is a modified fork of **CAIT** (`dsh-cait`) by **Jovi Lecca**, Apache-2.0. The CAT workbench, translation memory, glossary, multi-format import/export and the agent tools are upstream design and implementation; this fork adds the project layer, the delivery and business workflow, the interface rework and the reliability fixes. Many thanks to the original author for open-sourcing such a complete workbench. The upstream project's documentation and full release history live in its own repository: <https://github.com/JoviLecca/dsh-CAIT>.

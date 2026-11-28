@@ -42,7 +42,7 @@ This repository is a **modified fork of CAIT**, not an original project:
 - **This fork**: `@scottzhb-hue/dsh-ai-translation`, based on upstream `1.1.8`, with 26 documented enhancements in [OPTIMIZATIONS.md](OPTIMIZATIONS.md) — most notably a **project layer** (multi-file briefs, shared TM/glossaries, project-level analysis / quote / report / delivery / time tracking), a delivery and business workflow (pre-delivery checks, batch actions, quotes, post-editing metrics, local MT), and a reworked, task-oriented UI.
 - **Naming**: this fork shows up in DSH as **AI Translation** (Chinese 「AI辅助翻译」, Japanese 「AI翻訳」) — sidebar entry, workbench header and in-app hints all use that name; `CAIT` / `dsh-cait` appear only as the upstream project name.
 - **License and attribution**: still Apache-2.0. [LICENSE](LICENSE) is kept verbatim; [NOTICE](NOTICE) keeps the upstream notice and adds this fork's information. Any redistribution must keep both files.
-- **Thanks**: the vast majority of this code base is upstream work — the CAT workbench, translation memory, glossary, multi-format import/export and the 21 agent tools are all Jovi Lecca's design and implementation.
+- **Thanks**: the vast majority of this code base is upstream work — the CAT workbench, translation memory, glossary, multi-format import/export and the 21 agent tools are all Jovi Lecca's design and implementation. The upstream project's documentation and full release history are maintained in its own repository: <https://github.com/JoviLecca/dsh-CAIT>.
 
 
 ## Why AI Translation
@@ -78,7 +78,11 @@ manual reload.
 
 ## Features
 
-### Added and changed in 1.2.17
+The CAT capabilities listed below — translation memory, glossary, library workspace, alignment, the workbench, preprocessing and MT assistance — are inherited from upstream CAIT 1.1.8. This fork adds the project layer, the delivery and business workflow, the AI workspace and a reworked UI. The upstream project's documentation and full release history live at <https://github.com/JoviLecca/dsh-CAIT>.
+
+### This fork's three most recent releases
+
+#### Added and changed in 1.2.17
 
 - **Coloured CAT assistant counters.** Translation memory counts use the brand blue, glossary counts amber, QA counts red. Clicking the active tab folds the body away and clicking it again brings it back; switching to another tab always lands on an open panel.
 - **Term insertion follows the caret.** Clicking a term chip under the source inserts the target at the last caret position in the target box instead of forcing it to the end. Spacing follows the target language: `zh` / `ja` / `ko` / `th` and other unspaced scripts get no padding, spaced languages only get a space when the insertion point touches a letter or digit, and end-of-text keeps the automatic trailing space.
@@ -86,7 +90,7 @@ manual reload.
 - **AI preset writes now merge.** Manual edits win; the AI only fills non-empty fields, and empty fields no longer wipe hand-written content. Without conflicts the patch merges directly and reports how many fields were merged; if the preset changed by hand while the AI was thinking, a diff confirmation offers apply-all / fill-gaps-only / cancel.
 - Fixed the empty project preset dialog: the form now waits for the asynchronously loaded brief and rebuilds with the real values instead of flashing an empty form.
 
-### Changed in 1.2.16
+#### Changed in 1.2.16
 
 - The three AI workspace cards (pre-translation / AI re-translate / AI review) can be collapsed by clicking **anywhere on the title row** — the label, the caret, or the empty space to its right — instead of the tiny caret only.
 - The toggle is a real button: Tab to focus, Enter / Space to switch, a visible ring around the pill on focus, a darker pill with a brand-tinted stroke on hover, and the caret rotates 90° when open.
@@ -94,205 +98,11 @@ manual reload.
 - The card actions (`Copy`, `Adopt`, `Clear`, `Apply`) use a pill outline: 26 px tall, 14 px radius, a `border-l2` stroke over a `bg-layer-2` fill, a brand-tinted stroke on hover, a slight press offset and a subdued disabled state. Scoped to the AI cards; inline icon buttons and same-named buttons elsewhere are unchanged.
 - The AI card titles and the `Source` / `Target` column labels now share a pill look: the title pill wraps only the label and caret while the rest of the row stays clickable, and the column labels became static chips at 12.5 px / 700 weight (24 px tall, 12 px radius, `border-l1`) instead of 10 px grey captions.
 
-### Added in 1.2.15
+#### Added in 1.2.15
 
 - **Preset files.** Both preset dialogs can export the current preset as a DOCX template — a `CAIT-PRESET v1` marker, bilingual editing rules, and a fixed two-column table (field / content). Import accepts that template or a two-column XLSX (field label, value).
 - Fields are matched by name (Chinese or English alias), unknown rows are listed as a note, missing fields are named too, and a project preset file can be loaded into the document preset dialog (and vice versa).
 - **Imports preview first.** Values are filled into the form; when the form already has content you choose keep / replace / merge per field (keep is the default, merge appends), and nothing is written until you press save. The document-over-project preset precedence is unchanged.
-
-### Changed in 1.2.14
-
-- **Preset dialog polish.** The "learn from references" block now has a title row (`✦ 从本地参考文件中归纳`) and one fixed summary line describing all three modes, instead of swapping three separate hints as you switch modes.
-- **Mode chips look like a control again.** The three learn modes sit in one rounded segmented control that hugs its content and wraps to a second row in narrow dialogs, with a visible surface and border for the unselected items and a brand-tinted fill with a thicker outline for the active one.
-- **Scope-aware save button.** The primary button reads "Save document preset" or "Save project preset" to match the dialog title, so the two presets can share one template without looking interchangeable.
-
-### Changed in 1.2.13
-
-- **Learn a preset in three ways**: two files (source and target picked separately, any folders), one bilingual file (two XLSX columns or alternating DOCX paragraphs), or one target-only file — the last one is explicitly marked as inferred from the target side only.
-- The preset dialog's primary button now matches its scope (Save project preset / Save document preset), and learning is a two-step "pick files, then learn".
-- The document header's "project" entry now really opens the project view: it used to switch the tab only, so the project detail loaded behind the editor and the click looked dead.
-
-### Changed in 1.2.12
-
-- **Learn a preset from reference files**: pick 1–3 DOCX / XLSX / TXT / Markdown files (bilingual pairs or a finished translation) and the AI infers domain, audience, tone, notes, do-not-translate terms and style samples; conflicting fields offer Keep / Replace / Merge, and nothing is written until you save.
-- **Five entries in the document header**: document preset ｜ project preset ｜ resources ｜ analysis ｜ project. Both presets open in a dialog with the same learn button.
-- **Project analysis is ~10× faster** (21s → ~2s on a 488-segment document with 2,000 TM entries): prepared TM keys are cached, exact hits short-circuit the fuzzy scan, and results are cached per document revision.
-
-- **The editor middle column is now an "AI workspace"**: the old machine/TM suggestion is renamed "Pre-translation" and only shows the baseline; a new "AI re-translate" card regenerates the active segment; below it sits "AI review". All three are collapsible cards, with pre-translation and re-translate open by default and review collapsed.
-- **AI re-translate carries brief, glossary and context**: the project/document brief, glossary hits for the segment, and the previous N translated segments (default 3, up to 5, adjustable in the panel). Its result is stored separately, so the pre-translation baseline and confirmed targets are never overwritten.
-- **The "AI review" tab is now a settings page**: route (DSH route / local endpoint), three feature toggles (pre-translation / AI re-translate / AI review — turning one off hides the matching card immediately), and review context size (0-5). Changes apply only after "Save settings"; Cancel and Reset to defaults are next to it.
-- **Local MT is configurable from Settings now**: pick the local endpoint and set Base URL, model, API key, timeout and test connection here — the same form as the editor panel, plus clearing a stored key.
-- **Two preset buttons in the AI chat**: Save document preset (primary) and Save project preset — the same summary can be written to the current document or to its project, and the project one updates the project settings page immediately. Terminology is now unified as Project / Document translation preset.
-- **Compact, sticky document header**: title, language pair, progress percent and the three entries (preset / resources / analysis) on one line; the old big progress block is gone, and the source panel stays pinned while you scroll a long segment.
-
-- **Narrower project column**: 236px → 208px (180px on narrow windows), leaving more room for the project detail.
-- **Long project names wrap**: no more single-line ellipsis; the Unfiled tag stays top-aligned with the name.
-- **“Add existing documents” is easier to spot**: 13px / weight 500 plus a plus icon, matching the “Documents” header.
-- **One move interaction**: the project detail row uses the same in-place “Move ▾” menu as All documents; pick a target and the document moves immediately. The separate “Move to another project” dialog is gone.
-- **No duplicate report button in the project list** (the detail header already has one); each row is just name + meta, and the Unfiled project no longer shows its label twice.
-- **Click a project name in All documents to open it**: the view switches back to the Projects tab and loads its detail.
-
-### New in 1.2.11
-
-- **Five project actions, one click away**: Save, Export delivery package, Project report ▾, Refresh analysis and Delete project (red, two-step) sit side by side; the “More” menu is gone.
-- **Reports and exports pick their format in place**: both document tables show a “Format ▾” button in the report column (HTML / CSV download), and All documents gains its own Export column (DOCX / bilingual DOCX / bilingual XLSX / TMX / XLIFF / bilingual CSV).
-- **Bilingual XLSX export**: Source / Target / Status columns, handy for row-by-row review and for comparing a client’s revision.
-- **Table layout cleaned up**: headers and cells are left-aligned, 12px headers, percentage column widths (document column 22% / 18%), vertical rules and clearer row lines; long names are ellipsized with a tooltip.
-- **Undoable delete, honest move menu**: confirming a delete now offers Cancel, and the move menu only lists projects the document is not in (Unfiled is compared by normalised id).
-- **Resume where you left off**: the workbench reopens the project, document, library or align view you were on. A new “Always start from the welcome page” switch turns this off.
-- **Downloads open in a new window**: when the desktop shell ignores the download attribute, the plugin panel no longer navigates away (fixes the blank screen after clicking a report in All documents).
-### Changed in 1.2.11
-
-- Project header now shows Save settings, Export delivery, Delete project and More side by side; “Project report” asks for HTML or CSV first.
-- Downloads open in a new window, so a shell that ignores the download attribute no longer replaces the whole panel (this was the cause of the blank workbench after clicking a report icon).
-
-### New in 1.2.9
-
-- **One importer everywhere.** The welcome screen now uses the same drop zone as the project page: multi-select/multi-drop, the batch limits spelled out, and skipped files explained.
-- **Batch ownership.** Importing several files from the welcome screen asks for the project once and files the whole batch there.
-- **Progress with cancel.** Imports show a progress bar (n of m, current file) and can be cancelled; documents already imported are kept.
-- **One set of entry points.** Once a project is selected, the top bar no longer repeats "New / Import" — the document card in the project detail owns them; "Add existing documents to this project" lists only documents that are not in the project yet.
-
-### New in 1.2.8
-
-- **Separate entry dialogs.** "New document" opens a text form with "Create document"; "Import file" opens a drop zone with "Import file". Neither shows the other's fields or tab.
-- **Project-scoped creation.** Opening either entry from a project detail shows "Add to current project: <name>" and the document lands in that project directly — no ownership prompt, no project picker.
-- **Ordered document list.** Each project keeps its own document order. Rows expose "Open", up/down and "Move" (one click to the project picker — Unfiled means removing it); reports sit in their own "Reports" column behind "⋯".
-- **Batch import.** "Import file" accepts several files at once (up to 20 per batch, 8M characters total). Files are imported one by one with a "Importing 3/8…" progress label, and the dialog spells out the limits; oversized files are skipped with a reason.
-- **Library detail as a dialog.** The entry detail opens in a dialog with a pinned Close button (Esc works), a sticky action row, and "Save and close"; the main pane stays two columns.
-
-### Fixed in 1.2.7
-
-- Opening the project view no longer crashes (React #310: the collapse-state hook sat after an early return in the project detail).
-- The project detail test now covers the placeholder → detail transition.
-
-### New in 1.2.6
-
-- Project detail is now a header + a documents card + collapsible sections: the document list is the first and largest block, with a 14px title, a document count badge and the new/import actions on the right.
-- Document rows use a "→ Open" button plus a "⋯" menu (HTML report / CSV report / move out) instead of four permanent icons.
-- Analysis, reports, export and delete moved into a "More ▾" menu in the header; saving stays the single primary action.
-- Project settings, brief, shared libraries and delivery/time are collapsed by default; the expanded/collapsed state is remembered in localStorage.
-
-### New in 1.2.5
-
-- Welcome screen rebuilt around one card: paste text / import a file are two tabs of the same form, with drag-and-drop on the import tab.
-- "Resume last" is now a compact pill in the header that names the document or project it will reopen.
-- Recent projects and open documents merged into one "Continue working" list (type chip, mini progress bar, relative time, up to 6 rows).
-- The demo document link only appears for brand-new users.
-
-### Changed in 1.2.4
-
-- **Top bar follows context**: "New" and "Import" only appear in the project view; the library, alignment, home and editor views no longer repeat them.
-- **Leaner editor toolbar**: the document view keeps Usage, Pre-translate, Find & replace, Deliver and a "More" menu, which holds Batch, Quote and Export.
-- **Cleaner document strip**: the "new tab" button and the closed-document picker are gone; back-to-project, open document tabs and the progress readout remain.
-### Fixed in 1.2.3
-
-- **Opening a document no longer lands on an empty editor**: the view switches only after the document really opens.
-- **Closing a document returns to its project**: closing the last tab goes back to the owning project.
-- **Project detail renders first**: detail and analysis are decoupled, so a slow analysis cannot blank the panel.
-- **Library list stops reloading forever**: the loader no longer depends on the global revision, times out after 8s and keeps the last rows.
-- **Failures are readable**: load errors show a localized message with retry, including a 12s watchdog.
-- **Analysis is manual**: a "Refresh analysis" button computes coverage and quote on demand.
-
-### New in 1.2.2
-
-- **Welcome page**: opening the panel lands on a start page — paste source text, import a file, load the demo document, or resume the last session. Recent projects and open documents are listed there, and the brand area in the top bar returns to it at any time.
-- **Create inside a project**: the project detail now has "New document" and "Import file" actions that pre-assign the project and go straight to the editor.
-- **Richer document tables**: the project document list gained an "Updated" column, and the all-documents table shows name / project / status / progress / segments / words / updated / actions with clickable rows.
-- **Visible failures**: a render error now shows a copyable error panel instead of a blank panel, and the library page reports load failures with a retry button instead of spinning forever.
-
-### New in 1.2.0
-
-- **Projects.** Group documents under one project (client, due date, note). The
-  plugin opens on the project view: the project list on the left, the selected
-  project on the right with its documents, four-state status and progress,
-  segments, words, tracked time, quote, and match analysis. Rename any project
-  at any time.
-- **Unfiled.** Documents without a project land in the built-in "Unfiled"
-  project. After a document is created or imported, a dialog asks where it
-  belongs: an existing project, a new one, or Unfiled.
-- **All documents.** A secondary tab lists documents across projects, filterable
-  by state (untranslated / incomplete / translated / done) and by name, with
-  report and re-assignment actions in each row.
-- **Shared brief, TM, and glossary.** A project carries the brief and the
-  library bindings; its documents inherit them, a document can still override or
-  opt out, and the resources panel marks what is inherited.
-- **Project analysis, quote, and reports.** One pass computes match buckets for
-  the whole project and turns them into a quote. Project and document reports
-  come as printable HTML and CSV with status, progress, matches, QA, time, and
-  the quote amount.
-- **Project delivery.** Export every document plus a combined analysis CSV,
-  glossary, QA CSV, notes, time CSV, and delivery note in a single ZIP.
-- **Time tracking.** A project-level stopwatch (one project at a time, keeps
-  running across restarts) plus manual entries.
-
-### New in 1.1.7
-
-- **DOCX depth.** Table cells, headers, footers, footnotes, and endnotes are
-  imported as normal segments and written back to their original parts.
-- **Localization catalogs.** Apple `.strings`/`.stringsdict`, Android
-  `strings.xml`/plurals, `.resx`, `.arb`, nested YAML, and Java `.properties`
-  round-trip with keys, comments, plural variants, block scalars, and inline
-  tags intact.
-- **Speaker notes and multi-sheet workbooks.** PowerPoint notes pages become
-  separate units; every XLSX worksheet keeps its own name, order, and cell
-  references. When the source workbook is retained, export patches the original
-  cells so styles and merged ranges survive.
-- **Subtitle timeline.** Merge adjacent cues, split at a time point, and shift
-  all cues; overlapping cues show up as a high-risk QA finding.
-
-### New in 1.1.6
-
-- **Find and replace** across source/target with a preview, one-step apply, and
-  undo; confirmed segments return to review when their target changes.
-- **Command palette** (`Ctrl/Cmd+K`) and `Ctrl/Cmd+F` for find and replace.
-- **Segment notes** for review comments, plus per-segment **draft undo/redo**.
-- **Merge, split, and lock** text segments. Merge/split are limited to TXT and
-  Markdown until Office paragraph mapping can be written back safely.
-- **Term discovery for one-off names.** Quoted terms, capitalized names, and
-  Chinese proper names that occur once are offered as candidates with evidence,
-  type, and confidence; nothing is added to the glossary automatically.
-- **AI review.** The QA tab can ask the configured DSH route for structured
-  suggestions, jump to a segment, and fill a suggestion into the draft. Agents can
-  call `cat_review`; neither path writes the document. Review follows the
-  translation model by default, and Settings can give it a separate provider and
-  model.
-
-### New in 1.1.5
-
-- Each document can **inherit the global TM/glossary mounts or bind its own
-  libraries**, with a default write TM per document. Lookup, glossary hits, QA,
-  pre-translation, and confirmations all honor that scope.
-- **Word count and leverage analysis** reports segments, words, characters,
-  duplicates, ICE/exact/fuzzy/new buckets, match rate, and leverage, with CSV and
-  JSON download.
-- Export a **bilingual review DOCX** (Source/Target/Status) for reviewers who do
-  not use CAIT.
-- Export and re-import an **XLIFF 1.2 review package**. Re-import matches by uid,
-  XLIFF id, or a unique source, refuses source mismatches, and reports unmatched
-  segments.
-- **TM maintenance** previews and confirms merge, deduplicate, and prune actions.
-
-### New in 1.1.4
-
-- Each document can carry a **translation brief** — domain, audience, tone,
-  notes, do-not-translate terms, and a style sample — which is injected into MT
-  prompts and readable by agents through `cat_get_brief`.
-- Pre-translation now sends **up to eight segments per request** with the brief
-  and neighbouring source sentences, then falls back to one segment at a time
-  for anything the model leaves out.
-- Glossary entries can be **forbidden** (never use this rendering) or
-  **preferred** (must use it when the source term appears), and the flags survive
-  CSV/JSON/TBX export and CSV import.
-- QA findings are graded **high / medium / low**, and the QA tab can jump to a
-  finding, copy the source, clear the target, or insert the required term. A
-  concordance tab searches every mounted TM for a word or phrase.
-- A confirmed segment can be **unconfirmed** without deleting its text or its TM
-  entry; editing a confirmed segment revokes the confirmation automatically.
-- The segment rail can **clear all unconfirmed pre-translated targets** in one
-  action. A confirmation dialog states the count and the MT/TM/auto breakdown,
-  and confirms that confirmed segments, manual drafts, and saved TM entries are
-  left untouched.
 
 ### Translation memory
 
@@ -332,7 +142,7 @@ manual reload.
   marker when the term is already known. Counting finds and ranks the candidates
   (Latin n-grams, repeated CJK substrings filtered by boundary entropy); you
   confirm the wording and add them. A model-assisted shortlist that can include
-  single-occurrence proper nouns is included since 1.1.6.
+  single-occurrence proper nouns is included.
 
 ### Library workspace
 
@@ -794,7 +604,7 @@ GitHub with a release.
 - Mixed-run DOCX/PPTX paragraphs inherit the first run's formatting.
 - PPTX import covers body text and speaker notes, not charts or SmartArt.
 - XLSX export needs a target column to patch; formula cells are skipped, and a
-  workbook imported before 1.1.7 has no retained source to patch.
+  workbook imported by an earlier release has no retained source to patch.
 - Nested YAML supports mappings, sequences, scalars, block scalars, and
   comments; anchors, aliases, merge keys, and flow collections are rejected
   with `LOCALIZATION_YAML_UNSUPPORTED`.
@@ -811,34 +621,11 @@ GitHub with a release.
   Settings; this README ships in English, Simplified Chinese, and Japanese, and
   the English version is the source of truth.
 
-Shipped since 1.1.5: per-document TM/glossary binding, word-count and leverage
-analysis, bilingual DOCX review output, and an XLIFF review package. 1.1.6 added
-find/replace, segment merge/split/lock, comments, local undo, and an optional LLM
-review pass. 1.1.7 added DOCX tables/headers/footnotes, nested localization
-catalogs, source-preserving multi-sheet XLSX, speaker notes, and subtitle
-timeline controls. Next candidates: Office paragraph mapping for merge/split
-and a subtitle waveform.
+Next candidates: multimodal image/vision input through DSH routes, Office paragraph mapping for merge/split, and a subtitle waveform.
 
 ## Changelog and versioning
 
-See [CHANGELOG.md](CHANGELOG.md). `v1.0.0` was the first public release;
-`v1.0.1` adds the Japanese UI and the in-app interface language switch,
-`v1.0.2` makes *Follow DSH language* honour the DSH locale, `v1.0.3`
-publishes the package to npm, `v1.0.4` moves later releases to the
-provenance-publishing workflow, `v1.0.5` adds EPUB, import preprocessing,
-and the PDF policy, `v1.1.0` adds agent-driven pre-translation, the
-three-state segment model, stacked review, and advisory QA, `v1.1.1` adds
-the library workspace with TMX/TBX/CSV/JSON export, segment paging, and the
-panel-to-library jump, `v1.1.2` adds context-aware memory with 101% (ICE)
-matches, `v1.1.3` adds two-file alignment, automatic propagation of repeated
-segments, terminology mining, and the proposal primitive agents use, and
-`v1.1.4` adds the document brief, context-aware batch pre-translation,
-forbidden/preferred terminology, risk-graded QA with one-click fixes,
-concordance, and undo confirmation, and `v1.1.5` adds per-document TM/glossary
-scopes, word-count and leverage analysis, bilingual DOCX and XLIFF review
-packages, and TM maintenance.
-The project
-was developed as `0.1.0` and renumbered for the GitHub release.
+See [CHANGELOG.md](CHANGELOG.md). This fork has been numbered independently since `1.0.1`: `1.0.x` brought the plugin into DSH, settled the trilingual naming and set up the release pipeline; `1.1.x` completed the delivery package, batch actions, quoting, local MT and post-editing metrics; `1.2.x` introduced the project layer, reports and delivery bundles, the AI workspace and the preset system. The current release is `1.2.17`. Versions `1.1.8` and earlier belong to upstream CAIT — see <https://github.com/JoviLecca/dsh-CAIT> for their history.
 
 > **License:** Apache License 2.0 — see [LICENSE](LICENSE). Redistributions must
 > retain the attribution in [NOTICE](NOTICE).
