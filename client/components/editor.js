@@ -79,10 +79,14 @@ function EditorPane({
           onClick: () => toggleCard(key),
           'aria-expanded': openCards[key] ? 'true' : 'false',
         },
-        h('span', { className: 'cait-caret' }, openCards[key] ? '\u25be' : '\u25b8'),
-        label,
+        h(
+          'span',
+          { className: 'cait-card-pill' },
+          h('span', { className: `cait-caret${openCards[key] ? ' is-open' : ''}` }, '\u25b8'),
+          h('span', { className: 'cait-card-label' }, label),
+        ),
+        h('span', { className: 'cait-ai-grow' }),
       ),
-      h('span', { className: 'cait-ai-grow' }),
       extra || null,
     )
   const cueStart = Number(segment.meta?.start)

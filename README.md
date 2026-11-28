@@ -78,6 +78,14 @@ manual reload.
 
 ## Features
 
+### Changed in 1.2.16
+
+- The three AI workspace cards (pre-translation / AI re-translate / AI review) can be collapsed by clicking **anywhere on the title row** — the label, the caret, or the empty space to its right — instead of the tiny caret only.
+- The toggle is a real button: Tab to focus, Enter / Space to switch, a visible ring around the pill on focus, a darker pill with a brand-tinted stroke on hover, and the caret rotates 90° when open.
+- The header actions (`Copy`, `Adopt`, `Clear`) stay separate controls: they sit outside the toggle’s hit area, so they neither collapse the card nor get covered.
+- The card actions (`Copy`, `Adopt`, `Clear`, `Apply`) use a pill outline: 26 px tall, 14 px radius, a `border-l2` stroke over a `bg-layer-2` fill, a brand-tinted stroke on hover, a slight press offset and a subdued disabled state. Scoped to the AI cards; inline icon buttons and same-named buttons elsewhere are unchanged.
+- The AI card titles and the `Source` / `Target` column labels now share a pill look: the title pill wraps only the label and caret while the rest of the row stays clickable, and the column labels became static chips at 12.5 px / 700 weight (24 px tall, 12 px radius, `border-l1`) instead of 10 px grey captions.
+
 ### Added in 1.2.15
 
 - **Preset files.** Both preset dialogs can export the current preset as a DOCX template — a `CAIT-PRESET v1` marker, bilingual editing rules, and a fixed two-column table (field / content). Import accepts that template or a two-column XLSX (field label, value).

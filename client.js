@@ -3552,6 +3552,7 @@ var CSS = `
 .cait-source-card{padding:16px 18px;border:1px solid var(--dsw-alias-border-l1);border-radius:11px;background:var(--dsw-alias-bg-layer-1)}
 .cait-labelrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .cait-label{font-size:10px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--dsw-alias-label-secondary)}
+.cait-revcol.cait-rev-src .cait-label,.cait-revcol.cait-rev-target .cait-label{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-2);font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--dsw-alias-label-primary);cursor:default}
 .cait-source-text{font-size:17px;line-height:1.65;letter-spacing:.005em;overflow-wrap:anywhere}
 .cait-rev-src .cait-source-text{font-size:15px;line-height:1.6}
 .cait-source-text mark{padding:0 2px;border-radius:3px;background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 22%,transparent);color:inherit;box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--dsw-alias-state-warn-primary) 65%,transparent)}
@@ -3621,6 +3622,14 @@ var CSS = `
 .cait-score-label{font-size:9.5px;color:var(--dsw-alias-label-secondary)}
 .cait-minibtn{margin-left:auto;height:23px;padding:0 7px;border:1px solid var(--dsw-alias-border-l1);border-radius:5px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:10px;font-weight:600}
 .cait-minibtn:hover{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 8%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 30%,var(--dsw-alias-border-l1));color:var(--dsw-alias-brand-primary)}
+/* AI 工作区动作按钮（复制/采纳/清除/回填）的胶囊描边：只作用于 .cait-ai-card，不动行内小图标 */
+.cait-ai-card .cait-minibtn:not(.cait-copy-btn){height:26px;padding:0 12px;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-size:11px;font-weight:600;letter-spacing:.02em;transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}
+.cait-ai-card .cait-minibtn:not(.cait-copy-btn):hover{background:var(--dsw-alias-bg-layer-3);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 45%,var(--dsw-alias-border-l2));color:var(--dsw-alias-label-primary)}
+.cait-ai-card .cait-minibtn:not(.cait-copy-btn):active{transform:translateY(1px);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,var(--dsw-alias-bg-layer-3))}
+.cait-ai-card .cait-minibtn:not(.cait-copy-btn):focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
+.cait-ai-card .cait-minibtn:not(.cait-copy-btn):disabled{opacity:.45;cursor:not-allowed;border-color:var(--dsw-alias-border-l1);background:transparent;color:var(--dsw-alias-label-secondary)}
+.cait-ai-card .cait-minibtn:not(.cait-copy-btn):disabled:hover{background:transparent;border-color:var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary)}
+.cait-ai-card .cait-minibtn:not(.cait-copy-btn):disabled:active{transform:none;background:transparent}
 .cait-termmenu{position:fixed;z-index:60;min-width:200px;max-width:320px;padding:6px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-2);box-shadow:0 16px 38px color-mix(in srgb,var(--dsw-alias-label-primary) 26%,transparent);color:var(--dsw-alias-label-primary)}
 .cait-termmenu button{display:block;width:100%;height:auto;margin:0;padding:7px 9px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font-size:12px;font-weight:600;text-align:left;cursor:pointer}
 .cait-termmenu button:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-brand-primary) 16%,transparent);color:var(--dsw-alias-brand-primary)}
@@ -3679,7 +3688,7 @@ var CSS = `
 .cait-mt-hint{margin-top:9px;font-size:10px;line-height:1.55;color:var(--dsw-alias-label-secondary)}
 .cait-ai-block{margin-bottom:14px}
 .cait-ai-block:last-of-type{margin-bottom:10px}
-.cait-ai-title{display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-secondary)}
+.cait-ai-title{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-secondary)}
 .cait-ai-title .cait-linkbtn{margin-left:auto;text-transform:none;letter-spacing:0}
 .cait-score.risk{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 13%,transparent);color:var(--dsw-alias-state-error-primary)}
 .cait-review-paste,.cait-review-edit{width:100%;margin:2px 0 8px;font-size:12px;line-height:1.55;resize:vertical}
@@ -4035,8 +4044,15 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-inf
 .cait-ai-col{display:flex;flex-direction:column;gap:10px;overflow-y:auto}
 .cait-ai-card{padding:10px 11px}
 .cait-ai-card:not(.is-open) > *:not(.cait-ai-title){display:none}
-.cait-card-toggle{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:var(--dsw-alias-label-primary,#e8e8e8);font:inherit;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
-.cait-caret{font-size:9px;color:var(--dsw-alias-label-secondary,#9a9a9a)}
+.cait-card-toggle{display:inline-flex;align-items:center;gap:6px;flex:1;min-width:0;margin:-5px -4px;padding:5px 4px;border:0;border-radius:6px;background:none;text-align:left;user-select:none;color:var(--dsw-alias-label-primary,#e8e8e8);font:inherit;cursor:pointer}
+.cait-card-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 12px;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary,#e8e8e8);font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:none;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.cait-card-toggle:hover .cait-card-pill{background:var(--dsw-alias-bg-layer-3);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary,#7aa2f7) 45%,var(--dsw-alias-border-l2))}
+.cait-card-toggle:active .cait-card-pill{transform:translateY(1px)}
+.cait-card-toggle:focus-visible{outline:none}
+.cait-card-toggle:focus-visible .cait-card-pill{outline:2px solid var(--dsw-alias-brand-primary,#7aa2f7);outline-offset:1px}
+.cait-caret{display:inline-block;font-size:9px;color:var(--dsw-alias-label-secondary,#9a9a9a);transition:transform .15s ease}
+.cait-caret.is-open{transform:rotate(90deg)}
+.cait-card-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cait-ai-grow{flex:1}
 .cait-ai-tools{display:inline-flex;gap:6px;align-items:center}
 .cait-ai-run{width:100%;justify-content:center;margin-top:8px}
@@ -5772,10 +5788,14 @@ function EditorPane({
         onClick: () => toggleCard(key),
         "aria-expanded": openCards[key] ? "true" : "false"
       },
-      h("span", { className: "cait-caret" }, openCards[key] ? "▾" : "▸"),
-      label
+      h(
+        "span",
+        { className: "cait-card-pill" },
+        h("span", { className: `cait-caret${openCards[key] ? " is-open" : ""}` }, "▸"),
+        h("span", { className: "cait-card-label" }, label)
+      ),
+      h("span", { className: "cait-ai-grow" })
     ),
-    h("span", { className: "cait-ai-grow" }),
     extra || null
   );
   const cueStart = Number(segment.meta?.start);
