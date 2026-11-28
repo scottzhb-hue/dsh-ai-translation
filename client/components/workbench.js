@@ -14,6 +14,7 @@ import {
   ConfirmModal,
   BriefModal,
   PresetModal,
+  PresetConflictModal,
   LibraryIoModal,
   AiChatModal,
   TermModal,
@@ -125,6 +126,7 @@ function Workbench({ i18n, translate }) {
     loadDemo,
     applyTm,
     applyTerm,
+    trackCaret,
     unconfirmCurrent,
     toggleLock,
     mergeCurrent,
@@ -137,6 +139,7 @@ function Workbench({ i18n, translate }) {
     openAiChat,
     sendAi,
   saveAiPreset,
+    resolvePresetConflict,
     clearAi,
     saveResources,
     openAnalysis,
@@ -659,6 +662,7 @@ function Workbench({ i18n, translate }) {
                   noteCount: segment?.notes?.length || 0,
                   qaRisk,
                   textareaRef,
+                  onCaret: trackCaret,
                   features,
                   reviseBusy,
                   reviseError,
@@ -985,15 +989,27 @@ function Workbench({ i18n, translate }) {
     presetModal
       ? h(PresetModal, {
           t,
+          key: presetModal.loading ? 'preset-loading' : 'preset-ready',
           busy: busy === 'preset',
           scope: presetModal.scope,
           brief: presetModal.brief,
+          loading: Boolean(presetModal.loading),
+          meta: presetModal.brief,
           learn: presetModal.learn,
           onLearn: learnPreset,
           onImportPreset: importPresetFile,
           onExportPreset: (brief) => exportPresetFile(presetModal.scope, brief),
           onClose: closePreset,
           onSave: (brief) => savePreset(presetModal.scope, brief),
+        })
+      : null,
+    modal?.type === 'presetConflict'
+      ? h(PresetConflictModal, {
+          t,
+          conflicts: modal.conflicts,
+          busy: ai.busy,
+          onClose: () => setModal(null),
+          onChoose: resolvePresetConflict,
         })
       : null,
     pendingNav

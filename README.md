@@ -78,6 +78,14 @@ manual reload.
 
 ## Features
 
+### Added and changed in 1.2.17
+
+- **Coloured CAT assistant counters.** Translation memory counts use the brand blue, glossary counts amber, QA counts red. Clicking the active tab folds the body away and clicking it again brings it back; switching to another tab always lands on an open panel.
+- **Term insertion follows the caret.** Clicking a term chip under the source inserts the target at the last caret position in the target box instead of forcing it to the end. Spacing follows the target language: `zh` / `ja` / `ko` / `th` and other unspaced scripts get no padding, spaced languages only get a space when the insertion point touches a letter or digit, and end-of-text keeps the automatic trailing space.
+- **Preset provenance.** The project preset summary and both preset dialogs show `Last edited: manual / AI · time`.
+- **AI preset writes now merge.** Manual edits win; the AI only fills non-empty fields, and empty fields no longer wipe hand-written content. Without conflicts the patch merges directly and reports how many fields were merged; if the preset changed by hand while the AI was thinking, a diff confirmation offers apply-all / fill-gaps-only / cancel.
+- Fixed the empty project preset dialog: the form now waits for the asynchronously loaded brief and rebuilds with the real values instead of flashing an empty form.
+
 ### Changed in 1.2.16
 
 - The three AI workspace cards (pre-translation / AI re-translate / AI review) can be collapsed by clicking **anywhere on the title row** — the label, the caret, or the empty space to its right — instead of the tiny caret only.

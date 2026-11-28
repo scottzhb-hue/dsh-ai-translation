@@ -951,6 +951,16 @@ function ProjectDetail({
           { className: 'cait-preset-line' },
           briefText(t, brief) || t('preset.empty'),
         ),
+        brief?.updatedAt
+          ? h(
+              'span',
+              { className: 'cait-preset-meta' },
+              t('preset.meta', {
+                source: brief.source === 'ai' ? t('preset.source.ai') : t('preset.source.manual'),
+                time: String(brief.updatedAt).replace('T', ' ').slice(0, 16),
+              }),
+            )
+          : null,
         h(
           'button',
           { className: 'cait-btn cait-btn-ghost', onClick: () => onEditPreset(project.id) },

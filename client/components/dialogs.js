@@ -677,6 +677,15 @@ function ConfirmModal({ t, state, busy, onClose, onConfirm }) {
   )
 }
 
+// A document preset wins over the project preset field by field, so the AI
+// dialog warns before writing a project preset the document would shadow.
+const DOC_BRIEF_KEYS = ["domain", "audience", "tone", "notes", "doNotTranslate", "styleSample"]
+function docBriefHasFields(doc) {
+  const brief = doc?.brief
+  if (!brief) return false
+  return DOC_BRIEF_KEYS.some((key) => String(brief[key] ?? "").trim())
+}
+
 function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset, onSaveProjectPreset, onClear, onStartPreTranslate }) {
   const [text, setText] = useState("")
   const listRef = useRef(null)
@@ -781,6 +790,9 @@ function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset,
     h(
       "div",
       { className: "cait-modal-actions" },
+      ai.messages.length && docBriefHasFields(doc)
+        ? h("span", { className: "cait-mt-hint", style: { marginRight: "auto", maxWidth: 320 } }, t("ai.docOverrideHint"))
+        : null,
       ai.messages.length
         ? h("button", { className: "cait-btn cait-btn-primary", onClick: onSaveDocPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveDocPreset"))
         : null,
@@ -1018,6 +1030,8 @@ function PresetModal({
   t,
   busy,
   brief,
+  loading = false,
+  meta = null,
   scope = 'doc',
   onClose,
   onSave,
@@ -1141,6 +1155,26 @@ function PresetModal({
           }),
     )
 
+  const stamp = meta?.updatedAt ? String(meta.updatedAt).replace('T', ' ').slice(0, 16) : ''
+  const stampSource = meta?.source === 'ai' ? t('preset.source.ai') : t('preset.source.manual')
+
+  if (loading) {
+    return h(
+      Modal,
+      {
+        title: scope === 'project' ? t('preset.projectTitle') : t('preset.docTitle'),
+        onClose,
+        wide: true,
+      },
+      h(
+        'div',
+        { className: 'cait-preset-loading' },
+        h(Spinner),
+        h('span', { className: 'cait-mt-hint' }, t('preset.loading')),
+      ),
+    )
+  }
+
   return h(
     Modal,
     {
@@ -1149,6 +1183,9 @@ function PresetModal({
       wide: true,
     },
     h('p', { className: 'cait-mt-hint', style: { marginTop: 0 } }, t(scope === 'project' ? 'preset.projectHint' : 'preset.docHint')),
+    stamp
+      ? h('span', { className: 'cait-preset-meta' }, t('preset.meta', { source: stampSource, time: stamp }))
+      : null,
     h(
       'div',
       { className: 'cait-preset-learn' },
@@ -1310,6 +1347,48 @@ function PresetModal({
 
 function BriefModal(props) {
   return h(PresetModal, { ...props, scope: 'doc' })
+}
+
+// Used only when an AI-written preset would overwrite fields the human already
+// filled in. Showing the difference is the point: the translator decides whether
+// the proposal is a better wording or a stale one.
+function PresetConflictModal({ t, conflicts, busy, onClose, onChoose }) {
+  const rows = Array.isArray(conflicts) ? conflicts : []
+  return h(
+    Modal,
+    { title: t('preset.conflictTitle'), onClose, wide: true },
+    h('p', { className: 'cait-mt-hint', style: { marginTop: 0 } }, t('preset.conflictBody')),
+    h(
+      'div',
+      { className: 'cait-conflict-diff' },
+      rows.map((row) =>
+        h(
+          'div',
+          { className: 'cait-conflict-diffrow', key: row.field },
+          h('span', { className: 'cait-conflict-field' }, t(`brief.${row.field}`)),
+          h('span', { className: 'cait-conflict-before', title: row.current }, row.current),
+          h('span', { className: 'cait-conflict-arrow' }, '→'),
+          h('span', { className: 'cait-conflict-after', title: row.proposed }, row.proposed),
+        ),
+      ),
+    ),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { className: 'cait-btn cait-btn-ghost', onClick: onClose, disabled: Boolean(busy) }, t('modal.confirm.cancel')),
+      h(
+        'button',
+        { className: 'cait-btn cait-btn-ghost', onClick: () => onChoose('fill'), disabled: Boolean(busy) },
+        t('preset.conflictFill'),
+      ),
+      h(
+        'button',
+        { className: 'cait-btn cait-btn-primary', onClick: () => onChoose('all'), disabled: Boolean(busy) },
+        busy ? h(Spinner) : null,
+        t('preset.conflictAll'),
+      ),
+    ),
+  )
 }
 
 function NoteModal({ t, index, segment, notes, busy, onAdd, onUpdate, onDelete, onClose }) {
@@ -1959,6 +2038,7 @@ export {
   ConfirmModal,
   BriefModal,
   PresetModal,
+  PresetConflictModal,
   LibraryIoModal,
   AiChatModal,
   TermModal,

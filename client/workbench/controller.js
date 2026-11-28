@@ -12,6 +12,7 @@ import {
 } from '../helpers.js'
 import { rpc, filePayload, downloadFile, decodeBase64, copyText } from '../rpc.js'
 import { describeError } from '../errors.js'
+import { termInsertion } from './insertion.js'
 import { UI_LANG_CODES } from '../locales.js'
 
 // The server reviews at most 20 segments per call, so a longer run is split
@@ -21,6 +22,33 @@ const REVIEW_BATCH_SIZE = 20
 // 1.2.11: where the translator left off. Kept in the browser (per panel) so a
 // plugin switch does not dump them back on the welcome page.
 const SESSION_KEY = 'cait.session.view'
+
+// Languages written without spaces between words: a glossary chip is pasted as
+// is. Elsewhere the insertion keeps word boundaries (see insertion.js).
+const BRIEF_FIELDS = ['domain', 'audience', 'tone', 'notes', 'doNotTranslate', 'styleSample']
+
+function briefConflicts(current, proposed) {
+  const rows = []
+  for (const field of BRIEF_FIELDS) {
+    const before = String(current?.[field] ?? '').trim()
+    const after = String(proposed?.[field] ?? '').trim()
+    if (before && after && before !== after) rows.push({ field, current: before, proposed: after })
+  }
+  return rows
+}
+
+// `all` takes the proposal (and keeps fields it left blank), `fill` only fills
+// blanks the human left. Both never clear a field that already had text.
+function mergeBriefPatch(current, proposed, mode) {
+  const next = {}
+  for (const field of BRIEF_FIELDS) {
+    const before = String(current?.[field] ?? '').trim()
+    const after = String(proposed?.[field] ?? '').trim()
+    if (mode === 'fill' && before) next[field] = before
+    else next[field] = after || before
+  }
+  return next
+}
 
 // Workbench 的状态与动作。渲染层只从这里取数据，不直接调用 rpc。
 export function useWorkbenchController({ i18n, translate }) {
@@ -85,6 +113,10 @@ export function useWorkbenchController({ i18n, translate }) {
   const [modal, setModal] = useState(null)
   const [usage, setUsage] = useState(null)
   const textareaRef = useRef(null)
+  // Caret position in the 译文 box, tracked per segment. Glossary chips insert
+  // where the translator last placed the cursor; a fresh segment starts over.
+  const caretRef = useRef(null)
+  const caretOwnerRef = useRef('')
   const dirtyRef = useRef(false)
   const busyRef = useRef(false)
   const rootRef = useRef(null)
@@ -177,6 +209,11 @@ export function useWorkbenchController({ i18n, translate }) {
       ? Math.min(Math.max(forcedIndex, 0), nextDoc.segments.length - 1)
       : Math.min(nextDoc.cursor, nextDoc.segments.length - 1)
     setSelected(nextIndex)
+    const owner = `${nextDoc.id}:${nextIndex}`
+    if (caretOwnerRef.current !== owner) {
+      caretOwnerRef.current = owner
+      caretRef.current = null
+    }
     const restoredSegment = nextDoc.segments[nextIndex]
     setDraft(restoredSegment?.target || '')
     setDirty(false)
@@ -834,7 +871,21 @@ export function useWorkbenchController({ i18n, translate }) {
     setDraft(match.target)
     setDirty(true)
     setMt(null)
-    setTimeout(() => textareaRef.current?.focus(), 0)
+    caretRef.current = String(match.target || '').length
+    setTimeout(() => {
+      const element = textareaRef.current
+      if (!element) return
+      element.focus()
+      try {
+        element.setSelectionRange(caretRef.current, caretRef.current)
+      } catch {
+        // Very old WebViews refuse setSelectionRange on some node types.
+      }
+    }, 0)
+  }
+
+  const trackCaret = (position) => {
+    caretRef.current = Number.isInteger(position) ? Math.max(0, position) : null
   }
 
   const applyTerm = (term) => {
@@ -842,13 +893,26 @@ export function useWorkbenchController({ i18n, translate }) {
       notify(t('toast.termForbidden'), 'error')
       return
     }
-    const separator = /^(zh|ja|ko)/i.test(doc?.targetLang || '') ? '' : ' '
-    setDraft((current) => {
-      const value = current.replace(/\s+$/, '')
-      return value ? `${value}${separator}${term.target}` : term.target
-    })
+    const value = String(term?.target ?? '')
+    if (!value) return
+    const current = String(draft ?? '')
+    const at = Number.isInteger(caretRef.current)
+      ? Math.min(Math.max(caretRef.current, 0), current.length)
+      : current.length
+    const { text, cursor } = termInsertion(current, at, value, doc?.targetLang)
+    setDraft(text)
     setDirty(true)
-    setTimeout(() => textareaRef.current?.focus(), 0)
+    caretRef.current = cursor
+    setTimeout(() => {
+      const element = textareaRef.current
+      if (!element) return
+      element.focus()
+      try {
+        element.setSelectionRange(cursor, cursor)
+      } catch {
+        // Ignore: the draft itself is already correct.
+      }
+    }, 0)
   }
 
   const unconfirmCurrent = async () => {
@@ -1047,15 +1111,58 @@ export function useWorkbenchController({ i18n, translate }) {
       }
       if (target === "project") {
         const projectId = doc.projectId || "project_inbox"
-        const saved = await rpc("setProjectBrief", { projectId, brief })
+        const existing = (await rpc("getProjectBrief", { projectId }))?.brief || null
+        const conflicts = briefConflicts(existing, brief)
+        if (conflicts.length) {
+          setAi((current) => ({ ...current, busy: false, messages, brief }))
+          setModal({ type: "presetConflict", target: "project", projectId, existing, proposed: brief, conflicts, messages })
+          return
+        }
+        const merged = mergeBriefPatch(existing, brief, "all")
+        const saved = await rpc("setProjectBrief", { projectId, brief: merged, source: "ai" })
         if (saved.state) adoptState(saved.state)
-        notify(t("ai.savedProject", { name: doc.projectName || t("projects.inboxTag") }))
+        const count = BRIEF_FIELDS.filter((field) => String(merged[field] || "").trim()).length
+        notify(t("ai.mergedProject", { name: doc.projectName || t("projects.inboxTag"), count }))
       } else {
-        const saved = await rpc("setBrief", { documentId: doc.id, brief })
+        const existing = (await rpc("getBrief", { documentId: doc.id }))?.brief || null
+        const conflicts = briefConflicts(existing, brief)
+        if (conflicts.length) {
+          setAi((current) => ({ ...current, busy: false, messages, brief }))
+          setModal({ type: "presetConflict", target: "doc", documentId: doc.id, existing, proposed: brief, conflicts, messages })
+          return
+        }
+        const merged = mergeBriefPatch(existing, brief, "all")
+        const saved = await rpc("setBrief", { documentId: doc.id, brief: merged, source: "ai" })
         if (saved.state) adoptState(saved.state)
-        notify(t("ai.savedDoc"))
+        const count = BRIEF_FIELDS.filter((field) => String(merged[field] || "").trim()).length
+        notify(t("ai.mergedDoc", { count }))
       }
       setAi((current) => ({ ...current, busy: false, messages, brief }))
+    } catch (error) {
+      setAi((current) => ({
+        ...current,
+        busy: false,
+        error: describeError(error, t, t("ai.failed")),
+      }))
+    }
+  }
+
+  const resolvePresetConflict = async (mode) => {
+    if (modal?.type !== "presetConflict") return
+    const { target, projectId, documentId, existing, proposed, messages } = modal
+    setModal(null)
+    if (mode === "cancel") return
+    setAi((current) => ({ ...current, busy: true, error: "" }))
+    try {
+      const merged = mergeBriefPatch(existing, proposed, mode === "fill" ? "fill" : "all")
+      const saved =
+        target === "project"
+          ? await rpc("setProjectBrief", { projectId, brief: merged, source: "ai" })
+          : await rpc("setBrief", { documentId, brief: merged, source: "ai" })
+      if (saved.state) adoptState(saved.state)
+      const count = BRIEF_FIELDS.filter((field) => String(merged[field] || "").trim()).length
+      notify(t(target === "project" ? "ai.mergedProject" : "ai.mergedDoc", { name: doc?.projectName || t("projects.inboxTag"), count }))
+      setAi((current) => ({ ...current, busy: false, messages, brief: proposed }))
     } catch (error) {
       setAi((current) => ({
         ...current,
@@ -1346,8 +1453,8 @@ export function useWorkbenchController({ i18n, translate }) {
     try {
       const result =
         scope === 'project'
-          ? await rpc('setProjectBrief', { projectId: presetModal.projectId, brief })
-          : await rpc('setBrief', { documentId: doc?.id, brief })
+          ? await rpc('setProjectBrief', { projectId: presetModal.projectId, brief, source: 'manual' })
+          : await rpc('setBrief', { documentId: doc?.id, brief, source: 'manual' })
       if (result.state) adoptState(result.state)
       setPresetModal(null)
       notify(t(scope === 'project' ? 'preset.savedProject' : 'preset.savedDoc'))
@@ -3212,6 +3319,7 @@ export function useWorkbenchController({ i18n, translate }) {
     loadDemo,
     applyTm,
     applyTerm,
+    trackCaret,
     unconfirmCurrent,
     toggleLock,
     mergeCurrent,
@@ -3224,6 +3332,7 @@ export function useWorkbenchController({ i18n, translate }) {
     openAiChat,
     sendAi,
   saveAiPreset,
+    resolvePresetConflict,
     clearAi,
     saveResources,
     openAnalysis,

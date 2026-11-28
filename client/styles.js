@@ -274,6 +274,9 @@ const CSS = `
 .cait-tab:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)}
 .cait-tab.active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,var(--dsw-alias-bg-layer-1));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 18%,var(--dsw-alias-border-l1));color:var(--dsw-alias-brand-primary);font-weight:650}
 .cait-tab .cait-count{color:inherit;opacity:.72}
+.cait-tab .cait-count-tm{color:var(--dsw-alias-brand-primary);opacity:.95}
+.cait-tab .cait-count-glossary{color:var(--dsw-alias-state-warning-primary);opacity:.95}
+.cait-tab .cait-count-qa{color:var(--dsw-alias-state-error-primary);opacity:.95}
 .cait-tabbody{flex:1;min-height:0;overflow-y:auto;padding:11px}
 .cait-search{display:flex;align-items:center;gap:5px;height:30px;padding:0 4px 0 8px;margin-bottom:9px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary)}
 .cait-search:focus-within{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 55%,var(--dsw-alias-border-l1))}
@@ -753,6 +756,15 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-inf
 .cait-preset-summary{display:flex;flex-direction:column;gap:4px}
 .cait-preset-line{font-size:12px;color:var(--dsw-alias-label-secondary)}
 .cait-preset-line b{color:var(--dsw-alias-label-primary);font-weight:600;margin-right:4px}
+.cait-preset-meta{font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.cait-preset-loading{display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 0 40px}
+.cait-conflict-diff{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px;max-height:280px;overflow-y:auto}
+.cait-conflict-diffrow{display:grid;grid-template-columns:82px minmax(0,1fr) 18px minmax(0,1fr);gap:8px;align-items:start;font-size:12px}
+.cait-conflict-field{color:var(--dsw-alias-label-secondary)}
+.cait-conflict-before{color:var(--dsw-alias-label-tertiary);text-decoration:line-through}
+.cait-conflict-after{color:var(--dsw-alias-label-primary)}
+.cait-conflict-before,.cait-conflict-after{overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.cait-conflict-arrow{color:var(--dsw-alias-label-tertiary);text-align:center}
 
 
 .cait-preset-filegroup { display: flex; gap: 8px; flex-wrap: wrap; margin-right: auto; }

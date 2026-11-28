@@ -38,6 +38,7 @@ function EditorPane({
   noteCount,
   qaRisk,
   textareaRef,
+  onCaret,
   features,
   reviseBusy,
   reviseError,
@@ -166,6 +167,7 @@ function EditorPane({
   }
   const captureTargetPick = (event) => {
     const element = event.currentTarget
+    if (Number.isInteger(element.selectionStart)) onCaret?.(element.selectionStart)
     const text = String(element.value || "")
       .slice(element.selectionStart, element.selectionEnd)
       .replace(/\s+/g, " ")
@@ -617,6 +619,7 @@ function EditorPane({
           onKeyDown,
           onMouseUp: captureTargetPick,
           onKeyUp: captureTargetPick,
+          onSelect: (event) => onCaret?.(event.currentTarget.selectionStart),
           onContextMenu: openTermMenu,
           readOnly: Boolean(segment.locked),
           placeholder: t('editor.targetPlaceholder'),

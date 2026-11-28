@@ -115,6 +115,22 @@ function CatPanel({
   const tmMatches = tmResults?.matches ?? current?.tmMatches ?? []
   const hits = current?.glossaryHits ?? []
 
+  // Clicking the active tab folds the body away; clicking it again brings it
+  // back. Any other tab switch (including programmatic jumps to 检查) always
+  // lands on an open panel.
+  const [collapsed, setCollapsed] = useState(false)
+  useEffect(() => {
+    setCollapsed(false)
+  }, [tab])
+  const pickTab = (key) => {
+    if (key === tab && !collapsed) {
+      setCollapsed(true)
+      return
+    }
+    setCollapsed(false)
+    if (key !== tab) setTab(key)
+  }
+
   return h(
     'aside',
     { className: 'cait-cat' },
@@ -145,45 +161,47 @@ function CatPanel({
       { className: 'cait-tabs' },
       h(
         'button',
-        { className: `cait-tab${tab === 'tm' ? ' active' : ''}`, onClick: () => setTab('tm') },
+        { className: `cait-tab${tab === 'tm' ? ' active' : ''}`, onClick: () => pickTab('tm') },
         h(Icon, { name: 'database', size: 13 }),
         t('panel.tm'),
-        h('span', { className: 'cait-count' }, data.tm.count),
+        h('span', { className: 'cait-count cait-count-tm' }, data.tm.count),
       ),
       h(
         'button',
         {
           className: `cait-tab${tab === 'glossary' ? ' active' : ''}`,
-          onClick: () => setTab('glossary'),
+          onClick: () => pickTab('glossary'),
         },
         h(Icon, { name: 'book', size: 13 }),
         t('panel.glossary'),
-        h('span', { className: 'cait-count' }, data.glossary.length),
+        h('span', { className: 'cait-count cait-count-glossary' }, data.glossary.length),
       ),
       h(
         'button',
-        { className: `cait-tab${tab === 'mt' ? ' active' : ''}`, onClick: () => setTab('mt') },
+        { className: `cait-tab${tab === 'mt' ? ' active' : ''}`, onClick: () => pickTab('mt') },
         h(Icon, { name: 'sparkles', size: 13 }),
         t('panel.mt'),
       ),
       h(
         'button',
-        { className: `cait-tab${tab === 'qa' ? ' active' : ''}`, onClick: () => setTab('qa') },
+        { className: `cait-tab${tab === 'qa' ? ' active' : ''}`, onClick: () => pickTab('qa') },
         h(Icon, { name: 'alert', size: 13 }),
         t('panel.qa'),
-        qa?.issueCount ? h('span', { className: 'cait-count' }, qa.issueCount) : null,
+        qa?.issueCount ? h('span', { className: 'cait-count cait-count-qa' }, qa.issueCount) : null,
       ),
       h(
         'button',
         {
           className: `cait-tab${tab === 'concordance' ? ' active' : ''}`,
-          onClick: () => setTab('concordance'),
+          onClick: () => pickTab('concordance'),
         },
         h(Icon, { name: 'search', size: 13 }),
         t('panel.concordance'),
       ),
     ),
-    h(
+    collapsed
+      ? null
+      : h(
       'div',
       { className: 'cait-tabbody' },
       tab === 'tm'
@@ -893,7 +911,7 @@ function CatPanel({
               : null,
           )
         : null,
-    ),
+      )
   )
 }
 

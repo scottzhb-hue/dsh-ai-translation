@@ -2346,6 +2346,14 @@ Object.assign(ZH, {
   "preset.conflict.keep": "保留",
   "preset.conflict.replace": "替换",
   "preset.conflict.merge": "合并",
+  "preset.loading": "正在加载翻译预设…",
+  "preset.meta": "最后修改：{source} · {time}",
+  "preset.source.manual": "手动编辑",
+  "preset.source.ai": "AI 整理",
+  "preset.conflictTitle": "AI 整理的内容与现有预设冲突",
+  "preset.conflictBody": "下面这些字段你已经填过，AI 给出了不同的写法。选择采用哪一份，或只让 AI 补上你还空着的字段。",
+  "preset.conflictAll": "全部采用 AI 版本",
+  "preset.conflictFill": "只补空缺",
   "preset.savedDoc": "已保存文档翻译预设",
   "preset.savedProject": "已保存项目翻译预设",
   "preset.edit": "编辑翻译预设",
@@ -2530,6 +2538,14 @@ Object.assign(EN, {
   "preset.conflict.keep": "Keep",
   "preset.conflict.replace": "Replace",
   "preset.conflict.merge": "Merge",
+  "preset.loading": "Loading the translation preset…",
+  "preset.meta": "Last edited: {source} · {time}",
+  "preset.source.manual": "manual edit",
+  "preset.source.ai": "AI draft",
+  "preset.conflictTitle": "The AI draft conflicts with your preset",
+  "preset.conflictBody": "You already filled these fields and the AI wrote them differently. Take the AI version, or let it fill only the fields you left blank.",
+  "preset.conflictAll": "Use the AI version",
+  "preset.conflictFill": "Fill blanks only",
   "preset.savedDoc": "Document preset saved",
   "preset.savedProject": "Project preset saved",
   "preset.edit": "Edit preset",
@@ -2714,6 +2730,14 @@ Object.assign(JA, {
   "preset.conflict.keep": "保持",
   "preset.conflict.replace": "置換",
   "preset.conflict.merge": "統合",
+  "preset.loading": "翻訳プリセットを読み込み中…",
+  "preset.meta": "最終更新：{source} · {time}",
+  "preset.source.manual": "手動編集",
+  "preset.source.ai": "AI 整理",
+  "preset.conflictTitle": "AI の内容が既存のプリセットと競合します",
+  "preset.conflictBody": "すでに入力した項目に、AI が別の文面を返しました。どちらを採用するか、空欄だけ補完するかを選んでください。",
+  "preset.conflictAll": "AI 版をすべて採用",
+  "preset.conflictFill": "空欄だけ補完",
   "preset.savedDoc": "文書プリセットを保存しました",
   "preset.savedProject": "プロジェクトプリセットを保存しました",
   "preset.edit": "プリセットを編集",
@@ -2869,8 +2893,11 @@ Object.assign(ZH, {
   "ai.briefPreview": "AI 整理出的文档翻译预设",
   "ai.saveDocPreset": "存为文档预设",
   "ai.saveProjectPreset": "存为项目预设",
+  "ai.docOverrideHint": "这篇文档已有自己的预设，会覆盖项目同名字段；想保留它就改存为文档预设。",
   "ai.savedDoc": "已写入文档翻译预设",
   "ai.savedProject": "已写入项目翻译预设（{name}）",
+  "ai.mergedDoc": "已合并文档翻译预设（共 {count} 个字段）",
+  "ai.mergedProject": "已合并项目翻译预设（{name}，共 {count} 个字段）",
   "ai.placeholder": "例如：读者是中文科普读者；人名保留英文；语气学术但通顺",
   "ai.send": "发送",
   "ai.clear": "清空对话",
@@ -2930,8 +2957,11 @@ Object.assign(EN, {
   "ai.briefPreview": "Document preset drafted by AI",
   "ai.saveDocPreset": "Save document preset",
   "ai.saveProjectPreset": "Save project preset",
+  "ai.docOverrideHint": "This document already has its own preset, which overrides the same project fields. Save as a document preset instead to keep it.",
   "ai.savedDoc": "Saved to the document preset",
   "ai.savedProject": "Saved to the project preset ({name})",
+  "ai.mergedDoc": "Merged into the document preset ({count} fields)",
+  "ai.mergedProject": "Merged into the project preset ({name}, {count} fields)",
   "ai.placeholder": "e.g. readers are Chinese popular-science audience; keep names in English; academic but readable",
   "ai.send": "Send",
   "ai.clear": "Clear chat",
@@ -2991,8 +3021,11 @@ Object.assign(JA, {
   "ai.briefPreview": "AI がまとめた文書翻訳プリセット",
   "ai.saveDocPreset": "文書プリセットを保存",
   "ai.saveProjectPreset": "プロジェクトプリセットを保存",
+  "ai.docOverrideHint": "この文書には独自のプリセットがあり、同じ項目はプロジェクトより優先されます。残したい場合は文書プリセットとして保存してください。",
   "ai.savedDoc": "文書翻訳プリセットに保存しました",
   "ai.savedProject": "プロジェクト翻訳プリセット（{name}）に保存しました",
+  "ai.mergedDoc": "文書翻訳プリセットに統合しました（{count} 項目）",
+  "ai.mergedProject": "プロジェクト翻訳プリセット（{name}）に統合しました（{count} 項目）",
   "ai.placeholder": "例：読者は中国語の一般読者／人名は英語のまま／学術的だが読みやすく",
   "ai.send": "送信",
   "ai.clear": "会話を消去",
@@ -3601,6 +3634,9 @@ var CSS = `
 .cait-tab:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)}
 .cait-tab.active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,var(--dsw-alias-bg-layer-1));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 18%,var(--dsw-alias-border-l1));color:var(--dsw-alias-brand-primary);font-weight:650}
 .cait-tab .cait-count{color:inherit;opacity:.72}
+.cait-tab .cait-count-tm{color:var(--dsw-alias-brand-primary);opacity:.95}
+.cait-tab .cait-count-glossary{color:var(--dsw-alias-state-warning-primary);opacity:.95}
+.cait-tab .cait-count-qa{color:var(--dsw-alias-state-error-primary);opacity:.95}
 .cait-tabbody{flex:1;min-height:0;overflow-y:auto;padding:11px}
 .cait-search{display:flex;align-items:center;gap:5px;height:30px;padding:0 4px 0 8px;margin-bottom:9px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary)}
 .cait-search:focus-within{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 55%,var(--dsw-alias-border-l1))}
@@ -4080,6 +4116,15 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-inf
 .cait-preset-summary{display:flex;flex-direction:column;gap:4px}
 .cait-preset-line{font-size:12px;color:var(--dsw-alias-label-secondary)}
 .cait-preset-line b{color:var(--dsw-alias-label-primary);font-weight:600;margin-right:4px}
+.cait-preset-meta{font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.cait-preset-loading{display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 0 40px}
+.cait-conflict-diff{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px;max-height:280px;overflow-y:auto}
+.cait-conflict-diffrow{display:grid;grid-template-columns:82px minmax(0,1fr) 18px minmax(0,1fr);gap:8px;align-items:start;font-size:12px}
+.cait-conflict-field{color:var(--dsw-alias-label-secondary)}
+.cait-conflict-before{color:var(--dsw-alias-label-tertiary);text-decoration:line-through}
+.cait-conflict-after{color:var(--dsw-alias-label-primary)}
+.cait-conflict-before,.cait-conflict-after{overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.cait-conflict-arrow{color:var(--dsw-alias-label-tertiary);text-align:center}
 
 
 .cait-preset-filegroup { display: flex; gap: 8px; flex-wrap: wrap; margin-right: auto; }
@@ -5751,6 +5796,7 @@ function EditorPane({
   noteCount,
   qaRisk,
   textareaRef,
+  onCaret,
   features,
   reviseBusy,
   reviseError,
@@ -5863,6 +5909,7 @@ function EditorPane({
   };
   const captureTargetPick = (event) => {
     const element = event.currentTarget;
+    if (Number.isInteger(element.selectionStart)) onCaret?.(element.selectionStart);
     const text = String(element.value || "").slice(element.selectionStart, element.selectionEnd).replace(/\s+/g, " ").trim();
     if (text) setTermPick((current) => ({ ...current, target: text.slice(0, 200) }));
     setTermMenu(null);
@@ -6269,6 +6316,7 @@ function EditorPane({
           onKeyDown,
           onMouseUp: captureTargetPick,
           onKeyUp: captureTargetPick,
+          onSelect: (event) => onCaret?.(event.currentTarget.selectionStart),
           onContextMenu: openTermMenu,
           readOnly: Boolean(segment.locked),
           placeholder: t("editor.targetPlaceholder"),
@@ -6651,6 +6699,18 @@ function CatPanel({
   const current = doc.current;
   const tmMatches = tmResults?.matches ?? current?.tmMatches ?? [];
   const hits = current?.glossaryHits ?? [];
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    setCollapsed(false);
+  }, [tab]);
+  const pickTab = (key) => {
+    if (key === tab && !collapsed) {
+      setCollapsed(true);
+      return;
+    }
+    setCollapsed(false);
+    if (key !== tab) setTab(key);
+  };
   return h(
     "aside",
     { className: "cait-cat" },
@@ -6680,45 +6740,45 @@ function CatPanel({
       { className: "cait-tabs" },
       h(
         "button",
-        { className: `cait-tab${tab === "tm" ? " active" : ""}`, onClick: () => setTab("tm") },
+        { className: `cait-tab${tab === "tm" ? " active" : ""}`, onClick: () => pickTab("tm") },
         h(Icon, { name: "database", size: 13 }),
         t("panel.tm"),
-        h("span", { className: "cait-count" }, data.tm.count)
+        h("span", { className: "cait-count cait-count-tm" }, data.tm.count)
       ),
       h(
         "button",
         {
           className: `cait-tab${tab === "glossary" ? " active" : ""}`,
-          onClick: () => setTab("glossary")
+          onClick: () => pickTab("glossary")
         },
         h(Icon, { name: "book", size: 13 }),
         t("panel.glossary"),
-        h("span", { className: "cait-count" }, data.glossary.length)
+        h("span", { className: "cait-count cait-count-glossary" }, data.glossary.length)
       ),
       h(
         "button",
-        { className: `cait-tab${tab === "mt" ? " active" : ""}`, onClick: () => setTab("mt") },
+        { className: `cait-tab${tab === "mt" ? " active" : ""}`, onClick: () => pickTab("mt") },
         h(Icon, { name: "sparkles", size: 13 }),
         t("panel.mt")
       ),
       h(
         "button",
-        { className: `cait-tab${tab === "qa" ? " active" : ""}`, onClick: () => setTab("qa") },
+        { className: `cait-tab${tab === "qa" ? " active" : ""}`, onClick: () => pickTab("qa") },
         h(Icon, { name: "alert", size: 13 }),
         t("panel.qa"),
-        qa?.issueCount ? h("span", { className: "cait-count" }, qa.issueCount) : null
+        qa?.issueCount ? h("span", { className: "cait-count cait-count-qa" }, qa.issueCount) : null
       ),
       h(
         "button",
         {
           className: `cait-tab${tab === "concordance" ? " active" : ""}`,
-          onClick: () => setTab("concordance")
+          onClick: () => pickTab("concordance")
         },
         h(Icon, { name: "search", size: 13 }),
         t("panel.concordance")
       )
     ),
-    h(
+    collapsed ? null : h(
       "div",
       { className: "cait-tabbody" },
       tab === "tm" ? h(
@@ -10081,6 +10141,12 @@ function ConfirmModal({ t, state, busy, onClose, onConfirm }) {
     )
   );
 }
+var DOC_BRIEF_KEYS = ["domain", "audience", "tone", "notes", "doNotTranslate", "styleSample"];
+function docBriefHasFields(doc) {
+  const brief = doc?.brief;
+  if (!brief) return false;
+  return DOC_BRIEF_KEYS.some((key) => String(brief[key] ?? "").trim());
+}
 function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset, onSaveProjectPreset, onClear, onStartPreTranslate }) {
   const [text, setText] = useState("");
   const listRef = useRef(null);
@@ -10174,6 +10240,7 @@ function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset,
     h(
       "div",
       { className: "cait-modal-actions" },
+      ai.messages.length && docBriefHasFields(doc) ? h("span", { className: "cait-mt-hint", style: { marginRight: "auto", maxWidth: 320 } }, t("ai.docOverrideHint")) : null,
       ai.messages.length ? h("button", { className: "cait-btn cait-btn-primary", onClick: onSaveDocPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveDocPreset")) : null,
       ai.messages.length ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onSaveProjectPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveProjectPreset")) : null,
       ai.messages.length ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onClear, disabled: Boolean(ai.busy) }, t("ai.clear")) : null,
@@ -10392,6 +10459,8 @@ function PresetModal({
   t,
   busy,
   brief,
+  loading = false,
+  meta = null,
   scope = "doc",
   onClose,
   onSave,
@@ -10502,6 +10571,24 @@ ${value}` : value;
       onChange: (event) => setForm({ ...form, [key]: event.target.value })
     })
   );
+  const stamp = meta?.updatedAt ? String(meta.updatedAt).replace("T", " ").slice(0, 16) : "";
+  const stampSource = meta?.source === "ai" ? t("preset.source.ai") : t("preset.source.manual");
+  if (loading) {
+    return h(
+      Modal,
+      {
+        title: scope === "project" ? t("preset.projectTitle") : t("preset.docTitle"),
+        onClose,
+        wide: true
+      },
+      h(
+        "div",
+        { className: "cait-preset-loading" },
+        h(Spinner),
+        h("span", { className: "cait-mt-hint" }, t("preset.loading"))
+      )
+    );
+  }
   return h(
     Modal,
     {
@@ -10510,6 +10597,7 @@ ${value}` : value;
       wide: true
     },
     h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, t(scope === "project" ? "preset.projectHint" : "preset.docHint")),
+    stamp ? h("span", { className: "cait-preset-meta" }, t("preset.meta", { source: stampSource, time: stamp })) : null,
     h(
       "div",
       { className: "cait-preset-learn" },
@@ -10662,6 +10750,44 @@ ${value}` : value;
 }
 function BriefModal(props) {
   return h(PresetModal, { ...props, scope: "doc" });
+}
+function PresetConflictModal({ t, conflicts, busy, onClose, onChoose }) {
+  const rows = Array.isArray(conflicts) ? conflicts : [];
+  return h(
+    Modal,
+    { title: t("preset.conflictTitle"), onClose, wide: true },
+    h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, t("preset.conflictBody")),
+    h(
+      "div",
+      { className: "cait-conflict-diff" },
+      rows.map(
+        (row) => h(
+          "div",
+          { className: "cait-conflict-diffrow", key: row.field },
+          h("span", { className: "cait-conflict-field" }, t(`brief.${row.field}`)),
+          h("span", { className: "cait-conflict-before", title: row.current }, row.current),
+          h("span", { className: "cait-conflict-arrow" }, "→"),
+          h("span", { className: "cait-conflict-after", title: row.proposed }, row.proposed)
+        )
+      )
+    ),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { className: "cait-btn cait-btn-ghost", onClick: onClose, disabled: Boolean(busy) }, t("modal.confirm.cancel")),
+      h(
+        "button",
+        { className: "cait-btn cait-btn-ghost", onClick: () => onChoose("fill"), disabled: Boolean(busy) },
+        t("preset.conflictFill")
+      ),
+      h(
+        "button",
+        { className: "cait-btn cait-btn-primary", onClick: () => onChoose("all"), disabled: Boolean(busy) },
+        busy ? h(Spinner) : null,
+        t("preset.conflictAll")
+      )
+    )
+  );
 }
 function NoteModal({ t, index, segment, notes, busy, onAdd, onUpdate, onDelete, onClose }) {
   const [text, setText] = useState("");
@@ -12100,6 +12226,14 @@ function ProjectDetail({
           { className: "cait-preset-line" },
           briefText(t, brief) || t("preset.empty")
         ),
+        brief?.updatedAt ? h(
+          "span",
+          { className: "cait-preset-meta" },
+          t("preset.meta", {
+            source: brief.source === "ai" ? t("preset.source.ai") : t("preset.source.manual"),
+            time: String(brief.updatedAt).replace("T", " ").slice(0, 16)
+          })
+        ) : null,
         h(
           "button",
           { className: "cait-btn cait-btn-ghost", onClick: () => onEditPreset(project.id) },
@@ -12819,9 +12953,49 @@ function describeError(error, t, fallback) {
   return error?.message || fallback || t("error.generic");
 }
 
+// client/workbench/insertion.js
+var SPACELESS_LANGUAGES = /^(zh|ja|ko|th|lo|my|km|bo)/i;
+var WORD_CHAR = /[\p{L}\p{N}]/u;
+var CLOSERS = /[,.;:!?)\]]/;
+function termInsertion(text, at, value, targetLang) {
+  const source = String(text ?? "");
+  const term = String(value ?? "");
+  const caret = Math.min(Math.max(Number.isInteger(at) ? at : source.length, 0), source.length);
+  if (!term) return { text: source, cursor: caret };
+  const before = source.slice(0, caret);
+  const after = source.slice(caret);
+  const spaceless = SPACELESS_LANGUAGES.test(String(targetLang || ""));
+  const previous = before.slice(-1);
+  const next = after.slice(0, 1);
+  const padBefore = !spaceless && (WORD_CHAR.test(previous) || CLOSERS.test(previous));
+  const padAfter = !spaceless && WORD_CHAR.test(next);
+  const insert = `${padBefore ? " " : ""}${term}${padAfter ? " " : ""}`;
+  return { text: `${before}${insert}${after}`, cursor: caret + insert.length };
+}
+
 // client/workbench/controller.js
 var REVIEW_BATCH_SIZE = 20;
 var SESSION_KEY = "cait.session.view";
+var BRIEF_FIELDS = ["domain", "audience", "tone", "notes", "doNotTranslate", "styleSample"];
+function briefConflicts(current, proposed) {
+  const rows = [];
+  for (const field of BRIEF_FIELDS) {
+    const before = String(current?.[field] ?? "").trim();
+    const after = String(proposed?.[field] ?? "").trim();
+    if (before && after && before !== after) rows.push({ field, current: before, proposed: after });
+  }
+  return rows;
+}
+function mergeBriefPatch(current, proposed, mode) {
+  const next = {};
+  for (const field of BRIEF_FIELDS) {
+    const before = String(current?.[field] ?? "").trim();
+    const after = String(proposed?.[field] ?? "").trim();
+    if (mode === "fill" && before) next[field] = before;
+    else next[field] = after || before;
+  }
+  return next;
+}
 function useWorkbenchController({ i18n, translate }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -12875,6 +13049,8 @@ function useWorkbenchController({ i18n, translate }) {
   const [modal, setModal] = useState(null);
   const [usage, setUsage] = useState(null);
   const textareaRef = useRef(null);
+  const caretRef = useRef(null);
+  const caretOwnerRef = useRef("");
   const dirtyRef = useRef(false);
   const busyRef = useRef(false);
   const rootRef = useRef(null);
@@ -12946,6 +13122,11 @@ function useWorkbenchController({ i18n, translate }) {
     }
     const nextIndex = Number.isInteger(forcedIndex) ? Math.min(Math.max(forcedIndex, 0), nextDoc.segments.length - 1) : Math.min(nextDoc.cursor, nextDoc.segments.length - 1);
     setSelected(nextIndex);
+    const owner = `${nextDoc.id}:${nextIndex}`;
+    if (caretOwnerRef.current !== owner) {
+      caretOwnerRef.current = owner;
+      caretRef.current = null;
+    }
     const restoredSegment = nextDoc.segments[nextIndex];
     setDraft(restoredSegment?.target || "");
     setDirty(false);
@@ -13529,20 +13710,42 @@ function useWorkbenchController({ i18n, translate }) {
     setDraft(match.target);
     setDirty(true);
     setMt(null);
-    setTimeout(() => textareaRef.current?.focus(), 0);
+    caretRef.current = String(match.target || "").length;
+    setTimeout(() => {
+      const element = textareaRef.current;
+      if (!element) return;
+      element.focus();
+      try {
+        element.setSelectionRange(caretRef.current, caretRef.current);
+      } catch {
+      }
+    }, 0);
+  };
+  const trackCaret = (position) => {
+    caretRef.current = Number.isInteger(position) ? Math.max(0, position) : null;
   };
   const applyTerm = (term) => {
     if (term?.forbidden) {
       notify(t("toast.termForbidden"), "error");
       return;
     }
-    const separator = /^(zh|ja|ko)/i.test(doc?.targetLang || "") ? "" : " ";
-    setDraft((current) => {
-      const value = current.replace(/\s+$/, "");
-      return value ? `${value}${separator}${term.target}` : term.target;
-    });
+    const value = String(term?.target ?? "");
+    if (!value) return;
+    const current = String(draft ?? "");
+    const at = Number.isInteger(caretRef.current) ? Math.min(Math.max(caretRef.current, 0), current.length) : current.length;
+    const { text, cursor } = termInsertion(current, at, value, doc?.targetLang);
+    setDraft(text);
     setDirty(true);
-    setTimeout(() => textareaRef.current?.focus(), 0);
+    caretRef.current = cursor;
+    setTimeout(() => {
+      const element = textareaRef.current;
+      if (!element) return;
+      element.focus();
+      try {
+        element.setSelectionRange(cursor, cursor);
+      } catch {
+      }
+    }, 0);
   };
   const unconfirmCurrent = async () => {
     if (!doc || busy) return;
@@ -13725,15 +13928,54 @@ function useWorkbenchController({ i18n, translate }) {
       }
       if (target === "project") {
         const projectId = doc.projectId || "project_inbox";
-        const saved = await rpc("setProjectBrief", { projectId, brief });
+        const existing = (await rpc("getProjectBrief", { projectId }))?.brief || null;
+        const conflicts = briefConflicts(existing, brief);
+        if (conflicts.length) {
+          setAi((current) => ({ ...current, busy: false, messages, brief }));
+          setModal({ type: "presetConflict", target: "project", projectId, existing, proposed: brief, conflicts, messages });
+          return;
+        }
+        const merged = mergeBriefPatch(existing, brief, "all");
+        const saved = await rpc("setProjectBrief", { projectId, brief: merged, source: "ai" });
         if (saved.state) adoptState(saved.state);
-        notify(t("ai.savedProject", { name: doc.projectName || t("projects.inboxTag") }));
+        const count = BRIEF_FIELDS.filter((field) => String(merged[field] || "").trim()).length;
+        notify(t("ai.mergedProject", { name: doc.projectName || t("projects.inboxTag"), count }));
       } else {
-        const saved = await rpc("setBrief", { documentId: doc.id, brief });
+        const existing = (await rpc("getBrief", { documentId: doc.id }))?.brief || null;
+        const conflicts = briefConflicts(existing, brief);
+        if (conflicts.length) {
+          setAi((current) => ({ ...current, busy: false, messages, brief }));
+          setModal({ type: "presetConflict", target: "doc", documentId: doc.id, existing, proposed: brief, conflicts, messages });
+          return;
+        }
+        const merged = mergeBriefPatch(existing, brief, "all");
+        const saved = await rpc("setBrief", { documentId: doc.id, brief: merged, source: "ai" });
         if (saved.state) adoptState(saved.state);
-        notify(t("ai.savedDoc"));
+        const count = BRIEF_FIELDS.filter((field) => String(merged[field] || "").trim()).length;
+        notify(t("ai.mergedDoc", { count }));
       }
       setAi((current) => ({ ...current, busy: false, messages, brief }));
+    } catch (error) {
+      setAi((current) => ({
+        ...current,
+        busy: false,
+        error: describeError(error, t, t("ai.failed"))
+      }));
+    }
+  };
+  const resolvePresetConflict = async (mode) => {
+    if (modal?.type !== "presetConflict") return;
+    const { target, projectId, documentId, existing, proposed, messages } = modal;
+    setModal(null);
+    if (mode === "cancel") return;
+    setAi((current) => ({ ...current, busy: true, error: "" }));
+    try {
+      const merged = mergeBriefPatch(existing, proposed, mode === "fill" ? "fill" : "all");
+      const saved = target === "project" ? await rpc("setProjectBrief", { projectId, brief: merged, source: "ai" }) : await rpc("setBrief", { documentId, brief: merged, source: "ai" });
+      if (saved.state) adoptState(saved.state);
+      const count = BRIEF_FIELDS.filter((field) => String(merged[field] || "").trim()).length;
+      notify(t(target === "project" ? "ai.mergedProject" : "ai.mergedDoc", { name: doc?.projectName || t("projects.inboxTag"), count }));
+      setAi((current) => ({ ...current, busy: false, messages, brief: proposed }));
     } catch (error) {
       setAi((current) => ({
         ...current,
@@ -14000,7 +14242,7 @@ function useWorkbenchController({ i18n, translate }) {
     if (!presetModal) return;
     setBusy("preset");
     try {
-      const result = scope === "project" ? await rpc("setProjectBrief", { projectId: presetModal.projectId, brief }) : await rpc("setBrief", { documentId: doc?.id, brief });
+      const result = scope === "project" ? await rpc("setProjectBrief", { projectId: presetModal.projectId, brief, source: "manual" }) : await rpc("setBrief", { documentId: doc?.id, brief, source: "manual" });
       if (result.state) adoptState(result.state);
       setPresetModal(null);
       notify(t(scope === "project" ? "preset.savedProject" : "preset.savedDoc"));
@@ -15666,6 +15908,7 @@ function useWorkbenchController({ i18n, translate }) {
     loadDemo,
     applyTm,
     applyTerm,
+    trackCaret,
     unconfirmCurrent,
     toggleLock,
     mergeCurrent,
@@ -15678,6 +15921,7 @@ function useWorkbenchController({ i18n, translate }) {
     openAiChat,
     sendAi,
     saveAiPreset,
+    resolvePresetConflict,
     clearAi,
     saveResources,
     openAnalysis,
@@ -15901,6 +16145,7 @@ function Workbench({ i18n, translate }) {
     loadDemo,
     applyTm,
     applyTerm,
+    trackCaret,
     unconfirmCurrent,
     toggleLock,
     mergeCurrent,
@@ -15913,6 +16158,7 @@ function Workbench({ i18n, translate }) {
     openAiChat,
     sendAi,
     saveAiPreset,
+    resolvePresetConflict,
     clearAi,
     saveResources,
     openAnalysis,
@@ -16407,6 +16653,7 @@ function Workbench({ i18n, translate }) {
           noteCount: segment?.notes?.length || 0,
           qaRisk,
           textareaRef,
+          onCaret: trackCaret,
           features,
           reviseBusy,
           reviseError,
@@ -16688,15 +16935,25 @@ function Workbench({ i18n, translate }) {
     }),
     presetModal ? h(PresetModal, {
       t,
+      key: presetModal.loading ? "preset-loading" : "preset-ready",
       busy: busy === "preset",
       scope: presetModal.scope,
       brief: presetModal.brief,
+      loading: Boolean(presetModal.loading),
+      meta: presetModal.brief,
       learn: presetModal.learn,
       onLearn: learnPreset,
       onImportPreset: importPresetFile,
       onExportPreset: (brief) => exportPresetFile(presetModal.scope, brief),
       onClose: closePreset,
       onSave: (brief) => savePreset(presetModal.scope, brief)
+    }) : null,
+    modal?.type === "presetConflict" ? h(PresetConflictModal, {
+      t,
+      conflicts: modal.conflicts,
+      busy: ai.busy,
+      onClose: () => setModal(null),
+      onChoose: resolvePresetConflict
     }) : null,
     pendingNav ? h(ProjectUnsaved, { t, onChoose: resolvePendingNav }) : null,
     toast ? h(Toast, { toast }) : null

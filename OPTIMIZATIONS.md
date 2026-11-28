@@ -1,4 +1,4 @@
-﻿# dsh-ai-translation 本地优化清单
+# dsh-ai-translation 本地优化清单
 
 > 发布名：`@scottzhb-hue/dsh-ai-translation@1.2.14`
 > 上游：CAIT `dsh-cait@1.1.8`（作者 Jovi Lecca，Apache-2.0）→ 本分支 <https://github.com/scottzhb-hue/dsh-ai-translation>
@@ -557,6 +557,26 @@
 - 验证：契约测试覆盖「导出→导入」六字段往返、范围标记、未知/缺失提示、非 ZIP 与空文件拒绝；界面测试覆盖按钮、上传回填、导出回传表单。`scripts/check-errors.mjs` 同步登记 `PRESET_FILE_*` / `PRESET_TABLE_MISSING` / `PRESET_SCOPE_INVALID`。
 - 边界：单文件 5 MB 上限；只认「字段/内容」两列表格；导入不修改 scope；DOCX 里的富文本格式在导入时按纯文本读取。
 
+### 32 CAT 助手分色折叠、术语按光标插入、预设三源合并
+
+**动机**：1.2.16 验收后用户提三处：①CAT 助手五个标签的数字全灰，看不出哪一项在提示，且点当前标签没有反应；②点原文下的术语按钮，译文总被接到末尾，想插在句中做不到；③项目详情页的「项目翻译预设」摘要明明有内容，点「编辑翻译预设」却是空表单。同时用户追问：项目预设可以从项目详情页、文档页对话框、AI 助手三处修改，AI 随时可能覆盖手工内容，需要明确的优先级与告知方式。
+
+**做法**
+
+- 计数分色：`.cait-count-tm` 用 `--dsw-alias-brand-primary`、`-glossary` 用 `--dsw-alias-state-warning-primary`、`-qa` 用 `--dsw-alias-state-error-primary`，都保留基础 `.cait-count` 的三级色兜底；检查计数为 0 时仍不渲染（与原来一致）。
+- 折叠：`CatPanel` 加 `collapsed` 状态与 `pickTab(key)`——点当前标签且未折叠就折叠，否则展开并按需 `setTab`；`useEffect` 在 `tab` 变化时复位，保证从「检查」跳转过来时一定是展开的。
+- 术语插入：新增 `client/workbench/insertion.js`，`termInsertion(text, at, value, targetLang)` 纯函数——光标夹到 `0..length`；`SPACELESS_LANGUAGES`（zh/ja/ko/th/lo/my/km/bo）不加空格；其余语言只在插入点紧邻 `\p{L}\p{N}` 或前置标点时补一个空格，避免「词 词」变「词 词 词」。controller 用 `caretRef` 记录译文框最近光标（点击、按键、选区变化都上报，切句清零），`applyTerm` 在光标处插入并恢复光标；`applyTm` 整段替换后把光标放到末尾。
+- 预设三源：
+  - 优先级「手动编辑 > AI 整理」：`setProjectBrief` / `setBrief` 增加 `source` 参数（`'ai' | 'manual'`）；`source === 'ai'` 时空字符串视为「AI 没意见」，不删除已有字段，有字段才写 `updatedAt` 与 `source`。
+  - 冲突只在「双方都非空且不同」时成立（`briefConflicts`）；AI 写回先取现有 brief，无冲突直接 `mergeBriefPatch(existing, proposed, 'all')` 并 toast 合并字段数，有冲突弹 `PresetConflictModal`（逐行显示旧值 → 新值，三个出口：全部采用 / 只补空缺 / 取消）。
+  - 来源可见：`brief` 内部保存 `source` 与已有的 `updatedAt`（不新增项目顶层字段，避免改 `restoreProject` 白名单），项目详情摘要与两个预设对话框渲染「最后修改：手动编辑 / AI 整理 · 时间」。
+  - 文档覆盖提醒：文档已有 `brief` 时，AI 助手对话框提示「本篇文档的预设会覆盖项目同名字段」，并保留「存为文档预设」的主按钮。
+- 空表单修复：`PresetModal` 原来只读首次 props，项目 brief 异步到达后不会更新；现在 `loading` 时单独渲染加载态、不挂表单，就绪后由渲染处的 `key`（`preset-loading` / `preset-ready`）触发重挂载。
+
+**验证**：`_dev/test-term-insertion.mjs` 16 项（中/日/泰不加空格、英语贴词与标点、已有空格、行首、越界、空值与负光标）；`_dev/test-report-contract.mjs` 增 11 项（来源与时间、AI 不清空手工字段、手动清空仍生效、冲突判定、合并保留来源）；`_dev/test-preset-modal.mjs` 28 项（来源行、加载态无空表单、冲突框新旧值与两个出口）；`_dev/test-dialog-ai-presets.mjs` 8 项（有无文档预设时的提示）；`_dev/test-panel-review.mjs` 27 项（三个计数类名、折叠与再展开、切标签回传）。`run-tests` 10 套 18.3s 全过，`audit-workflow` 138/138。
+
+**边界**：只记住译文框最近一次光标，切换句段即清空；不分词语言的判断按目标语前缀匹配，混合语种（如 zh-TW、ja-JP）沿用前缀规则；AI 合并只挑非空字段，不会因为 AI 想「删除」而清空手工内容——清空必须手动操作。冲突框不区分「AI 执行期间被改」与「早就不同」，两种都会先问一次。
+
 ## 附录 A 版本对照（项目层之后）
 
 | 版本 | 主题 | 对应编号 |
@@ -578,6 +598,7 @@
 | 1.2.14 | 预设对话框版式：归纳标题与固定说明、模式胶囊贴合内容、保存按钮带范围 | 30 |
 | 1.2.15 | 预设文件的导入与导出（DOCX 模板 / 两列 XLSX，字段别名匹配、冲突选择） | 31 |
 | 1.2.16 | AI 工作区标题整行可点；动作按钮与标题胶囊、原文/译文 chip | 29 |
+| 1.2.17 | CAT 计数分色与折叠、术语按光标插入（按目的语补空格）、预设三源合并与来源显示、预设对话框空表单 | 32 |
 
 更早的版本（1.0.1–1.1.1）见 `CHANGELOG.md`。
 
