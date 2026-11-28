@@ -719,6 +719,25 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-inf
 .cait-ai-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .cait-review-result{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .cait-copy-btn{height:20px;min-width:20px;padding:0 4px}
+/* —— 翻译预设对话框：归纳入口与冲突选择 —— */
+.cait-preset-learn{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin-bottom:10px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1)}
+.cait-learn-modes{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;align-self:flex-start;max-width:100%;box-sizing:border-box;padding:5px;border:1px solid var(--dsw-alias-border-l1);border-radius:26px;background:var(--dsw-alias-bg-base)}
+.cait-learn-title{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:600;color:var(--dsw-alias-label-primary)}
+.cait-learn-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cait-learn-actions .cait-learn-go{margin-left:auto}
+.cait-learn-hint{margin:0;line-height:1.45}
+.cait-chipbtn{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);border-radius:18px;padding:5px 12px;font-size:11.5px;font-weight:500;line-height:1.3;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.cait-chipbtn:hover:not(:disabled){border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 35%,var(--dsw-alias-border-l2));color:var(--dsw-alias-label-primary)}
+.cait-chipbtn.is-active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 20%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 62%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-brand-primary) 32%,transparent);color:var(--dsw-alias-brand-primary);font-weight:600}
+.cait-chipbtn:disabled{opacity:.55;cursor:not-allowed}
+.cait-learn-modes .cait-chipbtn{border-radius:20px}
+.cait-preset-conflicts{display:flex;flex-direction:column;gap:6px;padding:10px 12px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 26%,var(--dsw-alias-border-l1));border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,transparent)}
+.cait-conflict-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cait-conflict-label{min-width:72px;font-weight:600;font-size:11.5px}
+.cait-preset-summary{display:flex;flex-direction:column;gap:4px}
+.cait-preset-line{font-size:12px;color:var(--dsw-alias-label-secondary)}
+.cait-preset-line b{color:var(--dsw-alias-label-primary);font-weight:600;margin-right:4px}
+
 `
 
 // Every fixed pixel length scales through --cait-u; see helpers.js.

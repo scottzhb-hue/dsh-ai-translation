@@ -2337,12 +2337,11 @@ Object.assign(ZH, {
   "preset.mode.pair": "双文档（原文 + 译文）",
   "preset.mode.bilingual": "单文档 · 双语对照",
   "preset.mode.target": "单文档 · 仅译文",
+  "preset.learnTitle": "从本地参考文件中归纳",
+  "preset.learnSummary": "双文档：原文与译文分开上传；双语对照：一表两列的 DOCX/XLSX；仅译文：借鉴目的语参考文档的文风",
   "preset.pickFile": "选择文件",
   "preset.pickSource": "选择原文",
   "preset.pickTarget": "选择译文",
-  "preset.hint.pair": "分别选原文与译文各一份，可取不同目录；模型对照两者学语气与译法。",
-  "preset.hint.bilingual": "一份文件里同时含原文与译文（XLSX 两列，或 DOCX 逐段对照）。",
-  "preset.hint.target": "只有译文、没有原文：只能从译文反推文风与用词，结果会标注这一点。",
   "preset.conflictHint": "这些字段与现有内容冲突，选择保留、替换或合并：",
   "preset.conflict.keep": "保留",
   "preset.conflict.replace": "替换",
@@ -2514,12 +2513,11 @@ Object.assign(EN, {
   "preset.mode.pair": "Two files (source + target)",
   "preset.mode.bilingual": "One file · bilingual pairs",
   "preset.mode.target": "One file · target only",
+  "preset.learnTitle": "Learn from local references",
+  "preset.learnSummary": "Two files: upload source and target separately; Bilingual: a DOCX/XLSX with two columns; Target only: borrow the style of a target-language reference",
   "preset.pickFile": "Choose file",
   "preset.pickSource": "Choose source",
   "preset.pickTarget": "Choose target",
-  "preset.hint.pair": "Pick the source and the target file separately (any folders); the model learns tone and choices from both.",
-  "preset.hint.bilingual": "One file that contains both sides (two XLSX columns, or alternating DOCX paragraphs).",
-  "preset.hint.target": "Target text only: the model infers style and wording without a source, and the result is marked as such.",
   "preset.conflictHint": "These fields differ from the current preset — keep, replace or merge:",
   "preset.conflict.keep": "Keep",
   "preset.conflict.replace": "Replace",
@@ -2691,12 +2689,11 @@ Object.assign(JA, {
   "preset.mode.pair": "2 ファイル（原文＋訳文）",
   "preset.mode.bilingual": "1 ファイル・対訳",
   "preset.mode.target": "1 ファイル・訳文のみ",
+  "preset.learnTitle": "ローカル参考文書から学習",
+  "preset.learnSummary": "二文書：原文と訳文を別々にアップロード。バイリンガル：2列の DOCX/XLSX。訳文のみ：目的語の参考文書から文体を学ぶ",
   "preset.pickFile": "ファイルを選択",
   "preset.pickSource": "原文を選択",
   "preset.pickTarget": "訳文を選択",
-  "preset.hint.pair": "原文と訳文を別々に選びます（フォルダは別でも可）。両方から語調と訳し方を学びます。",
-  "preset.hint.bilingual": "原文と訳文が 1 ファイルに入っているもの（XLSX 2 列、DOCX の段落対訳など）。",
-  "preset.hint.target": "訳文のみのため、原文なしで文体と語彙を推定します（その旨を結果に明記します）。",
   "preset.conflictHint": "既存の内容と異なる項目です。保持・置換・統合を選んでください：",
   "preset.conflict.keep": "保持",
   "preset.conflict.replace": "置換",
@@ -4025,6 +4022,25 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-inf
 .cait-ai-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .cait-review-result{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .cait-copy-btn{height:20px;min-width:20px;padding:0 4px}
+/* —— 翻译预设对话框：归纳入口与冲突选择 —— */
+.cait-preset-learn{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin-bottom:10px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1)}
+.cait-learn-modes{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;align-self:flex-start;max-width:100%;box-sizing:border-box;padding:5px;border:1px solid var(--dsw-alias-border-l1);border-radius:26px;background:var(--dsw-alias-bg-base)}
+.cait-learn-title{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:600;color:var(--dsw-alias-label-primary)}
+.cait-learn-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cait-learn-actions .cait-learn-go{margin-left:auto}
+.cait-learn-hint{margin:0;line-height:1.45}
+.cait-chipbtn{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);border-radius:18px;padding:5px 12px;font-size:11.5px;font-weight:500;line-height:1.3;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.cait-chipbtn:hover:not(:disabled){border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 35%,var(--dsw-alias-border-l2));color:var(--dsw-alias-label-primary)}
+.cait-chipbtn.is-active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 20%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 62%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-brand-primary) 32%,transparent);color:var(--dsw-alias-brand-primary);font-weight:600}
+.cait-chipbtn:disabled{opacity:.55;cursor:not-allowed}
+.cait-learn-modes .cait-chipbtn{border-radius:20px}
+.cait-preset-conflicts{display:flex;flex-direction:column;gap:6px;padding:10px 12px;margin-bottom:10px;border:1px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 26%,var(--dsw-alias-border-l1));border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 7%,transparent)}
+.cait-conflict-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cait-conflict-label{min-width:72px;font-weight:600;font-size:11.5px}
+.cait-preset-summary{display:flex;flex-direction:column;gap:4px}
+.cait-preset-line{font-size:12px;color:var(--dsw-alias-label-secondary)}
+.cait-preset-line b{color:var(--dsw-alias-label-primary);font-weight:600;margin-right:4px}
+
 `;
 var CSS_SCALED = scaleCssLengths(CSS, CAIT_UNIT_VAR);
 
@@ -10423,6 +10439,12 @@ ${value}` : value;
       { className: "cait-preset-learn" },
       h(
         "div",
+        { className: "cait-learn-title" },
+        h(Icon, { name: "sparkles", size: 12 }),
+        h("span", null, t("preset.learnTitle"))
+      ),
+      h(
+        "div",
         { className: "cait-learn-modes" },
         [
           ["pair", "preset.mode.pair"],
@@ -10460,9 +10482,7 @@ ${value}` : value;
       h(
         "span",
         { className: "cait-mt-hint cait-learn-hint" },
-        t(
-          learnMode === "pair" ? "preset.hint.pair" : learnMode === "target" ? "preset.hint.target" : "preset.hint.bilingual"
-        )
+        t("preset.learnSummary")
       ),
       learn?.error ? h("span", { className: "cait-mt-error" }, learn.error) : null,
       learn?.sources?.length ? h("span", { className: "cait-mt-hint" }, t("preset.learnedFrom", { names: learn.sources.join("、") })) : null

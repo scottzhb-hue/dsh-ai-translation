@@ -1123,6 +1123,12 @@ function PresetModal({ t, busy, brief, scope = 'doc', onClose, onSave, learn, on
       { className: 'cait-preset-learn' },
       h(
         'div',
+        { className: 'cait-learn-title' },
+        h(Icon, { name: 'sparkles', size: 12 }),
+        h('span', null, t('preset.learnTitle')),
+      ),
+      h(
+        'div',
         { className: 'cait-learn-modes' },
         [
           ['pair', 'preset.mode.pair'],
@@ -1160,13 +1166,7 @@ function PresetModal({ t, busy, brief, scope = 'doc', onClose, onSave, learn, on
       h(
         'span',
         { className: 'cait-mt-hint cait-learn-hint' },
-        t(
-          learnMode === 'pair'
-            ? 'preset.hint.pair'
-            : learnMode === 'target'
-              ? 'preset.hint.target'
-              : 'preset.hint.bilingual',
-        ),
+        t('preset.learnSummary'),
       ),
       learn?.error ? h('span', { className: 'cait-mt-error' }, learn.error) : null,
       learn?.sources?.length

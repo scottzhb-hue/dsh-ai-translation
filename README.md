@@ -78,6 +78,12 @@ manual reload.
 
 ## Features
 
+### Changed in 1.2.14
+
+- **Preset dialog polish.** The "learn from references" block now has a title row (`✦ 从本地参考文件中归纳`) and one fixed summary line describing all three modes, instead of swapping three separate hints as you switch modes.
+- **Mode chips look like a control again.** The three learn modes sit in one rounded segmented control that hugs its content and wraps to a second row in narrow dialogs, with a visible surface and border for the unselected items and a brand-tinted fill with a thicker outline for the active one.
+- **Scope-aware save button.** The primary button reads "Save document preset" or "Save project preset" to match the dialog title, so the two presets can share one template without looking interchangeable.
+
 ### Changed in 1.2.13
 
 - **Learn a preset in three ways**: two files (source and target picked separately, any folders), one bilingual file (two XLSX columns or alternating DOCX paragraphs), or one target-only file — the last one is explicitly marked as inferred from the target side only.
