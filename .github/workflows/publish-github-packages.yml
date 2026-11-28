@@ -9,6 +9,10 @@ on:
         description: 'Run npm publish --dry-run instead of publishing'
         type: boolean
         default: false
+      unpublish_only:
+        description: 'Delete the current version from GitHub Packages and stop (no publish)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,7 +33,22 @@ jobs:
       - name: Verify the artefact (no dependencies required)
         run: node --experimental-vm-modules scripts/check-publish.mjs
 
+      - name: Unpublish the current version
+        if: ${{ inputs.unpublish_only == true }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            npm unpublish "$NAME@$VERSION" --force
+            echo "deleted $NAME@$VERSION"
+          else
+            echo "$NAME@$VERSION is not published; nothing to delete."
+          fi
+
       - name: Publish to GitHub Packages
+        if: ${{ inputs.unpublish_only != true }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
