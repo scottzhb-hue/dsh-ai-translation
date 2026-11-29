@@ -78,6 +78,12 @@
 
 ### 本插件最近三个版本
 
+#### 1.2.21 修复
+
+- **项目 AI 控制台不再保存成一片 0**：弹窗在数据到达前就挂载，草稿按空配置生成，温度回落 0.2、上下文全 0，保存后写进项目覆盖。现在数据到达后重建表单，并新增「恢复跟随全局」一键清空。
+- 底部按钮之前显示成 `modal.cancel` / `modal.save`（键不存在），已改为「取消」与按作用域区分的「保存本项目设置 / 保存全局默认」。
+- 路由里的「翻译」改名「预翻译 / 重译」，并说明本地端点启用时会优先、所以不出现在 DSH 路由下拉里。
+
 #### 1.2.20 新增与改动
 
 - **AI 控制台**：CAT 助手右侧栏不再有「AI 译审」，改成工具栏「用量」左侧的「AI 控制台」（仅文档视图，`Ctrl+Shift+A`）。同一个弹窗管两层设置——「本项目」只存改过的键、其余跟随「全局默认」；五个分区分别是路由与温度、四个功能开关、前后文上下文（单侧 8 句、合计 8 句，超出时保后文）、注入内容、以及不花钱的提示词预览。
@@ -89,11 +95,6 @@
 
 - **清掉 6 个 DSH 里并不存在的设计 token**：`border-secondary`、`bg-secondary`、`bg-tertiary`、`label-danger`、`label-warning`、`state-info-primary` 都从未在 DSH 中定义，浏览器会静默丢弃整条声明——它们分布在资源列表边框、分析统计卡、危险按钮、首页拖放区与进度条底、崩溃详情面板等 18 行 26 处，此前一直靠默认样式兜着。现分别改为 `border-l2`、`bg-layer-2`、`bg-layer-3`、`label-error`、`state-warn-label`、`state-business-primary`（蓝色项带 `#4c8dff` 兜底）。
 - 新增 `npm run check:tokens`：DSH 的真实 token 快照存在 `scripts/token-allowlist.json`，构建检查会扫描 `client/` 里所有 `--dsw-*` 引用，出现快照外的名字即失败并给出文件行号；DSH 升级后用 `node scripts/check-tokens.mjs --refresh` 重生成快照。
-
-#### 1.2.18 修复
-
-- **CAT 助手计数配色终于生效**：1.2.17 的「记忆库」计数取的是 `--dsw-alias-brand-primary`，这个 token 在 DSH 暗色主题里解析为墨色，与标签文字几乎同色；「术语库」写的 `--dsw-alias-state-warning-primary` 在 DSH 里并不存在，浏览器把整条颜色丢弃。现在分别改用 `state-business-primary`（蓝）、`state-warn-primary`（琥珀）、`state-error-primary`（红），并各带十六进制兜底色。
-- 对齐页的警告文字与「低置信度」胶囊有同样的 token 拼写问题，一并改正。
 
 ### 翻译记忆
 

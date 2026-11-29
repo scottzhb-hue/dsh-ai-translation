@@ -75,6 +75,20 @@ function initialDraft(scope, data, settings) {
   }
 }
 
+/**
+ * 「恢复跟随全局」的草稿：直接拿全局归一后的值。保存时 sparseFromDraft
+ * 与之比较得到空对象，服务端随即删除 project.ai。
+ */
+function draftFromGlobal(data) {
+  const global = clone(data?.global) || {}
+  return {
+    routes: clone(global.routes) || {},
+    features: clone(global.features) || {},
+    contexts: clone(global.contexts) || {},
+    injection: clone(global.injection) || {},
+  }
+}
+
 /** 项目那份只保留与全局不同的键，空对象表示完全跟随。 */
 export function sparseFromDraft(draft, global) {
   const sparse = {}
@@ -238,7 +252,7 @@ export function ProjectRequiredModal({ t, projects = [], busy, onClose, onResolv
       h(
         'button',
         { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose },
-        t('modal.cancel'),
+        t('panel.cancel'),
       ),
       h(
         'button',
@@ -317,6 +331,13 @@ export function AiConsoleModal({
           Section,
           { title: t('ai.sectionRoutes'), hint: t('ai.routesHint') },
           TASKS.map(([key]) => h(RouteRow, { key, t, task: key, draft, setDraft, mtRoutes, scope })),
+          h(
+            'p',
+            { className: 'cait-ai-hint cait-ai-localhint' },
+            data.local?.enabled
+              ? t('ai.localOn', { model: data.local.model || '-' })
+              : t('ai.localOff'),
+          ),
         ),
         h(
           Section,
@@ -470,7 +491,19 @@ export function AiConsoleModal({
     h(
       'div',
       { className: 'cait-modal-actions' },
-      h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('modal.cancel')),
+      scope === 'project'
+        ? h(
+            'button',
+            {
+              type: 'button',
+              className: 'cait-btn cait-btn-ghost',
+              disabled: busy || !data,
+              onClick: () => onSave('project', draftFromGlobal(data)),
+            },
+            t('ai.resetProject'),
+          )
+        : null,
+      h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('panel.cancel')),
       h(
         'button',
         {
@@ -479,7 +512,7 @@ export function AiConsoleModal({
           disabled: busy || !data,
           onClick: () => onSave(scope, draft),
         },
-        t('modal.save'),
+        t(scope === 'global' ? 'ai.saveGlobal' : 'ai.saveProject'),
       ),
     ),
   )

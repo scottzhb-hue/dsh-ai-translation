@@ -82,6 +82,12 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Fixed in 1.2.21
+
+- **The project AI console no longer saves a screen full of zeros.** The dialog mounted before its data arrived and seeded the form from an empty effective config — every number box 0, temperature back to 0.2 — then wrote those zeros into the project override. The form is now rebuilt once the data is ready, and a new "Follow global again" button clears the override in one click.
+- The footer buttons rendered as `modal.cancel` / `modal.save` (keys that never existed). They now read Cancel and, per scope, "Save this project" / "Save global defaults".
+- The "Translation" route is now "**Pre-translation / re-translation**", with a note that an enabled local endpoint takes priority and therefore does not appear in the DSH route list.
+
 #### Added in 1.2.20
 
 - **AI console**: the "AI review" tab is gone from the CAT panel. A new toolbar button ("AI console", left of Usage, document view only, `Ctrl+Shift+A`) opens one dialog for two scopes — "This project" stores only the keys you change, everything else follows "Global defaults". Five sections: routes and temperature, four feature switches, before/after context (8 segments per side, 8 in total, following context wins when trimming), injected content, and a free prompt preview.
@@ -93,11 +99,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 - **Removed six design tokens DSH never defines.** `border-secondary`, `bg-secondary`, `bg-tertiary`, `label-danger`, `label-warning` and `state-info-primary` are not part of the DSH theme, so the browser silently dropped those declarations and 26 occurrences across 18 lines — resource-list borders, analysis stat cards, danger buttons, the home drop zone and progress track, the crash panel — fell back to browser defaults. They now use `border-l2`, `bg-layer-2`, `bg-layer-3`, `label-error`, `state-warn-label` and `state-business-primary` (the blue one ships a `#4c8dff` fallback).
 - **`npm run check:tokens`** keeps it from happening again: a committed snapshot of the 237 real `--dsw-*` tokens (`scripts/token-allowlist.json`) is compared against every reference under `client/`, and unknown names fail the check with file and line. Refresh with `node scripts/check-tokens.mjs --refresh` after a DSH upgrade.
-
-#### Fixed in 1.2.18
-
-- **CAT assistant counter colours now actually show.** 1.2.17 used `--dsw-alias-brand-primary` for the translation-memory count, but that token resolves to ink in DSH's dark theme, so the number matched the tab label. The glossary count used `--dsw-alias-state-warning-primary`, which does not exist in DSH, so the browser dropped the whole declaration. They now use `state-business-primary` (blue), `state-warn-primary` (amber) and `state-error-primary` (red), each with a hex fallback.
-- The alignment page's warning text and the low-confidence chip had the same misspelled token and are fixed too.
 
 ### Translation memory
 

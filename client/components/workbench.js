@@ -1025,7 +1025,7 @@ function Workbench({ i18n, translate }) {
     modal?.type === 'aiConsole'
       ? h(AiConsoleModal, {
           t,
-          key: modal.scope || 'project',
+          key: `${modal.scope || 'project'}-${aiConsole.data ? 'ready' : 'loading'}`,
           busy: busy === 'ai-console',
           scope: modal.scope || 'project',
           data: aiConsole.data,
