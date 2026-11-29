@@ -82,9 +82,14 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Fixed in 1.2.18
+
+- **CAT assistant counter colours now actually show.** 1.2.17 used `--dsw-alias-brand-primary` for the translation-memory count, but that token resolves to ink in DSH's dark theme, so the number matched the tab label. The glossary count used `--dsw-alias-state-warning-primary`, which does not exist in DSH, so the browser dropped the whole declaration. They now use `state-business-primary` (blue), `state-warn-primary` (amber) and `state-error-primary` (red), each with a hex fallback.
+- The alignment page's warning text and the low-confidence chip had the same misspelled token and are fixed too.
+
 #### Added and changed in 1.2.17
 
-- **Coloured CAT assistant counters.** Translation memory counts use the brand blue, glossary counts amber, QA counts red. Clicking the active tab folds the body away and clicking it again brings it back; switching to another tab always lands on an open panel.
+- **Coloured CAT assistant counters.** Translation memory counts use blue, glossary counts amber, QA counts red. Clicking the active tab folds the body away and clicking it again brings it back; switching to another tab always lands on an open panel.
 - **Term insertion follows the caret.** Clicking a term chip under the source inserts the target at the last caret position in the target box instead of forcing it to the end. Spacing follows the target language: `zh` / `ja` / `ko` / `th` and other unspaced scripts get no padding, spaced languages only get a space when the insertion point touches a letter or digit, and end-of-text keeps the automatic trailing space.
 - **Preset provenance.** The project preset summary and both preset dialogs show `Last edited: manual / AI · time`.
 - **AI preset writes now merge.** Manual edits win; the AI only fills non-empty fields, and empty fields no longer wipe hand-written content. Without conflicts the patch merges directly and reports how many fields were merged; if the preset changed by hand while the AI was thinking, a diff confirmation offers apply-all / fill-gaps-only / cancel.
@@ -97,12 +102,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - The header actions (`Copy`, `Adopt`, `Clear`) stay separate controls: they sit outside the toggle’s hit area, so they neither collapse the card nor get covered.
 - The card actions (`Copy`, `Adopt`, `Clear`, `Apply`) use a pill outline: 26 px tall, 14 px radius, a `border-l2` stroke over a `bg-layer-2` fill, a brand-tinted stroke on hover, a slight press offset and a subdued disabled state. Scoped to the AI cards; inline icon buttons and same-named buttons elsewhere are unchanged.
 - The AI card titles and the `Source` / `Target` column labels now share a pill look: the title pill wraps only the label and caret while the rest of the row stays clickable, and the column labels became static chips at 12.5 px / 700 weight (24 px tall, 12 px radius, `border-l1`) instead of 10 px grey captions.
-
-#### Added in 1.2.15
-
-- **Preset files.** Both preset dialogs can export the current preset as a DOCX template — a `CAIT-PRESET v1` marker, bilingual editing rules, and a fixed two-column table (field / content). Import accepts that template or a two-column XLSX (field label, value).
-- Fields are matched by name (Chinese or English alias), unknown rows are listed as a note, missing fields are named too, and a project preset file can be loaded into the document preset dialog (and vice versa).
-- **Imports preview first.** Values are filled into the form; when the form already has content you choose keep / replace / merge per field (keep is the default, merge appends), and nothing is written until you press save. The document-over-project preset precedence is unchanged.
 
 ### Translation memory
 

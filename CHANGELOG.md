@@ -8,6 +8,17 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；`1.1.8` 及更早的版本属于上游，其更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.18] - 2026-11-29
+
+### Fixed
+
+- **CAT 助手计数配色失效**：1.2.17 的「记忆库」计数用的是 `--dsw-alias-brand-primary`，这个 token 在 DSH 暗色主题里解析为墨色（与标签文字同色，看起来像没上色）；「术语库」写的 `--dsw-alias-state-warning-primary` 在 DSH 里并不存在，浏览器把整条 `color` 丢弃，回落到标签色。现在改用 `--dsw-alias-state-business-primary`（蓝）、`--dsw-alias-state-warn-primary`（琥珀）、`--dsw-alias-state-error-primary`（红），三条规则都带十六进制兜底色。
+- 同样写错的 `state-warning-primary` 还有对齐页的警告文字与「低置信度」胶囊标记，一并改正。
+
+### Added
+
+- 回归测试新增 6 条样式守卫：三条计数规则必须引用真实存在的 token 且带兜底色，样式表里不允许再出现 `state-warning-primary`。
+
 ## [1.2.17] - 2026-11-29
 
 ### Added

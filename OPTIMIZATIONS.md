@@ -563,7 +563,7 @@
 
 **做法**
 
-- 计数分色：`.cait-count-tm` 用 `--dsw-alias-brand-primary`、`-glossary` 用 `--dsw-alias-state-warning-primary`、`-qa` 用 `--dsw-alias-state-error-primary`，都保留基础 `.cait-count` 的三级色兜底；检查计数为 0 时仍不渲染（与原来一致）。
+- 计数分色：`.cait-count-tm` 用蓝、`-glossary` 用琥珀、`-qa` 用红，都保留基础 `.cait-count` 的三级色兜底；检查计数为 0 时仍不渲染（与原来一致）。当时选的三个 token 有误（`brand-primary` 是墨色、`state-warning-primary` 不存在），1.2.18 已改正并加了守卫测试，见 §33。
 - 折叠：`CatPanel` 加 `collapsed` 状态与 `pickTab(key)`——点当前标签且未折叠就折叠，否则展开并按需 `setTab`；`useEffect` 在 `tab` 变化时复位，保证从「检查」跳转过来时一定是展开的。
 - 术语插入：新增 `client/workbench/insertion.js`，`termInsertion(text, at, value, targetLang)` 纯函数——光标夹到 `0..length`；`SPACELESS_LANGUAGES`（zh/ja/ko/th/lo/my/km/bo）不加空格；其余语言只在插入点紧邻 `\p{L}\p{N}` 或前置标点时补一个空格，避免「词 词」变「词 词 词」。controller 用 `caretRef` 记录译文框最近光标（点击、按键、选区变化都上报，切句清零），`applyTerm` 在光标处插入并恢复光标；`applyTm` 整段替换后把光标放到末尾。
 - 预设三源：
@@ -576,6 +576,21 @@
 **验证**：`_dev/test-term-insertion.mjs` 16 项（中/日/泰不加空格、英语贴词与标点、已有空格、行首、越界、空值与负光标）；`_dev/test-report-contract.mjs` 增 11 项（来源与时间、AI 不清空手工字段、手动清空仍生效、冲突判定、合并保留来源）；`_dev/test-preset-modal.mjs` 28 项（来源行、加载态无空表单、冲突框新旧值与两个出口）；`_dev/test-dialog-ai-presets.mjs` 8 项（有无文档预设时的提示）；`_dev/test-panel-review.mjs` 27 项（三个计数类名、折叠与再展开、切标签回传）。`run-tests` 10 套 18.3s 全过，`audit-workflow` 138/138。
 
 **边界**：只记住译文框最近一次光标，切换句段即清空；不分词语言的判断按目标语前缀匹配，混合语种（如 zh-TW、ja-JP）沿用前缀规则；AI 合并只挑非空字段，不会因为 AI 想「删除」而清空手工内容——清空必须手动操作。冲突框不区分「AI 执行期间被改」与「早就不同」，两种都会先问一次。
+
+### 33 DSH 主题 token 的真实取值：计数配色为什么没生效
+
+**现象**：1.2.17 装上后三项计数只有「检查」是红的，`2003` 与 `651` 看着和标签一个色。代码、类名、已装产物（`client.js` 662,569 B）都确认是新的，不是缓存。
+
+**根因**（两条都在宿主主题里，不在插件代码）：
+- `--dsw-alias-state-warning-primary` 这个名字**在 DSH 里不存在**（在 `app.asar` 全文搜索 0 次），正确写法是 `--dsw-alias-state-warn-primary`。CSS 遇到未知的自定义属性不会报错，`color` 整条声明被丢弃，元素回落到上一层的 `color:inherit`，于是和标签同色。
+- `--dsw-alias-brand-primary` 在暗色主题里定义为 `var(--dsw-static-neutral-bluish-1000)`，也就是**墨色**（近白）；DSH 自己的样式表里甚至留了注释 `Business blue, not brand-primary: that token resolves to ink in this sheet`。所以「品牌蓝」在这个主题下根本不会变蓝。
+- 真正可用的是语义色：`--dsw-alias-state-business-primary`（蓝，DSH 拿它做 focus ring 与 caret）、`--dsw-alias-state-warn-primary`（琥珀）、`--dsw-alias-state-error-primary`（红），另有 `-success-`、`-info-`（`info` 本仓库实测不存在）。
+
+**做法**：三条计数规则改用上述三个语义色，并各带十六进制兜底（`#4c8dff` / `#d9a441` / `#de5b56`），即使宿主以后改 token 也还能看出颜色；同样拼错的 `.cait-alignwarn` 与 `.cait-confidence.low` 一并改正。`_dev/test-panel-review.mjs` 加 6 条样式守卫（读 `client/styles.js`，断言三条规则引用真实 token、带兜底色、样式表里不再出现 `state-warning-primary`）。
+
+**验证 token 是否存在的土办法**：把 `app.asar` 按 latin1 读成字符串，对插件用到的每个 `--dsw-*` 做一次 `split().length - 1` 计数；为 0 的就是死 token。本轮扫描 24 个 token，另有 `bg-secondary`、`bg-tertiary`、`border-secondary`、`label-danger`、`label-warning`、`state-info-primary` 六个同样不存在（暂未改动，等确认映射关系）。
+
+**边界**：本主题下 `brand-primary` 只能当「前景墨色」用，想表达品牌蓝必须换语义色；按钮底色里 `color-mix(brand-primary …)` 混出来的是灰色而不是蓝色调，涉及配色的新样式应优先用 `state-*` 语义色。
 
 ## 附录 A 版本对照（项目层之后）
 
@@ -599,6 +614,7 @@
 | 1.2.15 | 预设文件的导入与导出（DOCX 模板 / 两列 XLSX，字段别名匹配、冲突选择） | 31 |
 | 1.2.16 | AI 工作区标题整行可点；动作按钮与标题胶囊、原文/译文 chip | 29 |
 | 1.2.17 | CAT 计数分色与折叠、术语按光标插入（按目的语补空格）、预设三源合并与来源显示、预设对话框空表单 | 32 |
+| 1.2.18 | 修正计数配色（`brand-primary` 是墨色、`state-warning-primary` 不存在），改用 `state-*` 语义色并加兜底与样式守卫 | 33 |
 
 更早的版本（1.0.1–1.1.1）见 `CHANGELOG.md`。
 

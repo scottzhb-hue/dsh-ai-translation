@@ -274,9 +274,9 @@ const CSS = `
 .cait-tab:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)}
 .cait-tab.active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,var(--dsw-alias-bg-layer-1));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 18%,var(--dsw-alias-border-l1));color:var(--dsw-alias-brand-primary);font-weight:650}
 .cait-tab .cait-count{color:inherit;opacity:.72}
-.cait-tab .cait-count-tm{color:var(--dsw-alias-brand-primary);opacity:.95}
-.cait-tab .cait-count-glossary{color:var(--dsw-alias-state-warning-primary);opacity:.95}
-.cait-tab .cait-count-qa{color:var(--dsw-alias-state-error-primary);opacity:.95}
+.cait-tab .cait-count-tm{color:var(--dsw-alias-state-business-primary,#4c8dff);opacity:.95}
+.cait-tab .cait-count-glossary{color:var(--dsw-alias-state-warn-primary,#d9a441);opacity:.95}
+.cait-tab .cait-count-qa{color:var(--dsw-alias-state-error-primary,#de5b56);opacity:.95}
 .cait-tabbody{flex:1;min-height:0;overflow-y:auto;padding:11px}
 .cait-search{display:flex;align-items:center;gap:5px;height:30px;padding:0 4px 0 8px;margin-bottom:9px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary)}
 .cait-search:focus-within{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 55%,var(--dsw-alias-border-l1))}
@@ -532,7 +532,7 @@ const CSS = `
 .cait-alignmeta{font-size:10px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums;flex:0 0 auto}
 .cait-alignstats{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
 .cait-alignstats .cait-btn{margin-left:auto}
-.cait-alignwarn{color:var(--dsw-alias-state-warning-primary)}
+.cait-alignwarn{color:var(--dsw-alias-state-warn-primary,#d9a441)}
 .cait-aligntable-wrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-base)}
 .cait-aligntable td{vertical-align:top;font-size:11.5px;line-height:1.55}
 .cait-aligntable tr.included{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 4%,transparent)}
@@ -541,7 +541,7 @@ const CSS = `
 .cait-aligntable td:nth-child(5){width:86px;white-space:nowrap}
 .cait-confidence{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10px;font-variant-numeric:tabular-nums;border:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary)}
 .cait-confidence.high{border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 45%,transparent);color:var(--dsw-alias-state-success-primary)}
-.cait-confidence.low{border-color:color-mix(in srgb,var(--dsw-alias-state-warning-primary) 45%,transparent);color:var(--dsw-alias-state-warning-primary)}
+.cait-confidence.low{border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary,#d9a441) 45%,transparent);color:var(--dsw-alias-state-warn-primary,#d9a441)}
 .cait-alignmissing{color:var(--dsw-alias-label-secondary)}
 .cait-alignrow-actions{display:flex;gap:2px;justify-content:flex-end}
 .cait-termpanel{border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-layer-1);padding:9px 10px;max-height:46vh;display:flex;flex-direction:column;gap:7px}
