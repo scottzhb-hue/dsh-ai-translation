@@ -28,16 +28,7 @@ function CatPanel({
   onReviewSegment,
   onApplySegmentReview,
   onCloseSegmentReview,
-  mtLocal,
   onCopy,
-  onOpenSettings,
-  features,
-  reviewContext,
-  onPreviewAiSettings,
-  onSaveAiSettings,
-  onCancelAiSettings,
-  onResetAiSettings,
-  onMtMode,
   onSearchLibrary,
   qa,
   onRefreshQa,
@@ -66,50 +57,12 @@ function CatPanel({
   const tmxInput = useRef(null)
   const glossaryInput = useRef(null)
   const [exportFormat, setExportFormat] = useState('tbx')
-  const [aiDraft, setAiDraft] = useState({
-    features: {
-      suggestion: features?.suggestion !== false,
-      revise: features?.revise !== false,
-      review: features?.review !== false,
-    },
-    reviewContext: reviewContext ?? 3,
-  })
+
+  // The AI tab used to live here; older sessions may still hold 'mt' as the
+  // stored tab, so fall back to the memory tab instead of an empty body.
   useEffect(() => {
-    setAiDraft({
-      features: {
-        suggestion: features?.suggestion !== false,
-        revise: features?.revise !== false,
-        review: features?.review !== false,
-      },
-      reviewContext: reviewContext ?? 3,
-    })
-  }, [features?.suggestion, features?.revise, features?.review, reviewContext])
-  const aiDirty =
-    aiDraft.reviewContext !== (reviewContext ?? 3) ||
-    aiDraft.features.suggestion !== (features?.suggestion !== false) ||
-    aiDraft.features.revise !== (features?.revise !== false) ||
-    aiDraft.features.review !== (features?.review !== false)
-  const patchAi = (next) => {
-    const merged = {
-      ...aiDraft,
-      ...next,
-      features: { ...aiDraft.features, ...(next?.features ?? {}) },
-    }
-    setAiDraft(merged)
-    onPreviewAiSettings(merged)
-  }
-  const routes = Array.isArray(mtRoutes?.providers) ? mtRoutes.providers : []
-  const currentRoute = routes.find((route) => route.id === settings.mt.provider)
-  const localMtReady = Boolean(mtLocal?.enabled && mtLocal?.baseUrl && mtLocal?.model)
-  const mtProviderLabel =
-    settings.mt.provider === 'mock'
-      ? t('mt.mock')
-      : currentRoute?.wrapper
-        ? `${currentRoute.name || settings.mt.provider} · ${t('modal.settings.wrapperRoute')}`
-        : currentRoute?.name || settings.mt.provider || t('mt.mock')
-  const mtModeLabel = localMtReady
-    ? t('panel.mtModeLocal', { model: mtLocal.model })
-    : t('panel.mtModeRoute', { model: settings.mt.model || mtProviderLabel })
+    if (tab === 'mt') setTab('tm')
+  }, [tab, setTab])
 
   const current = doc.current
   const tmMatches = tmResults?.matches ?? current?.tmMatches ?? []
@@ -175,12 +128,6 @@ function CatPanel({
         h(Icon, { name: 'book', size: 13 }),
         t('panel.glossary'),
         h('span', { className: 'cait-count cait-count-glossary' }, data.glossary.length),
-      ),
-      h(
-        'button',
-        { className: `cait-tab${tab === 'mt' ? ' active' : ''}`, onClick: () => pickTab('mt') },
-        h(Icon, { name: 'sparkles', size: 13 }),
-        t('panel.mt'),
       ),
       h(
         'button',
@@ -402,127 +349,6 @@ function CatPanel({
                 t('panel.clearGlossary'),
               ),
             ),
-          )
-        : null,
-      tab === 'mt'
-        ? h(
-            'div',
-            { className: 'cait-ai-settings' },
-            h('p', { className: 'cait-mt-hint' }, t('panel.aiSettingsHint')),
-            h(
-              'section',
-              { className: 'cait-ai-block' },
-              h('div', { className: 'cait-ai-title' }, t('panel.aiRouteTitle')),
-              h(
-                'div',
-                { className: 'cait-segmented' },
-                h(
-                  'button',
-                  {
-                    className: `cait-seg${localMtReady ? '' : ' active'}`,
-                    type: 'button',
-                    onClick: () => onMtMode('route'),
-                    disabled: Boolean(busy),
-                  },
-                  t('panel.aiRouteDsh'),
-                ),
-                h(
-                  'button',
-                  {
-                    className: `cait-seg${localMtReady ? ' active' : ''}`,
-                    type: 'button',
-                    onClick: () => onMtMode('local'),
-                    disabled: Boolean(busy) || !mtLocal?.baseUrl,
-                    title: mtLocal?.baseUrl ? undefined : t('panel.aiRouteLocalHint'),
-                  },
-                  t('panel.aiRouteLocal'),
-                ),
-              ),
-              h('p', { className: 'cait-mt-hint' }, mtModeLabel),
-              h(
-                'button',
-                { className: 'cait-linkbtn', type: 'button', onClick: onOpenSettings },
-                t('panel.aiRouteConfig'),
-              ),
-            ),
-            h(
-              'section',
-              { className: 'cait-ai-block' },
-              h('div', { className: 'cait-ai-title' }, t('panel.aiCardsTitle')),
-              h('p', { className: 'cait-mt-hint' }, t('panel.aiCardsHint')),
-              h(
-                'label',
-                { className: 'cait-check cait-ai-toggle' },
-                h('input', {
-                  type: 'checkbox',
-                  checked: aiDraft.features.suggestion !== false,
-                  onChange: (event) => patchAi({ features: { suggestion: event.target.checked } }),
-                }),
-                h('span', null, t('panel.aiCardSuggestion')),
-              ),
-              h(
-                'label',
-                { className: 'cait-check cait-ai-toggle' },
-                h('input', {
-                  type: 'checkbox',
-                  checked: aiDraft.features.revise !== false,
-                  onChange: (event) => patchAi({ features: { revise: event.target.checked } }),
-                }),
-                h('span', null, t('panel.aiCardRevise')),
-              ),
-              h(
-                'label',
-                { className: 'cait-check cait-ai-toggle' },
-                h('input', {
-                  type: 'checkbox',
-                  checked: aiDraft.features.review !== false,
-                  onChange: (event) => patchAi({ features: { review: event.target.checked } }),
-                }),
-                h('span', null, t('panel.aiCardReview')),
-              ),
-            ),
-            h(
-              'section',
-              { className: 'cait-ai-block' },
-              h('div', { className: 'cait-ai-title' }, t('panel.aiContextTitle')),
-              h('p', { className: 'cait-mt-hint' }, t('panel.aiContextHint')),
-              h('input', {
-                className: 'cait-input cait-ai-context',
-                type: 'number',
-                min: 0,
-                max: 5,
-                value: aiDraft.reviewContext,
-                onChange: (event) =>
-                  patchAi({
-                    reviewContext: Math.max(0, Math.min(5, Number(event.target.value) || 0)),
-                  }),
-              }),
-            ),
-            h(
-              'div',
-              { className: 'cait-panel-foot cait-ai-foot' },
-              h(
-                'button',
-                {
-                  className: 'cait-btn cait-btn-primary',
-                  type: 'button',
-                  onClick: () => onSaveAiSettings(aiDraft),
-                  disabled: Boolean(busy) || !aiDirty,
-                },
-                t('panel.aiSave'),
-              ),
-              h(
-                'button',
-                { className: 'cait-btn', type: 'button', onClick: onCancelAiSettings, disabled: Boolean(busy) },
-                t('panel.cancel'),
-              ),
-              h(
-                'button',
-                { className: 'cait-linkbtn', type: 'button', onClick: onResetAiSettings, disabled: Boolean(busy) },
-                t('panel.aiReset'),
-              ),
-            ),
-            h('p', { className: 'cait-mt-hint' }, t('panel.aiFooterHint')),
           )
         : null,
       tab === 'qa'

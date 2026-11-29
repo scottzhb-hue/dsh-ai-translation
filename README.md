@@ -82,6 +82,13 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Added in 1.2.20
+
+- **AI console**: the "AI review" tab is gone from the CAT panel. A new toolbar button ("AI console", left of Usage, document view only, `Ctrl+Shift+A`) opens one dialog for two scopes — "This project" stores only the keys you change, everything else follows "Global defaults". Five sections: routes and temperature, four feature switches, before/after context (8 segments per side, 8 in total, following context wins when trimming), injected content, and a free prompt preview.
+- **The project page gains an "AI console" section** that shows how many settings this project overrides and opens the same dialog.
+- **Unfiled documents must be moved before AI runs**: pre-translation, re-translation, review, chat and the console all ask you to move the document to a project first (existing or new) and then replay the paused action.
+- Re-translation, review and chat can carry following segments; bulk review no longer hardcodes one neighbour per side but reads the console settings. Chat now has its own route, so it can use a different model from translation.
+
 #### Fixed in 1.2.19
 
 - **Removed six design tokens DSH never defines.** `border-secondary`, `bg-secondary`, `bg-tertiary`, `label-danger`, `label-warning` and `state-info-primary` are not part of the DSH theme, so the browser silently dropped those declarations and 26 occurrences across 18 lines — resource-list borders, analysis stat cards, danger buttons, the home drop zone and progress track, the crash panel — fell back to browser defaults. They now use `border-l2`, `bg-layer-2`, `bg-layer-3`, `label-error`, `state-warn-label` and `state-business-primary` (the blue one ships a `#4c8dff` fallback).
@@ -91,14 +98,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 - **CAT assistant counter colours now actually show.** 1.2.17 used `--dsw-alias-brand-primary` for the translation-memory count, but that token resolves to ink in DSH's dark theme, so the number matched the tab label. The glossary count used `--dsw-alias-state-warning-primary`, which does not exist in DSH, so the browser dropped the whole declaration. They now use `state-business-primary` (blue), `state-warn-primary` (amber) and `state-error-primary` (red), each with a hex fallback.
 - The alignment page's warning text and the low-confidence chip had the same misspelled token and are fixed too.
-
-#### Added and changed in 1.2.17
-
-- **Coloured CAT assistant counters.** Translation memory counts use blue, glossary counts amber, QA counts red. Clicking the active tab folds the body away and clicking it again brings it back; switching to another tab always lands on an open panel.
-- **Term insertion follows the caret.** Clicking a term chip under the source inserts the target at the last caret position in the target box instead of forcing it to the end. Spacing follows the target language: `zh` / `ja` / `ko` / `th` and other unspaced scripts get no padding, spaced languages only get a space when the insertion point touches a letter or digit, and end-of-text keeps the automatic trailing space.
-- **Preset provenance.** The project preset summary and both preset dialogs show `Last edited: manual / AI · time`.
-- **AI preset writes now merge.** Manual edits win; the AI only fills non-empty fields, and empty fields no longer wipe hand-written content. Without conflicts the patch merges directly and reports how many fields were merged; if the preset changed by hand while the AI was thinking, a diff confirmation offers apply-all / fill-gaps-only / cancel.
-- Fixed the empty project preset dialog: the form now waits for the asynchronously loaded brief and rebuilds with the real values instead of flashing an empty form.
 
 ### Translation memory
 

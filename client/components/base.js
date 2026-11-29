@@ -19,6 +19,7 @@ function Icon({ name, size = 16 }) {
     upload: ['M8 11V2', 'M5 5l3-3 3 3', 'M2 12v1.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V12'],
     download: ['M8 2v9', 'M5 8l3 3 3-3', 'M2 12v1.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V12'],
     settings: ['M2 4h12', 'M2 8h12', 'M2 12h12', 'M5 2.5v3', 'M11 6.5v3', 'M7 10.5v3'],
+    sliders: ['M2 5h12', 'M2 11h12', 'M6 3v4', 'M10 9v4'],
     chevronRight: ['M6 3l5 5-5 5'],
     chevronLeft: ['M10 3L5 8l5 5'],
     chevronDown: ['M3 6l5 5 5-5'],

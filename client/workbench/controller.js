@@ -13,6 +13,7 @@ import {
 import { rpc, filePayload, downloadFile, decodeBase64, copyText } from '../rpc.js'
 import { describeError } from '../errors.js'
 import { termInsertion } from './insertion.js'
+import { sparseFromDraft } from '../components/ai-console.js'
 import { UI_LANG_CODES } from '../locales.js'
 
 // The server reviews at most 20 segments per call, so a longer run is split
@@ -111,6 +112,17 @@ export function useWorkbenchController({ i18n, translate }) {
   const [stale, setStale] = useState(false)
   const [toast, setToast] = useState(null)
   const [modal, setModal] = useState(null)
+  // AI console: one dialog, two scopes. `data` holds the server's project/global/
+  // effective triple so the dialog never has to guess which layer a value came from.
+  const [aiConsole, setAiConsole] = useState({
+    loading: false,
+    error: '',
+    data: null,
+    preview: { busy: false, error: '', result: null },
+  })
+  // An AI action started from a 未分类 document: remembered, not dropped, so it can
+  // be resumed right after the document is moved into a real project.
+  const [pendingAi, setPendingAi] = useState(null)
   const [usage, setUsage] = useState(null)
   const textareaRef = useRef(null)
   // Caret position in the 译文 box, tracked per segment. Glossary chips insert
@@ -1061,14 +1073,162 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }, [modal?.type, doc?.id])
 
-  const openAiChat = (mode) => {
+  const openAiChat = (mode, force = false) => {
     if (!doc) {
       notify(t("ai.noDocument"), "error")
+      return
+    }
+    if (!force && aiInInbox()) {
+      setPendingAi({ kind: "chat", args: { mode } })
+      setModal({ type: "projectRequired", reason: "chat" })
       return
     }
     const nextMode = mode || "chat"
     setAi((current) => ({ ...current, mode: nextMode, error: "", brief: null }))
     setModal({ type: "ai", mode: nextMode })
+  }
+
+  // ── 未分类：先移出，再继续原来的动作 ──────────────────────────────────────
+  const INBOX_PROJECT_ID = 'project_inbox'
+  const aiInInbox = () => Boolean(doc && (!doc.projectId || doc.projectId === INBOX_PROJECT_ID))
+
+  const emptyConsolePreview = () => ({ busy: false, error: '', result: null })
+
+  const loadAiConsole = async (target = {}) => {
+    setAiConsole({ loading: true, error: '', data: null, preview: emptyConsolePreview() })
+    try {
+      const next = await rpc('projectAiState', target)
+      setAiConsole({ loading: false, error: '', data: next, preview: emptyConsolePreview() })
+      return next
+    } catch (error) {
+      setAiConsole({
+        loading: false,
+        error: describeError(error, t),
+        data: null,
+        preview: emptyConsolePreview(),
+      })
+      return null
+    }
+  }
+
+  const openAiConsole = async (projectIdInput, force = false) => {
+    const projectId = String(projectIdInput || doc?.projectId || '')
+    if (!force && (!projectId || projectId === INBOX_PROJECT_ID)) {
+      setPendingAi({ kind: 'console', args: { projectId } })
+      setModal({ type: 'projectRequired', reason: 'console' })
+      return
+    }
+    setModal({ type: 'aiConsole', scope: 'project' })
+    await loadAiConsole(projectId ? { projectId } : { documentId: doc?.id })
+  }
+
+  const switchAiConsoleScope = (scope) =>
+    setModal((current) =>
+      current && current.type === 'aiConsole' ? { ...current, scope } : current,
+    )
+
+  const saveAiConsole = async (scope, draft) => {
+    if (!aiConsole.data) return
+    setBusy('ai-console')
+    try {
+      if (scope === 'global') {
+        const patch = {
+          mt: { ...settings.mt, ...draft.routes.translate },
+          review: { ...settings.review, ...draft.routes.review },
+          chat: draft.routes.chat,
+          features: draft.features,
+          ai: { contexts: draft.contexts, injection: draft.injection },
+        }
+        const result = await rpc('saveSettings', patch)
+        replaceRemoteState(result.state)
+        notify(t('ai.globalSaved'))
+        await loadAiConsole(
+          aiConsole.data.projectId
+            ? { projectId: aiConsole.data.projectId }
+            : { documentId: doc?.id },
+        )
+      } else {
+        const sparse = sparseFromDraft(draft, aiConsole.data.global)
+        const next = await rpc('setProjectAi', {
+          projectId: aiConsole.data.projectId,
+          ai: sparse,
+        })
+        setAiConsole((current) => ({ ...current, data: next }))
+        notify(t('ai.consoleSaved'))
+      }
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const previewAiConsole = async (task) => {
+    if (!doc) {
+      setAiConsole((current) => ({
+        ...current,
+        preview: { busy: false, error: t('ai.noDocument'), result: null },
+      }))
+      return
+    }
+    setAiConsole((current) => ({
+      ...current,
+      preview: { busy: true, error: '', result: current.preview?.result || null },
+    }))
+    try {
+      const result = await rpc('previewAiContext', { documentId: doc.id, index, task })
+      setAiConsole((current) => ({ ...current, preview: { busy: false, error: '', result } }))
+    } catch (error) {
+      setAiConsole((current) => ({
+        ...current,
+        preview: { busy: false, error: describeError(error, t), result: null },
+      }))
+    }
+  }
+
+  const runPendingAi = async (pending, projectId) => {
+    if (!pending) return
+    if (pending.kind === 'revise') await runRevise(true)
+    else if (pending.kind === 'segmentReview') {
+      await runSegmentReview(pending.args?.pasted || '', true)
+    } else if (pending.kind === 'review') await runReview(pending.args?.target || 'page', true)
+    else if (pending.kind === 'chat') openAiChat(pending.args?.mode || 'chat', true)
+    else if (pending.kind === 'console') await openAiConsole(projectId, true)
+  }
+
+  const resolveAiGate = async ({ projectId, newName } = {}) => {
+    const pending = pendingAi
+    if (!doc || !pending) {
+      setModal(null)
+      return
+    }
+    setBusy('ai-gate')
+    let targetId = String(projectId || '')
+    try {
+      if (!targetId && String(newName || '').trim()) {
+        const created = await rpc('createProject', { name: String(newName).trim() })
+        targetId = created.project.id
+      }
+      if (!targetId) return
+      const result = await rpc('assignDocumentProject', {
+        documentId: doc.id,
+        projectId: targetId,
+      })
+      applyDocumentSummary(result.document)
+      setProjectsState((current) => ({ ...(current ?? {}), list: result.projects }))
+      setPendingAi(null)
+      setModal(null)
+      await runPendingAi(pending, targetId)
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const cancelAiGate = () => {
+    setPendingAi(null)
+    setModal(null)
   }
 
   const sendAi = async (message, modeOverride) => {
@@ -2378,8 +2538,13 @@ export function useWorkbenchController({ i18n, translate }) {
     return Array.from({ length: Math.max(0, end - start) }, (_, offset) => start + offset)
   }
 
-  const runReview = async (target = 'page') => {
+  const runReview = async (target = 'page', force = false) => {
     if (!doc || reviewBusy) return
+    if (!force && aiInInbox()) {
+      setPendingAi({ kind: 'review', args: { target } })
+      setModal({ type: 'projectRequired', reason: 'review' })
+      return
+    }
     const indexes = reviewIndexes(target)
     if (!indexes.length) {
       notify(t(target === 'risk' ? 'qa.reviewRiskEmpty' : 'qa.reviewEmptyRange'), 'info')
@@ -2805,8 +2970,13 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
-  const runSegmentReview = async (pasted = '') => {
+  const runSegmentReview = async (pasted = '', force = false) => {
     if (!doc || !segment || segmentReview?.busy) return
+    if (!force && aiInInbox()) {
+      setPendingAi({ kind: 'segmentReview', args: { pasted } })
+      setModal({ type: 'projectRequired', reason: 'review' })
+      return
+    }
     const text = String(pasted ?? '').trim() || String(draft ?? '').trim()
     const target = text || String(segment.target ?? '')
     setSegmentReview({ index: selected, busy: true, error: '', verdict: null })
@@ -2891,15 +3061,19 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
-  const runRevise = async () => {
+  const runRevise = async (force = false) => {
     if (!doc || !segment || reviseBusy) return
+    if (!force && aiInInbox()) {
+      setPendingAi({ kind: 'revise', args: {} })
+      setModal({ type: 'projectRequired', reason: 'revise' })
+      return
+    }
     setReviseBusy(true)
     setReviseError('')
     try {
       const result = await rpc('reviseSegment', {
         documentId: doc.id,
         index,
-        before: reviewContext,
       })
       if (result?.state) replaceRemoteState(result.state)
       notify(t('panel.reviseReady'), 'info')
@@ -3210,6 +3384,9 @@ export function useWorkbenchController({ i18n, translate }) {
       } else if (key === 'f' && doc && !modal) {
         event.preventDefault()
         openReplace()
+      } else if (key === 'a' && event.shiftKey && !event.altKey && doc && !modal) {
+        event.preventDefault()
+        void openAiConsole()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -3330,6 +3507,14 @@ export function useWorkbenchController({ i18n, translate }) {
     saveBrief,
     ai,
     openAiChat,
+    aiConsole,
+    openAiConsole,
+    switchAiConsoleScope,
+    saveAiConsole,
+    previewAiConsole,
+    pendingAi,
+    resolveAiGate,
+    cancelAiGate,
     sendAi,
   saveAiPreset,
     resolvePresetConflict,

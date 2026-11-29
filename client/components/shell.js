@@ -230,6 +230,7 @@ function Topbar({
   onImport,
   onExport,
   onSettings,
+  onOpenAiConsole,
   onOpenDoc,
   onCloseDoc,
   pre,
@@ -324,6 +325,20 @@ function Topbar({
     h(
       'div',
       { className: 'cait-actions' },
+      documentsView
+        ? h(
+            'button',
+            {
+              className: 'cait-btn',
+              onClick: onOpenAiConsole,
+              disabled: Boolean(busy) || !doc,
+              title: `${t('ai.consoleTitle')} (Ctrl+Shift+A)`,
+              'aria-keyshortcuts': 'Control+Shift+A',
+            },
+            h(Icon, { name: 'sliders', size: 14 }),
+            h('span', { className: 'cait-btn-label' }, t('ai.consoleShort')),
+          )
+        : null,
       h(UsageBadge, { t, usage, onOpen: onUsage }),
       documentsView && pre && pre.running
         ? h(

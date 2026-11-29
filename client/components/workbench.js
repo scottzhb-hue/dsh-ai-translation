@@ -26,6 +26,7 @@ import {
 } from './dialogs.js'
 import { DeliveryModal, BatchModal, QuoteModal, LocalMtModal } from './workflow.js'
 import { ProjectsPage, ProjectPicker, ProjectUnsaved } from './projects.js'
+import { AiConsoleModal, ProjectRequiredModal } from './ai-console.js'
 import { useWorkbenchController } from '../workbench/controller.js'
 import { UsageModal } from './usage.js'
 
@@ -137,6 +138,13 @@ function Workbench({ i18n, translate }) {
     saveBrief,
     ai,
     openAiChat,
+    aiConsole,
+    openAiConsole,
+    switchAiConsoleScope,
+    saveAiConsole,
+    previewAiConsole,
+    resolveAiGate,
+    cancelAiGate,
     sendAi,
   saveAiPreset,
     resolvePresetConflict,
@@ -460,6 +468,7 @@ function Workbench({ i18n, translate }) {
       onImport: () => setModal({ type: 'import' }),
       onExport: () => setModal({ type: 'export' }),
       onSettings: openSettings,
+      onOpenAiConsole: () => openAiConsole(),
       onOpenDoc: requestOpenDocument,
       onCloseDoc: closeDocumentTab,
       pre,
@@ -526,6 +535,7 @@ function Workbench({ i18n, translate }) {
           onReorderDoc: reorderDocument,
           onRefreshAnalysis: refreshProjectAnalysis,
         onEditPreset: openProjectPresetFor,
+      onOpenAiConsole: (projectId) => openAiConsole(projectId),
         })
       : null,
     view === 'libraries'
@@ -1010,6 +1020,31 @@ function Workbench({ i18n, translate }) {
           busy: ai.busy,
           onClose: () => setModal(null),
           onChoose: resolvePresetConflict,
+        })
+      : null,
+    modal?.type === 'aiConsole'
+      ? h(AiConsoleModal, {
+          t,
+          key: modal.scope || 'project',
+          busy: busy === 'ai-console',
+          scope: modal.scope || 'project',
+          data: aiConsole.data,
+          settings,
+          mtRoutes,
+          preview: aiConsole.preview,
+          onClose: () => setModal(null),
+          onScope: switchAiConsoleScope,
+          onSave: saveAiConsole,
+          onPreview: previewAiConsole,
+        })
+      : null,
+    modal?.type === 'projectRequired'
+      ? h(ProjectRequiredModal, {
+          t,
+          projects: projectsState?.list || [],
+          busy: busy === 'ai-gate',
+          onClose: cancelAiGate,
+          onResolve: resolveAiGate,
         })
       : null,
     pendingNav

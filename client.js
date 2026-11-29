@@ -3212,6 +3212,156 @@ var UI_LANGS = [
   ["ja", "日本語"]
 ];
 var UI_LANG_CODES = UI_LANGS.map(([code]) => code);
+Object.assign(ZH, {
+  "ai.consoleTitle": "AI 控制台",
+  "ai.consoleShort": "AI 控制台",
+  "ai.openConsole": "打开 AI 控制台",
+  "ai.panelHint": "重译、审校与对话使用哪条路由、带多少上下文，按项目单独设置。",
+  "ai.panelOverrides": "本项目覆盖了 {count} 项设置，其余跟随全局。",
+  "ai.panelFollow": "全部跟随全局默认。",
+  "ai.scopeProject": "本项目（{name}）",
+  "ai.scopeGlobal": "全局默认",
+  "ai.noProject": "未分类",
+  "ai.banner": "AI 控制台只影响本项目内的文档，优先级高于全局设置（项目 > 全局）。未改动的项自动跟随全局。不同项目的 AI 控制台需要单独设置。",
+  "ai.globalBanner": "全局默认会被所有未覆盖它的项目继承；改动会立即影响这些项目。",
+  "ai.sectionRoutes": "模型路由",
+  "ai.sectionFeatures": "功能开关",
+  "ai.sectionContext": "上下文",
+  "ai.sectionInjection": "注入内容",
+  "ai.sectionPreview": "预览将发送的内容",
+  "ai.routesHint": "留空表示跟随全局；温度越低越保守。",
+  "ai.contextHint": "前文与后文各最多 8 句，合计不超过 8 句。",
+  "ai.previewHint": "用当前句段生成真实提示词，不调用模型、不产生费用。",
+  "ai.task.translate": "翻译",
+  "ai.task.revise": "AI 重译",
+  "ai.task.review": "AI 审校",
+  "ai.task.chat": "AI 对话",
+  "ai.task.chatOnly": "AI 助理对话",
+  "ai.feature.suggestion": "显示预翻译结果",
+  "ai.feature.revise": "显示 AI 重译",
+  "ai.feature.review": "显示 AI 审校",
+  "ai.feature.chat": "启用 AI 助理",
+  "ai.before": "前文",
+  "ai.after": "后文",
+  "ai.contextTotalHint": "合计上限 8 句；超出时优先保留后文。",
+  "ai.followGlobal": "跟随全局",
+  "ai.modelPlaceholder": "模型 ID",
+  "ai.loading": "正在读取 AI 设置…",
+  "ai.injectGlossary": "术语表命中",
+  "ai.injectBrief": "翻译预设",
+  "ai.injectStyle": "风格示例",
+  "ai.preview": "生成预览",
+  "ai.previewChars": "{count} 字符",
+  "ai.consoleSaved": "本项目 AI 设置已保存",
+  "ai.globalSaved": "全局 AI 默认已保存",
+  "ai.gateTitle": "先把这篇文档移出「未分类」",
+  "ai.gateBody": "「未分类」是导入时的暂存区，不是项目。AI 设置按项目保存，请先把它放到一个项目里再继续。",
+  "ai.gateMove": "移动到已有项目",
+  "ai.gateCreate": "或者新建一个项目并移动",
+  "ai.gateNewName": "新项目名称",
+  "ai.gateContinue": "移动并继续",
+  "ai.gatePick": "选择一个项目…"
+});
+Object.assign(EN, {
+  "ai.consoleTitle": "AI console",
+  "ai.consoleShort": "AI console",
+  "ai.openConsole": "Open AI console",
+  "ai.panelHint": "Which route, how much context and which features 重译 / review / chat use — per project.",
+  "ai.panelOverrides": "This project overrides {count} settings; the rest follow the global defaults.",
+  "ai.panelFollow": "Everything follows the global defaults.",
+  "ai.scopeProject": "This project ({name})",
+  "ai.scopeGlobal": "Global defaults",
+  "ai.noProject": "Unfiled",
+  "ai.banner": "The AI console only affects documents in this project and outranks the global settings (project > global). Untouched items follow the global defaults. Each project has its own console.",
+  "ai.globalBanner": "Global defaults are inherited by every project that does not override them; edits apply immediately.",
+  "ai.sectionRoutes": "Model routes",
+  "ai.sectionFeatures": "Features",
+  "ai.sectionContext": "Context",
+  "ai.sectionInjection": "Injected content",
+  "ai.sectionPreview": "Preview of what will be sent",
+  "ai.routesHint": "Empty means follow the global default; a lower temperature is more conservative.",
+  "ai.contextHint": "At most 8 segments before and after together.",
+  "ai.previewHint": "Builds the real prompt for the current segment; no model call, no cost.",
+  "ai.task.translate": "Translation",
+  "ai.task.revise": "AI re-translation",
+  "ai.task.review": "AI review",
+  "ai.task.chat": "AI chat",
+  "ai.task.chatOnly": "AI assistant chat",
+  "ai.feature.suggestion": "Show pre-translation",
+  "ai.feature.revise": "Show AI re-translation",
+  "ai.feature.review": "Show AI review",
+  "ai.feature.chat": "Enable AI assistant",
+  "ai.before": "before",
+  "ai.after": "after",
+  "ai.contextTotalHint": "The combined cap is 8 segments; the following context wins when trimming.",
+  "ai.followGlobal": "Follow global",
+  "ai.modelPlaceholder": "Model ID",
+  "ai.loading": "Loading AI settings…",
+  "ai.injectGlossary": "Glossary hits",
+  "ai.injectBrief": "Translation brief",
+  "ai.injectStyle": "Style sample",
+  "ai.preview": "Build preview",
+  "ai.previewChars": "{count} characters",
+  "ai.consoleSaved": "Project AI settings saved",
+  "ai.globalSaved": "Global AI defaults saved",
+  "ai.gateTitle": "Move this document out of Unfiled first",
+  "ai.gateBody": "Unfiled is the import holding area, not a project. AI settings are stored per project, so pick one before continuing.",
+  "ai.gateMove": "Move to an existing project",
+  "ai.gateCreate": "Or create a project and move it there",
+  "ai.gateNewName": "New project name",
+  "ai.gateContinue": "Move and continue",
+  "ai.gatePick": "Choose a project…"
+});
+Object.assign(JA, {
+  "ai.consoleTitle": "AI コンソール",
+  "ai.consoleShort": "AI コンソール",
+  "ai.openConsole": "AI コンソールを開く",
+  "ai.panelHint": "再翻訳・校閲・対話が使うルート、コンテキスト量、機能をプロジェクトごとに設定します。",
+  "ai.panelOverrides": "このプロジェクトは {count} 項目を上書きしています。残りはグローバル既定に従います。",
+  "ai.panelFollow": "すべてグローバル既定に従っています。",
+  "ai.scopeProject": "このプロジェクト（{name}）",
+  "ai.scopeGlobal": "グローバル既定",
+  "ai.noProject": "未分類",
+  "ai.banner": "AI コンソールはこのプロジェクト内の文書だけに作用し、グローバル設定より優先されます（プロジェクト > グローバル）。未変更の項目はグローバル既定に従います。プロジェクトごとに個別設定が必要です。",
+  "ai.globalBanner": "グローバル既定は上書きしていないすべてのプロジェクトに継承されます。変更は即座に反映されます。",
+  "ai.sectionRoutes": "モデルルート",
+  "ai.sectionFeatures": "機能スイッチ",
+  "ai.sectionContext": "コンテキスト",
+  "ai.sectionInjection": "注入内容",
+  "ai.sectionPreview": "送信内容のプレビュー",
+  "ai.routesHint": "空欄はグローバル既定に従います。温度が低いほど保守的です。",
+  "ai.contextHint": "前後の合計は最大 8 セグメントです。",
+  "ai.previewHint": "現在のセグメントで実際のプロンプトを組み立てます。モデル呼び出しも課金もありません。",
+  "ai.task.translate": "翻訳",
+  "ai.task.revise": "AI 再翻訳",
+  "ai.task.review": "AI 校閲",
+  "ai.task.chat": "AI 対話",
+  "ai.task.chatOnly": "AI アシスタント対話",
+  "ai.feature.suggestion": "事前翻訳を表示",
+  "ai.feature.revise": "AI 再翻訳を表示",
+  "ai.feature.review": "AI 校閲を表示",
+  "ai.feature.chat": "AI アシスタントを有効化",
+  "ai.before": "前",
+  "ai.after": "後",
+  "ai.contextTotalHint": "合計上限は 8 セグメントです。超過時は後ろを優先します。",
+  "ai.followGlobal": "グローバルに従う",
+  "ai.modelPlaceholder": "モデル ID",
+  "ai.loading": "AI 設定を読み込み中…",
+  "ai.injectGlossary": "用語集のヒット",
+  "ai.injectBrief": "翻訳プリセット",
+  "ai.injectStyle": "スタイル例",
+  "ai.preview": "プレビュー生成",
+  "ai.previewChars": "{count} 文字",
+  "ai.consoleSaved": "このプロジェクトの AI 設定を保存しました",
+  "ai.globalSaved": "グローバル AI 既定を保存しました",
+  "ai.gateTitle": "先にこの文書を「未分類」から移してください",
+  "ai.gateBody": "「未分類」は取り込み時の一時置き場で、プロジェクトではありません。AI 設定はプロジェクト単位で保存されるため、先にプロジェクトへ入れてください。",
+  "ai.gateMove": "既存プロジェクトへ移動",
+  "ai.gateCreate": "または新規プロジェクトを作成して移動",
+  "ai.gateNewName": "新しいプロジェクト名",
+  "ai.gateContinue": "移動して続行",
+  "ai.gatePick": "プロジェクトを選択…"
+});
 var UI_DICTS = {
   zh: { ...ZH, ...WORKFLOW_DICTS.zh, ...PROJECT_DICTS.zh },
   en: { ...EN, ...WORKFLOW_DICTS.en, ...PROJECT_DICTS.en },
@@ -4129,6 +4279,28 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 
 .cait-preset-filegroup { display: flex; gap: 8px; flex-wrap: wrap; margin-right: auto; }
 .cait-preset-imported { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 2px; }
+
+/* AI 控制台：一个弹窗、两个作用域。表单紧凑，避免在 720px 高的宿主里滚动。 */
+.cait-ai-console{display:flex;flex-direction:column;gap:14px}
+.cait-ai-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.cait-ai-banner{margin:0;font-size:11.5px;line-height:1.6;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:8px 10px}
+.cait-ai-section{display:flex;flex-direction:column;gap:8px}
+.cait-ai-section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cait-ai-section-head strong{font-size:12px;font-weight:600;color:var(--dsw-alias-label-primary)}
+.cait-ai-section-head span{font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.cait-ai-row{display:grid;grid-template-columns:74px minmax(0,1fr) minmax(0,1fr) 78px;gap:8px;align-items:center}
+.cait-ai-context-row{grid-template-columns:74px 64px auto 64px auto}
+.cait-ai-label{font-size:11.5px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
+.cait-ai-hint{font-size:11px;color:var(--dsw-alias-label-tertiary);margin:0}
+.cait-ai-temp{text-align:center}
+.cait-ai-num{width:100%;text-align:center}
+.cait-ai-checks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cait-ai-check{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dsw-alias-label-secondary);cursor:pointer}
+.cait-ai-loading{display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 0 40px;color:var(--dsw-alias-label-secondary);font-size:12px}
+.cait-ai-error{font-size:11.5px;color:var(--dsw-alias-state-error-primary);margin:0}
+.cait-ai-preview{display:flex;flex-direction:column;gap:6px}
+.cait-ai-preview-meta{font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.cait-ai-preview pre{margin:0;max-height:220px;overflow:auto;padding:10px 12px;border-radius:8px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-primary)}
 `;
 var CSS_SCALED = scaleCssLengths(CSS, CAIT_UNIT_VAR);
 
@@ -4244,6 +4416,7 @@ function Icon({ name, size = 16 }) {
     upload: ["M8 11V2", "M5 5l3-3 3 3", "M2 12v1.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V12"],
     download: ["M8 2v9", "M5 8l3 3 3-3", "M2 12v1.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V12"],
     settings: ["M2 4h12", "M2 8h12", "M2 12h12", "M5 2.5v3", "M11 6.5v3", "M7 10.5v3"],
+    sliders: ["M2 5h12", "M2 11h12", "M6 3v4", "M10 9v4"],
     chevronRight: ["M6 3l5 5-5 5"],
     chevronLeft: ["M10 3L5 8l5 5"],
     chevronDown: ["M3 6l5 5 5-5"],
@@ -5194,6 +5367,7 @@ function Topbar({
   onImport,
   onExport,
   onSettings,
+  onOpenAiConsole,
   onOpenDoc,
   onCloseDoc,
   pre,
@@ -5283,6 +5457,18 @@ function Topbar({
     h(
       "div",
       { className: "cait-actions" },
+      documentsView ? h(
+        "button",
+        {
+          className: "cait-btn",
+          onClick: onOpenAiConsole,
+          disabled: Boolean(busy) || !doc,
+          title: `${t("ai.consoleTitle")} (Ctrl+Shift+A)`,
+          "aria-keyshortcuts": "Control+Shift+A"
+        },
+        h(Icon, { name: "sliders", size: 14 }),
+        h("span", { className: "cait-btn-label" }, t("ai.consoleShort"))
+      ) : null,
       h(UsageBadge, { t, usage, onOpen: onUsage }),
       documentsView && pre && pre.running ? h(
         "span",
@@ -6625,16 +6811,7 @@ function CatPanel({
   onReviewSegment,
   onApplySegmentReview,
   onCloseSegmentReview,
-  mtLocal,
   onCopy,
-  onOpenSettings,
-  features,
-  reviewContext,
-  onPreviewAiSettings,
-  onSaveAiSettings,
-  onCancelAiSettings,
-  onResetAiSettings,
-  onMtMode,
   onSearchLibrary,
   qa,
   onRefreshQa,
@@ -6663,39 +6840,9 @@ function CatPanel({
   const tmxInput = useRef(null);
   const glossaryInput = useRef(null);
   const [exportFormat, setExportFormat] = useState("tbx");
-  const [aiDraft, setAiDraft] = useState({
-    features: {
-      suggestion: features?.suggestion !== false,
-      revise: features?.revise !== false,
-      review: features?.review !== false
-    },
-    reviewContext: reviewContext ?? 3
-  });
   useEffect(() => {
-    setAiDraft({
-      features: {
-        suggestion: features?.suggestion !== false,
-        revise: features?.revise !== false,
-        review: features?.review !== false
-      },
-      reviewContext: reviewContext ?? 3
-    });
-  }, [features?.suggestion, features?.revise, features?.review, reviewContext]);
-  const aiDirty = aiDraft.reviewContext !== (reviewContext ?? 3) || aiDraft.features.suggestion !== (features?.suggestion !== false) || aiDraft.features.revise !== (features?.revise !== false) || aiDraft.features.review !== (features?.review !== false);
-  const patchAi = (next) => {
-    const merged = {
-      ...aiDraft,
-      ...next,
-      features: { ...aiDraft.features, ...next?.features ?? {} }
-    };
-    setAiDraft(merged);
-    onPreviewAiSettings(merged);
-  };
-  const routes = Array.isArray(mtRoutes?.providers) ? mtRoutes.providers : [];
-  const currentRoute = routes.find((route) => route.id === settings.mt.provider);
-  const localMtReady = Boolean(mtLocal?.enabled && mtLocal?.baseUrl && mtLocal?.model);
-  const mtProviderLabel = settings.mt.provider === "mock" ? t("mt.mock") : currentRoute?.wrapper ? `${currentRoute.name || settings.mt.provider} · ${t("modal.settings.wrapperRoute")}` : currentRoute?.name || settings.mt.provider || t("mt.mock");
-  const mtModeLabel = localMtReady ? t("panel.mtModeLocal", { model: mtLocal.model }) : t("panel.mtModeRoute", { model: settings.mt.model || mtProviderLabel });
+    if (tab === "mt") setTab("tm");
+  }, [tab, setTab]);
   const current = doc.current;
   const tmMatches = tmResults?.matches ?? current?.tmMatches ?? [];
   const hits = current?.glossaryHits ?? [];
@@ -6754,12 +6901,6 @@ function CatPanel({
         h(Icon, { name: "book", size: 13 }),
         t("panel.glossary"),
         h("span", { className: "cait-count cait-count-glossary" }, data.glossary.length)
-      ),
-      h(
-        "button",
-        { className: `cait-tab${tab === "mt" ? " active" : ""}`, onClick: () => pickTab("mt") },
-        h(Icon, { name: "sparkles", size: 13 }),
-        t("panel.mt")
       ),
       h(
         "button",
@@ -6971,124 +7112,6 @@ function CatPanel({
             t("panel.clearGlossary")
           )
         )
-      ) : null,
-      tab === "mt" ? h(
-        "div",
-        { className: "cait-ai-settings" },
-        h("p", { className: "cait-mt-hint" }, t("panel.aiSettingsHint")),
-        h(
-          "section",
-          { className: "cait-ai-block" },
-          h("div", { className: "cait-ai-title" }, t("panel.aiRouteTitle")),
-          h(
-            "div",
-            { className: "cait-segmented" },
-            h(
-              "button",
-              {
-                className: `cait-seg${localMtReady ? "" : " active"}`,
-                type: "button",
-                onClick: () => onMtMode("route"),
-                disabled: Boolean(busy)
-              },
-              t("panel.aiRouteDsh")
-            ),
-            h(
-              "button",
-              {
-                className: `cait-seg${localMtReady ? " active" : ""}`,
-                type: "button",
-                onClick: () => onMtMode("local"),
-                disabled: Boolean(busy) || !mtLocal?.baseUrl,
-                title: mtLocal?.baseUrl ? void 0 : t("panel.aiRouteLocalHint")
-              },
-              t("panel.aiRouteLocal")
-            )
-          ),
-          h("p", { className: "cait-mt-hint" }, mtModeLabel),
-          h(
-            "button",
-            { className: "cait-linkbtn", type: "button", onClick: onOpenSettings },
-            t("panel.aiRouteConfig")
-          )
-        ),
-        h(
-          "section",
-          { className: "cait-ai-block" },
-          h("div", { className: "cait-ai-title" }, t("panel.aiCardsTitle")),
-          h("p", { className: "cait-mt-hint" }, t("panel.aiCardsHint")),
-          h(
-            "label",
-            { className: "cait-check cait-ai-toggle" },
-            h("input", {
-              type: "checkbox",
-              checked: aiDraft.features.suggestion !== false,
-              onChange: (event) => patchAi({ features: { suggestion: event.target.checked } })
-            }),
-            h("span", null, t("panel.aiCardSuggestion"))
-          ),
-          h(
-            "label",
-            { className: "cait-check cait-ai-toggle" },
-            h("input", {
-              type: "checkbox",
-              checked: aiDraft.features.revise !== false,
-              onChange: (event) => patchAi({ features: { revise: event.target.checked } })
-            }),
-            h("span", null, t("panel.aiCardRevise"))
-          ),
-          h(
-            "label",
-            { className: "cait-check cait-ai-toggle" },
-            h("input", {
-              type: "checkbox",
-              checked: aiDraft.features.review !== false,
-              onChange: (event) => patchAi({ features: { review: event.target.checked } })
-            }),
-            h("span", null, t("panel.aiCardReview"))
-          )
-        ),
-        h(
-          "section",
-          { className: "cait-ai-block" },
-          h("div", { className: "cait-ai-title" }, t("panel.aiContextTitle")),
-          h("p", { className: "cait-mt-hint" }, t("panel.aiContextHint")),
-          h("input", {
-            className: "cait-input cait-ai-context",
-            type: "number",
-            min: 0,
-            max: 5,
-            value: aiDraft.reviewContext,
-            onChange: (event) => patchAi({
-              reviewContext: Math.max(0, Math.min(5, Number(event.target.value) || 0))
-            })
-          })
-        ),
-        h(
-          "div",
-          { className: "cait-panel-foot cait-ai-foot" },
-          h(
-            "button",
-            {
-              className: "cait-btn cait-btn-primary",
-              type: "button",
-              onClick: () => onSaveAiSettings(aiDraft),
-              disabled: Boolean(busy) || !aiDirty
-            },
-            t("panel.aiSave")
-          ),
-          h(
-            "button",
-            { className: "cait-btn", type: "button", onClick: onCancelAiSettings, disabled: Boolean(busy) },
-            t("panel.cancel")
-          ),
-          h(
-            "button",
-            { className: "cait-linkbtn", type: "button", onClick: onResetAiSettings, disabled: Boolean(busy) },
-            t("panel.aiReset")
-          )
-        ),
-        h("p", { className: "cait-mt-hint" }, t("panel.aiFooterHint"))
       ) : null,
       tab === "qa" ? h(
         "div",
@@ -11682,7 +11705,8 @@ function ProjectDetail({
   onDocReport,
   onPickReport,
   onRefreshAnalysis,
-  onEditPreset
+  onEditPreset,
+  onOpenAiConsole
 }) {
   const project = state?.project ?? null;
   const analysis = state?.analysis ?? null;
@@ -12245,6 +12269,26 @@ function ProjectDetail({
     h(
       Panel,
       {
+        title: t("ai.consoleShort"),
+        count: project.aiOverrides || void 0,
+        open: sectionOpen("ai"),
+        onToggle: () => toggleSection("ai"),
+        hint: t("ai.panelHint"),
+        actions: h(
+          "button",
+          { className: "cait-btn cait-btn-ghost", onClick: () => onOpenAiConsole(project.id) },
+          t("ai.openConsole")
+        )
+      },
+      h(
+        "p",
+        { className: "cait-hint" },
+        project.aiOverrides ? t("ai.panelOverrides", { count: project.aiOverrides }) : t("ai.panelFollow")
+      )
+    ),
+    h(
+      Panel,
+      {
         title: t("projects.resources"),
         open: sectionOpen("resources"),
         onToggle: () => toggleSection("resources")
@@ -12651,7 +12695,8 @@ function ProjectsPage({
   onMoveDoc,
   onReorderDoc,
   onRefreshAnalysis,
-  onEditPreset
+  onEditPreset,
+  onOpenAiConsole
 }) {
   const list = state?.list?.projects ?? projects ?? [];
   const documentsCount = (documents ?? []).length;
@@ -12748,7 +12793,8 @@ function ProjectsPage({
         onDocReport,
         onPickReport: pickReport,
         onRefreshAnalysis,
-        onEditPreset
+        onEditPreset,
+        onOpenAiConsole
       })
     ),
     reportPick ? h(ReportPick, { t, busy, pick: reportPick, onPick: chooseReport, onClose: () => setReportPick(null) }) : null
@@ -12914,6 +12960,451 @@ function ProjectUnsaved({ t, onChoose }) {
   );
 }
 
+// client/components/ai-console.js
+var TASKS = [
+  ["translate", "ai.task.translate"],
+  ["review", "ai.task.review"],
+  ["chat", "ai.task.chat"]
+];
+var FEATURES = [
+  ["suggestion", "ai.feature.suggestion"],
+  ["revise", "ai.feature.revise"],
+  ["review", "ai.feature.review"],
+  ["chat", "ai.feature.chat"]
+];
+var CONTEXTS = [
+  ["revise", "ai.task.revise"],
+  ["review", "ai.task.review"],
+  ["chat", "ai.task.chatOnly"]
+];
+var PROVIDER_FALLBACK = [{ id: "", name: "" }];
+function clone(value) {
+  return JSON.parse(JSON.stringify(value ?? null));
+}
+function providersOf(mtRoutes) {
+  const list = Array.isArray(mtRoutes?.providers) ? mtRoutes.providers : [];
+  return list.length ? list : PROVIDER_FALLBACK;
+}
+function modelsOf(mtRoutes, providerId) {
+  const route = providersOf(mtRoutes).find((item) => item.id === providerId);
+  return Array.isArray(route?.models) ? route.models : [];
+}
+function initialDraft(scope, data, settings) {
+  if (scope === "project") {
+    const effective = clone(data?.effective) || {};
+    return {
+      routes: clone(effective.routes) || {},
+      features: clone(effective.features) || {},
+      contexts: clone(effective.contexts) || {},
+      injection: clone(effective.injection) || {}
+    };
+  }
+  return {
+    routes: {
+      translate: {
+        provider: settings?.mt?.provider ?? "",
+        model: settings?.mt?.model ?? "",
+        temperature: settings?.mt?.temperature ?? 0.2
+      },
+      review: {
+        provider: settings?.review?.provider ?? "",
+        model: settings?.review?.model ?? "",
+        temperature: settings?.review?.temperature ?? 0
+      },
+      chat: {
+        provider: settings?.chat?.provider ?? "",
+        model: settings?.chat?.model ?? "",
+        temperature: settings?.chat?.temperature ?? 0.3
+      }
+    },
+    features: clone(settings?.features) || {},
+    contexts: clone(settings?.ai?.contexts) || clone(data?.global?.contexts) || {},
+    injection: clone(settings?.ai?.injection) || clone(data?.global?.injection) || {}
+  };
+}
+function sparseFromDraft(draft, global) {
+  const sparse = {};
+  const routes = {};
+  for (const [task] of TASKS) {
+    const base = global?.routes?.[task] ?? {};
+    const value2 = draft.routes?.[task] ?? {};
+    const entry2 = {};
+    if (value2.provider !== base.provider && value2.provider !== void 0) entry2.provider = value2.provider;
+    if (value2.model !== base.model && value2.model !== void 0) entry2.model = value2.model;
+    if (Number(value2.temperature) !== Number(base.temperature) && value2.temperature !== void 0) {
+      entry2.temperature = Number(value2.temperature);
+    }
+    if (Object.keys(entry2).length) routes[task] = entry2;
+  }
+  if (Object.keys(routes).length) sparse.routes = routes;
+  const features = {};
+  for (const [key] of FEATURES) {
+    const base = global?.features?.[key] !== false;
+    const value2 = draft.features?.[key] !== false;
+    if (value2 !== base) features[key] = value2;
+  }
+  if (Object.keys(features).length) sparse.features = features;
+  const contexts = {};
+  for (const [task] of CONTEXTS) {
+    const base = global?.contexts?.[task] ?? {};
+    const value2 = draft.contexts?.[task] ?? {};
+    const entry2 = {};
+    if (Number(value2.before) !== Number(base.before)) entry2.before = Number(value2.before) || 0;
+    if (Number(value2.after) !== Number(base.after)) entry2.after = Number(value2.after) || 0;
+    if (Object.keys(entry2).length) contexts[task] = entry2;
+  }
+  if (Object.keys(contexts).length) sparse.contexts = contexts;
+  const injection = {};
+  const gInj = global?.injection ?? {};
+  const value = draft.injection ?? {};
+  for (const key of ["glossary", "brief", "styleSample"]) {
+    const base = gInj[key] !== false;
+    if (value[key] !== false !== base) injection[key] = value[key] !== false;
+  }
+  if (Number(value.glossaryMax) !== Number(gInj.glossaryMax ?? 12)) {
+    injection.glossaryMax = Math.max(0, Math.min(12, Number(value.glossaryMax) || 0));
+  }
+  if (Object.keys(injection).length) sparse.injection = injection;
+  return sparse;
+}
+function clampPair(before, after) {
+  const nextAfter = Math.max(0, Math.min(8, Number(after) || 0));
+  const nextBefore = Math.max(0, Math.min(8, Math.min(8 - nextAfter, Number(before) || 0)));
+  return { before: nextBefore, after: nextAfter };
+}
+function Section({ title, hint, children }) {
+  return h(
+    "section",
+    { className: "cait-ai-section" },
+    h("div", { className: "cait-ai-section-head" }, h("strong", null, title), hint ? h("span", null, hint) : null),
+    children
+  );
+}
+function RouteRow({ t, task, draft, setDraft, mtRoutes, scope }) {
+  const route = draft.routes?.[task] ?? {};
+  const providers = providersOf(mtRoutes);
+  const models = modelsOf(mtRoutes, route.provider);
+  const setRoute = (patch) => setDraft((current) => ({
+    ...current,
+    routes: { ...current.routes, [task]: { ...current.routes?.[task] || {}, ...patch } }
+  }));
+  return h(
+    "div",
+    { className: "cait-ai-row" },
+    h("span", { className: "cait-ai-label" }, t(`ai.task.${task}`)),
+    h(
+      "select",
+      {
+        className: "cait-input",
+        value: route.provider ?? "",
+        onChange: (event) => {
+          const provider = event.currentTarget.value;
+          const next = modelsOf(mtRoutes, provider);
+          setRoute({ provider, model: next[0]?.id ?? "" });
+        }
+      },
+      scope === "project" ? h("option", { value: "" }, t("ai.followGlobal")) : null,
+      providers.filter((item) => item.id).map((item) => h("option", { key: item.id, value: item.id }, item.name || item.id))
+    ),
+    h(
+      "select",
+      {
+        className: "cait-input",
+        value: route.model ?? "",
+        onChange: (event) => setRoute({ model: event.currentTarget.value })
+      },
+      models.length ? models.map((item) => h("option", { key: item.id, value: item.id }, item.id)) : h("option", { value: route.model ?? "" }, route.model || t("ai.modelPlaceholder"))
+    ),
+    h("input", {
+      className: "cait-input cait-ai-temp",
+      type: "number",
+      min: 0,
+      max: 2,
+      step: 0.1,
+      value: route.temperature ?? 0.2,
+      onChange: (event) => setRoute({ temperature: Number(event.currentTarget.value) || 0 })
+    })
+  );
+}
+function ProjectRequiredModal({ t, projects = [], busy, onClose, onResolve }) {
+  const [projectId, setProjectId] = useState("");
+  const [newName, setNewName] = useState("");
+  const usable = projects.filter((item) => item.id !== "project_inbox");
+  const ready = Boolean(projectId) || Boolean(newName.trim());
+  return h(
+    Modal,
+    { title: t("ai.gateTitle"), onClose },
+    h("p", { className: "cait-ai-banner" }, t("ai.gateBody")),
+    usable.length ? h(
+      "div",
+      { className: "cait-formrow" },
+      h("label", null, t("ai.gateMove")),
+      h(
+        "select",
+        {
+          className: "cait-input",
+          value: projectId,
+          onChange: (event) => {
+            setProjectId(event.currentTarget.value);
+            if (event.currentTarget.value) setNewName("");
+          }
+        },
+        h("option", { value: "" }, t("ai.gatePick")),
+        usable.map((item) => h("option", { key: item.id, value: item.id }, item.name))
+      )
+    ) : null,
+    h(
+      "div",
+      { className: "cait-formrow" },
+      h("label", null, t("ai.gateCreate")),
+      h("input", {
+        className: "cait-input",
+        value: newName,
+        placeholder: t("ai.gateNewName"),
+        onChange: (event) => {
+          setNewName(event.currentTarget.value);
+          if (event.currentTarget.value.trim()) setProjectId("");
+        }
+      })
+    ),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h(
+        "button",
+        { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose },
+        t("modal.cancel")
+      ),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn",
+          disabled: busy || !ready,
+          onClick: () => onResolve({ projectId, newName })
+        },
+        t("ai.gateContinue")
+      )
+    )
+  );
+}
+function AiConsoleModal({
+  t,
+  scope,
+  data,
+  settings,
+  mtRoutes,
+  busy,
+  preview,
+  onClose,
+  onScope,
+  onSave,
+  onPreview
+}) {
+  const [draft, setDraft] = useState(() => initialDraft(scope, data, settings));
+  const [task, setTask] = useState("revise");
+  const setFeature = (key, value) => setDraft((current) => ({ ...current, features: { ...current.features, [key]: value } }));
+  const setWindow = (key, patch) => setDraft((current) => {
+    const merged = { ...current.contexts?.[key] || {}, ...patch };
+    return {
+      ...current,
+      contexts: { ...current.contexts, [key]: clampPair(merged.before, merged.after) }
+    };
+  });
+  const setInjection = (patch) => setDraft((current) => ({ ...current, injection: { ...current.injection, ...patch } }));
+  const body = !data ? h("div", { className: "cait-ai-loading" }, h(Spinner, null), t("ai.loading")) : h(
+    "div",
+    { className: "cait-ai-console" },
+    h(
+      "div",
+      { className: "cait-ai-tabs" },
+      h(
+        "button",
+        {
+          type: "button",
+          className: `cait-chipbtn${scope === "project" ? " is-active" : ""}`,
+          onClick: () => onScope("project")
+        },
+        t("ai.scopeProject", { name: data.projectName || t("ai.noProject") })
+      ),
+      h(
+        "button",
+        {
+          type: "button",
+          className: `cait-chipbtn${scope === "global" ? " is-active" : ""}`,
+          onClick: () => onScope("global")
+        },
+        t("ai.scopeGlobal")
+      )
+    ),
+    scope === "project" ? h("p", { className: "cait-ai-banner" }, t("ai.banner")) : h("p", { className: "cait-ai-banner" }, t("ai.globalBanner")),
+    h(
+      Section,
+      { title: t("ai.sectionRoutes"), hint: t("ai.routesHint") },
+      TASKS.map(([key]) => h(RouteRow, { key, t, task: key, draft, setDraft, mtRoutes, scope }))
+    ),
+    h(
+      Section,
+      { title: t("ai.sectionFeatures") },
+      h(
+        "div",
+        { className: "cait-ai-checks" },
+        FEATURES.map(
+          ([key, label]) => h(
+            "label",
+            { key, className: "cait-ai-check" },
+            h("input", {
+              type: "checkbox",
+              checked: draft.features?.[key] !== false,
+              onChange: (event) => setFeature(key, event.currentTarget.checked)
+            }),
+            t(label)
+          )
+        )
+      )
+    ),
+    h(
+      Section,
+      { title: t("ai.sectionContext"), hint: t("ai.contextHint") },
+      CONTEXTS.map(
+        ([key, label]) => h(
+          "div",
+          { key, className: "cait-ai-row cait-ai-context-row" },
+          h("span", { className: "cait-ai-label" }, t(label)),
+          h("input", {
+            className: "cait-input cait-ai-num",
+            type: "number",
+            min: 0,
+            max: 8,
+            value: draft.contexts?.[key]?.before ?? 0,
+            onChange: (event) => setWindow(key, { before: Number(event.currentTarget.value) })
+          }),
+          h("span", { className: "cait-ai-hint" }, t("ai.before")),
+          h("input", {
+            className: "cait-input cait-ai-num",
+            type: "number",
+            min: 0,
+            max: 8,
+            value: draft.contexts?.[key]?.after ?? 0,
+            onChange: (event) => setWindow(key, { after: Number(event.currentTarget.value) })
+          }),
+          h("span", { className: "cait-ai-hint" }, t("ai.after"))
+        )
+      ),
+      h("p", { className: "cait-ai-hint" }, t("ai.contextTotalHint"))
+    ),
+    h(
+      Section,
+      { title: t("ai.sectionInjection") },
+      h(
+        "div",
+        { className: "cait-ai-checks" },
+        h(
+          "label",
+          { className: "cait-ai-check" },
+          h("input", {
+            type: "checkbox",
+            checked: draft.injection?.glossary !== false,
+            onChange: (event) => setInjection({ glossary: event.currentTarget.checked })
+          }),
+          t("ai.injectGlossary")
+        ),
+        h("input", {
+          className: "cait-input cait-ai-num",
+          type: "number",
+          min: 0,
+          max: 12,
+          value: draft.injection?.glossaryMax ?? 12,
+          onChange: (event) => setInjection({ glossaryMax: Number(event.currentTarget.value) || 0 })
+        }),
+        h(
+          "label",
+          { className: "cait-ai-check" },
+          h("input", {
+            type: "checkbox",
+            checked: draft.injection?.brief !== false,
+            onChange: (event) => setInjection({ brief: event.currentTarget.checked })
+          }),
+          t("ai.injectBrief")
+        ),
+        h(
+          "label",
+          { className: "cait-ai-check" },
+          h("input", {
+            type: "checkbox",
+            checked: draft.injection?.styleSample !== false,
+            onChange: (event) => setInjection({ styleSample: event.currentTarget.checked })
+          }),
+          t("ai.injectStyle")
+        )
+      )
+    ),
+    h(
+      Section,
+      { title: t("ai.sectionPreview"), hint: t("ai.previewHint") },
+      h(
+        "div",
+        { className: "cait-ai-row" },
+        h(
+          "select",
+          {
+            className: "cait-input",
+            value: task,
+            onChange: (event) => setTask(event.currentTarget.value)
+          },
+          h("option", { value: "revise" }, t("ai.task.revise")),
+          h("option", { value: "review" }, t("ai.task.review")),
+          h("option", { value: "chat" }, t("ai.task.chatOnly"))
+        ),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "cait-btn cait-btn-ghost",
+            disabled: preview?.busy,
+            onClick: () => onPreview(task)
+          },
+          t("ai.preview")
+        ),
+        preview?.busy ? h(Spinner, null) : null
+      ),
+      preview?.error ? h("p", { className: "cait-ai-error" }, preview.error) : preview?.result ? h(
+        "div",
+        { className: "cait-ai-preview" },
+        h(
+          "div",
+          { className: "cait-ai-preview-meta" },
+          `${preview.result.route?.provider || "-"} / ${preview.result.route?.model || "-"} · ${t(
+            "ai.previewChars",
+            { count: preview.result.chars }
+          )}`
+        ),
+        h("pre", null, preview.result.prompt || preview.result.system || "")
+      ) : null
+    )
+  );
+  return h(
+    Modal,
+    { title: t("ai.consoleTitle"), onClose, wide: true },
+    body,
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("modal.cancel")),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn",
+          disabled: busy || !data,
+          onClick: () => onSave(scope, draft)
+        },
+        t("modal.save")
+      )
+    )
+  );
+}
+
 // client/errors.js
 var ERROR_FAMILIES = [
   { prefix: "INVALID_", key: "error.invalid" },
@@ -13047,6 +13538,13 @@ function useWorkbenchController({ i18n, translate }) {
   const [stale, setStale] = useState(false);
   const [toast, setToast] = useState(null);
   const [modal, setModal] = useState(null);
+  const [aiConsole, setAiConsole] = useState({
+    loading: false,
+    error: "",
+    data: null,
+    preview: { busy: false, error: "", result: null }
+  });
+  const [pendingAi, setPendingAi] = useState(null);
   const [usage, setUsage] = useState(null);
   const textareaRef = useRef(null);
   const caretRef = useRef(null);
@@ -13880,14 +14378,148 @@ function useWorkbenchController({ i18n, translate }) {
       alive = false;
     };
   }, [modal?.type, doc?.id]);
-  const openAiChat = (mode) => {
+  const openAiChat = (mode, force = false) => {
     if (!doc) {
       notify(t("ai.noDocument"), "error");
+      return;
+    }
+    if (!force && aiInInbox()) {
+      setPendingAi({ kind: "chat", args: { mode } });
+      setModal({ type: "projectRequired", reason: "chat" });
       return;
     }
     const nextMode = mode || "chat";
     setAi((current) => ({ ...current, mode: nextMode, error: "", brief: null }));
     setModal({ type: "ai", mode: nextMode });
+  };
+  const INBOX_PROJECT_ID = "project_inbox";
+  const aiInInbox = () => Boolean(doc && (!doc.projectId || doc.projectId === INBOX_PROJECT_ID));
+  const emptyConsolePreview = () => ({ busy: false, error: "", result: null });
+  const loadAiConsole = async (target = {}) => {
+    setAiConsole({ loading: true, error: "", data: null, preview: emptyConsolePreview() });
+    try {
+      const next = await rpc("projectAiState", target);
+      setAiConsole({ loading: false, error: "", data: next, preview: emptyConsolePreview() });
+      return next;
+    } catch (error) {
+      setAiConsole({
+        loading: false,
+        error: describeError(error, t),
+        data: null,
+        preview: emptyConsolePreview()
+      });
+      return null;
+    }
+  };
+  const openAiConsole = async (projectIdInput, force = false) => {
+    const projectId = String(projectIdInput || doc?.projectId || "");
+    if (!force && (!projectId || projectId === INBOX_PROJECT_ID)) {
+      setPendingAi({ kind: "console", args: { projectId } });
+      setModal({ type: "projectRequired", reason: "console" });
+      return;
+    }
+    setModal({ type: "aiConsole", scope: "project" });
+    await loadAiConsole(projectId ? { projectId } : { documentId: doc?.id });
+  };
+  const switchAiConsoleScope = (scope) => setModal(
+    (current) => current && current.type === "aiConsole" ? { ...current, scope } : current
+  );
+  const saveAiConsole = async (scope, draft2) => {
+    if (!aiConsole.data) return;
+    setBusy("ai-console");
+    try {
+      if (scope === "global") {
+        const patch = {
+          mt: { ...settings.mt, ...draft2.routes.translate },
+          review: { ...settings.review, ...draft2.routes.review },
+          chat: draft2.routes.chat,
+          features: draft2.features,
+          ai: { contexts: draft2.contexts, injection: draft2.injection }
+        };
+        const result = await rpc("saveSettings", patch);
+        replaceRemoteState(result.state);
+        notify(t("ai.globalSaved"));
+        await loadAiConsole(
+          aiConsole.data.projectId ? { projectId: aiConsole.data.projectId } : { documentId: doc?.id }
+        );
+      } else {
+        const sparse = sparseFromDraft(draft2, aiConsole.data.global);
+        const next = await rpc("setProjectAi", {
+          projectId: aiConsole.data.projectId,
+          ai: sparse
+        });
+        setAiConsole((current) => ({ ...current, data: next }));
+        notify(t("ai.consoleSaved"));
+      }
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+    }
+  };
+  const previewAiConsole = async (task) => {
+    if (!doc) {
+      setAiConsole((current) => ({
+        ...current,
+        preview: { busy: false, error: t("ai.noDocument"), result: null }
+      }));
+      return;
+    }
+    setAiConsole((current) => ({
+      ...current,
+      preview: { busy: true, error: "", result: current.preview?.result || null }
+    }));
+    try {
+      const result = await rpc("previewAiContext", { documentId: doc.id, index, task });
+      setAiConsole((current) => ({ ...current, preview: { busy: false, error: "", result } }));
+    } catch (error) {
+      setAiConsole((current) => ({
+        ...current,
+        preview: { busy: false, error: describeError(error, t), result: null }
+      }));
+    }
+  };
+  const runPendingAi = async (pending, projectId) => {
+    if (!pending) return;
+    if (pending.kind === "revise") await runRevise(true);
+    else if (pending.kind === "segmentReview") {
+      await runSegmentReview(pending.args?.pasted || "", true);
+    } else if (pending.kind === "review") await runReview(pending.args?.target || "page", true);
+    else if (pending.kind === "chat") openAiChat(pending.args?.mode || "chat", true);
+    else if (pending.kind === "console") await openAiConsole(projectId, true);
+  };
+  const resolveAiGate = async ({ projectId, newName } = {}) => {
+    const pending = pendingAi;
+    if (!doc || !pending) {
+      setModal(null);
+      return;
+    }
+    setBusy("ai-gate");
+    let targetId = String(projectId || "");
+    try {
+      if (!targetId && String(newName || "").trim()) {
+        const created = await rpc("createProject", { name: String(newName).trim() });
+        targetId = created.project.id;
+      }
+      if (!targetId) return;
+      const result = await rpc("assignDocumentProject", {
+        documentId: doc.id,
+        projectId: targetId
+      });
+      applyDocumentSummary(result.document);
+      setProjectsState((current) => ({ ...current ?? {}, list: result.projects }));
+      setPendingAi(null);
+      setModal(null);
+      await runPendingAi(pending, targetId);
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+    }
+  };
+  const cancelAiGate = () => {
+    setPendingAi(null);
+    setModal(null);
   };
   const sendAi = async (message, modeOverride) => {
     if (!doc || ai.busy) return;
@@ -15045,8 +15677,13 @@ function useWorkbenchController({ i18n, translate }) {
     const end = Math.min(total, start + size);
     return Array.from({ length: Math.max(0, end - start) }, (_, offset) => start + offset);
   };
-  const runReview = async (target = "page") => {
+  const runReview = async (target = "page", force = false) => {
     if (!doc || reviewBusy) return;
+    if (!force && aiInInbox()) {
+      setPendingAi({ kind: "review", args: { target } });
+      setModal({ type: "projectRequired", reason: "review" });
+      return;
+    }
     const indexes = reviewIndexes(target);
     if (!indexes.length) {
       notify(t(target === "risk" ? "qa.reviewRiskEmpty" : "qa.reviewEmptyRange"), "info");
@@ -15439,8 +16076,13 @@ function useWorkbenchController({ i18n, translate }) {
       setMtBusy(false);
     }
   };
-  const runSegmentReview = async (pasted = "") => {
+  const runSegmentReview = async (pasted = "", force = false) => {
     if (!doc || !segment || segmentReview?.busy) return;
+    if (!force && aiInInbox()) {
+      setPendingAi({ kind: "segmentReview", args: { pasted } });
+      setModal({ type: "projectRequired", reason: "review" });
+      return;
+    }
     const text = String(pasted ?? "").trim() || String(draft ?? "").trim();
     const target = text || String(segment.target ?? "");
     setSegmentReview({ index: selected, busy: true, error: "", verdict: null });
@@ -15516,15 +16158,19 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
-  const runRevise = async () => {
+  const runRevise = async (force = false) => {
     if (!doc || !segment || reviseBusy) return;
+    if (!force && aiInInbox()) {
+      setPendingAi({ kind: "revise", args: {} });
+      setModal({ type: "projectRequired", reason: "revise" });
+      return;
+    }
     setReviseBusy(true);
     setReviseError("");
     try {
       const result = await rpc("reviseSegment", {
         documentId: doc.id,
-        index,
-        before: reviewContext
+        index
       });
       if (result?.state) replaceRemoteState(result.state);
       notify(t("panel.reviseReady"), "info");
@@ -15800,6 +16446,9 @@ function useWorkbenchController({ i18n, translate }) {
       } else if (key === "f" && doc && !modal) {
         event.preventDefault();
         openReplace();
+      } else if (key === "a" && event.shiftKey && !event.altKey && doc && !modal) {
+        event.preventDefault();
+        void openAiConsole();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -15919,6 +16568,14 @@ function useWorkbenchController({ i18n, translate }) {
     saveBrief,
     ai,
     openAiChat,
+    aiConsole,
+    openAiConsole,
+    switchAiConsoleScope,
+    saveAiConsole,
+    previewAiConsole,
+    pendingAi,
+    resolveAiGate,
+    cancelAiGate,
     sendAi,
     saveAiPreset,
     resolvePresetConflict,
@@ -16156,6 +16813,13 @@ function Workbench({ i18n, translate }) {
     saveBrief,
     ai,
     openAiChat,
+    aiConsole,
+    openAiConsole,
+    switchAiConsoleScope,
+    saveAiConsole,
+    previewAiConsole,
+    resolveAiGate,
+    cancelAiGate,
     sendAi,
     saveAiPreset,
     resolvePresetConflict,
@@ -16466,6 +17130,7 @@ function Workbench({ i18n, translate }) {
       onImport: () => setModal({ type: "import" }),
       onExport: () => setModal({ type: "export" }),
       onSettings: openSettings,
+      onOpenAiConsole: () => openAiConsole(),
       onOpenDoc: requestOpenDocument,
       onCloseDoc: closeDocumentTab,
       pre,
@@ -16528,7 +17193,8 @@ function Workbench({ i18n, translate }) {
       onMoveDoc: assignDocToProject,
       onReorderDoc: reorderDocument,
       onRefreshAnalysis: refreshProjectAnalysis,
-      onEditPreset: openProjectPresetFor
+      onEditPreset: openProjectPresetFor,
+      onOpenAiConsole: (projectId) => openAiConsole(projectId)
     }) : null,
     view === "libraries" ? h(LibraryPage, {
       t,
@@ -16954,6 +17620,27 @@ function Workbench({ i18n, translate }) {
       busy: ai.busy,
       onClose: () => setModal(null),
       onChoose: resolvePresetConflict
+    }) : null,
+    modal?.type === "aiConsole" ? h(AiConsoleModal, {
+      t,
+      key: modal.scope || "project",
+      busy: busy === "ai-console",
+      scope: modal.scope || "project",
+      data: aiConsole.data,
+      settings,
+      mtRoutes,
+      preview: aiConsole.preview,
+      onClose: () => setModal(null),
+      onScope: switchAiConsoleScope,
+      onSave: saveAiConsole,
+      onPreview: previewAiConsole
+    }) : null,
+    modal?.type === "projectRequired" ? h(ProjectRequiredModal, {
+      t,
+      projects: projectsState?.list || [],
+      busy: busy === "ai-gate",
+      onClose: cancelAiGate,
+      onResolve: resolveAiGate
     }) : null,
     pendingNav ? h(ProjectUnsaved, { t, onChoose: resolvePendingNav }) : null,
     toast ? h(Toast, { toast }) : null

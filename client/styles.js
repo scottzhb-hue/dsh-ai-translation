@@ -769,6 +769,28 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 
 .cait-preset-filegroup { display: flex; gap: 8px; flex-wrap: wrap; margin-right: auto; }
 .cait-preset-imported { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 2px; }
+
+/* AI 控制台：一个弹窗、两个作用域。表单紧凑，避免在 720px 高的宿主里滚动。 */
+.cait-ai-console{display:flex;flex-direction:column;gap:14px}
+.cait-ai-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.cait-ai-banner{margin:0;font-size:11.5px;line-height:1.6;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:8px 10px}
+.cait-ai-section{display:flex;flex-direction:column;gap:8px}
+.cait-ai-section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cait-ai-section-head strong{font-size:12px;font-weight:600;color:var(--dsw-alias-label-primary)}
+.cait-ai-section-head span{font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.cait-ai-row{display:grid;grid-template-columns:74px minmax(0,1fr) minmax(0,1fr) 78px;gap:8px;align-items:center}
+.cait-ai-context-row{grid-template-columns:74px 64px auto 64px auto}
+.cait-ai-label{font-size:11.5px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
+.cait-ai-hint{font-size:11px;color:var(--dsw-alias-label-tertiary);margin:0}
+.cait-ai-temp{text-align:center}
+.cait-ai-num{width:100%;text-align:center}
+.cait-ai-checks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cait-ai-check{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dsw-alias-label-secondary);cursor:pointer}
+.cait-ai-loading{display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 0 40px;color:var(--dsw-alias-label-secondary);font-size:12px}
+.cait-ai-error{font-size:11.5px;color:var(--dsw-alias-state-error-primary);margin:0}
+.cait-ai-preview{display:flex;flex-direction:column;gap:6px}
+.cait-ai-preview-meta{font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.cait-ai-preview pre{margin:0;max-height:220px;overflow:auto;padding:10px 12px;border-radius:8px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-primary)}
 `
 
 // Every fixed pixel length scales through --cait-u; see helpers.js.

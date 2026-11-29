@@ -611,6 +611,20 @@
 
 **边界**：快照只能证明「DSH 自己的样式引用过这个名字」，不能证明它在当前主题下有可见颜色（§33 的 `brand-primary` 就是反例）；语义与观感仍需人看。快照会随 DSH 版本过期，升级后第一次跑检查若报「缺 token」，先确认是新版本新增的名字再 refresh。
 
+### 35 AI 控制台：两层配置、上下文预算与未分类门禁
+
+**问题**：1.2.12 的「AI 译审」是 CAT 助手右侧栏里的一张设置页，把 MT 路由、三个功能开关和一个上下文条数挤在一起。它有三个结构性缺陷：①只有一份全局设置，多项目并行时互相踩；②上下文只能填「前几句」，重译/审校永远看不到后文；③开关与上下文混在 MT 设置里，用户分不清「这是给机器翻译的还是给 AI 的」。
+
+**方案**：配置分两层，全局住 `settings`（`mt` / `review` / `chat` 三条路由、`features`、`ai.contexts`、`ai.injection`），项目住 `project.ai` 且是**稀疏覆盖**——只存改过的键，没改的自动跟随全局。合成器 `lib/ai-config.js` 的 `effectiveAi(global, project)` 返回一份生效配置，外加 `sources` 记录每个键来自哪一层，UI 用它显示「跟随全局」徽标与保存时的差异。
+
+**上下文预算**：单侧上限 8 句，**前后合计也是 8**（`clampWindow`），顺序为先夹后文再夹前文——用户把后文调到 8 时前文自动归零，而不是两边都留 8 再偷偷截断。每条上下文 600 字符截断（`MAX_CONTEXT_CHARS`），既防止长段落吃满 token，又保留术语与语气线索。默认值：重译 `{3,0}`、审校 `{3,1}`、对话 `{0,0}`。
+
+**门禁位置**：未分类文档调 AI 前要先移出，这个判断**只在客户端与服务端写设置处**做（`requireAiProject` / 客户端 `aiInInbox`），没有塞进 `reviseSegment` / `reviewSegment` / `reviewDocument` / `aiChat`。原因：`_dev` 里有 3 套测试直接对 inbox 文档调这些方法，把门禁放进调用层会让测试与「导入后立刻试一下」的正常用法一起坏掉。移动成功后由客户端重放原动作（`pendingAi` + `runPendingAi`），批量审校按原批次去重、对话只回填输入框。
+
+**预览不花钱**：`previewAiContext` 只调 `buildRevisePrompt` / `buildReviewPrompt` / `buildChatContext` 拼字符串，不碰模型；UI 显示 provider/model、字符数与完整提示词。这让「我到底发了什么」可验证，也是排查上下文配置的唯一直接手段。
+
+**边界**：项目级只做稀疏覆盖、没有「继承链」（文档级不做，避免第三层）；路由由 `resolveAiRoute` 在 provider 为空或 `mock` 时退回复译/审校的原解析器，因此离线术语替换仍可用；`chat` 路由独立后，AI 对话与翻译可以用不同模型。
+
 ## 附录 A 版本对照（项目层之后）
 
 | 版本 | 主题 | 对应编号 |
@@ -635,6 +649,7 @@
 | 1.2.17 | CAT 计数分色与折叠、术语按光标插入（按目的语补空格）、预设三源合并与来源显示、预设对话框空表单 | 32 |
 | 1.2.18 | 修正计数配色（`brand-primary` 是墨色、`state-warning-primary` 不存在），改用 `state-*` 语义色并加兜底与样式守卫 | 33 |
 | 1.2.19 | 清掉 6 个 DSH 不存在的 token；新增 `check:tokens` 死 token 守卫与快照 | 34 |
+| 1.2.20 | AI 控制台（全局/项目两层、稀疏覆盖与来源标记）、后文上下文与合计上限、未分类门禁与动作重放、对话独立路由 | 35 |
 
 更早的版本（1.0.1–1.1.1）见 `CHANGELOG.md`。
 
@@ -647,6 +662,7 @@
 | `store.js` / `store-mixins.js` | 单对象 store 与 mixin 装配 |
 | `documents.js` / `segments.js` | 文档创建、句段状态机 |
 | `projects.js` | 项目实体：状态分档、分析、报价、报告、交付、工时、文档排序 |
+| `ai-config.js` / `ai-console.js` | AI 配置合成（两层 + 来源）、上下文窗口与摘要、控制台读写与门禁 |
 | `brief.js` | brief 字段、继承合并、上下文块 |
 | `libraries.js` | TM / 术语库、挂载与继承解析 |
 | `deliver.js` / `zip.js` | 交付检查与零依赖 ZIP |
@@ -665,6 +681,7 @@
 | `components/home.js` | 欢迎页（粘贴/导入/继续工作） |
 | `components/projects.js` | 项目列表、项目详情、所有文档、归属与移动弹窗 |
 | `components/forms.js` | 新建/导入对话框与共用拖放区 |
+| `components/ai-console.js` | AI 控制台弹窗（双作用域五分区）与未分类门禁对话框 |
 | `components/pages.js` | 库页面（含条目对话框） |
 | `components/workflow.js` | 交付、批量、报价、本地 MT 弹窗 |
 | `components/editor.js` / `rail.js` / `panels.js` | 编辑器、句段栏、右侧面板 |

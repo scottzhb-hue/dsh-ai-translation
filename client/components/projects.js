@@ -367,6 +367,7 @@ function ProjectDetail({
   onPickReport,
   onRefreshAnalysis,
   onEditPreset,
+  onOpenAiConsole,
 }) {
   const project = state?.project ?? null
   const analysis = state?.analysis ?? null
@@ -972,6 +973,28 @@ function ProjectDetail({
     h(
       Panel,
       {
+        title: t('ai.consoleShort'),
+        count: project.aiOverrides || undefined,
+        open: sectionOpen('ai'),
+        onToggle: () => toggleSection('ai'),
+        hint: t('ai.panelHint'),
+        actions: h(
+          'button',
+          { className: 'cait-btn cait-btn-ghost', onClick: () => onOpenAiConsole(project.id) },
+          t('ai.openConsole'),
+        ),
+      },
+      h(
+        'p',
+        { className: 'cait-hint' },
+        project.aiOverrides
+          ? t('ai.panelOverrides', { count: project.aiOverrides })
+          : t('ai.panelFollow'),
+      ),
+    ),
+    h(
+      Panel,
+      {
         title: t('projects.resources'),
         open: sectionOpen('resources'),
         onToggle: () => toggleSection('resources'),
@@ -1387,6 +1410,7 @@ function ProjectsPage({
   onReorderDoc,
   onRefreshAnalysis,
   onEditPreset,
+  onOpenAiConsole,
 }) {
   const list = state?.list?.projects ?? projects ?? []
   const documentsCount = (documents ?? []).length
@@ -1487,7 +1511,8 @@ function ProjectsPage({
             onDocReport,
             onPickReport: pickReport,
             onRefreshAnalysis,
-        onEditPreset,
+            onEditPreset,
+            onOpenAiConsole,
           }),
         ),
     reportPick
