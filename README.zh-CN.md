@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>在 DeepSeek Harness 中完成计算机辅助翻译。</strong><br/>
-  翻译记忆 · 术语库 · 句段编辑器 · 机器翻译辅助 · 文档标签页 · Office / 字幕 / 本地化格式<br/>
+  翻译记忆库 · 术语库 · 句段编辑器 · AI 翻译 · 文档标签页 · Office / 字幕 / 本地化格式<br/>
   <sub>基于 <a href="https://github.com/JoviLecca/dsh-CAIT">CAIT</a>（作者 Jovi Lecca）的分支，详见 <a href="#来源与致谢">来源与致谢</a>。</sub>
 </p>
 
@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-ai-translation"><img alt="npm 版本" src="https://img.shields.io/npm/v/dsh-ai-translation.svg" /></a>
   <img alt="DSH 0.2.x" src="https://img.shields.io/badge/DSH-0.2.x-4d6bfe.svg" />
-  <img alt="51 套测试" src="https://img.shields.io/badge/tests-51%20suites-brightgreen.svg" />
+  <img alt="13 套测试" src="https://img.shields.io/badge/tests-13%20suites-brightgreen.svg" />
   <img alt="无需 API Key" src="https://img.shields.io/badge/API%20key-not%20required-6b7280.svg" />
 </p>
 
@@ -26,7 +26,7 @@
 </p>
 
 **AI辅助翻译**（侧边栏入口与面板标题都用这个名字；上游项目名为 CAIT）为 DSH Web UI 和 DSH 桌面端增加一个 CAT 翻译工作台。它从左侧栏入口打开，
-工作台与二十一个 Agent 工具共用一个数据存储，覆盖从导入源文件到导出译文的完整流程。
+工作台与二十一个 MCP 工具共用一个数据存储，覆盖从导入源文件到导出译文的完整流程。
 
 > **已在 DSH `0.2.2-rc.1` 中验证。** AI辅助翻译使用 DSH 自己的模型路由和凭据，
 > 不会要求用户填写 API Key。内部回退提供方仍叫 `mock`，界面显示为
@@ -37,7 +37,7 @@
 本仓库是 **CAIT 的修改版（fork）**，不是原创项目：
 
 - **上游项目**：CAIT（`dsh-cait`），作者 **Jovi Lecca**，仓库 <https://github.com/JoviLecca/dsh-CAIT>，Apache-2.0 许可。
-- **本分支**：`@scottzhb-hue/dsh-ai-translation`，基于上游 `1.1.8`，在 [OPTIMIZATIONS.md](OPTIMIZATIONS.md) 中逐条记录了 26 项优化——其中最重大的是**项目层**（多文件共享 brief 与 TM/术语库、项目级分析/报价/报告/交付/工时）、**交付与商务流程**（交付前检查、批量动作、报价单、译后编辑度量、本地 MT），以及按任务场景重排的界面。
+- **本分支**：`@scottzhb-hue/dsh-ai-translation`，基于上游 `1.1.8`，在 [OPTIMIZATIONS.md](OPTIMIZATIONS.md) 中逐条记录了 39 项优化（编号 01–39）——其中最重大的是**项目层**（多文件共享 brief 与 TM/术语库、项目级分析/报价/报告/交付/工时）、**交付与商务流程**（交付前检查、批量动作、报价单、译后编辑度量、本地端点），以及按任务场景重排的界面。
 - **界面名称**：本分支在 DSH 里显示为「AI辅助翻译」（英 `AI Translation`、日 `AI翻訳`），侧边栏入口、工作台标题与界面提示语统一用这个名字；`CAIT` / `dsh-cait` 只作为上游项目名出现。
 - **许可与署名**：仍为 Apache-2.0。[LICENSE](LICENSE) 原文保留，[NOTICE](NOTICE) 保留上游声明并补充本分支信息；任何再分发都必须保留这两份文件。
 - **致谢**：本代码库的绝大部分来自上游——CAT 工作台、翻译记忆、术语库、多格式导入导出与 21 个 Agent 工具均为 Jovi Lecca 的设计与实现。感谢原作者把这样一个完整的工作台开源出来。上游 CAIT 的功能说明与完整更新记录不在本仓库维护，请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
@@ -50,31 +50,31 @@
 | | |
 |---|---|
 | **项目层（新增）** | 一个客户、一批文件、一份说明（brief）、一套术语库 = 一个项目：共享 brief 与 TM/术语库（文档可覆盖）、项目级分析 / 报价 / 报告 / 交付包、项目工时秒表、文档上下排序、「未分类」与跨项目「所有文档」总表。 |
-| **交付与商务（新增）** | 交付前检查 + 一键 ZIP（目标稿、双语稿、术语表、质检、分析、批注、交付说明）、按状态与风险筛选的批量动作、按匹配档位计价的报价单、译后编辑保留率、本机 OpenAI 兼容的本地 MT 端点。 |
+| **交付与商务（新增）** | 交付前检查 + 一键 ZIP（目标稿、双语稿、术语表、质检、分析、批注、交付说明）、按状态与风险筛选的批量动作、按匹配档位计价的报价单、译后编辑保留率、本机 OpenAI 兼容的本地端点。 |
 | **翻译内核改进** | 句段合并放开（Shift 可跨段落）、DOCX 同段拆分、`Aug.` / `St.` 等缩写不再断句、中英拼接不再硬插空格、选中即建术语、未确认译文自动暂存并在重开后恢复。 |
-| **AI 与成本** | 新建后的 brief 引导、预翻译前的指令确认、把多轮对话整理成项目说明、跳过识图包装路由并透出真实错误、Token 用量与费用按官方价与峰谷统计。 |
+| **AI 与成本** | 新建后的 brief 引导、预翻译前的指令确认、把多轮对话整理成项目说明、跳过图像识别路由并透出真实错误、Token 用量与费用按官方价与峰谷统计。 |
 | **界面按场景组织** | 打开即欢迎页（粘贴/导入/接着上次/继续工作）；「新建 / 导入」只出现在项目页；编辑器只留 用量 · 预翻译 · 查找替换 · 交付 · 更多；渲染异常有错误边界，库加载有超时与重试。 |
 | **原生集成 DSH** | 真正的侧栏入口、主工作台、DSH 主题令牌，以及人和 Agent 共用的同一份数据。不是 iframe，也不是另一个独立应用。 |
 | **可解释的翻译记忆** | 支持多个 TM 库、仅检索已挂载库、上下文 101%、精确/近似精确/高/中/低模糊等级，确认句段时自动写回。 |
 | **真实格式覆盖** | TXT、Markdown、DOCX、EPUB、TMX、CSV、SRT/VTT、PO、XLIFF 1.2/2.0/SDLXLIFF、HTML、JSON、XLSX、PPTX、RTF。旧版 `.doc` / `.xls` / `.ppt` 会先借运行 DSH 那台机器上安装的 Microsoft Office 转成 OOXML 再导入（转换前强制关闭宏）。 |
-| **面向 Agent** | 二十一个工具共享当前文档和存储，Agent 可以与用户同时翻译。 |
+| **面向 AI 助理** | 二十一个 MCP 工具共享当前文档和存储，AI 助理（或 Agent）可以与用户同时翻译。 |
 
 ## 快速开始
 
 1. 安装后从左侧栏的 **AI辅助翻译** 入口打开。
-2. 选择 **新开页面**，拖入源文件或粘贴文本。
+2. 在欢迎页选择 **粘贴文本** 或 **导入文件**，拖入源文件或粘贴文本。
 3. 设置源语言和目标语言。
-4. 翻译当前句段；右侧面板会显示 TM 匹配、术语命中和 MT 建议。
+4. 翻译当前句段；CAT 助手会显示翻译记忆库匹配、术语命中与 AI 翻译建议。
 5. 点击 **确认并下一句**，句对会写入默认挂载的 TM。
 6. 导出纯译文、双语对照，或保留源格式的文档。
 
 编辑器中的输入只是草稿，保存在内存里。确认句段（或执行明确的结构性修改）时
-才会写入快照。打开的工作台每两秒轮询一次 Host revision，因此 Agent 触发的修改
+才会写入快照。打开的工作台每两秒轮询一次 Host revision，因此 AI 助理或 Agent 触发的修改
 无需手动刷新即可出现。
 
 ## 功能
 
-以下「翻译记忆 / 术语库 / 库页面 / 对齐 / 工作台 / 预处理 / MT 辅助」等 CAT 能力继承自上游 CAIT 1.1.8；本插件在其上补齐了项目层、交付与商务流程、AI 工作区与界面重排。上游的功能说明与完整更新记录见 <https://github.com/JoviLecca/dsh-CAIT>。
+以下「翻译记忆库 / 术语库 / 库视图 / 对齐 / 工作台 / 预处理 / AI 翻译」等 CAT 能力继承自上游 CAIT 1.1.8；本插件在其上补齐了项目层、交付与商务流程、AI 工作区与界面重排。上游的功能说明与完整更新记录见 <https://github.com/JoviLecca/dsh-CAIT>。
 
 ### 本插件最近三个版本
 
@@ -84,7 +84,6 @@
 - 扫描器认三种写法：字面量、模板前缀、字符串拼接；确需保留的键写进 `scripts/locale-allowlist.json`。
 - 同一份逻辑有单测覆盖，避免「删死键删掉活键」。
 
-
 #### 1.2.23 文案与设置页
 
 - 设置页删掉「AI 审校模型」与温度：路由、上下文、注入统一在 AI 控制台。
@@ -92,12 +91,11 @@
 - 术语统一为翻译记忆库 / 已译待确认 / 高风险 / AI 助理 / 本地端点 / 图像识别路由。
 - 清掉 44 个不再使用的文案键与不可达的本地端点弹窗。
 
-
 #### 1.2.22 文案与状态
 
 - 路由行改名「**AI 翻译**」，并注明它 = 预翻译 + AI 重译，共用一条路由。
 - 本地端点启用时该行置灰、显示「本地端点优先」——它此刻确实不生效；关闭后恢复可选。
-- 修正「使用下面的翻译路由」的方向错误，说明改为「本地端点在 插件设置 → 机器翻译 中配置；启用后 AI 翻译走本地端点，上面的路由暂不生效。」
+- 修正「使用下面的翻译路由」的方向错误，说明改为「本地端点在 插件设置 → AI 翻译 中配置；启用后 AI 翻译走本地端点，上面的路由暂不生效。」
 
 ### 翻译记忆
 
@@ -115,7 +113,7 @@
   未挂载的目标库会以 `TM_NOT_MOUNTED` 拒绝写入。
 - `bootstrap().tm.entries` 是已挂载条目的 40 条预览；
   `bootstrap().tm.count` 是已挂载数量，`bootstrap().tm.total` 是所有库的总数。
-  完整数据请使用 `cat_lookup_tm` 或库面板。
+  完整数据请使用 `cat_lookup_tm` 或库视图。
 - 支持 TMX 1.4 `<tu>/<tuv>/<seg>` 导入/导出。TMX 内联占位符会扁平化为
   纯文本，并给出明确警告。上下文以 `<prop type="x-context">` 往返，所以 CAIT
   自己导出的文件再导入后仍保留 101% 匹配。
@@ -130,25 +128,25 @@
 - 任何库（无论是否挂载）里的条目都能编辑或删除；挂载状态只决定工作台搜索
   和写入哪些库。
 - **术语提取**：术语库工具栏的「从文档提取术语」会列出候选词，带出现次数、
-  记忆库里已有的译法和「已有」标记。统计负责找候选并排序（拉丁 n-gram；
+  翻译记忆库里已有的译法和「已有」标记。统计负责找候选并排序（拉丁 n-gram；
   中日韩重复子串用左右邻接熵过滤），模型只判断一份短名单——这正是模型擅长
   的部分。
 
 ### 库页面
 
-顶栏的「文档 / 库 / 对齐」在三个工作区之间切换，库页面不需要打开文档。
+顶栏的「项目 / 库 / 对齐」在三个工作区之间切换，库视图不需要打开文档。
 
 - TM 一张表、术语一张表，支持分页（20/50/100/200，会记住）、语言筛选，以及
   可限定在任意若干库内的搜索。
 - 右侧边栏直接编辑选中的条目、新增条目，并在有未保存改动时提示。
 - TM 导出 **TMX**；术语库导出 **TBX**、**CSV** 或 **JSON**。导入与清空仍在同一
   个工具栏里。
-- 右侧面板的库按钮会把面板当前的搜索词一起带进库页面，在面板里查到的东西
+- CAT 助手的库按钮会把当前搜索词一起带进库视图，在助手栏里查到的东西
   可以接着在完整列表里看。
 
 ### 对齐
 
-顶栏的「文档 / 库 / 对齐」第三个视图用两份成品文件建记忆库：源文一份、
+顶栏的「对齐」视图用两份成品文件建翻译记忆库：源文一份、
 译文一份，可以是完全不同的语言，格式任选。
 
 - 跨语言打分：共享锚点（数字、`{0}` 占位符、URL、首字母大写的名字）、按语言
@@ -161,15 +159,15 @@
 ### 工作台
 
 - 按段落/句子切分，并逐句编辑译文。
-- 句段三态：**待译** → **待审** → **已确认**，同时记录每句译文的来源
-  （`tm`、`mt`、`agent`、`manual`）。句段栏可按状态筛选，搜索覆盖原文、
+- 句段三态：**待译** → **已译待确认** → **已确认**，同时记录每句译文的来源
+  （`tm` 翻译记忆库、`mt` AI 翻译、`agent` AI 助理、`manual` 手动）。句段栏可按状态筛选，搜索覆盖原文、
   译文和建议。
 - **句段分页**：句段栏按 20/50/100/200 的页大小分页，并有一个输入框可直接
   跳到某个编号。如果目标句段被当前筛选隐藏，跳转时会先清空筛选。
-- **预翻译** 用 TM 精确命中加机器翻译把整篇铺底：按小块推进，显示
+- **预翻译** 用翻译记忆库精确命中加 AI 翻译把整篇铺底：按小块推进，显示
   `已完成/总数`，可在块与块之间停止；已确认或已有译文的句段永远不会被覆盖。
-- **上下排列的审校区**：原文、机器/agent 基线、可编辑译文从上到下依次排列，
-  每一块都占满面板宽度。**全部确认** 在一次确认弹窗后接受所有待审句段。
+- **上下排列的审校区**：原文、AI 翻译 / AI 助理基线、可编辑译文从上到下依次排列，
+  每一块都占满面板宽度。**全部确认** 在一次确认弹窗后接受所有已译待确认句段。
 - 支持保存草稿、确认并下一句、上一句/下一句导航和进度。当前句段与草稿会
   防抖落盘，重启后能回到原位。
 - **重复句段自动同步**：确认一句后，本文档里其它相同原文的未确认句段会填上
@@ -178,8 +176,7 @@
 - 句段栏里的 QA 提醒与导出前的汇总：占位符/标签缺失、数字不一致、
   术语未使用、空译文、译文仍是原文、同一原文多种译法。只提醒，不阻挡导出，
   也不写盘。
-- 文档标签页；关闭标签页不会删除文档。
-- **打开已有文档** 可重新打开已关闭的文档。
+- 文档标签页；关闭标签页不会删除文档，可从项目详情或欢迎页「继续工作」重新打开。
 - **设置 → 界面** 提供界面语言切换：跟随 DSH 语言（默认）、简体中文、English、
   日本語。工作台与侧栏名称立即生效，且只改 CAIT 界面，不会改动文档的源语言或
   目标语言。
@@ -204,17 +201,19 @@
 - 三个步骤可在 **设置 → 预处理** 中分别开关，并随其他设置一起持久化。
   它们作用于新导入和 `createDocument` 调用，不会改写已有文档。
 
-### MT 辅助
+### AI 翻译
 
-CAIT 不持有 endpoint 或 key，选择器完全来自 DSH：
+**AI 控制台**（`Ctrl+Shift+A`，工具栏「用量」左侧）把 AI 翻译、AI 审校与 AI 助理的路由、开关、上下文和注入收在一处。弹窗有「本项目 / 全局默认」两个作用域：项目只存改过的键，其余跟随全局。上下文默认「AI 重译」前 3 后 0、「AI 审校」前 3 后 1、「AI 助理」0/0，前后合计上限 8 句，每条 600 字。目标稿仍属「未分类」时，预翻译、AI 重译、审校、AI 助理与控制台会先要求归属到项目，移动成功后自动继续原动作。
+
+AI辅助翻译不持有 endpoint 或 key，选择器完全来自 DSH：
 
 - `ctx.llm.listProviders()` 提供已注册的提供方路由。
 - 可用时通过 `ctx.loader.entries()` 查询 `config.providers`。
-- `ctx.llm.listModels(provider)` 提供模型 id；CAIT 默认选择第一个模型。
+- `ctx.llm.listModels(provider)` 提供模型 id；AI辅助翻译默认选择第一个模型。
 - `ctx.llm.stream({ provider, model, messages, temperature, purpose: 'cait-mt' })`
   执行调用；CAIT 只拼接 `text-delta` chunk。
 
-如果没有可用路由、所选路由消失或没有模型，CAIT 会回退到离线术语替换，
+如果没有可用路由、所选路由消失或没有模型，AI辅助翻译会回退到离线术语替换，
 并在 UI 和 `cat_suggest_mt` 结果中明确说明。流式调用失败时，Host 日志记录
 provider/model/code/status，客户端只会收到 `MT_PROVIDER_FAILED`。
 
@@ -365,19 +364,21 @@ dsh web --patch C:\absolute\path\to\dsh-ai-translation\_dev\cait.patch.yml
 导入的 DOCX/PPTX/EPUB 源包放在 `sources/` 下。
 
 界面内的**设置**保存在快照里，而不是上面的 YAML：源语言/目标语言、模糊阈值、
-TM 返回条数、MT 路由/模型/温度，以及界面语言（`uiLang`：`auto` | `zh` | `en` |
+TM 返回条数、AI 翻译路由/模型/温度，以及界面语言（`uiLang`：`auto` | `zh` | `en` |
 `ja`，默认 `auto` 即跟随 DSH 语言）。
 
 句段确认使用严格写入：如果快照无法写入，确认会以 `PERSISTENCE_FAILED`（503）
 失败，并回滚内存中的确认。其他结构性修改采用尽力写入，并通过工作台横幅显示
 `bootstrap().storage.error`。
 
-如果快照损坏或版本未知，CAIT 会记录警告，将其移动到
+如果快照损坏或版本未知，AI辅助翻译会记录警告，将其移动到
 `store.json.corrupt-<timestamp>`，然后以空状态启动，而不是让插件激活失败。
 版本 1、2 快照会迁移到版本 3，并创建默认 TM 和术语库；版本 2 里「有译文但未
 确认」的草稿会变成 `translated`，来源记为 `manual`。
 
-## Agent 工具
+## MCP 工具
+
+二十一个工具供 AI 助理与 DSH Agent 调用，与界面共用 `CatStore`。
 
 | 工具 | 用途 |
 | --- | --- |
@@ -387,23 +388,23 @@ TM 返回条数、MT 路由/模型/温度，以及界面语言（`uiLang`：`aut
 | `cat_lookup_glossary` | 查询已挂载术语库；遵循 `caseSensitive` |
 | `cat_list_documents` | 列出文档和进度 |
 | `cat_switch_document` | 选择活动文档 |
-| `cat_suggest_mt` | 通过所选 DSH 路由调用 MT，或使用明确的离线回退 |
-| `cat_pre_translate` | 用 TM + MT 填一块，跳过已确认/已有译文的句段，返回 `next` |
+| `cat_suggest_mt` | 通过所选 DSH 路由调用 AI 翻译，或使用明确的离线回退 |
+| `cat_pre_translate` | 用翻译记忆库 + AI 翻译填一块，跳过已确认/已有译文的句段，返回 `next` |
 | `cat_get_segments` | 取一段有界句段窗口，含状态、来源和建议 |
-| `cat_confirm_segments` | 确认索引列表、一段窗口，或全部待审句段 |
+| `cat_confirm_segments` | 确认索引列表、一段窗口，或全部已译待确认句段 |
 | `cat_propose_translation` | 只留下建议和理由，不动已确认的译文 |
 | `cat_align` | 对齐两段文本，报告高置信 / 待确认 / 可疑的配对 |
 | `cat_consistency_report` | 按原文分组列出译文不一致的句段 |
-| `cat_term_candidates` | 术语候选短名单：频次、例句、记忆库里已有的译法 |
+| `cat_term_candidates` | 术语候选短名单：频次、例句、翻译记忆库里已有的译法 |
 | `cat_add_terms` | 一次性把选中的术语写进术语库 |
 | `cat_review` | 请求模型给出结构化审校建议；不会直接写文档 |
 
-因此 Agent 可以完全不点界面就把整篇铺底：反复调用 `cat_pre_translate`
+因此 AI 助理（或 Agent）可以完全不点界面就把整篇铺底：反复调用 `cat_pre_translate`
 （`from: next`）直到 `next` 为 `null`，用 `cat_get_segments` 查看，再用
 `cat_confirm_segments` 批量接受。做术语时读 `cat_term_candidates`，判断这份
 短名单，再用 `cat_add_terms` 写入。
 
-工作台和工具共用一个 `CatStore`，因此 Agent 可以翻译用户当前打开的同一份文档。
+工作台和工具共用一个 `CatStore`，因此 AI 助理可以翻译用户当前打开的同一份文档。
 
 ## 架构
 
@@ -411,7 +412,7 @@ TM 返回条数、MT 路由/模型/温度，以及界面语言（`uiLang`：`aut
 flowchart LR
   UI["DSH Web UI<br/>(侧栏 + 工作台)"] --> Client["client.js<br/>生成的 Web bundle"]
   Client --> API["/cait/api/rpc<br/>同源 JSON"]
-  Tools["21 个 Agent 工具"] --> Store["CatStore"]
+  Tools["21 个 MCP 工具"] --> Store["CatStore"]
   API --> Store
   Store --> Snapshot[("store.json<br/>+ sources/")]
 ```
@@ -435,52 +436,56 @@ cait/
 │  ├─ errors.js             # 错误码 → 文案
 │  ├─ react.js              # 唯一 import React 的模块
 │  ├─ styles.js             # CSS + px→var(--cait-u) 缩放
-│  ├─ locales.js            # ZH/EN/JA 字典（各 621 键）
+│  ├─ locales.js            # ZH/EN/JA 字典（各 1031 键）
 │  ├─ components/           # 一个界面区域一个模块
 │  └─ workbench/            # controller.js（状态）+ workbench.js（视图）
-├─ lib/                     # Host 模块；完整地图见 docs/ARCHITECTURE.md §5
+├─ lib/                     # Host 模块；文件地图见 OPTIMIZATIONS.md 附录 B
 │  ├─ store.js              # CatStore 门面，装配 store-mixins.js
 │  ├─ store-mixins.js       # store 模块的唯一注册表
 │  ├─ api.js                # 私有 RPC + 唯一的写操作清单
-│  ├─ tools.js              # 21 个 Agent 工具
+│  ├─ tools.js              # 21 个 MCP 工具
 │  └─ …                     # 文档、句段、库、格式、持久化
 ├─ scripts/                 # 构建、契约检查、测试 runner、基准
 ├─ locale/{en,zh,ja}.json   # 只放包元数据字符串
-├─ docs/                    # ARCHITECTURE.md、NEXT-ROUND.md
+├─ docs/                    # 市场详情（DETAIL.zh / DETAIL / DETAIL.ja）
 └─ _dev/                    # 测试套件 + fixture
 ```
 
-完整模块地图、依赖方向，以及「新增 store 方法 / RPC handler / 格式 / 错误码」
-的规则都在 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。这里只留一个短
-草图，避免它再次过期。
+每个模块的职责、依赖方向，以及「新增 store 方法 / RPC handler / 格式 / 错误码」
+的规则见 [OPTIMIZATIONS.md](OPTIMIZATIONS.md) 的附录 B 与各章「实现」小节。
+这里只留一个短草图，避免它再次过期。
 
 </details>
 
 ## 开发
 
-需要 Node.js 22+ 和 DSH `0.2.x`。已在 DSH `0.2.2-rc.1`、Node `26.7.0`
-中测试。
+需要 Node.js 22+ 和 DSH `0.2.x`。已在 DSH `0.2.2-rc.1`、Node `26.7.0` 中测试。
 
 ```sh
-npm install        # 只需一次
-npm run check      # CI 跑的整套：lint、格式化、契约检查、测试
-npm test           # 只跑 _dev/ 里的 51 个套件
+npm install               # 只需一次
+npm run build:client      # 从 client/ 重新生成 client.js
+npm test                  # 跑 _dev/ 下 13 个套件
+npm run check:publish     # CI 用的产物校验（包内全部 JS 模块按 ESM 解析）
 ```
 
-`npm run check` 是唯一门槛，按顺序执行：
+契约检查：
 
 | 步骤 | 证明什么 |
 | --- | --- |
-| `lint` | ESLint 覆盖 `lib/`、`index.js`、`scripts/`、`_dev/`、`client/` |
-| `format:check` | Prettier 与仓库一致 |
-| `check:locales` | ZH/EN/JA 键集相同（621 个），`{占位符}` 也相同 |
+| `check:locales` | ZH/EN/JA 键集相同（1031 个），`{占位符}` 相同，且默认严格模式拒绝死键 |
 | `check:errors` | `lib/` 里抛出的每个错误码都能查到文案 |
 | `check:store` | 每个 store mixin 都已登记，且没有重名覆盖 |
 | `check:formats` | 每个导出格式、每种导入扩展名都接通并在界面上可选 |
 | `check:shared` | 客户端与服务端的共享常量一致 |
+| `check:tokens` | `client/` 里引用的 `--dsw-*` 令牌都在 DSH 快照内（`--refresh` 可刷新快照） |
 | `check:api` | 每个 RPC handler 在 store 上存在，客户端调用的方法也都存在 |
 | `check:client` | 磁盘上的 `client.js` 与 `client/` 构建结果一致 |
-| `test` | `_dev/` 的 51 个套件，逐个进程运行 |
+| `check:undef` | 源码里没有未定义标识符（ESM 语法 + 运行时符号表） |
+| `test` | `_dev/` 的 13 个套件，逐个进程运行 |
+
+CI（`.github/workflows/publish-github-packages.yml`）在推送 `v*` tag 时只跑
+`check:publish`：它用 `--experimental-vm-modules` 把包内全部 JS 模块逐个按 ESM
+解析，确认产物可加载，不跑界面测试。
 
 `npm run bench` 用来测量规模路径（默认 `--segments 20000 --tm 10000`）；
 改动与这些数字相关的东西之前先跑一遍。
@@ -490,28 +495,18 @@ npm test           # 只跑 _dev/ 里的 51 个套件
 
 ### 发布
 
-`npm publish` 会触发 `prepublishOnly`：先从 `client/` 重建 `client.js`，
-再跑完整的 `npm run check`，因此发布出去的既不会是过期 bundle，也不会带着
-失败的契约检查。在仓库根目录执行：
+发布分两步，都由本仓库的脚本完成：
 
-```sh
-npm publish
-```
+1. **打 tag 并推送**（`v` + `package.json` 的版本号）。推送 tag 会触发
+   `.github/workflows/publish-github-packages.yml`，它先跑 `check:publish`，
+   再把同版本发布到 GitHub Packages（`@scottzhb-hue` scope）。工作流是幂等的：
+   若该版本已存在，发布步骤会跳过而不是报错。
+2. **建 Release 并上传安装包**。Release 资产名固定为 `dsh-ai-translation.tgz`，
+   digest 由市场用来校验。资产由 `npm pack` 生成，`package.json` 的
+   `prepublishOnly` 会先重建 `client.js` 并跑 `check:publish`，因此发布出去的
+   既不会是过期 bundle，也不会带着失败的契约检查。
 
-`.github/workflows/publish.yml` 会在 GitHub 发布 release 时做同样的事，使用
-npm Trusted Publishing（OIDC）而不是保存的 token，并且当 release tag 与
-`package.json` 的版本不一致时拒绝发布。
-
-首次发布必须在本地完成，因为 Trusted Publishing 只能为已经存在的包配置：
-
-```sh
-npm login
-npm publish
-```
-
-之后在 npmjs.com 打开该包，进入 **Settings → Trusted publishing**，添加仓库
-`JoviLecca/dsh-CAIT` 和 workflow 文件 `publish.yml`。以后的版本就可以通过
-GitHub release 发布。
+市场安装读的是 Release 资产，不读 npm 包；两者的版本与内容应始终一致。
 
 ## 安全模型
 
@@ -550,7 +545,7 @@ GitHub release 发布。
 
 ## 变更日志与版本
 
-见 [CHANGELOG.md](CHANGELOG.md)。本插件自 `1.0.1` 起独立编号：`1.0.x` 把插件接入 DSH、统一三语命名并建立发布流水线，`1.1.x` 补完交付包、批量动作、报价、本地 MT 与译后编辑，`1.2.x` 引入项目层、报告与交付包、AI 工作区与预设体系；当前版本是 `1.2.17`。`1.1.8` 及更早的版本属于上游 CAIT，其更新记录请到 <https://github.com/JoviLecca/dsh-CAIT> 查看。
+见 [CHANGELOG.md](CHANGELOG.md)。本插件自 `1.0.1` 起独立编号：`1.0.x` 把插件接入 DSH、统一三语命名并建立发布流水线，`1.1.x` 补完交付包、批量动作、报价、本地端点与译后编辑，`1.2.x` 引入项目层、报告与交付包、AI 工作区、AI 控制台与预设体系；当前版本是 `1.2.24`。`1.1.8` 及更早的版本属于上游 CAIT，其更新记录请到 <https://github.com/JoviLecca/dsh-CAIT> 查看。
 
 > **License：** Apache License 2.0，见 [LICENSE](LICENSE)。再分发时需保留
 > [NOTICE](NOTICE) 中的署名信息。

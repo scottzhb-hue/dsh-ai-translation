@@ -6,7 +6,7 @@ It is not a web translator in a panel. It covers the path a working translator a
 
 - **Many formats**: import and export DOCX / XLSX / PPTX / EPUB / TXT / Markdown / SDLXLIFF / TMX / CSV, writing translations back into the original layout. Legacy `.doc / .xls / .ppt` files are accepted when Microsoft Office is installed locally, with macros forcibly disabled before conversion.
 - **Translation memory and glossary**: automatic matches, batch pre-translation, term hints; multiple memories and glossaries per project, with TBX / CSV / JSON / TMX import and export.
-- **AI in the loop**: per-segment drafts, whole-document pre-translation, and an AI assistant that lives in the workbench and can turn a conversation into the project brief.
+- **AI in the loop**: per-segment drafts, whole-document pre-translation, and an AI assistant (AI 助理) that lives in the workbench and can turn a conversation into the project brief.
 - **Review and QA**: confirm/pending states, focus-review flags, consistency checks and review reports.
 
 ### Major upgrades over upstream CAIT 1.1.8
@@ -40,7 +40,7 @@ The biggest addition. A client, a batch of files, one brief and one set of term 
 **4. AI and cost**
 
 - **AI dialogs**: brief guidance right after creating a document, instruction confirmation before pre-translation, a persistent command bar above the editor; a multi-turn conversation can be distilled into the project brief.
-- **Route robustness**: vision-wrapper routes are skipped automatically, and failures show the upstream reason instead of a generic "operation failed".
+- **Route robustness**: image-recognition routes are skipped automatically, and failures show the upstream reason instead of a generic "operation failed".
 - **Token usage and cost**: official prices with peak/off-peak rates, per document / model / day — estimate before and reconcile after.
 
 **5. Interface and reliability**
@@ -56,4 +56,4 @@ All project data stays on this machine under `~/.dsh/cait` (documents, translati
 
 ### Credits
 
-This plugin is a modified fork of **CAIT** (`dsh-cait`) by **Jovi Lecca**, Apache-2.0. The CAT workbench, translation memory, glossary, multi-format import/export and the agent tools are upstream design and implementation; this fork adds the project layer, the delivery and business workflow, the interface rework and the reliability fixes. Many thanks to the original author for open-sourcing such a complete workbench. The upstream project's documentation and full release history live in its own repository: <https://github.com/JoviLecca/dsh-CAIT>.
+This plugin is a modified fork of **CAIT** (`dsh-cait`) by **Jovi Lecca**, Apache-2.0. The CAT workbench, translation memory, glossary, multi-format import/export and the MCP tools are upstream design and implementation; this fork adds the project layer, the delivery and business workflow, the interface rework and the reliability fixes. Many thanks to the original author for open-sourcing such a complete workbench. The upstream project's documentation and full release history live in its own repository: <https://github.com/JoviLecca/dsh-CAIT>.

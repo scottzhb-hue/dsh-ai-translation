@@ -69,11 +69,11 @@ All notable changes to this fork of CAIT are documented here. The project follow
 ### Changed
 
 - **AI 对话有自己的路由**：`chat` 从翻译路由里独立出来，可在控制台单独选 provider、模型与温度。
-- 设置页的机器翻译只管「预翻译与术语替换」，AI 开关与上下文不再混在里面。
+- 设置页的「机器翻译」（现「AI 翻译」）只管「预翻译与术语替换」，AI 开关与上下文不再混在里面。
 
 ### Removed
 
-- CAT 助手右侧栏的「AI 译审」标签页（内容迁到 AI 控制台）；MT 路由与本地端点切换仍留在设置 → 机器翻译。
+- CAT 助手右侧栏的「AI 译审」标签页（内容迁到 AI 控制台）；MT 路由与本地端点切换仍留在设置 → AI 翻译（当时叫「机器翻译」）。
 
 ## [1.2.19] - 2026-11-29
 
@@ -89,7 +89,7 @@ All notable changes to this fork of CAIT are documented here. The project follow
 
 ### Fixed
 
-- **CAT 助手计数配色失效**：1.2.17 的「记忆库」计数用的是 `--dsw-alias-brand-primary`，这个 token 在 DSH 暗色主题里解析为墨色（与标签文字同色，看起来像没上色）；「术语库」写的 `--dsw-alias-state-warning-primary` 在 DSH 里并不存在，浏览器把整条 `color` 丢弃，回落到标签色。现在改用 `--dsw-alias-state-business-primary`（蓝）、`--dsw-alias-state-warn-primary`（琥珀）、`--dsw-alias-state-error-primary`（红），三条规则都带十六进制兜底色。
+- **CAT 助手计数配色失效**：1.2.17 的「翻译记忆库」计数用的是 `--dsw-alias-brand-primary`，这个 token 在 DSH 暗色主题里解析为墨色（与标签文字同色，看起来像没上色）；「术语库」写的 `--dsw-alias-state-warning-primary` 在 DSH 里并不存在，浏览器把整条 `color` 丢弃，回落到标签色。现在改用 `--dsw-alias-state-business-primary`（蓝）、`--dsw-alias-state-warn-primary`（琥珀）、`--dsw-alias-state-error-primary`（红），三条规则都带十六进制兜底色。
 - 同样写错的 `state-warning-primary` 还有对齐页的警告文字与「低置信度」胶囊标记，一并改正。
 
 ### Added
@@ -100,16 +100,16 @@ All notable changes to this fork of CAIT are documented here. The project follow
 
 ### Added
 
-- **CAT 助手计数分色**：记忆库用品牌蓝、术语库用琥珀、检查用红，三个数字不再一律灰字；检查为 0 时仍按原样不显示数字。
-- **点当前标签收起、再点展开**：五个标签都支持，点别的标签照常切换并展开内容区。
+- **CAT 助手计数分色**：翻译记忆库用品牌蓝、术语库用琥珀、检查用红，三个数字不再一律灰字；检查为 0 时仍按原样不显示数字。
+- **点当前标签收起、再点展开**：当时五个标签都支持（1.2.20 起「AI 译审」迁出为 AI 控制台，标签减为四个），点别的标签照常切换并展开内容区。
 - **翻译预设可溯源**：项目详情预设摘要与两个预设对话框都会显示「最后修改：手动编辑 / AI 整理 · 时间」，时间按本地时区取到分钟。
 
 ### Changed
 
 - **术语一键插入按光标走**：点击原文下的术语按钮，译文插到译文栏最近一次光标处，而不是强行接到末尾；没有光标记录时才追加到末尾。
 - 插入时的空格随目的语（`zh` / `ja` / `ko` / `th` / `lo` / `my` / `km` / `bo` 等不分词语言不加空格）：英法等分词语言只在插入点紧邻字母或数字时补前后空格，标点与空白旁不重复补；句末仍保留原来的自动补空格。
-- **AI 助手写回预设改为合并**：手动编辑优先，AI 只写非空字段，空字段不再冲掉手工内容；无冲突时直接合并并提示「已合并 N 个字段」，与期间的手工修改冲突时先弹差异确认，可选「全部采用 / 只补空缺 / 取消」。
-- 文档已有自己的翻译预设时，AI 助手对话框提示「本篇文档的预设会覆盖项目同名字段」，并给出「改存为文档预设」的入口。
+- **AI 助理写回预设改为合并**：手动编辑优先，AI 只写非空字段，空字段不再冲掉手工内容；无冲突时直接合并并提示「已合并 N 个字段」，与期间的手工修改冲突时先弹差异确认，可选「全部采用 / 只补空缺 / 取消」。
+- 文档已有自己的翻译预设时，AI 助理对话框提示「本篇文档的预设会覆盖项目同名字段」，并给出「改存为文档预设」的入口。
 
 ### Fixed
 
@@ -171,7 +171,7 @@ All notable changes to this fork of CAIT are documented here. The project follow
 - 原文行、译文栏、预翻译结果、AI 重译结果、AI 审校建议各加一颗复制按钮，便于在外部工具里比对。
 - **右栏「AI 翻译」标签改名为「AI 译审」，内容变成设置页**：翻译方式（DSH 模型路由 / 本地端点，本地端点带 Base URL / Model / API Key / 超时 / 测试）、三个功能开关（预翻译 / AI 重译 / AI 审校，关掉后中间对应卡片立即消失）、审校上下文条数（0–5）。改完点「保存设置」才生效，另有「取消」与「恢复默认」。
 - 三个开关与上下文条数跟随 store 持久化（settings.features / settings.reviewContext），重启后保持。
-- AI 助手对话框底部并排两颗按钮：**存为文档预设**（主）与**存为项目预设**（次）——同一段整理结果既可写进当前文档，也可写进所属项目；写项目后会立刻同步到项目设置页。
+- AI 助理对话框底部并排两颗按钮：**存为文档预设**（主）与**存为项目预设**（次）——同一段整理结果既可写进当前文档，也可写进所属项目；写项目后会立刻同步到项目设置页。
 
 - **从参考文档归纳翻译预设**：文档 / 项目预设对话框里可一次选 1–3 个参考文件（DOCX / XLSX / TXT / Markdown；双语对照或成品译文都行），AI 归纳出领域、读者、语气、备注、不译项、风格样例六个字段；与现有内容冲突的字段逐个给「保留 / 替换 / 合并」，默认保留，空白字段自动填入；归纳结果只回填到表单，点保存才写库。
 
@@ -189,7 +189,7 @@ All notable changes to this fork of CAIT are documented here. The project follow
 
 ### Fixed
 
-- 右栏打开时 MT 头部只显示固定的「本地 MT」链接，看不出实际走的哪条路由；现在显示 本地端点 · 模型 或 DSH 路由 · 模型。
+- 右栏打开时 MT 头部只显示固定的「本地 MT」（现「本地端点」）链接，看不出实际走的哪条路由；现在显示 本地端点 · 模型 或 DSH 路由 · 模型。
 - 文档头的大进度块与顶栏进度重复，且挤占原文空间。
 - 中文设置页里「本地端点」说明一度被批量替换脚本写成日文；已改回中文，日文版本同步重写。
 - 文档头五个入口的图标与文字基线不齐（`.cait-linkbtn` 用 `inline-flex` 对齐）。
@@ -222,7 +222,7 @@ All notable changes to this fork of CAIT are documented here. The project follow
 
 ### Changed
 
-- 插件说明重写：三份 README 的「为什么选择」扩成 9 行，前 5 行逐条说明相对上游 CAIT 的重大更新（项目层、交付与商务、翻译内核、AI 与成本、按场景组织的界面）；「来源与致谢」里的分支说明也改为「26 项优化」口径。
+- 插件说明重写：三份 README 的「为什么选择」扩成 9 行，前 5 行逐条说明相对上游 CAIT 的重大更新（项目层、交付与商务、翻译内核、AI 与成本、按场景组织的界面）；「来源与致谢」里的分支说明也改为「39 项优化」口径。
 - 市场详情页（`docs/DETAIL.zh.md` / `docs/DETAIL.md` / `docs/DETAIL.ja.md`）重写为五章：主要能力、相对上游的五大更新、数据与隐私、致谢。
 - `locale/{zh,en,ja}.json` 的 `meta.description` 扩写，并把旧词「job layer / ジョブ管理」统一为「project / プロジェクト」。
 - `OPTIMIZATIONS.md` 的发布名、最后更新日期与第 26 行表格补齐。
@@ -341,7 +341,7 @@ All notable changes to this fork of CAIT are documented here. The project follow
 - 点击当前已在载入的项目没有反应：同项目再次点击改为强制重新载入。
 - 「所有文档」里点文档容易误触顶栏「新建」：文档名与项目名单元格不再冒泡，整行点击即打开文档。
 - 中文语言包里「句段」表头写成了日文「セグメント」，projects.colWords 键重复定义两次。
-- 记忆库页面加载失败会一直停在空白：现在有 15 秒超时、失败显示错误原因与「重试」，且不再因为状态刷新而反复重载。
+- 翻译记忆库页面加载失败会一直停在空白：现在有 15 秒超时、失败显示错误原因与「重试」，且不再因为状态刷新而反复重载。
 - 工作台渲染出现异常时不再整窗白屏：新增错误边界，显示可复制的错误信息与「重试」。
 
 ## [1.2.1] - 2026-11-26
@@ -396,19 +396,19 @@ All notable changes to this fork of CAIT are documented here. The project follow
 
 ### Fixed
 
-- 重启后丢失的设置：`settings.quote`、`settings.mtLocal`、`settings.postEdit` 之前没有写进 `store.json`，重开插件会退回默认值。本地 MT 端点、报价单价与译后编辑开关现在都会持久化。
+- 重启后丢失的设置：`settings.quote`、`settings.mtLocal`、`settings.postEdit` 之前没有写进 `store.json`，重开插件会退回默认值。本地端点（OpenAI 兼容）、报价单价与译后编辑开关现在都会持久化。
 - 重启后丢失的译后编辑记录：`segment.postEdit`（保留率快照）之前只在内存里，重新加载文档即消失，现在会随句段一起还原。
 - 报价弹窗读不到客户 / 批次：`quoteDocument` 现在回传 `client` / `batch`，打开报价单时会带上已保存的标签。
 
 ## [1.1.0] - 2026-11-25
 
-以自由译员的实际动作为中心补完工作流：交付、批量、报价、本地 MT。
+以自由译员的实际动作为中心补完工作流：交付、批量、报价、本地端点（当时称「本地 MT」）。
 
 ### Added
 
 - 交付包：交付前一屏检查（空译 / 未确认 / 源文照抄 / 批注未关 / QA 高危），一键打包目标稿 DOCX、双语稿 DOCX、术语表 CSV、质检 CSV、分析 CSV、批注与交付说明为 ZIP。
 - 批量动作：按待译 / 未确认 / 高风险 / 重复 / 新句段 / 模糊匹配 / 已锁定 / 有批注筛选，批量确认、锁定、解锁、清空译文。
-- 本地 MT：可把翻译请求发到本机 OpenAI 兼容端点（LM Studio / Ollama / vLLM），带连接测试与超时；API Key 只存本机 ~/.dsh/cait。
+- 本地 MT（现「本地端点」）：可把翻译请求发到本机 OpenAI 兼容端点（LM Studio / Ollama / vLLM），带连接测试与超时；API Key 只存本机 ~/.dsh/cait。
 - 报价单：按匹配档位折扣（ICE / 100% / 85–99% / 70–84% / 新句段）计算金额，可导出 TXT / CSV / JSON。
 - 译后编辑投入：确认句段时记录 MT 建议的保留率，统计平均保留率与分布。
 - 项目 / 批次：给文档打客户与批次标签，按批次汇总进度与字数。
@@ -478,8 +478,8 @@ All notable changes to this fork of CAIT are documented here. The project follow
   插件元数据 `locale/*.json` 的 `meta.title` 同步更新。`CAIT` 仅作为上游项目名保留在溯源与署名中。
 - 术语右键菜单改用 DSH 主题令牌（修复深色主题下白底浅灰字的对比度问题），位置按视口夹取，
   支持点击别处、滚动与 `Esc` 关闭。
-- 相对上游的其它改动（DOCX 同段合并/拆分、AI 助手与项目说明、选中即建术语、未确认译文暂存、
-  识图包装路由健壮性、Token 用量与费用统计）见 [OPTIMIZATIONS.md](OPTIMIZATIONS.md)。
+- 相对上游的其它改动（DOCX 同段合并/拆分、AI 助理与项目说明、选中即建术语、未确认译文暂存、
+  图像识别路由健壮性、Token 用量与费用统计）见 [OPTIMIZATIONS.md](OPTIMIZATIONS.md)。
 
 ### Added
 

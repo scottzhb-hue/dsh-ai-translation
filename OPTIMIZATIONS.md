@@ -1,11 +1,17 @@
 # dsh-ai-translation 本地优化清单
 
-> 发布名：`@scottzhb-hue/dsh-ai-translation@1.2.14`
+> 发布名：`@scottzhb-hue/dsh-ai-translation@1.2.24`
 > 上游：CAIT `dsh-cait@1.1.8`（作者 Jovi Lecca，Apache-2.0）→ 本分支 <https://github.com/scottzhb-hue/dsh-ai-translation>
 > 基线：DSH Desktop `0.2.2-rc.5`，profile `desktop`，数据目录 `%USERPROFILE%\.dsh\cait\`
-> 最后更新：2026-11-28
+> 最后更新：2026-11-29
 
 这份文档登记本分支相对上游 CAIT 1.1.8 的全部本地改动。**按主题分组**，每组先一句话说明“译员能得到什么”，再逐条写动机、实现位置、验证方式与边界。
+
+### 术语约定
+
+本文的表格、文件地图与维护须知以**当前版本（1.2.24）的界面用词**为准：翻译记忆库（早期章节称「记忆库」）、AI 翻译（早期称「机器翻译」「MT」）、本地端点（早期称「本地 MT」）、图像识别路由（早期称「识图包装」）、AI 助理（早期称「AI 助手」「agent」）、已译待确认（早期称「已翻译」）。
+
+第一至八章按时间记录当时的做法，保留原文用词；涉及现名的条目用「现「…」」或「原「…」」标注，不追溯改写历史结论。
 
 阅读建议：
 
@@ -24,7 +30,7 @@
 | 03 | AI 对话框（新建后 brief / 预翻译前 / 顶部常驻指令条） | 能用对话补 brief、问术语、让 AI 直接改译法 | `lib/ai-chat.js`、`lib/api.js`、`client/components/dialogs.js` |
 | 04 | 选中即建术语（右键 / Ctrl+Alt+T） | 读到生词当场入库，不用切到库页面 | `lib/term-capture.js`、`client/components/editor.js` |
 | 05 | 未确认译文自动暂存 | 崩溃或误关后译文还能找回 | `lib/draft-recovery.js` |
-| 06 | 路由健壮性（跳过识图包装路由、真实错误透出） | 模型报错时能看到原因，而不是“转圈” | `lib/mt.js`、`lib/routes.js` |
+| 06 | 路由健壮性（跳过图像识别路由、真实错误透出） | 模型报错时能看到原因，而不是“转圈” | `lib/mt.js`、`lib/routes.js` |
 | 07 | Token 消耗统计与预估费用 | 每次调用花了多少、累计多少，心里有数 | `lib/usage.js`、`lib/pricing.js`、`client/components/usage.js` |
 | 08 | AI 消息形状防御 + 整理为项目说明 | 模型返回怪格式不崩；对话结论一键写回 brief | `lib/ai-chat.js`、`client/components/dialogs.js` |
 | 09 | 界面名称统一（CAIT → AI辅助翻译） | 界面上不再出现上游旧名 | `client/components/shell.js`、`locale/*.json` |
@@ -34,7 +40,7 @@
 | 13 | 插件详情页本地化 | 市场页有中/英/日说明与插图 | `docs/DETAIL*.md`、`locale/*.json` |
 | 14 | 交付包与交付前检查 | 交稿前一次看清空译/未确认/高危，并打包交付 | `lib/deliver.js`、`lib/zip.js` |
 | 15 | 批量动作与筛选 | 未确认、风险句、重复句一次处理 | `lib/batch.js` |
-| 16 | 本地 MT 端点（OpenAI 兼容） | 保密项目可接本机模型 | `lib/mt-local.js` |
+| 16 | 本地端点（OpenAI 兼容） | 保密项目可接本机模型 | `lib/mt-local.js` |
 | 17 | 报价单 + 译后编辑度量 + 项目/批次标签 | 报价有据可依，返工投入可量化 | `lib/quote.js`、`lib/workflow.js` |
 | 18 | 项目（project）层 | 多文件共享 brief / TM / 术语库，项目级分析、报价、报告、交付与工时 | `lib/projects.js`、`client/components/projects.js` |
 | 19 | 欢迎页、项目内建文档、可见失败 | 打开插件先看清“从哪开始”；出错不再白屏 | `client/components/home.js`、`client/components/error-boundary.js` |
@@ -47,6 +53,17 @@
 | 26 | 统一导入器、导入进度与取消、整批归属 | 欢迎页与项目页的导入完全一致；多选导入可取消 | `client/components/forms.js`、`client/workbench/controller.js` |
 | 27 | 项目头部、报告与「回到上次界面」 | 头部五项操作一步直达；报告/导出就地选格式；重开插件回到离开时的界面 | `client/components/projects.js`、`client/rpc.js`、`client/workbench/controller.js`、`lib/xlsx.js` |
 | 28 | 项目列表收窄、名称换行与移动交互统一 | 左侧列表更窄、长名称不被截断，移动只有一个入口 | `client/components/projects.js`、`client/styles.js`、`client/workbench/controller.js` |
+| 29 | AI 工作区（预翻译 / AI 重译 / AI 审校）与标题整行可点、动作胶囊 | 三张卡并排给出建议、重译与审校；点标题任意处即可展开 | `client/components/editor.js`、`client/workbench/revise.js`、`lib/revise.js`、`lib/review.js` |
+| 30 | 翻译预设对话框：归纳区与模式控件 | 从参考文档归纳预设，模式一眼可选 | `client/components/dialogs.js`、`lib/brief-learn.js` |
+| 31 | 预设文件的导入与导出 | 预设能存成 DOCX 模板带团队间流转 | `lib/preset-file.js`、`lib/preset-methods.js` |
+| 32 | CAT 助手分色折叠、术语按光标插入、预设三源合并 | 计数一眼分辨；术语插在光标处并按目的语补空格；AI 写回不再冲掉手工内容 | `client/components/panels.js`、`client/workbench/insertion.js`、`lib/brief.js` |
+| 33 | 计数配色失效：DSH token 的真实取值 | 记住 `brand-primary` 是墨色、不存在的 token 会被整条丢弃 | `client/styles.js` |
+| 34 | 死 token 治理 | 引用 DSH 不存在的 token 会立刻失败，不再静默丢样式 | `scripts/check-tokens.mjs`、`scripts/token-allowlist.json` |
+| 35 | AI 控制台：两层配置、上下文预算与未分类门禁 | 每个项目可单独调 AI；未分类文档先归属再执行 | `lib/ai-config.js`、`lib/ai-console.js`、`client/components/ai-console.js` |
+| 36 | AI 控制台首帧草稿 | 数据没到就挂载不再把 0 写进项目覆盖 | `client/components/ai-console.js`、`client/workbench/controller.js` |
+| 37 | 文案的指代方向与被遮住的失效控件 | 说明指向正确的字段，本地端点启用时不再给互相矛盾的提示 | `client/locales.js`、`client/components/ai-console.js` |
+| 38 | 设置页文案与实现对齐 | 设置页只描述它真正管的东西，AI 设置统一指向 AI 控制台 | `client/components/dialogs.js`、`client/locales.js` |
+| 39 | 死键检查：三种引用写法与允许清单 | 删功能后残留的文案键会被检查出来 | `scripts/check-locales.mjs`、`scripts/lib/locale-usage.mjs` |
 
 ## 二、翻译内核
 
@@ -97,14 +114,14 @@
 - **实现**：`lib/draft-recovery.js` 写入 `<dataDir>/drafts/<sanitized docId>.json`（v1，按 `segment.uid` 索引，原子写、最多 50 条、单条 20000 字）；客户端 1.2s 防抖调用 `saveDraftRecovery`，`adoptState` 时若快照与已保存译文不同则恢复并提示「已恢复未确认的草稿」；保存/确认后调 `clearDraftRecovery`。
 - **验证**：`cait_draft_verify.mjs`（28 项断言）；快照永不覆盖已保存/已确认译文。
 
-### 06 路由健壮性（跳过识图包装路由）
+### 06 路由健壮性（跳过图像识别路由）
 
-- **动机**：项目 MT 路由指向 `modlens-deepseek-account-vision`（识图包装）时，预翻译/单译/AI 建议全部失败，且 UI 只显示「操作失败，请稍后重试。」。
+- **动机**：项目 MT 路由指向 `modlens-deepseek-account-vision`（图像识别路由）时，预翻译/单译/AI 建议全部失败，且 UI 只显示「操作失败，请稍后重试。」。
 - **实现**：
   - `lib/mt.js`：`isVisionWrapper(id, name)` 识别 `modlens-*` / `deepseek-modlens` / 名称含 `(modlens vision)`；provider 加 `wrapper` 标记；排序「configured 优先、其次非包装」。
   - `lib/routes.js`：`pickRoute()` 在选中包装路由时自动降到第一个非包装且有模型的 provider，并返回 `note` 说明。
   - 错误透出：`MT_ROUTE_ERROR` / `REVIEW_ROUTE_ERROR` / `AI_ROUTE_ERROR` 带上 `provider / model` 与底层 `error.message`（不加字典键，避免又被压成通用文案）。
-  - 客户端：设置下拉给包装路由加标注「识图包装，文本翻译不可用」；右侧面板当前路由是包装时同样标注。
+  - 客户端：设置下拉给包装路由加标注「图像识别路由，文本翻译不可用」；右侧面板当前路由是包装时同样标注。
 - **验证**：`cait_route_test.mjs` 6 组用例；用户实测换成 `DeepSeek Account` 后单句翻译成功。
 
 ### 07 Token 消耗统计与预估费用
@@ -169,7 +186,7 @@
 
 交稿前的检查、整批处理、保密路线与报价，构成“一个人也敢接活”的闭环。
 
-### 14 交付 / 批量 / 本地 MT / 报价（原 14–17）
+### 14 交付 / 批量 / 本地端点 / 报价（原 14–17，本地 MT → 本地端点）
 
 - **动机**：自由译员的日常不是「逐句翻译」，而是「交稿前别翻车、批量动作用得少、成本与报价说得清、能换本地模型保密」。
 - **实现**：
@@ -179,7 +196,7 @@
   - `lib/mt-local.js`：`fetch` 本机 OpenAI 兼容端点，Key 存 `<dataDir>/mt-local.json`；`mt-translate.js` 在解析路由前优先用本地端点，未启用则完全走原路径。
   - `lib/quote.js` / `lib/workflow.js`：按 `MATCH_BUCKETS` 分档计价，`postEdit.keepRatio` 在 `confirmSegment` 落库，客户 / 批次标签随文档持久化。
 - **验证**：真实 store 副本（488 段）—— 交付包 6 个文件、200 KB ZIP 且 `PK\x03\x04` 魔数正确；检查项 488 段中 320 已确认、321 条 medium、169 条 low；批量筛选 risk 命中 321、pending 0；报价 18,542 词 → ICE 11,661 词 × 0.3 + 新句段 6,778 词 × 1.0 = ¥1236.87；`setMtLocal` 后状态可读回；批次汇总与 `workloadSnapshot` 一致。
-- **边界**：交付包不含 TMX（体积不可控）；报价是本地估算，不替代合同；本地 MT 不校验模型能力（端点自负责）；批次只是标签，不是独立作业数据库。
+- **边界**：交付包不含 TMX（体积不可控）；报价是本地估算，不替代合同；本地端点不校验模型能力（端点自负责）；批次只是标签，不是独立作业数据库。
 
 ## 七、项目层
 
@@ -400,14 +417,15 @@
 1. `node scripts/build-client.mjs` + `node scripts/check-client.mjs`
 2. `node scripts/check-store.mjs`（mixin 数量、重复方法名）
 3. `node scripts/check-api.mjs`（handler 与客户端调用一致性、MUTATIONS 覆盖）
-4. `node scripts/check-locales.mjs`（三语键齐平；`UI_DICTS`、`WORKFLOW_DICTS`、`PROJECT_DICTS` 都要参与）
+4. `node scripts/check-locales.mjs`（三语键齐平，**默认严格：有死键即失败**，确需保留的进 `scripts/locale-allowlist.json`；`UI_DICTS`、`WORKFLOW_DICTS`、`PROJECT_DICTS` 都要参与）
 5. `node scripts/check-errors.mjs`（错误码与兜底文案）
 6. `node scripts/check-formats.mjs`（导出的 `EXPORTERS` 与导入扩展名数量）
 7. `node scripts/check-undef.mjs`（未声明变量，能抓白屏类错误）
 8. `node scripts/check-shared.mjs`
-9. `node scripts/run-tests.mjs`（`_dev/test-*.mjs`，含完整 Workbench 挂载）
-10. `node --experimental-vm-modules scripts/check-publish.mjs`
-11. 外部功能回归：`audit-workflow.mjs`（期望 138 项全过）+ `audit-zip-check.mjs <out.zip>`
+9. `node scripts/check-tokens.mjs`（`client/` 引用的 `--dsw-*` 必须存在于 DSH 快照；`--refresh` 重取）
+10. `node scripts/run-tests.mjs`（`_dev/test-*.mjs`，13 套，含完整 Workbench 挂载）
+11. `node --experimental-vm-modules scripts/check-publish.mjs`（包内全部 JS 模块）
+12. 外部功能回归：`audit-workflow.mjs`（期望 138 项全过）+ `audit-zip-check.mjs <out.zip>`
 
 ### 9.3 打包与安装（唯一流程）
 
@@ -421,7 +439,7 @@
 
 ### 9.4 推送与发布
 
-- 推送可在沙箱内完成：`pwsh` 提权 + `GIT_TERMINAL_PROMPT=0`、`GCM_INTERACTIVE=never`，仓库已配 `http.https://github.com.proxy=http://127.0.0.1:7890`。
+- 推送可在沙箱内完成：`pwsh` 提权 + `GIT_TERMINAL_PROMPT=0`、`GCM_INTERACTIVE=never`。仓库默认直连；网络不通时临时加 `git -c http.https://github.com.proxy=http://127.0.0.1:7890 push`，不要写回仓库配置。
 - 打 `v<version>` 标签会触发 GitHub Actions（`publish-github-packages`）发布到 GitHub Packages。
 - GitHub Release 用缓存凭据（`git credential fill`）+ GitHub API 创建，并上传 `dsh-ai-translation.tgz` 资产；市场条目取 `releases/latest/download/dsh-ai-translation.tgz`，下载后用 `assets[0].digest` 与本地 SHA-256 比对。
 - Release 标题写成 `vX.Y.Z — 本版要点`（版本号后接要点，便于市场与用户分辨）。
@@ -458,12 +476,12 @@
 ### 10.1 已知边界
 
 - **交付包不含 TMX**：体积不可控，需要时从「库」单独导出。
-- **报价是本地估算**：按 TM 匹配档位与单价计算，不替代合同；本地 MT 不校验端点能力，由端点自己负责。
+- **报价是本地估算**：按 TM 匹配档位与单价计算，不替代合同；本地端点不校验端点能力，由端点自己负责。
 - **拆分只支持 txt / md / docx**：pptx / xlsx 缺少“同单元多句段”的稳定锚点。
 - **项目报告是单页 HTML + CSV**：不引 PDF 依赖，打印用浏览器“打印为 PDF”。
 - **「回到上次界面」存在 localStorage**：换浏览器或清缓存后回到欢迎页；设置里可关（`startAtHome`）。
 - **双语 XLSX 是单表**：`Bilingual` 工作表、三列（Source / Target / Status），不按原文分表。
-- **库条目缓存无上限**：超大记忆库（十万条以上）分页仍在浏览器端聚合，极端量级建议拆分库。
+- **库条目缓存无上限**：超大的翻译记忆库（十万条以上）分页仍在浏览器端聚合，极端量级建议拆分库。
 
 ### 10.2 上游遗留缺陷（建议另开 upstream issue）
 
@@ -518,7 +536,7 @@
 - `lib/revise.js`：`reviseSegment({documentId,index,before})` 取前 N 条**有译文**的句段（原文 => 译文，各 600 字）、项目/文档 brief、命中术语（最多 12 条，带 forbidden/preferred 标记）；优先本地 MT，其次 DSH 路由（`purpose: 'cait-revise'`）；输出清洗掉代码围栏与引号后写 `segment.revise = { text, at, provider, model, before }`。错误码 `REVISE_EMPTY_SOURCE` / `REVISE_EMPTY` / `REVISE_UNAVAILABLE` / `REVISE_ROUTE_ERROR`。
 - 右栏标签改名「AI 译审」，内容变成设置页：翻译方式（路由 / 本地端点，与设置页共用 `LocalMtFields`）、三个开关（`settings.features.{suggestion,revise,review}`）、上下文条数（`settings.reviewContext` 0–5）。开关与条数走 `saveSettings` 持久化；开关只影响显示，不清除已存结果。
 - 复制按钮：原文行、译文栏标题、预翻译结果、重译结果、审校建议各一颗，统一 `onCopy(text)`。
-- 术语统一：「项目翻译预设 / 文档翻译预设」取代「项目说明 / 项目 brief / 文档说明 / 文档 brief」的混用；AI 助手底部改为两颗按钮（存为文档预设 / 存为项目预设），分别写 doc.brief 与 project.brief，写项目后立即刷新项目设置页。
+- 术语统一：「项目翻译预设 / 文档翻译预设」取代「项目说明 / 项目 brief / 文档说明 / 文档 brief」的混用；AI 助理底部改为两颗按钮（存为文档预设 / 存为项目预设），分别写 doc.brief 与 project.brief，写项目后立即刷新项目设置页。
 - 编辑区文档头压成一行并吸顶（标题 + 语言对 + 进度百分比 + 预设 / 资源 / 分析三个入口），删掉与顶栏重复的大进度块；原文卡 position:sticky;top:44px，长句段滚动时原文常驻。
 
 **验证**：`_dev/test-report-contract.mjs` 增 14 项（重译返回、前文/术语进提示词、不覆盖 suggestion、不写 review、错误码、持久化往返），52 项全过；`_dev/test-ui-controller.mjs` 增 8 项（重译写入、采纳只改草稿、清除、预览/保存/恢复默认/取消），68 项全过；新增 `_dev/test-editor-ai-cards.mjs` 21 项、`_dev/test-panel-review.mjs` 改为设置页断言 18 项；七套件全过；`audit-workflow` 138/138。
@@ -559,7 +577,7 @@
 
 ### 32 CAT 助手分色折叠、术语按光标插入、预设三源合并
 
-**动机**：1.2.16 验收后用户提三处：①CAT 助手五个标签的数字全灰，看不出哪一项在提示，且点当前标签没有反应；②点原文下的术语按钮，译文总被接到末尾，想插在句中做不到；③项目详情页的「项目翻译预设」摘要明明有内容，点「编辑翻译预设」却是空表单。同时用户追问：项目预设可以从项目详情页、文档页对话框、AI 助手三处修改，AI 随时可能覆盖手工内容，需要明确的优先级与告知方式。
+**动机**：1.2.16 验收后用户提三处：①CAT 助手五个标签（1.2.20 起为四个）的数字全灰，看不出哪一项在提示，且点当前标签没有反应；②点原文下的术语按钮，译文总被接到末尾，想插在句中做不到；③项目详情页的「项目翻译预设」摘要明明有内容，点「编辑翻译预设」却是空表单。同时用户追问：项目预设可以从项目详情页、文档页对话框、AI 助手三处修改，AI 随时可能覆盖手工内容，需要明确的优先级与告知方式。
 
 **做法**
 
@@ -570,7 +588,7 @@
   - 优先级「手动编辑 > AI 整理」：`setProjectBrief` / `setBrief` 增加 `source` 参数（`'ai' | 'manual'`）；`source === 'ai'` 时空字符串视为「AI 没意见」，不删除已有字段，有字段才写 `updatedAt` 与 `source`。
   - 冲突只在「双方都非空且不同」时成立（`briefConflicts`）；AI 写回先取现有 brief，无冲突直接 `mergeBriefPatch(existing, proposed, 'all')` 并 toast 合并字段数，有冲突弹 `PresetConflictModal`（逐行显示旧值 → 新值，三个出口：全部采用 / 只补空缺 / 取消）。
   - 来源可见：`brief` 内部保存 `source` 与已有的 `updatedAt`（不新增项目顶层字段，避免改 `restoreProject` 白名单），项目详情摘要与两个预设对话框渲染「最后修改：手动编辑 / AI 整理 · 时间」。
-  - 文档覆盖提醒：文档已有 `brief` 时，AI 助手对话框提示「本篇文档的预设会覆盖项目同名字段」，并保留「存为文档预设」的主按钮。
+  - 文档覆盖提醒：文档已有 `brief` 时，AI 助理对话框提示「本篇文档的预设会覆盖项目同名字段」，并保留「存为文档预设」的主按钮。
 - 空表单修复：`PresetModal` 原来只读首次 props，项目 brief 异步到达后不会更新；现在 `loading` 时单独渲染加载态、不挂表单，就绪后由渲染处的 `key`（`preset-loading` / `preset-ready`）触发重挂载。
 
 **验证**：`_dev/test-term-insertion.mjs` 16 项（中/日/泰不加空格、英语贴词与标点、已有空格、行首、越界、空值与负光标）；`_dev/test-report-contract.mjs` 增 11 项（来源与时间、AI 不清空手工字段、手动清空仍生效、冲突判定、合并保留来源）；`_dev/test-preset-modal.mjs` 28 项（来源行、加载态无空表单、冲突框新旧值与两个出口）；`_dev/test-dialog-ai-presets.mjs` 8 项（有无文档预设时的提示）；`_dev/test-panel-review.mjs` 27 项（三个计数类名、折叠与再展开、切标签回传）。`run-tests` 10 套 18.3s 全过，`audit-workflow` 138/138。
@@ -691,8 +709,8 @@
 | 1.2.20 | AI 控制台（全局/项目两层、稀疏覆盖与来源标记）、后文上下文与合计上限、未分类门禁与动作重放、对话独立路由 | 35 |
 | 1.2.21 | 修 AI 控制台首帧空草稿（项目设置被写成全 0）、底栏未本地化、路由命名与本地端点说明 | 36 |
 | 1.2.22 | 「AI 翻译」命名与定义、本地端点启用时置灰并显示 chip、修正「下面的路由」方向错误 | 37 |
-| 1.2.23 | 设置页重写、术语统一、清理 44 个死键 |
-| 1.2.24 | 死键检查默认严格、三种引用写法、允许清单 |
+| 1.2.23 | 设置页重写、术语统一、清理 44 个死键 | 38 |
+| 1.2.24 | 死键检查默认严格、三种引用写法、允许清单 | 39 |
 
 更早的版本（1.0.1–1.1.1）见 `CHANGELOG.md`。
 
@@ -726,7 +744,7 @@
 | `components/forms.js` | 新建/导入对话框与共用拖放区 |
 | `components/ai-console.js` | AI 控制台弹窗（双作用域五分区）与未分类门禁对话框 |
 | `components/pages.js` | 库页面（含条目对话框） |
-| `components/workflow.js` | 交付、批量、报价、本地 MT 弹窗 |
+| `components/workflow.js` | 交付、批量、报价与共用的本地端点字段 |
 | `components/editor.js` / `rail.js` / `panels.js` | 编辑器、句段栏、右侧面板 |
 | `workbench/controller.js` | 状态与动作（会话恢复、项目、导入、导出） |
 | `rpc.js` | RPC 与下载 |

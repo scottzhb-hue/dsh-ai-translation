@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Computer-aided translation, inside DeepSeek Harness.</strong><br/>
-  Translation memory · glossary · segment editor · MT assistance · document tabs · Office / subtitle / localization formats<br/>
+  Translation memory · glossary · segment editor · AI translation · document tabs · Office / subtitle / localization formats<br/>
   <sub>A fork of <a href="https://github.com/JoviLecca/dsh-CAIT">CAIT</a> by Jovi Lecca — see <a href="#provenance-and-credits">Provenance and credits</a>.</sub>
 </p>
 <p align="center">
@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://github.com/scottzhb-hue/dsh-ai-translation/releases"><img alt="release" src="https://img.shields.io/github/v/tag/scottzhb-hue/dsh-ai-translation.svg" /></a>
   <img alt="DSH 0.2.x" src="https://img.shields.io/badge/DSH-0.2.x-4d6bfe.svg" />
-  <img alt="Tests: 51 suites" src="https://img.shields.io/badge/tests-51%20suites-brightgreen.svg" />
+  <img alt="Tests: 13 suites" src="https://img.shields.io/badge/tests-13%20suites-brightgreen.svg" />
   <img alt="No API key required" src="https://img.shields.io/badge/API%20key-not%20required-6b7280.svg" />
 </p>
 
@@ -26,7 +26,7 @@
 </p>
 
 **AI Translation** (the sidebar entry and the workbench header use this name; the upstream project is called CAIT) adds a CAT workbench to the DSH Web UI and Desktop. It opens from a
-left-sidebar entry, keeps one shared store behind the workbench and twenty agent
+left-sidebar entry, keeps one shared store behind the workbench and twenty-one MCP
 tools, and covers the practical path from importing a source file to exporting a
 translated document.
 
@@ -39,10 +39,10 @@ translated document.
 This repository is a **modified fork of CAIT**, not an original project:
 
 - **Upstream**: CAIT (`dsh-cait`) by **Jovi Lecca** — <https://github.com/JoviLecca/dsh-CAIT>, Apache-2.0.
-- **This fork**: `@scottzhb-hue/dsh-ai-translation`, based on upstream `1.1.8`, with 26 documented enhancements in [OPTIMIZATIONS.md](OPTIMIZATIONS.md) — most notably a **project layer** (multi-file briefs, shared TM/glossaries, project-level analysis / quote / report / delivery / time tracking), a delivery and business workflow (pre-delivery checks, batch actions, quotes, post-editing metrics, local MT), and a reworked, task-oriented UI.
+- **This fork**: `@scottzhb-hue/dsh-ai-translation`, based on upstream `1.1.8`, with 39 documented enhancements (numbered 01–39) in [OPTIMIZATIONS.md](OPTIMIZATIONS.md) — most notably a **project layer** (multi-file briefs, shared TM/glossaries, project-level analysis / quote / report / delivery / time tracking), a delivery and business workflow (pre-delivery checks, batch actions, quotes, post-editing metrics, local endpoints), and a reworked, task-oriented UI.
 - **Naming**: this fork shows up in DSH as **AI Translation** (Chinese 「AI辅助翻译」, Japanese 「AI翻訳」) — sidebar entry, workbench header and in-app hints all use that name; `CAIT` / `dsh-cait` appear only as the upstream project name.
 - **License and attribution**: still Apache-2.0. [LICENSE](LICENSE) is kept verbatim; [NOTICE](NOTICE) keeps the upstream notice and adds this fork's information. Any redistribution must keep both files.
-- **Thanks**: the vast majority of this code base is upstream work — the CAT workbench, translation memory, glossary, multi-format import/export and the 21 agent tools are all Jovi Lecca's design and implementation. The upstream project's documentation and full release history are maintained in its own repository: <https://github.com/JoviLecca/dsh-CAIT>.
+- **Thanks**: the vast majority of this code base is upstream work — the CAT workbench, translation memory, glossary, multi-format import/export and the 21 MCP tools are all Jovi Lecca's design and implementation. The upstream project's documentation and full release history are maintained in its own repository: <https://github.com/JoviLecca/dsh-CAIT>.
 
 
 ## Why AI Translation
@@ -52,33 +52,33 @@ Upstream CAIT gives you a solid CAT core: translation memory, glossary, multi-fo
 | | |
 |---|---|
 | **A project layer (new)** | One client, one batch, one brief, one set of term bases = one project: shared brief and shared TM/glossary (documents can override), project-level analysis / quote / report / delivery package, a project stopwatch, document reordering, «Unfiled» and a cross-project «All documents» table. |
-| **Delivery and business (new)** | Pre-delivery checks + one-click ZIP (targets, bilingual copies, term list, QA, analysis, comments, delivery note), batch actions filtered by state and risk, quotes priced by match band, post-editing keep-ratios, and a local OpenAI-compatible MT endpoint. |
+| **Delivery and business (new)** | Pre-delivery checks + one-click ZIP (targets, bilingual copies, term list, QA, analysis, comments, delivery note), batch actions filtered by state and risk, quotes priced by match band, post-editing keep-ratios, and a local OpenAI-compatible endpoint. |
 | **Translation core fixes** | Same-paragraph merges unlocked (Shift forces cross-paragraph), DOCX splits that stay inside one paragraph, no more broken sentences at `Aug.` / `St.`, no stray spaces when joining CJK, select-to-create-term, and automatic draft recovery for unconfirmed targets. |
 | **AI and cost** | Brief guidance after creating a document, instruction confirmation before pre-translation, conversations distilled into the project brief, vision-wrapper routes skipped with the real error surfaced, and token usage/cost at official peak and off-peak prices. |
 | **A UI organised by task** | Opens on a home screen (paste / import / resume / continue working); New and Import appear on the project page only; the editor keeps Usage · Pre-translate · Find & replace · Deliver · More; a render error boundary and library loading with timeout and retry. |
-| **Native to DSH** | A real sidebar panel, a main workbench, DSH theme tokens, and the same store for humans and agents. No iframe, no separate app. |
+| **Native to DSH** | A real sidebar panel, a main workbench, DSH theme tokens, and the same store for humans and the AI assistant. No iframe, no separate app. |
 | **TM that explains itself** | Multiple TM libraries, mounted-only lookup, 101% context (ICE) matches, exact / near-exact / high / medium / low fuzzy grades, and automatic write-back on confirm. |
 | **Real format coverage** | TXT, Markdown, DOCX, EPUB, TMX, CSV, SRT/VTT, PO, XLIFF 1.2/2.0/SDLXLIFF, HTML, JSON, XLSX, PPTX, and RTF. Legacy `.doc` / `.xls` / `.ppt` are converted to OOXML first, using the Microsoft Office installed on the machine that runs DSH — with macros forcibly disabled. |
-| **Agent-ready** | Twenty-one tools share the open document and store, so an agent can translate alongside you. |
+| **Assistant-ready** | Twenty-one MCP tools share the open document and store, so the AI assistant (or any agent) can translate alongside you. |
 
 ## Quick start
 
 1. Install it and open it from the **AI辅助翻译** row in the left sidebar.
-2. Choose **New page**, then drop a source file or paste text.
+2. On the home screen choose **Paste text** or **Import file**, then paste text or drop a source file.
 3. Set the source and target languages.
-4. Translate the current segment; the right panel shows TM matches, glossary hits,
-   and an MT suggestion.
+4. Translate the current segment; the CAT assistant shows translation-memory matches, glossary hits,
+   and an AI translation suggestion.
 5. **Confirm & next** writes the pair to the default mounted TM.
 6. Export target-only, bilingual, or a format-preserving document.
 
 Typing in the editor is a draft and stays in memory. Confirming a segment (or an
 explicit structural change) writes the snapshot. The open workbench polls the
-Host revision every two seconds, so changes made by an agent appear without a
+Host revision every two seconds, so changes made by the AI assistant or an agent appear without a
 manual reload.
 
 ## Features
 
-The CAT capabilities listed below — translation memory, glossary, library workspace, alignment, the workbench, preprocessing and MT assistance — are inherited from upstream CAIT 1.1.8. This fork adds the project layer, the delivery and business workflow, the AI workspace and a reworked UI. The upstream project's documentation and full release history live at <https://github.com/JoviLecca/dsh-CAIT>.
+The CAT capabilities listed below — translation memory, glossary, library workspace, alignment, the workbench, preprocessing and AI translation — are inherited from upstream CAIT 1.1.8. This fork adds the project layer, the delivery and business workflow, the AI workspace and a reworked UI. The upstream project's documentation and full release history live at <https://github.com/JoviLecca/dsh-CAIT>.
 
 ### This fork's three most recent releases
 
@@ -101,7 +101,7 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 - The route row is now "**AI translation**", with a line above the rows explaining it covers pre-translation + AI re-translation on one shared route.
 - While a local endpoint is enabled that row is greyed out and shows a "Local endpoint first" chip — it genuinely does not apply then; it becomes editable again once the local endpoint is off.
-- Fixed the direction error in "use the translation route below" (what follows is the context section). The note now reads: configure the local endpoint under Plugin settings → Machine translation; while enabled, AI translation uses it and the route above does not apply.
+- Fixed the direction error in "use the translation route below" (what follows is the context section). The note now reads: configure the local endpoint under Plugin settings → AI translation; while enabled, AI translation uses it and the route above does not apply.
 
 ### Translation memory
 
@@ -145,7 +145,7 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### Library workspace
 
-`Documents` / `Libraries` / `Align` in the topbar switches between the translator
+`Projects` / `Libraries` / `Align` in the topbar switches between the translator
 and the library manager. The library view needs no open document.
 
 - One table for translation memory, one for glossaries, with paging
@@ -155,13 +155,12 @@ and the library manager. The library view needs no open document.
   draft is unsaved.
 - Translation memory exports to **TMX**; glossaries export to **TBX**, **CSV**, or
   **JSON**. Import and clear stay available in the same toolbar.
-- The right panel's library button opens this workspace with the panel's search
-  text already applied, so a lookup in the panel continues in the full list.
+- The CAT assistant's library button opens this library view with the current
+  search text already applied, so a lookup in the assistant continues in the full list.
 
 ### Alignment
 
-`Documents` / `Libraries` / `Align` — the third view builds a translation
-memory from two finished files: the source document and its translation, as
+`Align` builds a translation memory from two finished files: the source document and its translation, as
 separate files in any supported format and any pair of languages.
 
 - Cross-language scoring: shared anchors (numbers, `{0}` placeholders, URLs,
@@ -189,8 +188,8 @@ separate files in any supported format and any pair of languages.
   between blocks. Confirmed and already-translated segments are never overwritten.
 - **Translation brief** lives beside the document: domain, audience, tone, notes,
   do-not-translate terms, and a style sample. It is editable from the segment
-  header and used by both pre-translation and agent translation.
-- **Stacked review**: source, the machine/agent baseline, and the editable target
+  header and used by both pre-translation and AI translation.
+- **Stacked review**: source, the AI translation / assistant baseline, and the editable target
   are laid out top to bottom, so each block gets the full pane width.
   **Confirm all** accepts every segment awaiting review after one confirmation
   dialog.
@@ -211,11 +210,10 @@ separate files in any supported format and any pair of languages.
   `translated`; its text and TM entry stay in place. Editing a confirmed segment
   revokes the confirmation automatically, and confirming it again updates the
   same TM entry.
-- Document tabs; closing a tab does not delete the document.
-- **Open existing document** reopens a closed document.
+- Document tabs; closing a tab does not delete the document. Reopen it from the project detail or from **Continue working** on the home screen.
 - Interface language switch in **Settings → Interface**: *Follow DSH language*
   (default), 简体中文, English, or 日本語. It applies to the workbench and the
-  sidebar label right away, and changes only the CAIT UI — never the document's
+  sidebar label right away, and changes only the AI Translation UI — never the document's
   source or target language.
 - The trash dialog beside the picker deletes one closed document or all closed
   documents; deletion is permanent and does not touch TM, glossary, or other
@@ -243,16 +241,18 @@ Imported source text passes through a preprocessing stage before segmentation:
   are persisted with the other settings. They apply to new imports and
   `createDocument` calls; existing documents are not rewritten.
 
-### MT assistance
+### AI translation
 
-CAIT does not own an endpoint or key. The selector is built from DSH:
+The **AI console** (`Ctrl+Shift+A`, left of the “usage” button in the toolbar) keeps the routes, switches, context windows and injection settings for AI translation, AI review and the AI assistant in one place. The dialog has two scopes — “this project” and “global default”: a project stores only the keys you changed and inherits the rest. Defaults are 3 before / 0 after for AI re-translation, 3 / 1 for AI review and 0 / 0 for the assistant, with a combined cap of 8 segments and 600 characters each. While a document still sits in “uncategorised”, pre-translation, AI re-translation, review, the assistant and the console first ask you to assign it to a project, then resume the action you started.
+
+AI Translation does not own an endpoint or key. The selector is built from DSH:
 
 - `ctx.llm.listProviders()` supplies registered provider routes.
 - `ctx.loader.entries()` is consulted for `config.providers` when available.
-- `ctx.llm.listModels(provider)` supplies model ids; CAIT selects the first model
+- `ctx.llm.listModels(provider)` supplies model ids; AI Translation selects the first model
   by default.
 - `ctx.llm.stream({ provider, model, messages, temperature, purpose: 'cait-mt' })`
-  performs the call; CAIT concatenates `text-delta` chunks. Batch pre-translation
+  performs the call; AI Translation concatenates `text-delta` chunks. Batch pre-translation
   uses `purpose: 'cait-mt-batch'` and asks for a JSON array keyed by position;
   both paths include the document brief, the neighbouring source sentences, and
   the usable/forbidden glossary rules in the prompt.
@@ -430,7 +430,9 @@ activation. Version-1 and version-2 snapshots are migrated to version 3 with
 default TM and glossary libraries; a version-2 draft that had text but was never
 confirmed becomes `translated` with `origin: manual`.
 
-## Agent tools
+## MCP tools
+
+The twenty-one tools are called by the AI assistant and by DSH agents; they share the same `CatStore` as the UI.
 
 | Tool | Purpose |
 | --- | --- |
@@ -440,8 +442,8 @@ confirmed becomes `translated` with `origin: manual`.
 | `cat_lookup_glossary` | Query mounted glossaries; honors `caseSensitive` |
 | `cat_list_documents` | List documents and progress |
 | `cat_switch_document` | Select the active document |
-| `cat_suggest_mt` | MT via the selected DSH route, or the explicit offline fallback |
-| `cat_pre_translate` | Fill one block from TM + MT, skipping confirmed/translated segments; returns `next` |
+| `cat_suggest_mt` | AI translation via the selected DSH route, or the explicit offline fallback |
+| `cat_pre_translate` | Fill one block from translation memory + AI translation, skipping confirmed/translated segments; returns `next` |
 | `cat_get_segments` | Bounded segment window with status, origin, and suggestions |
 | `cat_confirm_segments` | Confirm a list of indices, a window, or everything awaiting review |
 | `cat_propose_translation` | Leave a suggestion plus a reason without touching the confirmed target |
@@ -456,13 +458,13 @@ confirmed becomes `translated` with `origin: manual`.
 | `cat_add_terms` | Add accepted terminology to a library in one batch |
 | `cat_review` | Ask the model for structured review suggestions; never writes the document |
 
-An agent can therefore draft a whole document without clicking in the UI:
+The AI assistant (or an agent) can therefore draft a whole document without clicking in the UI:
 `cat_pre_translate` with `from: next` until `next` is `null`, then
 `cat_get_segments` to review, then `cat_confirm_segments` to accept. For
 terminology it reads `cat_term_candidates`, judges the shortlist, and writes the
 result with `cat_add_terms`.
 
-The workbench and tools share one `CatStore`, so an agent can translate the same
+The workbench and tools share one `CatStore`, so the AI assistant can translate the same
 document the user has open.
 
 ## Architecture
@@ -471,7 +473,7 @@ document the user has open.
 flowchart LR
   UI["DSH Web UI<br/>(sidebar + workbench)"] --> Client["client.js<br/>generated Web bundle"]
   Client --> API["/cait/api/rpc<br/>same-origin JSON"]
-  Tools["21 agent tools"] --> Store["CatStore"]
+  Tools["21 MCP tools"] --> Store["CatStore"]
   API --> Store
   Store --> Snapshot[("store.json<br/>+ sources/")]
 ```
@@ -497,25 +499,25 @@ cait/
 │  ├─ errors.js             # error code → message lookup
 │  ├─ react.js              # the only module that imports React
 │  ├─ styles.js             # CSS + px→var(--cait-u) scaling
-│  ├─ locales.js            # ZH/EN/JA dictionaries (621 keys each)
+│  ├─ locales.js            # ZH/EN/JA dictionaries (1031 keys each)
 │  ├─ components/           # one module per surface
 │  └─ workbench/            # controller.js (state) + workbench.js (view)
-├─ lib/                     # Host modules; the map is docs/ARCHITECTURE.md §5
+├─ lib/                     # Host modules; the file map is OPTIMIZATIONS.md, appendix B
 │  ├─ store.js              # CatStore facade, applies store-mixins.js
 │  ├─ store-mixins.js       # single registry of store modules
 │  ├─ api.js                # private RPC + the only mutation list
-│  ├─ tools.js              # 21 agent tools
+│  ├─ tools.js              # 21 MCP tools
 │  └─ …                     # documents, segments, libraries, formats, persistence
 ├─ scripts/                 # build, contract checks, test runner, bench
 ├─ locale/{en,zh,ja}.json   # package metadata strings only
-├─ docs/                    # ARCHITECTURE.md, NEXT-ROUND.md
+├─ docs/                    # Marketplace detail pages (DETAIL.zh / DETAIL / DETAIL.ja)
 └─ _dev/                    # test suites + fixtures
 ```
 
-The full module map, dependency direction, and the rules for adding a store
-method, an RPC handler, a format, or an error code live in
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Keep this sketch short so it
-cannot rot.
+Module responsibilities, the dependency direction, and the rules for adding a
+store method, an RPC handler, a format, or an error code live in
+[`OPTIMIZATIONS.md`](OPTIMIZATIONS.md) (appendix B and each chapter's
+“实现” section). Keep this sketch short so it cannot rot.
 
 </details>
 
@@ -525,25 +527,31 @@ Requires Node.js 22+ and DSH `0.2.x`. Tested with DSH `0.2.2-rc.1` and Node
 `26.7.0`.
 
 ```sh
-npm install        # once
-npm run check      # everything CI runs: lint, format, contracts, tests
-npm test           # just the 51 suites in _dev/
+npm install               # once
+npm run build:client      # regenerate client.js from client/
+npm test                  # the 13 suites in _dev/
+npm run check:publish     # the artefact gate CI runs (every packaged module parses as ESM)
 ```
 
-`npm run check` is the gate. It runs, in order:
+Contract checks:
 
 | Step | What it proves |
 | --- | --- |
-| `lint` | ESLint over `lib/`, `index.js`, `scripts/`, `_dev/`, `client/` |
-| `format:check` | Prettier agrees with the tree |
-| `check:locales` | ZH/EN/JA have the same 621 keys and the same `{placeholders}` |
+| `check:locales` | ZH/EN/JA have the same 1031 keys and the same `{placeholders}`; strict by default, so dead keys fail |
 | `check:errors` | every error code raised in `lib/` resolves to a message |
 | `check:store` | every store mixin is registered and no name is shadowed |
 | `check:formats` | every export format and import extension is wired and offered |
 | `check:shared` | client and server agree on shared constants |
+| `check:tokens` | every `--dsw-*` token used in `client/` exists in the DSH snapshot (`--refresh` updates it) |
 | `check:api` | every RPC handler exists on the store and every client call exists |
 | `check:client` | `client.js` on disk equals what `client/` builds |
-| `test` | 51 suites in `_dev/`, run one process at a time |
+| `check:undef` | no undefined identifiers in the sources |
+| `test` | 13 suites in `_dev/`, run one process at a time |
+
+CI (`.github/workflows/publish-github-packages.yml`) runs `check:publish` only, on
+`v*` tags: it parses every packaged module as ESM with
+`--experimental-vm-modules`, which catches unloadable artefacts without running
+the UI suites.
 
 `npm run bench` measures the scale paths (`--segments 20000 --tm 10000` by
 default); use it before changing anything the numbers depend on.
@@ -554,30 +562,20 @@ The import/export fixtures are `_dev/sample.docx`, `_dev/sample-table.docx`, and
 
 ### Releasing
 
-`npm publish` runs `prepublishOnly`, which rebuilds `client.js` from `client/`
-and then runs the full `npm run check`, so a release cannot ship a stale bundle
-or a failing contract. Publishing from the repository root:
+Releasing takes two steps, both scripted in this repository:
 
-```sh
-npm publish
-```
+1. **Tag and push** (`v` plus the `package.json` version). Pushing the tag runs
+   `.github/workflows/publish-github-packages.yml`, which first runs
+   `check:publish` and then publishes the same version to GitHub Packages
+   (`@scottzhb-hue` scope). The workflow is idempotent: if the version already
+   exists it skips publishing instead of failing.
+2. **Create a Release and upload the package.** The Release asset is always named
+   `dsh-ai-translation.tgz`; its digest is what the marketplace verifies. Build it
+   with `npm pack`, whose `prepublishOnly` rebuilds `client.js` and runs
+   `check:publish`, so a release cannot ship a stale bundle or a failing contract.
 
-`.github/workflows/publish.yml` does the same from CI on a published GitHub
-release, using npm Trusted Publishing (OIDC) instead of a stored token, and it
-refuses to publish when the release tag does not match `package.json`.
-
-The very first release has to be published locally, because a trusted publisher
-can only be configured for a package that already exists:
-
-```sh
-npm login
-npm publish
-```
-
-Afterwards open the package on npmjs.com, go to
-**Settings → Trusted publishing**, and add the repository `JoviLecca/dsh-CAIT`
-with the workflow file `publish.yml`. Later releases can then be published from
-GitHub with a release.
+The marketplace installs from the Release asset, not from the npm package; the
+two versions and contents must stay identical.
 
 ## Security model
 
@@ -587,7 +585,7 @@ GitHub with a release.
   that.
 - `clearTM` / `clearGlossary` require `params.confirm === true` in addition to
   the browser trust check; the UI asks before sending it.
-- CAIT never receives, stores, or returns an API key. DSH credentials stay inside
+- AI Translation never receives, stores, or returns an API key. DSH credentials stay inside
   the selected provider adapter.
 - Persistence is one snapshot with last-write-wins semantics; it is not a
   multi-user journal.
@@ -624,7 +622,7 @@ Next candidates: multimodal image/vision input through DSH routes, Office paragr
 
 ## Changelog and versioning
 
-See [CHANGELOG.md](CHANGELOG.md). This fork has been numbered independently since `1.0.1`: `1.0.x` brought the plugin into DSH, settled the trilingual naming and set up the release pipeline; `1.1.x` completed the delivery package, batch actions, quoting, local MT and post-editing metrics; `1.2.x` introduced the project layer, reports and delivery bundles, the AI workspace and the preset system. The current release is `1.2.17`. Versions `1.1.8` and earlier belong to upstream CAIT — see <https://github.com/JoviLecca/dsh-CAIT> for their history.
+See [CHANGELOG.md](CHANGELOG.md). This fork has been numbered independently since `1.0.1`: `1.0.x` brought the plugin into DSH, settled the trilingual naming and set up the release pipeline; `1.1.x` completed the delivery package, batch actions, quoting, local endpoints and post-editing metrics; `1.2.x` introduced the project layer, reports and delivery bundles, the AI workspace, the AI console and the preset system. The current release is `1.2.24`. Versions `1.1.8` and earlier belong to upstream CAIT — see <https://github.com/JoviLecca/dsh-CAIT> for their history.
 
 > **License:** Apache License 2.0 — see [LICENSE](LICENSE). Redistributions must
 > retain the attribution in [NOTICE](NOTICE).
