@@ -82,6 +82,13 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Dead-key check in 1.2.24
+
+- `npm run check:locales` is strict by default: a copy key that nothing references fails the check.
+- The scanner understands literals, template prefixes and string concatenation; genuinely reserved keys go in `scripts/locale-allowlist.json`.
+- The scanner has its own unit test so "removing dead keys" cannot remove live ones.
+
+
 #### Copy and settings in 1.2.23
 
 - The settings page drops the AI review section and the temperature field; routes, context and injection live in the AI console.
@@ -95,12 +102,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - The route row is now "**AI translation**", with a line above the rows explaining it covers pre-translation + AI re-translation on one shared route.
 - While a local endpoint is enabled that row is greyed out and shows a "Local endpoint first" chip — it genuinely does not apply then; it becomes editable again once the local endpoint is off.
 - Fixed the direction error in "use the translation route below" (what follows is the context section). The note now reads: configure the local endpoint under Plugin settings → Machine translation; while enabled, AI translation uses it and the route above does not apply.
-
-#### Fixed in 1.2.21
-
-- **The project AI console no longer saves a screen full of zeros.** The dialog mounted before its data arrived and seeded the form from an empty effective config — every number box 0, temperature back to 0.2 — then wrote those zeros into the project override. The form is now rebuilt once the data is ready, and a new "Follow global again" button clears the override in one click.
-- The footer buttons rendered as `modal.cancel` / `modal.save` (keys that never existed). They now read Cancel and, per scope, "Save this project" / "Save global defaults".
-- The "Translation" route is now "**Pre-translation / re-translation**", with a note that an enabled local endpoint takes priority and therefore does not appear in the DSH route list.
 
 ### Translation memory
 

@@ -8,6 +8,18 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；`1.1.8` 及更早的版本属于上游，其更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.24] - 2026-11-29
+
+### Changed
+
+- `check:locales` 默认严格：出现死键即失败（此前只打印一条 info）。需要放行时用 `--allow-dead-keys`。
+- 死键扫描器识别三种引用写法：字面量、模板前缀（`t(`review.provider.${p}`)`）、字符串拼接（`t('error.' + code)`）；逻辑抽到 `scripts/lib/locale-usage.mjs`，可单测。
+- 新增 `scripts/locale-allowlist.json`：暂时没有调用点但有意保留的键写在这里，每条都要有原因；清单里的键必须存在，已有引用时会提示移除。
+
+### Added
+
+- `_dev/test-locale-usage.mjs`：10 条断言覆盖三种引用写法、允许清单、清单腐烂与相近前缀误判。
+
 ## [1.2.23] - 2026-11-29
 
 ### Changed

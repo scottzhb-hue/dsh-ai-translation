@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { projectRoot, readAuthoredClient } from './lib/client-source.mjs'
+import { findDeadKeys } from './lib/locale-usage.mjs'
 
-const strict = process.argv.includes('--strict')
+// 默认严格：死键即失败。只有显式 `--allow-dead-keys` 才降级为提示。
+const strict = !process.argv.includes('--allow-dead-keys')
 const { ZH, EN, JA } = await import(pathToFileURL(join(projectRoot, 'client', 'locales.js')).href)
 const { PROJECT_DICTS, WORKFLOW_DICTS } = await import(pathToFileURL(join(projectRoot, 'client', 'locales-workflow.js')).href)
 const DICTS = {
@@ -64,23 +66,35 @@ for (const [lang, dict] of Object.entries(DICTS)) {
   }
 }
 
-// 4. 疑似死键：定义了但客户端源码里没有任何字面量或模板前缀引用。
+// 4. 死键：定义了但客户端源码里没有任何引用，界面永远不会走到它。
+//
+// 引用有三种写法（字面量 / 模板前缀 / 字符串拼接），细节见 scripts/lib/locale-usage.mjs。
+// 允许清单 `scripts/locale-allowlist.json` 用于保留「暂时没有调用点但有意保留」的键，
+// 每条都要写原因；清单里的键必须真实存在，避免清单本身腐烂。
 const clientText = readAuthoredClient()
-const literals = new Set()
-for (const match of clientText.matchAll(/['"]([A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9_]+)+)['"]/g)) {
-  literals.add(match[1])
+const allowlistPath = join(projectRoot, 'scripts', 'locale-allowlist.json')
+let allowlist = []
+try {
+  allowlist = JSON.parse(readFileSync(allowlistPath, 'utf8'))
+} catch {
+  allowlist = []
 }
-const prefixes = [...clientText.matchAll(/`([A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z0-9_]+)*)\.\$\{/g)].map(
-  (match) => `${match[1]}.`,
-)
-const unused = [...allKeys].filter(
-  (key) => !literals.has(key) && !prefixes.some((prefix) => key.startsWith(prefix)),
-)
+if (!Array.isArray(allowlist)) fail('scripts/locale-allowlist.json 必须是字符串数组')
+
+const { dead: unused, revived, unknownAllowed } = findDeadKeys([...allKeys], clientText, allowlist)
+for (const entry of unknownAllowed) {
+  fail(`允许清单里的 ${entry} 在字典中不存在，请删掉这一条`)
+}
 
 if (unused.length) {
-  const message = `疑似死键 ${unused.length} 个：${unused.slice(0, 10).join(', ')}`
+  const message = `死键 ${unused.length} 个：${unused.slice(0, 10).join(', ')}`
   if (strict) fail(message)
   else console.log(`info: ${message}`)
+}
+
+// 允许清单里已经有调用点的条目也要清掉，否则清单会慢慢变成垃圾桶。
+if (revived.length) {
+  console.log(`info: 允许清单里 ${revived.length} 个键已有引用、可从清单移除：${revived.join(', ')}`)
 }
 
 if (failed) process.exit(1)
