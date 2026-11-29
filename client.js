@@ -259,14 +259,8 @@ var ZH_WORKFLOW = {
   "quote.saveLabels": "保存客户/批次",
   "quote.labelsSaved": "客户与批次已保存。",
   "quote.noDocument": "请先打开一个文档。",
-  "mtlocal.open": "本地 MT",
-  "mtlocal.title": "本地 MT",
-  "mtlocal.hint": "把翻译请求发到本机的 OpenAI 兼容端点（LM Studio、Ollama、vLLM 等）；不填就继续用 DSH 模型路由。API Key 只保存在本机 ~/.dsh/cait，不写进项目文件。",
-  "mtlocal.enable": "启用本地 MT",
   "mtlocal.apiKey": "API Key（可留空）",
   "mtlocal.timeout": "超时（毫秒）",
-  "mtlocal.save": "保存",
-  "mtlocal.saved": "本地 MT 设置已保存。",
   "mtlocal.clearKey": "清除已保存的 API Key",
   "mtlocal.test": "测试连接",
   "mtlocal.testOk": "连接正常：{ms} ms · {model}",
@@ -334,14 +328,8 @@ var EN_WORKFLOW = {
   "quote.saveLabels": "Save client/batch",
   "quote.labelsSaved": "Client and batch saved.",
   "quote.noDocument": "Open a document first.",
-  "mtlocal.open": "Local MT",
-  "mtlocal.title": "Local MT",
-  "mtlocal.hint": "Send translation requests to a local OpenAI-compatible endpoint (LM Studio, Ollama, vLLM). Leave disabled to use the DSH model route. The API key stays in ~/.dsh/cait.",
-  "mtlocal.enable": "Enable local MT",
   "mtlocal.apiKey": "API key (optional)",
   "mtlocal.timeout": "Timeout (ms)",
-  "mtlocal.save": "Save",
-  "mtlocal.saved": "Local MT settings saved.",
   "mtlocal.clearKey": "Clear saved API key",
   "mtlocal.test": "Test connection",
   "mtlocal.testOk": "Connected: {ms} ms · {model}",
@@ -409,14 +397,8 @@ var JA_WORKFLOW = {
   "quote.saveLabels": "クライアント/バッチを保存",
   "quote.labelsSaved": "クライアントとバッチを保存しました。",
   "quote.noDocument": "先に文書を開いてください。",
-  "mtlocal.open": "ローカル MT",
-  "mtlocal.title": "ローカル MT",
-  "mtlocal.hint": "ローカルの OpenAI 互換エンドポイント（LM Studio / Ollama / vLLM）へ翻訳要求を送ります。無効なら DSH のモデル経路を使います。API キーは ~/.dsh/cait にのみ保存します。",
-  "mtlocal.enable": "ローカル MT を有効化",
   "mtlocal.apiKey": "API キー（任意）",
   "mtlocal.timeout": "タイムアウト（ms）",
-  "mtlocal.save": "保存",
-  "mtlocal.saved": "ローカル MT 設定を保存しました。",
   "mtlocal.clearKey": "保存済み API キーを消去",
   "mtlocal.test": "接続テスト",
   "mtlocal.testOk": "接続 OK：{ms} ms · {model}",
@@ -546,18 +528,18 @@ var ZH_PROJECTS = {
   "projects.colUpdated": "更新时间",
   "projects.newDoc": "新建文档",
   "projects.importDoc": "导入文件",
-  "library.loadFailed": "记忆库加载失败，请重试。",
+  "library.loadFailed": "翻译记忆库加载失败，请重试。",
   "library.retry": "重试",
   "home.open": "回到欢迎页",
   "home.title": "开始一次新的翻译",
-  "home.subtitle": "粘贴文本、导入文件，或接着上次的项目继续。",
-  "home.statsDocs": "{n} 篇文档",
-  "home.statsSegments": "{n} 个句段",
-  "home.statsTm": "{n} 条记忆",
   "home.tabsPaste": "粘贴文本",
   "home.tabsFile": "导入文件",
   "home.fileHint": "把文件拖到这里，或点击选择；支持 DOCX / TMX / SRT / XLIFF / CSV 等",
   "home.pickFile": "选择文件",
+  "home.subtitle": "粘贴文本、导入文件，或接着上次的项目继续。",
+  "home.statsDocs": "{n} 篇文档",
+  "home.statsSegments": "{n} 个句段",
+  "home.statsTm": "{n} 条记忆",
   "home.startImport": "导入并开始",
   "home.workTitle": "继续工作",
   "home.allProjects": "全部项目",
@@ -701,14 +683,14 @@ var EN_PROJECTS = {
   "library.retry": "Retry",
   "home.open": "Back to the welcome page",
   "home.title": "Start a new translation",
-  "home.subtitle": "Paste text, import a file, or resume your last project.",
-  "home.statsDocs": "{n} documents",
-  "home.statsSegments": "{n} segments",
-  "home.statsTm": "{n} TM entries",
   "home.tabsPaste": "Paste text",
   "home.tabsFile": "Import file",
   "home.fileHint": "Drop a file here or click to choose — DOCX / TMX / SRT / XLIFF / CSV and more",
   "home.pickFile": "Choose a file",
+  "home.subtitle": "Paste text, import a file, or resume your last project.",
+  "home.statsDocs": "{n} documents",
+  "home.statsSegments": "{n} segments",
+  "home.statsTm": "{n} TM entries",
   "home.startImport": "Import and start",
   "home.workTitle": "Continue working",
   "home.allProjects": "All projects",
@@ -852,14 +834,14 @@ var JA_PROJECTS = {
   "library.retry": "再試行",
   "home.open": "ホーム画面に戻る",
   "home.title": "新しい翻訳を始める",
-  "home.subtitle": "テキストを貼り付けるか、ファイルを取り込むか、前回の続きから再開できます。",
-  "home.statsDocs": "{n} 文書",
-  "home.statsSegments": "{n} セグメント",
-  "home.statsTm": "{n} 件のメモリ",
   "home.tabsPaste": "テキストを貼り付け",
   "home.tabsFile": "ファイルを取り込む",
   "home.fileHint": "ここにドロップ、またはクリックして選択 — DOCX / TMX / SRT / XLIFF / CSV など",
   "home.pickFile": "ファイルを選択",
+  "home.subtitle": "テキストを貼り付けるか、ファイルを取り込むか、前回の続きから再開できます。",
+  "home.statsDocs": "{n} 文書",
+  "home.statsSegments": "{n} セグメント",
+  "home.statsTm": "{n} 件のメモリ",
   "home.startImport": "取り込んで開始",
   "home.workTitle": "作業を続ける",
   "home.allProjects": "すべてのプロジェクト",
@@ -911,7 +893,7 @@ var ZH = {
   "common.retry": "重试",
   "common.refresh": "刷新",
   "storage.saveFailed": "保存失败：",
-  "storage.stale": "数据已在其他窗口或 agent 操作中更新；当前草稿未被覆盖。保存后可刷新同步。",
+  "storage.stale": "数据已在其他窗口或 AI 助理操作中更新；当前草稿未被覆盖。保存后可刷新同步。",
   "workbench.loadFailed": "无法加载 AI辅助翻译工作台",
   "rail.title": "句段",
   "rail.search": "筛选句段…",
@@ -920,7 +902,7 @@ var ZH = {
   "editor.source": "原文",
   "editor.target": "译文",
   "editor.targetPlaceholder": "在此输入译文…",
-  "editor.confirm": "确认并写入记忆库",
+  "editor.confirm": "确认并写入翻译记忆库",
   "editor.update": "更新译文并入库",
   "editor.next": "下一句",
   "editor.prev": "上一句",
@@ -946,16 +928,12 @@ var ZH = {
   "editor.adopt": "采纳",
   "editor.adoptHint": "把建议填入译文，保留它的来源",
   "editor.remaining": "句待确认",
-  "status.translated": "已翻译",
-  "origin.tm": "TM",
-  "origin.mt": "MT",
-  "origin.agent": "Agent",
-  "origin.manual": "手动",
+  "status.translated": "已译待确认",
   "rail.filter.all": "全部",
   "rail.filter.pending": "待译",
-  "rail.filter.translated": "待审",
+  "rail.filter.translated": "已译待确认",
   "rail.filter.confirmed": "已确认",
-  "rail.filter.risk": "重点审",
+  "rail.filter.risk": "高风险",
   "rail.clearPretranslated": "清理预翻译",
   "rail.clearPretranslatedHint": "清空未确认的预翻译与自动填充译文，保留人工草稿和已确认句段",
   "modal.confirm.clearPretranslatedTitle": "清理预翻译译文？",
@@ -964,8 +942,8 @@ var ZH = {
   "toast.pretranslatedCleared": "已清理 {count} 句预翻译译文",
   "toast.nothingToClear": "没有可清理的未确认预翻译",
   "rail.confirmAll": "全部确认",
-  "rail.confirmAllHint": "把当前所有「待审」句段一次性确认并写入翻译记忆",
-  "rail.confirmAllMessage": "将确认 {count} 个待审句段并写入翻译记忆，句段译文不会经过逐句复核。确定继续？",
+  "rail.confirmAllHint": "确认当前所有「已译待确认」句段并写入翻译记忆",
+  "rail.confirmAllMessage": "将确认 {count} 个已译待确认句段并写入翻译记忆，句段译文不会经过逐句复核。确定继续？",
   "toast.confirmedMany": "已确认 {count} 段",
   "qa.warn": "检查提醒",
   "qa.exportBanner": "导出前检查发现 {count} 条提醒（不影响导出）：",
@@ -976,9 +954,9 @@ var ZH = {
   "qa.code.EMPTY_TARGET": "空译文",
   "toast.suggestionAdopted": "已采纳建议",
   "pretranslate.start": "预翻译",
-  "editor.noSuggestion": "暂无建议，可直接翻译或让 agent 补刀",
-  "editor.baselineHint": "中间栏是机器或 agent 的初次产出，右侧可以对照着改",
-  "pretranslate.title": "用翻译记忆与机器翻译给整篇铺底，之后逐句审校",
+  "editor.noSuggestion": "暂无建议，可直接翻译，或让 AI 助理先出一版",
+  "editor.baselineHint": "中间栏是 AI 翻译或 AI 助理的第一版译稿，右侧可以对照着改",
+  "pretranslate.title": "用翻译记忆与 AI 翻译先整篇翻一遍，之后逐句审校",
   "pretranslate.running": "预翻译中",
   "pretranslate.cancel": "停止预翻译",
   "toast.preDone": "预翻译完成，填充 {count} 段",
@@ -1039,19 +1017,15 @@ var ZH = {
   "libraries.defaultGlossary": "默认新增",
   "libraries.created": "库已创建并自动挂载",
   "libraries.renamed": "库已重命名",
-  "libraries.delete": "删除库",
   "libraries.deleted": "库已删除",
-  "libraries.deleteTmWarn": "库里的记忆条目也会一起删除，无法撤销。",
-  "libraries.deleteGlossaryWarn": "库里的术语也会一起删除，无法撤销。",
   "libraries.mountSaved": "挂载设置已保存",
-  "panel.tm": "记忆库",
+  "panel.tm": "翻译记忆库",
   "panel.glossary": "术语库",
-  "panel.mt": "AI 译审",
   "panel.currentMatches": "当前句段匹配",
   "panel.searchResults": "搜索结果",
-  "panel.searchPlaceholder": "搜索记忆库…",
+  "panel.searchPlaceholder": "搜索翻译记忆库…",
   "panel.search": "搜索",
-  "panel.noMatches": "没有匹配结果。确认句段后会自动写入记忆库。",
+  "panel.noMatches": "没有匹配结果。确认句段后会自动写入翻译记忆库。",
   "panel.noCurrentMatches": "当前句段暂无匹配。确认译文后即可复用。",
   "match.exact": "精确",
   "match.near_exact": "近似精确",
@@ -1063,8 +1037,8 @@ var ZH = {
   "panel.contextNext": "下文",
   "panel.apply": "应用",
   "panel.importTmx": "导入 TMX",
-  "panel.clearTm": "清空记忆库",
-  "panel.tmHint": "确认句段时自动写入；模糊阈值可在设置中调整。",
+  "panel.clearTm": "清空翻译记忆库",
+  "panel.tmHint": "确认句段时自动写入；模糊阈值可在「插件设置 → 翻译记忆」中调整。",
   "panel.termHits": "本句命中",
   "panel.noHits": "本句暂无术语命中",
   "panel.cancel": "取消",
@@ -1073,8 +1047,6 @@ var ZH = {
   "panel.saveEntry": "保存修改",
   "panel.importCsv": "导入 CSV/TSV",
   "panel.clearGlossary": "清空术语库",
-  "panel.mtModeLocal": "本地端点 · {model}",
-  "panel.mtModeRoute": "DSH 路由 · {model}",
   "panel.reviewRun": "审校当前句段",
   "panel.reviewRunning": "审校中…",
   "panel.reviewPaste": "粘贴一条译文来审（可留空）",
@@ -1083,25 +1055,9 @@ var ZH = {
   "panel.reviewClear": "清除",
   "panel.reviewApplied": "已回填到译文栏，记得保存。",
   "panel.copy": "复制",
-  "panel.aiSettingsHint": "这一页只设置编辑区的 AI 卡片，改完点「保存设置」生效。",
-  "panel.aiRouteTitle": "翻译方式",
-  "panel.aiRouteDsh": "DSH 模型路由",
-  "panel.aiRouteLocal": "本地端点",
-  "panel.aiRouteLocalHint": "先到「配置模型与密钥」里填好本地端点地址与模型。",
-  "panel.aiRouteConfig": "配置模型与密钥…",
-  "panel.aiCardsTitle": "显示哪些 AI 卡片",
-  "panel.aiCardsHint": "关掉的卡片在编辑区隐藏，重新打开即恢复。",
-  "panel.aiCardSuggestion": "预翻译结果",
-  "panel.aiCardRevise": "AI 重译",
-  "panel.aiCardReview": "AI 审校",
-  "panel.aiContextTitle": "前文上下文条数",
-  "panel.aiContextHint": "重译与审校会带上前面 0–5 条已译句段（原文 + 译文）。",
-  "panel.aiSave": "保存设置",
-  "panel.aiReset": "恢复默认",
-  "panel.aiFooterHint": "保存后重启也不会丢；取消只还原这次预览。",
   "panel.reviseReady": "已生成重译建议",
   "panel.reviseApplied": "已把重译填进译文栏（未保存）",
-  "mt.mock": "术语替换（离线）",
+  "mt.mock": "离线术语替换",
   "modal.export.title": "导出",
   "modal.export.desc": "导出当前文档。双语格式保留原文与译文对照，仅译文格式适合直接交付。",
   "modal.export.bilingual": "双语对照",
@@ -1145,7 +1101,7 @@ var ZH = {
   "modal.export.rtf": "RTF 富文本",
   "modal.export.xlsx": "Excel XLSX",
   "modal.export.pptx": "PowerPoint PPTX",
-  "modal.settings.title": "设置",
+  "modal.settings.title": "AI 辅助翻译 · 设置",
   "modal.settings.ui": "界面",
   "modal.settings.uiLanguage": "界面语言",
   "modal.settings.uiAuto": "跟随 DSH 语言",
@@ -1153,6 +1109,7 @@ var ZH = {
   "modal.settings.startAtHome": "总是从欢迎页开始",
   "modal.settings.startAtHomeHint": "默认关闭：工作台会回到你上次停留的项目、文档或库。打开后每次都从欢迎页开始。",
   "modal.settings.languages": "语言",
+  "modal.settings.languagesHint": "只决定新建文档的默认语言，不改动已有文档。",
   "modal.settings.preprocess": "预处理",
   "modal.settings.preprocessHint": "在导入切句之前清理源文，占位符与标点不会被改写。",
   "modal.settings.pre.normalizeWhitespace": "折叠多余空格与制表符",
@@ -1165,37 +1122,31 @@ var ZH = {
   "modal.settings.limit": "返回匹配数",
   "modal.settings.mtModeRoute": "DSH 模型路由",
   "modal.settings.mtModeLocal": "本地端点（OpenAI 兼容）",
-  "modal.settings.mtModeHint": "本地端点只接管预翻译和 AI 翻译建议；AI 对话与校审仍走下方 DSH 路由。",
-  "modal.settings.routeForAi": "AI 对话与校审使用的 DSH 路由",
-  "modal.settings.routeForAiHint": "下面这条路由不参与预翻译，只给 AI 对话、重译与审校使用。",
-  "modal.settings.mt": "机器翻译",
-  "modal.settings.review": "AI 审校模型",
-  "modal.settings.reviewInherit": "跟随翻译模型（默认）",
-  "modal.settings.reviewHint": "取消勾选后，AI 审校使用独立路由；预翻译仍使用上面的机器翻译路由。",
-  "modal.settings.reviewProvider": "审校 provider 路由",
-  "modal.settings.reviewInheritedHint": "当前与预翻译共用同一个 provider 和模型。",
-  "modal.settings.reviewCustomHint": "AI 审校使用独立路由，预翻译不受影响。",
-  "modal.settings.provider": "MT provider 路由",
+  "modal.settings.mtModeHint": "本地端点只接管 AI 翻译（预翻译与重译）。AI 审校、AI 助理与温度在 AI 控制台里设置，可按项目覆盖全局。",
+  "modal.settings.mt": "AI 翻译",
+  "modal.settings.provider": "模型路由",
   "modal.settings.routeHint": "AI辅助翻译只保存路由名和模型；API Key 由 DSH 凭据服务解析，AI辅助翻译不接触。",
   "modal.settings.routeMissing": "已失效的路由",
   "modal.settings.noRoutes": "未检测到可用的 DSH 模型路由，当前使用术语替换（离线）。",
   "modal.settings.noModels": "该路由没有可用模型",
-  "modal.settings.wrapperRoute": "识图包装，文本翻译不可用",
+  "modal.settings.wrapperRoute": "图像识别路由，文本翻译不可用",
   "modal.settings.model": "模型",
-  "modal.settings.temperature": "温度",
+  "modal.settings.aiTitle": "AI 审校、AI 助理与模型路由",
+  "modal.settings.aiHint": "AI 翻译的温度、AI 审校与 AI 助理的路由、功能开关、上下文条数和注入内容，都在 AI 控制台里设置；可按项目覆盖全局。",
+  "modal.settings.openConsole": "打开 AI 控制台",
   "modal.settings.save": "保存设置",
   "modal.settings.cancel": "取消",
-  "modal.settings.mockHint": "术语替换（离线）不联网，只使用术语库。",
+  "modal.settings.mockHint": "离线术语替换：不联网，只使用术语库。",
   "modal.confirm.title": "确认操作",
-  "modal.confirm.clearTm": "清空当前挂载的翻译记忆？未挂载库不会受影响；如要清空全部库，请在 API 调用中显式传 all: true。此操作无法撤销。",
-  "modal.confirm.clearGlossary": "清空当前挂载的术语？未挂载库不会受影响；如要清空全部库，请在 API 调用中显式传 all: true。此操作无法撤销。",
+  "modal.confirm.clearTm": "清空当前挂载的翻译记忆库？未挂载的库不受影响。此操作无法撤销。",
+  "modal.confirm.clearGlossary": "清空当前挂载的术语？未挂载的库不受影响。此操作无法撤销。",
   "modal.confirm.deleteTerm": "删除术语",
-  "modal.confirm.deleteTm": "删除记忆库条目",
+  "modal.confirm.deleteTm": "删除翻译记忆库条目",
   "modal.confirm.ok": "确认",
   "modal.confirm.cancel": "取消",
-  "toast.confirmed": "句段已确认并写入记忆库",
+  "toast.confirmed": "句段已确认并写入翻译记忆库",
   "toast.created": "文档已创建",
-  "toast.docClosed": "文档已关闭，可在“打开已有文档”中重新打开",
+  "toast.docClosed": "文档已关闭，可在首页「继续工作」或项目页重新打开",
   "toast.docDeleted": "文档已删除",
   "toast.docsCleared": "已清理 {count} 个已关闭文档",
   "toast.docAlreadyOpen": "该文档已在工作台打开",
@@ -1207,12 +1158,12 @@ var ZH = {
   "toast.draftRestored": "已恢复未确认的草稿",
   "toast.termSaved": "术语已保存",
   "toast.termDeleted": "术语已删除",
-  "toast.tmUpdated": "记忆库条目已更新",
-  "toast.tmDeleted": "记忆库条目已删除",
+  "toast.tmUpdated": "翻译记忆库条目已更新",
+  "toast.tmDeleted": "翻译记忆库条目已删除",
   "toast.tmImported": "TMX 已导入",
   "toast.tmxMarkupLost": "TMX 已导入；{count} 个内联占位符/格式标签已按纯文本处理，格式信息丢失。",
   "toast.glossaryImported": "术语已导入",
-  "toast.tmCleared": "记忆库已清空",
+  "toast.tmCleared": "翻译记忆库已清空",
   "toast.glossaryCleared": "术语库已清空",
   "toast.settingsSaved": "设置已保存",
   "toast.exported": "文件已导出",
@@ -1260,8 +1211,6 @@ var ZH = {
   "library.entrySaved": "已保存",
   "library.entryDeleted": "已删除",
   "library.exported": "已导出",
-  "library.exportTarget": "导出库",
-  "library.exportFormat": "导出格式",
   "library.ioHintImport": "选择要导入的文件与目标库。",
   "library.ioHintExport": "选择导出格式与来源库。",
   "library.ioLibrary": "目标库",
@@ -1293,10 +1242,10 @@ var ZH = {
   "align.sourceLang": "源语言（可选）",
   "align.targetLang": "目标语言（可选）",
   "align.langHint": "可留空；例如 zh-CN、en",
-  "align.tm": "写入记忆库",
-  "align.tmHint": "对齐结果写入这个记忆库",
-  "align.tmOption": "记忆库：{name}",
-  "align.noTm": "暂无已挂载的记忆库",
+  "align.tm": "写入翻译记忆库",
+  "align.tmHint": "对齐结果写入这个翻译记忆库",
+  "align.tmOption": "翻译记忆库：{name}",
+  "align.noTm": "暂无已挂载的翻译记忆库",
   "align.stats": "高置信 {high} · 待确认 {medium} · 可疑 {low}",
   "align.unpairedSource": "未配对原文",
   "align.unpairedTarget": "未配对译文",
@@ -1305,12 +1254,11 @@ var ZH = {
   "align.merge": "与下一行合并",
   "align.split": "按换行拆开",
   "align.remove": "删除这一行",
-  "align.write": "写入记忆库",
+  "align.write": "写入翻译记忆库",
   "align.writeCount": "写入选中的 {count} 条",
   "align.writeMessage": "将写入 {count} 条，完全相同的条目会被跳过。",
   "align.written": "已写入 {written} 条，跳过 {skipped} 条。",
   "align.nothing": "没有可写入的行。",
-  "origin.auto": "自动传播",
   "rail.propagate": "铺满重复句段",
   "rail.propagateMessage": "把已有译文填到本文档中其它相同原文的句段（已确认的不会动）。",
   "toast.propagated": "已铺满 {count} 个句段。",
@@ -1344,7 +1292,7 @@ var ZH = {
   "usage.refresh": "刷新",
   "usage.close": "关闭",
   "usage.loadError": "无法读取用量数据：",
-  "usage.tip": "只统计 AI辅助翻译面板自己发出的模型请求（预翻译、单段翻译、AI 对话）；这些请求不计入 DSH 会话的上下文用量。",
+  "usage.tip": "只统计 AI辅助翻译插件自己发出的模型请求（AI 翻译、AI 重译、AI 审校、AI 对话）；这些请求不计入 DSH 会话的上下文用量。",
   "usage.purpose.mt": "单段翻译",
   "usage.purpose.mtBatch": "批量预翻译",
   "usage.purpose.chat": "AI 对话",
@@ -1378,7 +1326,7 @@ var EN = {
   "common.retry": "Retry",
   "common.refresh": "Refresh",
   "storage.saveFailed": "Save failed: ",
-  "storage.stale": "Data changed in another window or by an agent. Your draft is preserved; save and refresh to sync.",
+  "storage.stale": "Data changed in another window or by the AI assistant; your draft was kept. Save, then refresh to sync.",
   "workbench.loadFailed": "Could not load the AI Translation workbench",
   "rail.title": "Segments",
   "rail.search": "Filter segments…",
@@ -1387,7 +1335,7 @@ var EN = {
   "editor.source": "Source",
   "editor.target": "Target",
   "editor.targetPlaceholder": "Type the translation…",
-  "editor.confirm": "Confirm & add to TM",
+  "editor.confirm": "Confirm & add to translation memory",
   "editor.update": "Update & add to TM",
   "editor.next": "Next",
   "editor.prev": "Previous",
@@ -1413,16 +1361,12 @@ var EN = {
   "editor.adopt": "Adopt",
   "editor.adoptHint": "Fill the target with this suggestion and keep its origin",
   "editor.remaining": "to review",
-  "status.translated": "Translated",
-  "origin.tm": "TM",
-  "origin.mt": "MT",
-  "origin.agent": "Agent",
-  "origin.manual": "Manual",
+  "status.translated": "Translated, unconfirmed",
   "rail.filter.all": "All",
   "rail.filter.pending": "To translate",
-  "rail.filter.translated": "To review",
+  "rail.filter.translated": "Translated, unconfirmed",
   "rail.filter.confirmed": "Confirmed",
-  "rail.filter.risk": "Needs review",
+  "rail.filter.risk": "High risk",
   "rail.clearPretranslated": "Clear pretranslated",
   "rail.clearPretranslatedHint": "Clear unconfirmed pretranslated and auto-filled targets; manual drafts and confirmed segments are kept",
   "modal.confirm.clearPretranslatedTitle": "Clear pretranslated targets?",
@@ -1431,8 +1375,8 @@ var EN = {
   "toast.pretranslatedCleared": "Cleared {count} pretranslated target(s)",
   "toast.nothingToClear": "No unconfirmed pretranslated targets to clear",
   "rail.confirmAll": "Confirm all",
-  "rail.confirmAllHint": 'Confirm every "To review" segment at once and write them to translation memory',
-  "rail.confirmAllMessage": "This confirms {count} segment(s) awaiting review and writes them to translation memory, without reviewing them one by one. Continue?",
+  "rail.confirmAllHint": "Confirm every translated-but-unconfirmed segment and write them to translation memory",
+  "rail.confirmAllMessage": "Confirm {count} translated-but-unconfirmed segments into translation memory without reviewing each one. Continue?",
   "toast.confirmedMany": "Confirmed {count} segment(s)",
   "qa.warn": "Review note",
   "qa.exportBanner": "Pre-export check found {count} note(s) — export is not blocked:",
@@ -1443,9 +1387,9 @@ var EN = {
   "qa.code.EMPTY_TARGET": "empty target",
   "toast.suggestionAdopted": "Suggestion adopted",
   "pretranslate.start": "Pre-translate",
-  "editor.noSuggestion": "No suggestion yet — translate directly or let an agent draft it",
-  "editor.baselineHint": "The middle column is what the machine or agent produced; edit against it on the right",
-  "pretranslate.title": "Fill the whole document from TM and machine translation, then review segment by segment",
+  "editor.noSuggestion": "No suggestion yet — translate directly, or ask the AI assistant for a first draft",
+  "editor.baselineHint": "The middle column is a first draft from AI translation or the assistant; edit against it on the right",
+  "pretranslate.title": "Draft the whole document from translation memory and AI translation, then review segment by segment",
   "pretranslate.running": "Pre-translating",
   "pretranslate.cancel": "Stop pre-translation",
   "toast.preDone": "Pre-translation finished, {count} segment(s) filled",
@@ -1506,14 +1450,10 @@ var EN = {
   "libraries.defaultGlossary": "Default add",
   "libraries.created": "Library created and mounted",
   "libraries.renamed": "Library renamed",
-  "libraries.delete": "Delete library",
   "libraries.deleted": "Library deleted",
-  "libraries.deleteTmWarn": "Its TM entries are deleted with it. This cannot be undone.",
-  "libraries.deleteGlossaryWarn": "Its terms are deleted with it. This cannot be undone.",
   "libraries.mountSaved": "Mount settings saved",
   "panel.tm": "TM",
   "panel.glossary": "Glossary",
-  "panel.mt": "AI review",
   "panel.currentMatches": "Current segment matches",
   "panel.searchResults": "Search results",
   "panel.searchPlaceholder": "Search translation memory…",
@@ -1531,7 +1471,7 @@ var EN = {
   "panel.apply": "Apply",
   "panel.importTmx": "Import TMX",
   "panel.clearTm": "Clear TM",
-  "panel.tmHint": "Confirmed segments are stored automatically; adjust the fuzzy threshold in Settings.",
+  "panel.tmHint": "Confirmed segments are stored automatically; adjust the fuzzy threshold in Settings → Translation memory.",
   "panel.termHits": "Hits in this segment",
   "panel.noHits": "No glossary hits in this segment",
   "panel.cancel": "Cancel",
@@ -1540,8 +1480,6 @@ var EN = {
   "panel.saveEntry": "Save changes",
   "panel.importCsv": "Import CSV/TSV",
   "panel.clearGlossary": "Clear glossary",
-  "panel.mtModeLocal": "Local endpoint · {model}",
-  "panel.mtModeRoute": "DSH route · {model}",
   "panel.reviewRun": "Review this segment",
   "panel.reviewRunning": "Reviewing…",
   "panel.reviewPaste": "Paste a translation to review (optional)",
@@ -1550,25 +1488,9 @@ var EN = {
   "panel.reviewClear": "Clear",
   "panel.reviewApplied": "Applied to the target box; remember to save.",
   "panel.copy": "Copy",
-  "panel.aiSettingsHint": "This page only configures the AI cards in the editor. Press Save settings to apply.",
-  "panel.aiRouteTitle": "Translation route",
-  "panel.aiRouteDsh": "DSH route",
-  "panel.aiRouteLocal": "Local endpoint",
-  "panel.aiRouteLocalHint": "Fill in the endpoint and model under Configure model & key first.",
-  "panel.aiRouteConfig": "Configure model & key…",
-  "panel.aiCardsTitle": "AI cards shown",
-  "panel.aiCardsHint": "Hidden cards come back when you switch them on again.",
-  "panel.aiCardSuggestion": "Pre-translation",
-  "panel.aiCardRevise": "AI re-translation",
-  "panel.aiCardReview": "AI review",
-  "panel.aiContextTitle": "Previous segments used",
-  "panel.aiContextHint": "Re-translation and review include this many previously translated segments (0–5).",
-  "panel.aiSave": "Save settings",
-  "panel.aiReset": "Reset to defaults",
-  "panel.aiFooterHint": "Saving keeps these across restarts; Cancel only reverts this preview.",
   "panel.reviseReady": "Re-translation ready",
   "panel.reviseApplied": "Re-translation copied into the target field (unsaved)",
-  "mt.mock": "Glossary substitution (offline)",
+  "mt.mock": "Offline glossary substitution",
   "modal.export.title": "Export",
   "modal.export.desc": "Export the current document. Bilingual formats keep source and target side by side; target-only formats are ready for delivery.",
   "modal.export.bilingual": "Bilingual",
@@ -1612,7 +1534,7 @@ var EN = {
   "modal.export.rtf": "RTF rich text",
   "modal.export.xlsx": "Excel XLSX",
   "modal.export.pptx": "PowerPoint PPTX",
-  "modal.settings.title": "Settings",
+  "modal.settings.title": "AI Translation · Settings",
   "modal.settings.ui": "Interface",
   "modal.settings.uiLanguage": "Interface language",
   "modal.settings.uiAuto": "Follow DSH language",
@@ -1620,6 +1542,7 @@ var EN = {
   "modal.settings.startAtHome": "Always start from the welcome page",
   "modal.settings.startAtHomeHint": "Off by default: the workbench reopens the project, document or library you left. Turn this on to always land on the welcome page.",
   "modal.settings.languages": "Languages",
+  "modal.settings.languagesHint": "Only sets the default for new documents; existing documents keep their languages.",
   "modal.settings.preprocess": "Preprocessing",
   "modal.settings.preprocessHint": "Cleans imported source text before segmentation. Placeholders and punctuation are left untouched.",
   "modal.settings.pre.normalizeWhitespace": "Collapse extra spaces and tabs",
@@ -1632,37 +1555,31 @@ var EN = {
   "modal.settings.limit": "Matches returned",
   "modal.settings.mtModeRoute": "DSH model route",
   "modal.settings.mtModeLocal": "Local endpoint (OpenAI-compatible)",
-  "modal.settings.mtModeHint": "The local endpoint only covers pre-translation and translation suggestions; AI chat and review still use the DSH route below.",
-  "modal.settings.routeForAi": "DSH route used by AI chat and review",
-  "modal.settings.routeForAiHint": "The route below does not drive pre-translation; it powers AI chat, re-translation and review.",
-  "modal.settings.mt": "Machine translation",
-  "modal.settings.review": "AI review model",
-  "modal.settings.reviewInherit": "Follow the translation model (default)",
-  "modal.settings.reviewHint": "Uncheck to give AI review its own route. Pre-translation keeps using the MT route above.",
-  "modal.settings.reviewProvider": "Review provider route",
-  "modal.settings.reviewInheritedHint": "Review currently shares the same provider and model as pre-translation.",
-  "modal.settings.reviewCustomHint": "AI review uses a separate route; pre-translation is unaffected.",
-  "modal.settings.provider": "MT provider route",
+  "modal.settings.mtModeHint": "The local endpoint only covers AI translation (pre-translation and re-translation). AI review, the assistant and temperature live in the AI console, per project or global.",
+  "modal.settings.mt": "AI translation",
+  "modal.settings.provider": "Model route",
   "modal.settings.routeHint": "AI Translation stores only the route and model name; DSH resolves the API key, which AI Translation never sees.",
   "modal.settings.routeMissing": "Route no longer available",
   "modal.settings.noRoutes": "No usable DSH model route was found. AI Translation will use offline glossary substitution.",
   "modal.settings.noModels": "This route has no available models",
-  "modal.settings.wrapperRoute": "vision wrapper - not for text translation",
+  "modal.settings.wrapperRoute": "Vision wrapper route; not usable for text translation",
   "modal.settings.model": "Model",
-  "modal.settings.temperature": "Temperature",
+  "modal.settings.aiTitle": "AI review, assistant and model routes",
+  "modal.settings.aiHint": "Temperature, review and assistant routes, feature switches, context windows and injected content all live in the AI console, per project or global.",
+  "modal.settings.openConsole": "Open AI console",
   "modal.settings.save": "Save settings",
   "modal.settings.cancel": "Cancel",
-  "modal.settings.mockHint": "Glossary substitution is offline and only replaces glossary terms.",
+  "modal.settings.mockHint": "Offline glossary substitution: no network, glossary only.",
   "modal.confirm.title": "Confirm",
-  "modal.confirm.clearTm": "Clear the currently mounted translation memories? Unmounted libraries are not affected; pass all: true to the API to clear every library. This cannot be undone.",
-  "modal.confirm.clearGlossary": "Clear the currently mounted glossary terms? Unmounted libraries are not affected; pass all: true to the API to clear every library. This cannot be undone.",
+  "modal.confirm.clearTm": "Clear the currently mounted translation memories? Unmounted libraries are not affected. This cannot be undone.",
+  "modal.confirm.clearGlossary": "Clear the currently mounted glossary terms? Unmounted libraries are not affected. This cannot be undone.",
   "modal.confirm.deleteTerm": "Delete term",
   "modal.confirm.deleteTm": "Delete TM entry",
   "modal.confirm.ok": "Confirm",
   "modal.confirm.cancel": "Cancel",
   "toast.confirmed": "Segment confirmed and written to TM",
   "toast.created": "Document created",
-  "toast.docClosed": "Document closed; reopen it from Open existing document",
+  "toast.docClosed": "Document closed; reopen it from Continue on the home page or from its project",
   "toast.docDeleted": "Document deleted",
   "toast.docsCleared": "Cleared {count} closed documents",
   "toast.docAlreadyOpen": "This document is already open in the workbench",
@@ -1727,8 +1644,6 @@ var EN = {
   "library.entrySaved": "Saved",
   "library.entryDeleted": "Deleted",
   "library.exported": "Exported",
-  "library.exportTarget": "Export library",
-  "library.exportFormat": "Format",
   "library.ioHintImport": "Pick a file and a target library.",
   "library.ioHintExport": "Choose the format and source library.",
   "library.ioLibrary": "Target library",
@@ -1777,7 +1692,6 @@ var EN = {
   "align.writeMessage": "This writes {count} pair(s); identical entries are skipped.",
   "align.written": "Wrote {written}, skipped {skipped}.",
   "align.nothing": "Nothing selected to write.",
-  "origin.auto": "Propagated",
   "rail.propagate": "Fill repeated segments",
   "rail.propagateMessage": "Copy the existing translation to other segments with the same source. Confirmed segments are left alone.",
   "toast.propagated": "Filled {count} segment(s).",
@@ -1811,7 +1725,7 @@ var EN = {
   "usage.refresh": "Refresh",
   "usage.close": "Close",
   "usage.loadError": "Could not read usage data: ",
-  "usage.tip": "Counts only the model requests AI Translation itself sends (pre-translate, single-segment MT, AI chat). These requests are not part of a DSH session's context usage.",
+  "usage.tip": "Counts only the model requests this plugin sends (AI translation, re-translation, review, AI chat). They are not part of a DSH session context.",
   "usage.purpose.mt": "Segment MT",
   "usage.purpose.mtBatch": "Batch pre-translate",
   "usage.purpose.chat": "AI chat",
@@ -1845,7 +1759,7 @@ var JA = {
   "common.retry": "再試行",
   "common.refresh": "更新",
   "storage.saveFailed": "保存に失敗しました：",
-  "storage.stale": "データは別ウィンドウまたは agent の操作で更新されました。現在の下書きは上書きされていません。保存後に更新すると同期されます。",
+  "storage.stale": "他のウィンドウまたは AI アシスタントがデータを更新しました。下書きは保持されています。保存後に更新してください。",
   "workbench.loadFailed": "AI翻訳ワークベンチを読み込めません",
   "rail.title": "セグメント",
   "rail.search": "セグメントを絞り込む…",
@@ -1854,7 +1768,7 @@ var JA = {
   "editor.source": "原文",
   "editor.target": "訳文",
   "editor.targetPlaceholder": "ここに訳文を入力…",
-  "editor.confirm": "確認して TM に保存",
+  "editor.confirm": "確認して翻訳メモリに保存",
   "editor.update": "訳文を更新して TM に保存",
   "editor.next": "次のセグメント",
   "editor.prev": "前のセグメント",
@@ -1880,16 +1794,12 @@ var JA = {
   "editor.adopt": "採用",
   "editor.adoptHint": "提案を訳文に反映し、出所を保ちます",
   "editor.remaining": "件が未確認",
-  "status.translated": "翻訳済み",
-  "origin.tm": "TM",
-  "origin.mt": "MT",
-  "origin.agent": "Agent",
-  "origin.manual": "手動",
+  "status.translated": "翻訳済み（未確認）",
   "rail.filter.all": "すべて",
   "rail.filter.pending": "未翻訳",
-  "rail.filter.translated": "要確認",
+  "rail.filter.translated": "翻訳済み（未確認）",
   "rail.filter.confirmed": "確認済み",
-  "rail.filter.risk": "重点確認",
+  "rail.filter.risk": "高リスク",
   "rail.clearPretranslated": "事前翻訳をクリア",
   "rail.clearPretranslatedHint": "未確認の事前翻訳・自動反映の訳文を消去します。手動の下書きと確認済みセグメントは残します",
   "modal.confirm.clearPretranslatedTitle": "事前翻訳をクリアしますか？",
@@ -1898,8 +1808,8 @@ var JA = {
   "toast.pretranslatedCleared": "事前翻訳訳文を {count} 件クリアしました",
   "toast.nothingToClear": "クリアできる未確認の事前翻訳はありません",
   "rail.confirmAll": "まとめて確認",
-  "rail.confirmAllHint": "「要確認」の文をまとめて確認し、翻訳メモリに書き込みます",
-  "rail.confirmAllMessage": "要確認の {count} 文をまとめて確認し、翻訳メモリに書き込みます。1 文ずつ見直すことはありません。続けますか？",
+  "rail.confirmAllHint": "「翻訳済み（未確認）」のセグメントをまとめて確認し、翻訳メモリに書き込みます",
+  "rail.confirmAllMessage": "「翻訳済み（未確認）」の {count} 件を確認して翻訳メモリに書き込みます。1 件ずつの見直しは行いません。続行しますか？",
   "toast.confirmedMany": "{count} 文を確認しました",
   "qa.warn": "チェック注意",
   "qa.exportBanner": "書き出し前のチェックで {count} 件の注意が見つかりました（書き出しは可能です）：",
@@ -1910,9 +1820,9 @@ var JA = {
   "qa.code.EMPTY_TARGET": "訳文が空",
   "toast.suggestionAdopted": "提案を採用しました",
   "pretranslate.start": "事前翻訳",
-  "editor.noSuggestion": "提案はまだありません。直接翻訳するか、agent に下訳させてください",
-  "editor.baselineHint": "中央の列は機械翻訳／agent の初回出力です。右側で見比べながら直せます",
-  "pretranslate.title": "TM と機械翻訳で文書全体を下訳し、あとから文ごとに確認します",
+  "editor.noSuggestion": "提案はまだありません。直接翻訳するか、AI アシスタントに下訳を頼んでください",
+  "editor.baselineHint": "中央の列は AI 翻訳または AI アシスタントによる初稿です。右側で見比べながら直せます",
+  "pretranslate.title": "TM と AI 翻訳で文書全体を下訳し、あとから文ごとに確認します",
   "pretranslate.running": "事前翻訳中",
   "pretranslate.cancel": "事前翻訳を停止",
   "toast.preDone": "事前翻訳が完了しました（{count} 文を反映）",
@@ -1973,14 +1883,10 @@ var JA = {
   "libraries.defaultGlossary": "既定の追加先",
   "libraries.created": "ライブラリを作成してマウントしました",
   "libraries.renamed": "ライブラリ名を変更しました",
-  "libraries.delete": "ライブラリを削除",
   "libraries.deleted": "ライブラリを削除しました",
-  "libraries.deleteTmWarn": "中の TM エントリも一緒に削除され、元に戻せません。",
-  "libraries.deleteGlossaryWarn": "中の用語も一緒に削除され、元に戻せません。",
   "libraries.mountSaved": "マウント設定を保存しました",
   "panel.tm": "TM",
   "panel.glossary": "用語集",
-  "panel.mt": "AI 校閲",
   "panel.currentMatches": "現在のセグメントの一致",
   "panel.searchResults": "検索結果",
   "panel.searchPlaceholder": "翻訳メモリを検索…",
@@ -1998,7 +1904,7 @@ var JA = {
   "panel.apply": "適用",
   "panel.importTmx": "TMX をインポート",
   "panel.clearTm": "TM をクリア",
-  "panel.tmHint": "セグメントを確認すると自動的に書き込まれます。あいまい一致のしきい値は設定で変更できます。",
+  "panel.tmHint": "セグメントを確認すると自動で書き込まれます。あいまい一致のしきい値は「設定 → 翻訳メモリ」で変更できます。",
   "panel.termHits": "このセグメントのヒット",
   "panel.noHits": "このセグメントには用語ヒットがありません",
   "panel.cancel": "キャンセル",
@@ -2007,8 +1913,6 @@ var JA = {
   "panel.saveEntry": "変更を保存",
   "panel.importCsv": "CSV/TSV をインポート",
   "panel.clearGlossary": "用語集をクリア",
-  "panel.mtModeLocal": "ローカル端点 · {model}",
-  "panel.mtModeRoute": "DSH ルート · {model}",
   "panel.reviewRun": "このセグメントを校閲",
   "panel.reviewRunning": "校閲中…",
   "panel.reviewPaste": "訳文を貼り付けて校閲（任意）",
@@ -2017,25 +1921,9 @@ var JA = {
   "panel.reviewClear": "クリア",
   "panel.reviewApplied": "訳文欄に反映しました。保存してください。",
   "panel.copy": "コピー",
-  "panel.aiSettingsHint": "このページは編集画面の AI カードを設定します。変更後「設定を保存」で反映されます。",
-  "panel.aiRouteTitle": "翻訳経路",
-  "panel.aiRouteDsh": "DSH ルート",
-  "panel.aiRouteLocal": "ローカル端点",
-  "panel.aiRouteLocalHint": "先に「モデルとキーを設定」で端点とモデルを入力してください。",
-  "panel.aiRouteConfig": "モデルとキーを設定…",
-  "panel.aiCardsTitle": "表示する AI カード",
-  "panel.aiCardsHint": "オフにしたカードは編集画面で非表示になり、オンに戻すと復帰します。",
-  "panel.aiCardSuggestion": "事前翻訳",
-  "panel.aiCardRevise": "AI 再翻訳",
-  "panel.aiCardReview": "AI 校閲",
-  "panel.aiContextTitle": "前文の参照数",
-  "panel.aiContextHint": "再翻訳と校閲では、直前の 0〜5 件の訳文（原文 + 訳文）を文脈に含めます。",
-  "panel.aiSave": "設定を保存",
-  "panel.aiReset": "既定に戻す",
-  "panel.aiFooterHint": "保存すれば再起動後も維持され、キャンセルは今回のプレビューだけを戻します。",
   "panel.reviseReady": "再翻訳の提案を生成しました",
   "panel.reviseApplied": "再翻訳を訳文欄に反映しました（未保存）",
-  "mt.mock": "用語置換（オフライン）",
+  "mt.mock": "オフライン用語置換",
   "modal.export.title": "エクスポート",
   "modal.export.desc": "現在の文書をエクスポートします。対訳形式は原文と訳文を並べて保持し、訳文のみの形式はそのまま納品できます。",
   "modal.export.bilingual": "対訳",
@@ -2079,7 +1967,7 @@ var JA = {
   "modal.export.rtf": "RTF リッチテキスト",
   "modal.export.xlsx": "Excel XLSX",
   "modal.export.pptx": "PowerPoint PPTX",
-  "modal.settings.title": "設定",
+  "modal.settings.title": "AI翻訳 · 設定",
   "modal.settings.ui": "表示",
   "modal.settings.uiLanguage": "表示言語",
   "modal.settings.uiAuto": "DSH の言語に合わせる",
@@ -2087,6 +1975,7 @@ var JA = {
   "modal.settings.startAtHome": "常にウェルカムページから開始",
   "modal.settings.startAtHomeHint": "既定はオフ：前回終了したプロジェクト・文書・ライブラリを開きます。オンにすると毎回ウェルカムページから始まります。",
   "modal.settings.languages": "言語",
+  "modal.settings.languagesHint": "新規文書の既定言語だけを決めます。既存の文書の言語は変わりません。",
   "modal.settings.preprocess": "前処理",
   "modal.settings.preprocessHint": "取り込みと分割の前に原文を整えます。プレースホルダーと句読点は変更しません。",
   "modal.settings.pre.normalizeWhitespace": "余分な空白とタブをまとめる",
@@ -2099,37 +1988,31 @@ var JA = {
   "modal.settings.limit": "返す一致件数",
   "modal.settings.mtModeRoute": "DSH モデルルート",
   "modal.settings.mtModeLocal": "ローカルエンドポイント（OpenAI 互換）",
-  "modal.settings.mtModeHint": "ローカルエンドポイントは事前翻訳と翻訳候補のみを担当します。AI 対話と校閲は下の DSH ルートを使います。",
-  "modal.settings.routeForAi": "AI 対話と校閲に使う DSH ルート",
-  "modal.settings.routeForAiHint": "下のルートは事前翻訳には使われません。AI 対話・再翻訳・校閲に使います。",
-  "modal.settings.mt": "機械翻訳",
-  "modal.settings.review": "AI レビューモデル",
-  "modal.settings.reviewInherit": "翻訳モデルに従う（デフォルト）",
-  "modal.settings.reviewHint": "チェックを外すと AI レビューが独立したルートを使います。事前翻訳は上の MT ルートのままです。",
-  "modal.settings.reviewProvider": "レビュー用プロバイダーのルート",
-  "modal.settings.reviewInheritedHint": "現在、レビューは事前翻訳と同じプロバイダーとモデルを共有しています。",
-  "modal.settings.reviewCustomHint": "AI レビューは独立したルートを使います。事前翻訳には影響しません。",
-  "modal.settings.provider": "MT プロバイダーのルート",
+  "modal.settings.mtModeHint": "ローカルエンドポイントは AI 翻訳（事前翻訳と再翻訳）だけを担当します。AI 校閲・AI アシスタント・温度は AI コンソールで、プロジェクト単位または全体で設定します。",
+  "modal.settings.mt": "AI 翻訳",
+  "modal.settings.provider": "モデルルート",
   "modal.settings.routeHint": "AI翻訳はルート名とモデル名だけを保存します。API キーは DSH の認証情報サービスが解決し、AI翻訳は触れません。",
   "modal.settings.routeMissing": "利用できないルート",
   "modal.settings.noRoutes": "利用可能な DSH モデルルートが見つかりません。用語置換（オフライン）を使用します。",
   "modal.settings.noModels": "このルートに利用可能なモデルがありません",
-  "modal.settings.wrapperRoute": "画像ラッパー（テキスト翻訳には使えません）",
+  "modal.settings.wrapperRoute": "画像認識用ルート（テキスト翻訳には使えません）",
   "modal.settings.model": "モデル",
-  "modal.settings.temperature": "温度",
+  "modal.settings.aiTitle": "AI 校閲・AI アシスタント・モデルルート",
+  "modal.settings.aiHint": "温度・AI 校閲と AI アシスタントのルート・機能スイッチ・文脈の件数・注入内容は AI コンソールで、プロジェクト単位または全体で設定します。",
+  "modal.settings.openConsole": "AI コンソールを開く",
   "modal.settings.save": "設定を保存",
   "modal.settings.cancel": "キャンセル",
-  "modal.settings.mockHint": "用語置換（オフライン）はネットワークを使わず、用語集の用語だけを置換します。",
+  "modal.settings.mockHint": "オフラインの用語置換：通信せず、用語集だけを使います。",
   "modal.confirm.title": "確認",
-  "modal.confirm.clearTm": "現在マウント中の翻訳メモリをクリアしますか？未マウントのライブラリは影響を受けません。すべてのライブラリをクリアするには API に all: true を明示してください。この操作は元に戻せません。",
-  "modal.confirm.clearGlossary": "現在マウント中の用語をクリアしますか？未マウントのライブラリは影響を受けません。すべてのライブラリをクリアするには API に all: true を明示してください。この操作は元に戻せません。",
+  "modal.confirm.clearTm": "現在マウント中の翻訳メモリを消去しますか？未マウントのライブラリは影響を受けません。元に戻せません。",
+  "modal.confirm.clearGlossary": "現在マウント中の用語を消去しますか？未マウントのライブラリは影響を受けません。元に戻せません。",
   "modal.confirm.deleteTerm": "用語を削除",
   "modal.confirm.deleteTm": "TM エントリを削除",
   "modal.confirm.ok": "確認",
   "modal.confirm.cancel": "キャンセル",
   "toast.confirmed": "セグメントを確認して TM に保存しました",
   "toast.created": "文書を作成しました",
-  "toast.docClosed": "文書を閉じました。「既存の文書を開く」から再度開けます",
+  "toast.docClosed": "文書を閉じました。ホームの「続きから」またはプロジェクトから再度開けます",
   "toast.docDeleted": "文書を削除しました",
   "toast.docsCleared": "閉じた {count} 件の文書を整理しました",
   "toast.docAlreadyOpen": "この文書はすでにワークベンチで開いています",
@@ -2194,8 +2077,6 @@ var JA = {
   "library.entrySaved": "保存しました",
   "library.entryDeleted": "削除しました",
   "library.exported": "エクスポートしました",
-  "library.exportTarget": "エクスポート対象",
-  "library.exportFormat": "形式",
   "library.ioHintImport": "ファイルと対象ライブラリを選択してください。",
   "library.ioHintExport": "形式とソースライブラリを選択してください。",
   "library.ioLibrary": "対象ライブラリ",
@@ -2244,7 +2125,6 @@ var JA = {
   "align.writeMessage": "{count} 件を保存します。同一の項目はスキップされます。",
   "align.written": "{written} 件を保存、{skipped} 件をスキップしました。",
   "align.nothing": "保存する行がありません。",
-  "origin.auto": "自動反映",
   "rail.propagate": "重複セグメントを埋める",
   "rail.propagateMessage": "同じ原文の他のセグメントに既存の訳文をコピーします。確定済みは変更しません。",
   "toast.propagated": "{count} 件のセグメントを埋めました。",
@@ -2278,7 +2158,7 @@ var JA = {
   "usage.refresh": "更新",
   "usage.close": "閉じる",
   "usage.loadError": "使用量を読み込めません：",
-  "usage.tip": "AI翻訳パネル自身が送信したモデルリクエストのみを集計します（事前翻訳・単一セグメント翻訳・AI 対話）。DSH セッションのコンテキスト使用量には含まれません。",
+  "usage.tip": "このプラグイン自身が送るモデルリクエスト（AI 翻訳・再翻訳・校閲・AI 対話）だけを集計します。DSH セッションのコンテキストには含まれません。",
   "usage.purpose.mt": "単一セグメント翻訳",
   "usage.purpose.mtBatch": "一括事前翻訳",
   "usage.purpose.chat": "AI 対話",
@@ -2291,14 +2171,14 @@ Object.assign(ZH, {
   "panel.qa": "检查",
   "panel.concordance": "检索",
   "panel.concordancePlaceholder": "在翻译记忆中检索…",
-  "panel.concordanceHint": "在已挂载的记忆库中检索源文或译文；点击结果写入当前句段的译文。",
+  "panel.concordanceHint": "在已挂载的翻译记忆库中检索源文或译文；点击结果写入当前句段的译文。",
   "panel.noConcordance": "没有检索结果。",
   "panel.searchConcordance": "检索",
-  "panel.briefHint": "给译者和 agent 的领域、读者、语气与术语约束。",
+  "panel.briefHint": "给译者和 AI 助理的领域、读者、语气与术语约束。",
   "panel.termForbidden": "禁用",
   "panel.termPreferred": "必用",
   "brief.title": "文档翻译预设",
-  "brief.hint": "这些信息会注入预翻译与 AI 助手的上下文；留空表示不限制。",
+  "brief.hint": "这些信息会注入 AI 翻译、AI 重译、AI 审校与 AI 助理的上下文；留空表示不限制。",
   "brief.domain": "领域",
   "brief.audience": "读者",
   "brief.tone": "语气",
@@ -2314,7 +2194,7 @@ Object.assign(ZH, {
   "brief.placeholder.doNotTranslate": "每行一个词或短语",
   "brief.placeholder.styleSample": "粘贴一段期望风格的译文…",
   "editor.unconfirm": "撤销确认",
-  "editor.unconfirmHint": "回到待审状态，不改动翻译记忆",
+  "editor.unconfirmHint": "回到「已译待确认」状态，不改动翻译记忆",
   "editor.undo": "撤销编辑",
   "editor.redo": "重做编辑",
   "editor.lock": "锁定",
@@ -2327,7 +2207,7 @@ Object.assign(ZH, {
   "editor.projectDetail": "项目详情",
   "preset.docTitle": "文档翻译预设",
   "preset.projectTitle": "项目翻译预设",
-  "preset.docHint": "这些信息会注入预翻译、AI 重译与审校的上下文；留空表示不限制。",
+  "preset.docHint": "这些信息会注入 AI 翻译、AI 重译、AI 审校与 AI 助理的上下文；留空表示不限制。",
   "preset.projectHint": "项目翻译预设作为默认值继承给每篇文档，文档自己的预设覆盖同名字段。",
   "preset.learning": "正在归纳…",
   "preset.learnedFrom": "已从「{names}」归纳，下方字段可自行修改。",
@@ -2380,7 +2260,7 @@ Object.assign(ZH, {
   "qa.medium": "中",
   "qa.low": "低",
   "qa.jump": "跳到句段",
-  "qa.risk": "风险",
+  "qa.risk": "高风险",
   "qa.code.TERM_FORBIDDEN": "禁用术语",
   "qa.code.LENGTH_DRIFT": "长度异常",
   "qa.code.SUBTITLE_OVERLAP": "字幕重叠",
@@ -2465,7 +2345,7 @@ Object.assign(ZH, {
   "notes.title": "句段备注",
   "notes.hint": "备注只保存在本文档，不会写入 TM。",
   "notes.empty": "还没有备注。",
-  "notes.placeholder": "写下审校说明、术语疑问或给 agent 的提示…",
+  "notes.placeholder": "写下审校说明、术语疑问或给 AI 助理的提示…",
   "notes.add": "添加备注",
   "notes.save": "保存",
   "notes.cancel": "取消",
@@ -2486,11 +2366,11 @@ Object.assign(EN, {
   "panel.concordanceHint": "Search source or target across mounted memories; click a result to use its target in the current segment.",
   "panel.noConcordance": "No matches.",
   "panel.searchConcordance": "Search",
-  "panel.briefHint": "Domain, audience, tone and terminology guidance for translators and agents.",
+  "panel.briefHint": "Domain, audience, tone and terminology constraints for the translator and the AI assistant.",
   "panel.termForbidden": "Forbidden",
   "panel.termPreferred": "Required",
   "brief.title": "Document translation preset",
-  "brief.hint": "Injected into pre-translation and AI assistant context. Empty fields mean no constraint.",
+  "brief.hint": "These fields feed AI translation, re-translation, review and the assistant; empty means unconstrained.",
   "brief.domain": "Domain",
   "brief.audience": "Audience",
   "brief.tone": "Tone",
@@ -2506,7 +2386,7 @@ Object.assign(EN, {
   "brief.placeholder.doNotTranslate": "One term or phrase per line",
   "brief.placeholder.styleSample": "Paste a sample of the desired style…",
   "editor.unconfirm": "Unconfirm",
-  "editor.unconfirmHint": "Return to review without changing translation memory",
+  "editor.unconfirmHint": 'Return to "translated, unconfirmed"; translation memory is untouched',
   "editor.undo": "Undo edit",
   "editor.redo": "Redo edit",
   "editor.lock": "Lock",
@@ -2519,7 +2399,7 @@ Object.assign(EN, {
   "editor.projectDetail": "Project",
   "preset.docTitle": "Document translation preset",
   "preset.projectTitle": "Project translation preset",
-  "preset.docHint": "These notes feed pre-translation, AI re-translation and review; empty means unconstrained.",
+  "preset.docHint": "These notes feed AI translation, re-translation, review and the assistant; empty means unconstrained.",
   "preset.projectHint": "The project preset is the default for every document; a document preset overrides the same fields.",
   "preset.learning": "Learning…",
   "preset.learnedFrom": "Learned from {names}. Edit any field below.",
@@ -2572,7 +2452,7 @@ Object.assign(EN, {
   "qa.medium": "Medium",
   "qa.low": "Low",
   "qa.jump": "Jump to segment",
-  "qa.risk": "Risk",
+  "qa.risk": "High risk",
   "qa.code.TERM_FORBIDDEN": "Forbidden term",
   "qa.code.LENGTH_DRIFT": "Length drift",
   "qa.code.SUBTITLE_OVERLAP": "Subtitle overlap",
@@ -2657,7 +2537,7 @@ Object.assign(EN, {
   "notes.title": "Segment notes",
   "notes.hint": "Notes stay in this document and are never written to TM.",
   "notes.empty": "No notes yet.",
-  "notes.placeholder": "Review comments, terminology questions, or hints for the agent…",
+  "notes.placeholder": "Review notes, terminology questions, or hints for the AI assistant…",
   "notes.add": "Add note",
   "notes.save": "Save",
   "notes.cancel": "Cancel",
@@ -2678,11 +2558,11 @@ Object.assign(JA, {
   "panel.concordanceHint": "マウント中の TM を原文・訳文で検索し、結果をクリックすると現在のセグメントの訳文に書き込みます。",
   "panel.noConcordance": "一致なし。",
   "panel.searchConcordance": "検索",
-  "panel.briefHint": "译者と agent のための分野・読者・トーン・用語指示。",
+  "panel.briefHint": "翻訳者と AI アシスタント向けの分野・読者・文体・用語の制約。",
   "panel.termForbidden": "禁止",
   "panel.termPreferred": "必須",
   "brief.title": "文書翻訳プリセット",
-  "brief.hint": "この情報は事前翻訳と AI アシスタントのコンテキストに渡されます。空欄は制約なし。",
+  "brief.hint": "この情報は AI 翻訳・AI 再翻訳・AI 校閲・AI アシスタントの文脈に渡されます。空欄は制約なし。",
   "brief.domain": "分野",
   "brief.audience": "読者",
   "brief.tone": "トーン",
@@ -2698,7 +2578,7 @@ Object.assign(JA, {
   "brief.placeholder.doNotTranslate": "1 行に 1 語句",
   "brief.placeholder.styleSample": "希望するスタイルの訳文を貼り付け…",
   "editor.unconfirm": "確認を取り消す",
-  "editor.unconfirmHint": "確認だけを解除し、TM は変更しません",
+  "editor.unconfirmHint": "「翻訳済み（未確認）」に戻します。翻訳メモリは変更しません",
   "editor.undo": "編集を元に戻す",
   "editor.redo": "編集をやり直す",
   "editor.lock": "ロック",
@@ -2711,7 +2591,7 @@ Object.assign(JA, {
   "editor.projectDetail": "プロジェクト",
   "preset.docTitle": "文書翻訳プリセット",
   "preset.projectTitle": "プロジェクト翻訳プリセット",
-  "preset.docHint": "これらの情報は事前翻訳・AI 再翻訳・校閲の文脈に渡されます。空欄は制約なし。",
+  "preset.docHint": "これらの情報は AI 翻訳・AI 再翻訳・AI 校閲・AI アシスタントの文脈に渡されます。空欄は制約なし。",
   "preset.projectHint": "プロジェクトプリセットは各文書の既定値です。文書プリセットは同じ項目を上書きします。",
   "preset.learning": "学習中…",
   "preset.learnedFrom": "「{names}」から学習しました。以下は自由に修正できます。",
@@ -2764,7 +2644,7 @@ Object.assign(JA, {
   "qa.medium": "中",
   "qa.low": "低",
   "qa.jump": "セグメントへ",
-  "qa.risk": "リスク",
+  "qa.risk": "高リスク",
   "qa.code.TERM_FORBIDDEN": "禁止用語",
   "qa.code.LENGTH_DRIFT": "長さの不一致",
   "qa.code.SUBTITLE_OVERLAP": "字幕の重なり",
@@ -2849,7 +2729,7 @@ Object.assign(JA, {
   "notes.title": "セグメントメモ",
   "notes.hint": "メモはこの文書にのみ保存され、TM には書き込まれません。",
   "notes.empty": "メモはまだありません。",
-  "notes.placeholder": "レビューコメント、用語の疑問、agent へのヒント…",
+  "notes.placeholder": "校閲メモ・用語の疑問・AI アシスタントへの指示…",
   "notes.add": "メモを追加",
   "notes.save": "保存",
   "notes.cancel": "キャンセル",
@@ -2883,10 +2763,10 @@ Object.assign(ZH, {
   "term.saved": "术语已加入术语库",
   "term.defaultSaved": "已更新默认术语库",
   "editor.splitHint": "按译文光标位置大致拆分当前句段；DOCX 中两半仍属同一段落，导出时以换行分隔；拆分后两侧都需要重新确认。",
-  "ai.title": "AI 助手",
+  "ai.title": "AI 助理",
   "ai.name": "AI",
   "ai.you": "你",
-  "ai.hint": "先跟 AI 说明这份文档的背景、读者与风格要求，它会记住并用于翻译。",
+  "ai.hint": "先跟 AI 说明这份文档的背景、读者与风格要求，保存后会用于翻译。",
   "ai.pretranslateHint": "预翻译前可以先把要求告诉 AI（可选），确认后直接开始。",
   "ai.empty": "还没有对话。可以在下面写下背景、读者、风格等要求。",
   "ai.thinking": "AI 正在思考…",
@@ -2894,8 +2774,6 @@ Object.assign(ZH, {
   "ai.saveDocPreset": "存为文档预设",
   "ai.saveProjectPreset": "存为项目预设",
   "ai.docOverrideHint": "这篇文档已有自己的预设，会覆盖项目同名字段；想保留它就改存为文档预设。",
-  "ai.savedDoc": "已写入文档翻译预设",
-  "ai.savedProject": "已写入项目翻译预设（{name}）",
   "ai.mergedDoc": "已合并文档翻译预设（共 {count} 个字段）",
   "ai.mergedProject": "已合并项目翻译预设（{name}，共 {count} 个字段）",
   "ai.placeholder": "例如：读者是中文科普读者；人名保留英文；语气学术但通顺",
@@ -2950,7 +2828,7 @@ Object.assign(EN, {
   "ai.title": "AI assistant",
   "ai.name": "AI",
   "ai.you": "You",
-  "ai.hint": "Tell the AI about this document — audience, tone, rules. It remembers and uses them for translation.",
+  "ai.hint": "Describe the document background, audience and tone; once saved, it feeds translation.",
   "ai.pretranslateHint": "You can brief the AI before pre-translation (optional), then start right away.",
   "ai.empty": "No conversation yet. Write background, audience or style requirements below.",
   "ai.thinking": "AI is thinking…",
@@ -2958,8 +2836,6 @@ Object.assign(EN, {
   "ai.saveDocPreset": "Save document preset",
   "ai.saveProjectPreset": "Save project preset",
   "ai.docOverrideHint": "This document already has its own preset, which overrides the same project fields. Save as a document preset instead to keep it.",
-  "ai.savedDoc": "Saved to the document preset",
-  "ai.savedProject": "Saved to the project preset ({name})",
   "ai.mergedDoc": "Merged into the document preset ({count} fields)",
   "ai.mergedProject": "Merged into the project preset ({name}, {count} fields)",
   "ai.placeholder": "e.g. readers are Chinese popular-science audience; keep names in English; academic but readable",
@@ -3014,7 +2890,7 @@ Object.assign(JA, {
   "ai.title": "AI アシスタント",
   "ai.name": "AI",
   "ai.you": "あなた",
-  "ai.hint": "この文書の背景・読者・文体を AI に伝えておくと、翻訳時に参照します。",
+  "ai.hint": "この文書の背景・読者・文体を伝えてください。保存すると翻訳時に参照されます。",
   "ai.pretranslateHint": "事前翻訳の前に要望を伝えられます（任意）。確認後そのまま開始できます。",
   "ai.empty": "まだ会話がありません。背景・読者・スタイルなどの要件を下に書いてください。",
   "ai.thinking": "AI が考えています…",
@@ -3022,8 +2898,6 @@ Object.assign(JA, {
   "ai.saveDocPreset": "文書プリセットを保存",
   "ai.saveProjectPreset": "プロジェクトプリセットを保存",
   "ai.docOverrideHint": "この文書には独自のプリセットがあり、同じ項目はプロジェクトより優先されます。残したい場合は文書プリセットとして保存してください。",
-  "ai.savedDoc": "文書翻訳プリセットに保存しました",
-  "ai.savedProject": "プロジェクト翻訳プリセット（{name}）に保存しました",
   "ai.mergedDoc": "文書翻訳プリセットに統合しました（{count} 項目）",
   "ai.mergedProject": "プロジェクト翻訳プリセット（{name}）に統合しました（{count} 項目）",
   "ai.placeholder": "例：読者は中国語の一般読者／人名は英語のまま／学術的だが読みやすく",
@@ -3061,8 +2935,8 @@ Object.assign(ZH, {
   "error.noUnits": "文件里没有可导入的内容。",
   "error.empty": "内容为空。",
   "error.notFound": "找不到对应的内容。",
-  "error.notMounted": "相关记忆库或术语库尚未挂载。",
-  "error.bound": "还没有绑定记忆库。",
+  "error.notMounted": "相关翻译记忆库或术语库尚未挂载。",
+  "error.bound": "还没有绑定翻译记忆库。",
   "error.tooLarge": "内容超出大小上限。",
   "error.tooLong": "文本超出长度上限。",
   "error.tooMany": "数量超出上限。",
@@ -3080,7 +2954,7 @@ Object.assign(ZH, {
   "error.NOT_CONFIRMED": "该句段尚未确认。",
   "error.EMPTY_FILE": "文件内容为空。",
   "error.EMPTY_TERM": "术语不能为空。",
-  "error.EMPTY_TM_ENTRY": "记忆库条目不能为空。",
+  "error.EMPTY_TM_ENTRY": "翻译记忆库条目不能为空。",
   "error.EMPTY_NOTE": "备注内容为空。",
   "error.EMPTY_QUERY": "请输入要查找的内容。",
   "error.EMPTY_SEGMENT": "句段内容为空。",
@@ -3089,13 +2963,13 @@ Object.assign(ZH, {
   "error.EMPTY_BATCH": "没有可分批处理的内容。",
   "error.EMPTY_GLOSSARY_IMPORT": "没有可导入的术语。",
   "error.EMPTY_GLOSSARY_MOUNT": "还没有挂载术语库。",
-  "error.EMPTY_TM_MOUNT": "还没有挂载记忆库。",
+  "error.EMPTY_TM_MOUNT": "还没有挂载翻译记忆库。",
   "error.EMPTY_REPLACE_QUERY": "查找内容不能为空。",
   "error.EMPTY_REPLACE_UNDO": "没有可撤销的替换。",
   "error.INVALID_REGEX": "正则表达式无效。",
   "error.ALIGN_INPUT": "对齐输入无效。",
-  "error.DUPLICATE_TM_ENTRY": "记忆库里已经有相同的原文。",
-  "error.SAME_TM_LIBRARY": "不能选择同一个记忆库。",
+  "error.DUPLICATE_TM_ENTRY": "翻译记忆库里已经有相同的原文。",
+  "error.SAME_TM_LIBRARY": "不能选择同一个翻译记忆库。",
   "error.PLACEHOLDER_MISMATCH": "占位符与原文不一致。",
   "error.REPLACE_UNDO_MISMATCH": "文档已变化，无法撤销上次替换。",
   "error.LOCALIZATION_YAML_NESTED": "不支持嵌套的 YAML 字符串文件。",
@@ -4352,7 +4226,7 @@ async function rpc(method, params = {}) {
       body: JSON.stringify({ method, params })
     });
   } catch (error) {
-    throw new RpcError(`无法连接 AI辅助翻译服务：${error?.message ?? error}`, "NETWORK");
+    throw new RpcError(`Cannot reach the AI Translation service: ${error?.message ?? error}`, "NETWORK");
   }
   let payload;
   try {
@@ -4361,7 +4235,7 @@ async function rpc(method, params = {}) {
     payload = null;
   }
   if (!response.ok || !payload?.ok) {
-    const message = payload?.error?.message || `AI辅助翻译服务返回 HTTP ${response.status}`;
+    const message = payload?.error?.message || `The AI Translation service returned HTTP ${response.status}`;
     throw new RpcError(message, payload?.error?.code || "HTTP", { status: response.status });
   }
   return payload.data;
@@ -4419,7 +4293,7 @@ function decodeBase64(value) {
 }
 async function copyText(value) {
   if (!navigator.clipboard?.writeText) {
-    throw new ClientError("当前环境不支持剪贴板。", "CLIPBOARD");
+    throw new ClientError("Clipboard is not available in this environment.", "CLIPBOARD");
   }
   await navigator.clipboard.writeText(value);
 }
@@ -9494,74 +9368,6 @@ function LocalMtFields({ t, busy, value, onChange, onTest, result, hasKey }) {
     )
   );
 }
-function LocalMtModal({ t, busy, state, onSave, onTest, onClose }) {
-  const [enabled, setEnabled] = useState(Boolean(state?.enabled));
-  const [baseUrl, setBaseUrl] = useState(state?.baseUrl ?? "");
-  const [model, setModel] = useState(state?.model ?? "");
-  const [apiKey, setApiKey] = useState("");
-  const [timeoutMs, setTimeoutMs] = useState(String(state?.timeoutMs ?? 6e4));
-  const [clearedKey, setClearedKey] = useState(false);
-  const [result, setResult] = useState(null);
-  useEffect(() => {
-    if (!state) return;
-    setEnabled(Boolean(state.enabled));
-    setBaseUrl(state.baseUrl ?? "");
-    setModel(state.model ?? "");
-    setTimeoutMs(String(state.timeoutMs ?? 6e4));
-    setClearedKey(false);
-  }, [state]);
-  return h(
-    Modal,
-    { title: t("mtlocal.title"), onClose, wide: true },
-    h("p", { className: "cait-hint" }, t("mtlocal.hint")),
-    h(
-      "label",
-      { className: "cait-check" },
-      h("input", { type: "checkbox", checked: enabled, onChange: (event) => setEnabled(event.target.checked) }),
-      h("span", null, t("mtlocal.enable"))
-    ),
-    h(LocalMtFields, {
-      t,
-      busy,
-      value: { baseUrl, model, apiKey, timeoutMs },
-      onChange: (patch) => {
-        if (patch.baseUrl !== void 0) setBaseUrl(patch.baseUrl);
-        if (patch.model !== void 0) setModel(patch.model);
-        if (patch.apiKey !== void 0) setApiKey(patch.apiKey);
-        if (patch.clearKey) setClearedKey(true);
-        if (patch.timeoutMs !== void 0) setTimeoutMs(patch.timeoutMs);
-      },
-      onTest: async () => setResult(await onTest({ enabled, baseUrl, model, apiKey, timeoutMs })),
-      result,
-      hasKey: Boolean(state?.hasKey) && !clearedKey
-    }),
-    h(
-      "div",
-      { className: "cait-modal-actions" },
-      h("button", { type: "button", className: "cait-btn", onClick: onClose }, t("panel.cancel")),
-      h(
-        "button",
-        {
-          type: "button",
-          className: "cait-btn",
-          disabled: Boolean(busy),
-          onClick: async () => {
-            const next = await onSave({
-              enabled,
-              baseUrl,
-              model,
-              apiKey,
-              timeoutMs,
-              ...clearedKey ? { apiKey: "" } : {}
-            });
-            if (next) setResult({ ok: true, latencyMs: 0, model: next.model, message: "" });
-          }
-        },
-        t("mtlocal.save")
-      )
-    )
-  );
-}
 
 // client/components/dialogs.js
 function ExportModal({ t, busy, onClose, onExport, onImportReview, qa }) {
@@ -9663,7 +9469,17 @@ function ExportModal({ t, busy, onClose, onExport, onImportReview, qa }) {
     ) : null
   );
 }
-function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, onTestMtLocal }) {
+function SettingsModal({
+  t,
+  settings,
+  mtRoutes,
+  mtLocal,
+  busy,
+  onClose,
+  onSave,
+  onTestMtLocal,
+  onOpenAiConsole
+}) {
   const [form, setForm] = useState({
     sourceLang: settings.sourceLang,
     targetLang: settings.targetLang,
@@ -9680,11 +9496,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
       model: settings.mt.model,
       temperature: settings.mt.temperature
     },
-    review: {
-      provider: settings.review?.provider || "",
-      model: settings.review?.model || "",
-      temperature: settings.review?.temperature ?? 0
-    },
     startAtHome: settings.startAtHome === true,
     mtMode: mtLocal?.enabled ? "local" : "route",
     mtLocal: {
@@ -9700,9 +9511,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
   const route = routes.find((item) => item.id === form.mt.provider);
   const models = Array.isArray(route?.models) ? route.models : [];
   const routeMissing = form.mt.provider !== "mock" && !route;
-  const reviewRoute = routes.find((item) => item.id === form.review.provider);
-  const reviewModels = Array.isArray(reviewRoute?.models) ? reviewRoute.models : [];
-  const reviewInherited = !form.review.provider;
   const routeLabel = (item, separator) => {
     const sep = separator || " · ";
     const base = `${item.name} (${item.id})`;
@@ -9711,7 +9519,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
     return base;
   };
   const setMt = (patch) => setForm((current) => ({ ...current, mt: { ...current.mt, ...patch } }));
-  const setReview = (patch) => setForm((current) => ({ ...current, review: { ...current.review, ...patch } }));
   const setPre = (patch) => setForm((current) => ({ ...current, preprocess: { ...current.preprocess, ...patch } }));
   const selectProvider = (provider) => {
     const nextRoute = routes.find((item) => item.id === provider);
@@ -9721,17 +9528,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
         ...current.mt,
         provider,
         model: provider === "mock" ? "cait-mock" : nextRoute?.models?.[0]?.id || ""
-      }
-    }));
-  };
-  const selectReviewProvider = (provider) => {
-    const nextRoute = routes.find((item) => item.id === provider);
-    setForm((current) => ({
-      ...current,
-      review: {
-        ...current.review,
-        provider,
-        model: nextRoute?.models?.[0]?.id || ""
       }
     }));
   };
@@ -9752,11 +9548,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
         provider: form.mt.provider,
         model: form.mt.model,
         temperature: Number(form.mt.temperature)
-      },
-      review: {
-        provider: form.review.provider,
-        model: form.review.model,
-        temperature: Number(form.review.temperature)
       },
       startAtHome: Boolean(form.startAtHome),
       mtLocal: form.mtMode === "local" ? {
@@ -9812,6 +9603,7 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
         "div",
         { className: "cait-settings-section" },
         h("h4", { className: "cait-settings-title" }, t("modal.settings.languages")),
+        h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, t("modal.settings.languagesHint")),
         h(
           "div",
           { className: "cait-grid2" },
@@ -9971,12 +9763,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
             hasKey: Boolean(mtLocal?.hasKey) && !form.mtLocal.clearKey
           })
         ) : null,
-        form.mtMode === "local" ? h(
-          "div",
-          { className: "cait-settings-sub" },
-          h("strong", null, t("modal.settings.routeForAi")),
-          h("p", { className: "cait-mt-hint" }, t("modal.settings.routeForAiHint"))
-        ) : null,
         h(
           "label",
           { className: "cait-field" },
@@ -10011,7 +9797,7 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
           t("modal.settings.mockHint")
         ) : h(
           "div",
-          { className: "cait-grid2" },
+          { className: "cait-settings-sub" },
           h(
             "label",
             { className: "cait-field" },
@@ -10036,113 +9822,27 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
               readOnly: true,
               placeholder: t("modal.settings.noModels")
             })
-          ),
-          h(
-            "label",
-            { className: "cait-field" },
-            h("span", null, `${t("modal.settings.temperature")} · ${form.mt.temperature}`),
-            h("input", {
-              className: "cait-range",
-              type: "range",
-              min: 0,
-              max: 1,
-              step: 0.1,
-              value: form.mt.temperature,
-              onChange: (event) => setMt({ temperature: event.target.value })
-            })
           )
         )
       ),
       h(
         "div",
         { className: "cait-settings-section" },
-        h("h4", { className: "cait-settings-title" }, t("modal.settings.review")),
+        h("h4", { className: "cait-settings-title" }, t("modal.settings.aiTitle")),
+        h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, t("modal.settings.aiHint")),
         h(
-          "label",
-          { className: "cait-checkline" },
-          h("input", {
-            type: "checkbox",
-            checked: reviewInherited,
-            onChange: (event) => {
-              if (event.target.checked) {
-                setForm((current) => ({
-                  ...current,
-                  review: { ...current.review, provider: "", model: "" }
-                }));
-                return;
-              }
-              const first = routes.find((item) => item.id !== "mock" && item.hasModels !== false) || routes[0];
-              setForm((current) => ({
-                ...current,
-                review: {
-                  ...current.review,
-                  provider: first?.id || "",
-                  model: first?.models?.[0]?.id || ""
-                }
-              }));
+          "button",
+          {
+            type: "button",
+            className: "cait-btn",
+            disabled: Boolean(busy),
+            onClick: () => {
+              onClose();
+              onOpenAiConsole?.();
             }
-          }),
-          t("modal.settings.reviewInherit")
-        ),
-        h(
-          "p",
-          { className: "cait-mt-hint", style: { marginTop: 0 } },
-          t("modal.settings.reviewHint")
-        ),
-        reviewInherited ? null : h(
-          "div",
-          { className: "cait-grid2" },
-          h(
-            "label",
-            { className: "cait-field" },
-            h("span", null, t("modal.settings.reviewProvider")),
-            h(
-              "select",
-              {
-                className: "cait-input",
-                value: form.review.provider,
-                onChange: (event) => selectReviewProvider(event.target.value)
-              },
-              routes.map(
-                (item) => h(
-                  "option",
-                  { key: item.id, value: item.id, disabled: item.hasModels === false },
-                  routeLabel(item, " - ")
-                )
-              ),
-              form.review.provider && !reviewRoute ? h("option", { value: form.review.provider }, t("modal.settings.routeMissing")) : null
-            )
-          ),
-          h(
-            "label",
-            { className: "cait-field" },
-            h("span", null, t("modal.settings.model")),
-            reviewModels.length ? h(
-              "select",
-              {
-                className: "cait-input",
-                value: form.review.model,
-                onChange: (event) => setReview({ model: event.target.value })
-              },
-              reviewModels.map(
-                (model) => h(
-                  "option",
-                  { key: model.id, value: model.id },
-                  `${model.name} (${model.id})`
-                )
-              )
-            ) : h("input", {
-              className: "cait-input",
-              value: form.review.model,
-              readOnly: true,
-              placeholder: t("modal.settings.noModels")
-            })
-          )
-        ),
-        h(
-          "p",
-          { className: "cait-mt-hint", style: { marginTop: 0 } },
-          reviewInherited ? t("modal.settings.reviewInheritedHint") : t("modal.settings.reviewCustomHint")
+          },
+          h(Icon, { name: "sliders", size: 13 }),
+          t("modal.settings.openConsole")
         )
       ),
       h(
@@ -14872,28 +14572,6 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
-  const openLocalMt = async () => {
-    setModal({ type: "localmt" });
-    try {
-      setMtLocalConfig(await rpc("mtLocalState"));
-    } catch (error) {
-      report(error);
-    }
-  };
-  const saveLocalMt = async (patch) => {
-    setBusy("mtlocal");
-    try {
-      const state = await rpc("setMtLocal", patch);
-      setMtLocalConfig(state);
-      notify(t("mtlocal.saved"));
-      return state;
-    } catch (error) {
-      report(error);
-      return null;
-    } finally {
-      setBusy("");
-    }
-  };
   const testLocalMt = async (patch) => {
     setBusy("mtlocal");
     try {
@@ -16682,8 +16360,6 @@ function useWorkbenchController({ i18n, translate }) {
     saveQuote,
     exportQuoteFile,
     saveDocLabels,
-    openLocalMt,
-    saveLocalMt,
     testLocalMt,
     presetModal,
     openDocPreset,
@@ -16928,8 +16604,6 @@ function Workbench({ i18n, translate }) {
     saveQuote,
     exportQuoteFile,
     saveDocLabels,
-    openLocalMt,
-    saveLocalMt,
     testLocalMt,
     presetModal,
     openDocPreset,
@@ -17420,8 +17094,6 @@ function Workbench({ i18n, translate }) {
           onDefineTerm: openTermDialog,
           onImportGlossary: importGlossaryFile,
           onOpenIo: (mode) => setLibraryIo({ mode, kind: "glossary" }),
-          onOpenLocalMt: openLocalMt,
-          mtLocal: mtLocalConfig,
           onClearGlossary: clearGlossary,
           mt,
           mtError,
@@ -17585,14 +17257,6 @@ function Workbench({ i18n, translate }) {
       onLabels: saveDocLabels,
       onClose: () => setModal(null)
     }) : null,
-    modal?.type === "localmt" ? h(LocalMtModal, {
-      t,
-      busy: Boolean(busy),
-      state: mtLocalConfig,
-      onSave: saveLocalMt,
-      onTest: testLocalMt,
-      onClose: () => setModal(null)
-    }) : null,
     modal?.type === "analysis" ? h(AnalysisModal, {
       t,
       doc,
@@ -17633,7 +17297,8 @@ function Workbench({ i18n, translate }) {
       busy,
       onClose: () => setModal(null),
       onSave: saveSettings,
-      onTestMtLocal: testLocalMt
+      onTestMtLocal: testLocalMt,
+      onOpenAiConsole: () => openAiConsole()
     }) : null,
     modal?.type === "recent" ? h(RecentDocsModal, {
       t,

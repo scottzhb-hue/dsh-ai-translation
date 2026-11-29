@@ -1546,30 +1546,6 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
-  const openLocalMt = async () => {
-    setModal({ type: 'localmt' })
-    try {
-      setMtLocalConfig(await rpc('mtLocalState'))
-    } catch (error) {
-      report(error)
-    }
-  }
-
-  const saveLocalMt = async (patch) => {
-    setBusy('mtlocal')
-    try {
-      const state = await rpc('setMtLocal', patch)
-      setMtLocalConfig(state)
-      notify(t('mtlocal.saved'))
-      return state
-    } catch (error) {
-      report(error)
-      return null
-    } finally {
-      setBusy('')
-    }
-  }
-
   const testLocalMt = async (patch) => {
     setBusy('mtlocal')
     try {
@@ -3563,8 +3539,6 @@ export function useWorkbenchController({ i18n, translate }) {
     saveQuote,
     exportQuoteFile,
     saveDocLabels,
-    openLocalMt,
-    saveLocalMt,
     testLocalMt,
     presetModal,
     openDocPreset,

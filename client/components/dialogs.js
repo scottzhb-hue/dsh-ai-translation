@@ -108,7 +108,17 @@ function ExportModal({ t, busy, onClose, onExport, onImportReview, qa }) {
   )
 }
 
-function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, onTestMtLocal }) {
+function SettingsModal({
+  t,
+  settings,
+  mtRoutes,
+  mtLocal,
+  busy,
+  onClose,
+  onSave,
+  onTestMtLocal,
+  onOpenAiConsole,
+}) {
   const [form, setForm] = useState({
     sourceLang: settings.sourceLang,
     targetLang: settings.targetLang,
@@ -125,11 +135,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
       model: settings.mt.model,
       temperature: settings.mt.temperature,
     },
-    review: {
-      provider: settings.review?.provider || '',
-      model: settings.review?.model || '',
-      temperature: settings.review?.temperature ?? 0,
-    },
     startAtHome: settings.startAtHome === true,
     mtMode: mtLocal?.enabled ? 'local' : 'route',
     mtLocal: {
@@ -145,9 +150,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
   const route = routes.find((item) => item.id === form.mt.provider)
   const models = Array.isArray(route?.models) ? route.models : []
   const routeMissing = form.mt.provider !== 'mock' && !route
-  const reviewRoute = routes.find((item) => item.id === form.review.provider)
-  const reviewModels = Array.isArray(reviewRoute?.models) ? reviewRoute.models : []
-  const reviewInherited = !form.review.provider
 
   // modlens mints vision wrapper routes that list the upstream text models but
   // bridge every call through image handling; label them so a text project does
@@ -161,8 +163,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
   }
 
   const setMt = (patch) => setForm((current) => ({ ...current, mt: { ...current.mt, ...patch } }))
-  const setReview = (patch) =>
-    setForm((current) => ({ ...current, review: { ...current.review, ...patch } }))
   const setPre = (patch) =>
     setForm((current) => ({ ...current, preprocess: { ...current.preprocess, ...patch } }))
   const selectProvider = (provider) => {
@@ -173,18 +173,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
         ...current.mt,
         provider,
         model: provider === 'mock' ? 'cait-mock' : nextRoute?.models?.[0]?.id || '',
-      },
-    }))
-  }
-
-  const selectReviewProvider = (provider) => {
-    const nextRoute = routes.find((item) => item.id === provider)
-    setForm((current) => ({
-      ...current,
-      review: {
-        ...current.review,
-        provider,
-        model: nextRoute?.models?.[0]?.id || '',
       },
     }))
   }
@@ -206,11 +194,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
         provider: form.mt.provider,
         model: form.mt.model,
         temperature: Number(form.mt.temperature),
-      },
-      review: {
-        provider: form.review.provider,
-        model: form.review.model,
-        temperature: Number(form.review.temperature),
       },
       startAtHome: Boolean(form.startAtHome),
       mtLocal:
@@ -274,6 +257,7 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
         'div',
         { className: 'cait-settings-section' },
         h('h4', { className: 'cait-settings-title' }, t('modal.settings.languages')),
+        h('p', { className: 'cait-mt-hint', style: { marginTop: 0 } }, t('modal.settings.languagesHint')),
         h(
           'div',
           { className: 'cait-grid2' },
@@ -442,14 +426,6 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
               }),
                     )
           : null,
-        form.mtMode === 'local'
-          ? h(
-              'div',
-              { className: 'cait-settings-sub' },
-              h('strong', null, t('modal.settings.routeForAi')),
-              h('p', { className: 'cait-mt-hint' }, t('modal.settings.routeForAiHint')),
-            )
-          : null,
         h(
           'label',
           { className: 'cait-field' },
@@ -490,7 +466,7 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
             )
           : h(
               'div',
-              { className: 'cait-grid2' },
+              { className: 'cait-settings-sub' },
               h(
                 'label',
                 { className: 'cait-field' },
@@ -518,121 +494,26 @@ function SettingsModal({ t, settings, mtRoutes, mtLocal, busy, onClose, onSave, 
                       placeholder: t('modal.settings.noModels'),
                     }),
               ),
-              h(
-                'label',
-                { className: 'cait-field' },
-                h('span', null, `${t('modal.settings.temperature')} · ${form.mt.temperature}`),
-                h('input', {
-                  className: 'cait-range',
-                  type: 'range',
-                  min: 0,
-                  max: 1,
-                  step: 0.1,
-                  value: form.mt.temperature,
-                  onChange: (event) => setMt({ temperature: event.target.value }),
-                }),
-              ),
             ),
       ),
       h(
         'div',
         { className: 'cait-settings-section' },
-        h('h4', { className: 'cait-settings-title' }, t('modal.settings.review')),
+        h('h4', { className: 'cait-settings-title' }, t('modal.settings.aiTitle')),
+        h('p', { className: 'cait-mt-hint', style: { marginTop: 0 } }, t('modal.settings.aiHint')),
         h(
-          'label',
-          { className: 'cait-checkline' },
-          h('input', {
-            type: 'checkbox',
-            checked: reviewInherited,
-            onChange: (event) => {
-              if (event.target.checked) {
-                setForm((current) => ({
-                  ...current,
-                  review: { ...current.review, provider: '', model: '' },
-                }))
-                return
-              }
-              const first =
-                routes.find((item) => item.id !== 'mock' && item.hasModels !== false) || routes[0]
-              setForm((current) => ({
-                ...current,
-                review: {
-                  ...current.review,
-                  provider: first?.id || '',
-                  model: first?.models?.[0]?.id || '',
-                },
-              }))
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn',
+            disabled: Boolean(busy),
+            onClick: () => {
+              onClose()
+              onOpenAiConsole?.()
             },
-          }),
-          t('modal.settings.reviewInherit'),
-        ),
-        h(
-          'p',
-          { className: 'cait-mt-hint', style: { marginTop: 0 } },
-          t('modal.settings.reviewHint'),
-        ),
-        reviewInherited
-          ? null
-          : h(
-              'div',
-              { className: 'cait-grid2' },
-              h(
-                'label',
-                { className: 'cait-field' },
-                h('span', null, t('modal.settings.reviewProvider')),
-                h(
-                  'select',
-                  {
-                    className: 'cait-input',
-                    value: form.review.provider,
-                    onChange: (event) => selectReviewProvider(event.target.value),
-                  },
-                  routes.map((item) =>
-                    h(
-                      'option',
-                      { key: item.id, value: item.id, disabled: item.hasModels === false },
-                      routeLabel(item, ' - '),
-                    ),
-                  ),
-                  form.review.provider && !reviewRoute
-                    ? h('option', { value: form.review.provider }, t('modal.settings.routeMissing'))
-                    : null,
-                ),
-              ),
-              h(
-                'label',
-                { className: 'cait-field' },
-                h('span', null, t('modal.settings.model')),
-                reviewModels.length
-                  ? h(
-                      'select',
-                      {
-                        className: 'cait-input',
-                        value: form.review.model,
-                        onChange: (event) => setReview({ model: event.target.value }),
-                      },
-                      reviewModels.map((model) =>
-                        h(
-                          'option',
-                          { key: model.id, value: model.id },
-                          `${model.name} (${model.id})`,
-                        ),
-                      ),
-                    )
-                  : h('input', {
-                      className: 'cait-input',
-                      value: form.review.model,
-                      readOnly: true,
-                      placeholder: t('modal.settings.noModels'),
-                    }),
-              ),
-            ),
-        h(
-          'p',
-          { className: 'cait-mt-hint', style: { marginTop: 0 } },
-          reviewInherited
-            ? t('modal.settings.reviewInheritedHint')
-            : t('modal.settings.reviewCustomHint'),
+          },
+          h(Icon, { name: 'sliders', size: 13 }),
+          t('modal.settings.openConsole'),
         ),
       ),
       h(

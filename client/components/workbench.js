@@ -24,7 +24,7 @@ import {
   ResourceModal,
   AnalysisModal,
 } from './dialogs.js'
-import { DeliveryModal, BatchModal, QuoteModal, LocalMtModal } from './workflow.js'
+import { DeliveryModal, BatchModal, QuoteModal } from './workflow.js'
 import { ProjectsPage, ProjectPicker, ProjectUnsaved } from './projects.js'
 import { AiConsoleModal, ProjectRequiredModal } from './ai-console.js'
 import { useWorkbenchController } from '../workbench/controller.js'
@@ -195,8 +195,6 @@ function Workbench({ i18n, translate }) {
     saveQuote,
     exportQuoteFile,
     saveDocLabels,
-    openLocalMt,
-    saveLocalMt,
     testLocalMt,
     presetModal,
     openDocPreset,
@@ -717,8 +715,6 @@ function Workbench({ i18n, translate }) {
                   onDefineTerm: openTermDialog,
                   onImportGlossary: importGlossaryFile,
                   onOpenIo: (mode) => setLibraryIo({ mode, kind: 'glossary' }),
-              onOpenLocalMt: openLocalMt,
-                  mtLocal: mtLocalConfig,
                   onClearGlossary: clearGlossary,
                   mt,
                   mtError,
@@ -906,25 +902,15 @@ function Workbench({ i18n, translate }) {
               onClose: () => setModal(null),
             })
           : null,
-        modal?.type === 'localmt'
-          ? h(LocalMtModal, {
+        modal?.type === 'analysis'
+          ? h(AnalysisModal, {
               t,
-              busy: Boolean(busy),
-              state: mtLocalConfig,
-              onSave: saveLocalMt,
-              onTest: testLocalMt,
+              doc,
+              analysis,
+              busy: analysisBusy,
               onClose: () => setModal(null),
             })
           : null,
-    modal?.type === 'analysis'
-      ? h(AnalysisModal, {
-          t,
-          doc,
-          analysis,
-          busy: analysisBusy,
-          onClose: () => setModal(null),
-        })
-      : null,
     modal?.type === 'replace'
       ? h(ReplaceModal, {
           t,
@@ -968,6 +954,7 @@ function Workbench({ i18n, translate }) {
           onClose: () => setModal(null),
           onSave: saveSettings,
           onTestMtLocal: testLocalMt,
+          onOpenAiConsole: () => openAiConsole(),
         })
       : null,
     modal?.type === 'recent'

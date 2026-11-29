@@ -82,6 +82,14 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Copy and settings in 1.2.23
+
+- The settings page drops the AI review section and the temperature field; routes, context and injection live in the AI console.
+- "Machine translation" becomes "AI translation", "MT provider route" becomes "model route", and the local-endpoint hint now points at the AI console.
+- Terminology unified: translation memory, translated (to confirm), high risk, AI assistant, local endpoint, image-recognition route.
+- Removed 44 unused copy keys and the unreachable local-endpoint dialog.
+
+
 #### Changed in 1.2.22
 
 - The route row is now "**AI translation**", with a line above the rows explaining it covers pre-translation + AI re-translation on one shared route.
@@ -93,13 +101,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **The project AI console no longer saves a screen full of zeros.** The dialog mounted before its data arrived and seeded the form from an empty effective config — every number box 0, temperature back to 0.2 — then wrote those zeros into the project override. The form is now rebuilt once the data is ready, and a new "Follow global again" button clears the override in one click.
 - The footer buttons rendered as `modal.cancel` / `modal.save` (keys that never existed). They now read Cancel and, per scope, "Save this project" / "Save global defaults".
 - The "Translation" route is now "**Pre-translation / re-translation**", with a note that an enabled local endpoint takes priority and therefore does not appear in the DSH route list.
-
-#### Added in 1.2.20
-
-- **AI console**: the "AI review" tab is gone from the CAT panel. A new toolbar button ("AI console", left of Usage, document view only, `Ctrl+Shift+A`) opens one dialog for two scopes — "This project" stores only the keys you change, everything else follows "Global defaults". Five sections: routes and temperature, four feature switches, before/after context (8 segments per side, 8 in total, following context wins when trimming), injected content, and a free prompt preview.
-- **The project page gains an "AI console" section** that shows how many settings this project overrides and opens the same dialog.
-- **Unfiled documents must be moved before AI runs**: pre-translation, re-translation, review, chat and the console all ask you to move the document to a project first (existing or new) and then replay the paused action.
-- Re-translation, review and chat can carry following segments; bulk review no longer hardcodes one neighbour per side but reads the console settings. Chat now has its own route, so it can use a different model from translation.
 
 ### Translation memory
 
