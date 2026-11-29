@@ -592,6 +592,25 @@
 
 **边界**：本主题下 `brand-primary` 只能当「前景墨色」用，想表达品牌蓝必须换语义色；按钮底色里 `color-mix(brand-primary …)` 混出来的是灰色而不是蓝色调，涉及配色的新样式应优先用 `state-*` 语义色。
 
+### 34 死 token 治理：check-tokens 与允许清单
+
+**背景**：§33 修完三条计数规则后，用同一套「扫描 styles.js 里每个 `--dsw-*`，到 `app.asar` 里数出现次数」的办法复查，发现还有 6 个 token 在 DSH 里根本不存在：`border-secondary`（3 次）、`bg-secondary`（2 次）、`bg-tertiary`（4 次）、`label-danger`（5 次）、`label-warning`（1 次）、`state-info-primary`（11 次），共 18 行 26 处，分散在资源列表、分析统计、危险按钮、首页拖放区、崩溃面板。它们从上游 CAIT 一路带过来，一直没被人发现，因为「未知自定义属性不报错、整条声明被丢弃」——样式看着能用，只是悄悄用了默认值。
+
+**映射依据**（都在 DSH 自己有引用的 token 里，语义最接近）：
+
+| 死 token | 替换 | 依据 |
+|---|---|---|
+| `bg-secondary` | `bg-layer-2` | 面板/输入区的次级底色，DSH 自己用它做卡片与空态底 |
+| `bg-tertiary` | `bg-layer-3` | 悬停与轨道底色，比 layer-2 再深一层 |
+| `border-secondary` | `border-l2` | 列表与卡片的常规描边 |
+| `label-danger` | `label-error` | 危险文字色，保留 `#d9534f` 兜底 |
+| `label-warning` | `state-warn-label` | 警告文字色，保留 `#c58a2a` 兜底 |
+| `state-info-primary` | `state-business-primary` | DSH 没有 info 语义色；蓝色用 business（焦点环/caret 同色），加 `#4c8dff` 兜底 |
+
+**做法**：`scripts/check-tokens.mjs` + `scripts/token-allowlist.json`（237 个 token 的快照，由 `--refresh` 从 `app.asar` 生成）。检查时递归扫 `client/**/*.js`，把每个 `--dsw-(alias|static)-*` 与快照比对，缺一个就打印 `file:line token` 并以退出码 1 失败；已接入 `npm run check`，因此本地全量检查与 CI 都会拦住新写的死 token。快照提交进仓库，是因为 CI 机器上没有 DSH 安装、读不到 asar；DSH 升级后用 `DSH_ASAR=/path/to/app.asar node scripts/check-tokens.mjs --refresh` 重生成。
+
+**边界**：快照只能证明「DSH 自己的样式引用过这个名字」，不能证明它在当前主题下有可见颜色（§33 的 `brand-primary` 就是反例）；语义与观感仍需人看。快照会随 DSH 版本过期，升级后第一次跑检查若报「缺 token」，先确认是新版本新增的名字再 refresh。
+
 ## 附录 A 版本对照（项目层之后）
 
 | 版本 | 主题 | 对应编号 |
@@ -615,6 +634,7 @@
 | 1.2.16 | AI 工作区标题整行可点；动作按钮与标题胶囊、原文/译文 chip | 29 |
 | 1.2.17 | CAT 计数分色与折叠、术语按光标插入（按目的语补空格）、预设三源合并与来源显示、预设对话框空表单 | 32 |
 | 1.2.18 | 修正计数配色（`brand-primary` 是墨色、`state-warning-primary` 不存在），改用 `state-*` 语义色并加兜底与样式守卫 | 33 |
+| 1.2.19 | 清掉 6 个 DSH 不存在的 token；新增 `check:tokens` 死 token 守卫与快照 | 34 |
 
 更早的版本（1.0.1–1.1.1）见 `CHANGELOG.md`。
 
@@ -652,3 +672,9 @@
 | `rpc.js` | RPC 与下载 |
 | `locales.js` / `locales-workflow.js` | 三语字典（含 PROJECT_DICTS） |
 | `styles.js` | 全部样式 |
+
+工具（`scripts/`）：
+
+| 文件 | 职责 |
+|---|---|
+| `check-tokens.mjs` / `token-allowlist.json` | 死 token 守卫：快照由 DSH `app.asar` 生成，检查 `client/` 的 `--dsw-*` 引用 |

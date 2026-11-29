@@ -82,6 +82,11 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Fixed in 1.2.19
+
+- **Removed six design tokens DSH never defines.** `border-secondary`, `bg-secondary`, `bg-tertiary`, `label-danger`, `label-warning` and `state-info-primary` are not part of the DSH theme, so the browser silently dropped those declarations and 26 occurrences across 18 lines — resource-list borders, analysis stat cards, danger buttons, the home drop zone and progress track, the crash panel — fell back to browser defaults. They now use `border-l2`, `bg-layer-2`, `bg-layer-3`, `label-error`, `state-warn-label` and `state-business-primary` (the blue one ships a `#4c8dff` fallback).
+- **`npm run check:tokens`** keeps it from happening again: a committed snapshot of the 237 real `--dsw-*` tokens (`scripts/token-allowlist.json`) is compared against every reference under `client/`, and unknown names fail the check with file and line. Refresh with `node scripts/check-tokens.mjs --refresh` after a DSH upgrade.
+
 #### Fixed in 1.2.18
 
 - **CAT assistant counter colours now actually show.** 1.2.17 used `--dsw-alias-brand-primary` for the translation-memory count, but that token resolves to ink in DSH's dark theme, so the number matched the tab label. The glossary count used `--dsw-alias-state-warning-primary`, which does not exist in DSH, so the browser dropped the whole declaration. They now use `state-business-primary` (blue), `state-warn-primary` (amber) and `state-error-primary` (red), each with a hex fallback.
@@ -94,14 +99,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **Preset provenance.** The project preset summary and both preset dialogs show `Last edited: manual / AI · time`.
 - **AI preset writes now merge.** Manual edits win; the AI only fills non-empty fields, and empty fields no longer wipe hand-written content. Without conflicts the patch merges directly and reports how many fields were merged; if the preset changed by hand while the AI was thinking, a diff confirmation offers apply-all / fill-gaps-only / cancel.
 - Fixed the empty project preset dialog: the form now waits for the asynchronously loaded brief and rebuilds with the real values instead of flashing an empty form.
-
-#### Changed in 1.2.16
-
-- The three AI workspace cards (pre-translation / AI re-translate / AI review) can be collapsed by clicking **anywhere on the title row** — the label, the caret, or the empty space to its right — instead of the tiny caret only.
-- The toggle is a real button: Tab to focus, Enter / Space to switch, a visible ring around the pill on focus, a darker pill with a brand-tinted stroke on hover, and the caret rotates 90° when open.
-- The header actions (`Copy`, `Adopt`, `Clear`) stay separate controls: they sit outside the toggle’s hit area, so they neither collapse the card nor get covered.
-- The card actions (`Copy`, `Adopt`, `Clear`, `Apply`) use a pill outline: 26 px tall, 14 px radius, a `border-l2` stroke over a `bg-layer-2` fill, a brand-tinted stroke on hover, a slight press offset and a subdued disabled state. Scoped to the AI cards; inline icon buttons and same-named buttons elsewhere are unchanged.
-- The AI card titles and the `Source` / `Target` column labels now share a pill look: the title pill wraps only the label and caret while the rest of the row stays clickable, and the column labels became static chips at 12.5 px / 700 weight (24 px tall, 12 px radius, `border-l1`) instead of 10 px grey captions.
 
 ### Translation memory
 

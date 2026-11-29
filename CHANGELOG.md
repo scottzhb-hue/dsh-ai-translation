@@ -8,6 +8,16 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；`1.1.8` 及更早的版本属于上游，其更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.19] - 2026-11-29
+
+### Fixed
+
+- **清掉 6 个 DSH 中不存在的设计 token**：`--dsw-alias-border-secondary`、`--dsw-alias-bg-secondary`、`--dsw-alias-bg-tertiary`、`--dsw-alias-label-danger`、`--dsw-alias-label-warning`、`--dsw-alias-state-info-primary` 都没有在 DSH 主题里定义。CSS 遇到未知自定义属性不会报错，整条声明被静默丢弃，这些位置一直在用浏览器默认样式——涉及资源列表与分析统计的边框、危险按钮与链接、首页拖放区与进度条底、崩溃详情面板等 18 行 26 处。现分别改为 `border-l2`、`bg-layer-2`、`bg-layer-3`、`label-error`、`state-warn-label`、`state-business-primary`（蓝色项附带 `#4c8dff` 兜底）。
+
+### Added
+
+- **`npm run check:tokens`**：把 DSH 真实的 `--dsw-*` token 快照固化到 `scripts/token-allowlist.json`（237 个），扫描 `client/` 下所有引用，一旦出现快照之外的名字就以文件与行号失败；DSH 升级后用 `node scripts/check-tokens.mjs --refresh` 重新生成。已接入 `npm run check`。
+
 ## [1.2.18] - 2026-11-29
 
 ### Fixed
