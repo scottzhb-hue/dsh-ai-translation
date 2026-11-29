@@ -1226,6 +1226,20 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
+  // 退出：先请求宿主关窗；浏览器只在脚本打开的窗口里允许 window.close()，
+  // 被拒时明确告诉用户用窗口按钮，而不是静默失败。
+  const exitApp = () => {
+    try {
+      window.close()
+    } catch (error) {
+      notify(describeError(error, t, t("nav.exitHint")), "error")
+      return
+    }
+    window.setTimeout(() => {
+      if (!window.closed) notify(t("nav.exitHint"), "error")
+    }, 250)
+  }
+
   const cancelAiGate = () => {
     setPendingAi(null)
     setModal(null)
@@ -1239,6 +1253,9 @@ export function useWorkbenchController({ i18n, translate }) {
     try {
       const result = await rpc("aiChat", {
         documentId: doc.id,
+        // The assistant must see the segment the user is actually on; without
+        // this the server falls back to index 0 and answers about segment one.
+        index,
         message: text,
         mode: (modeOverride || ai.mode) === "brief" ? "brief" : "chat",
       })
@@ -3483,6 +3500,7 @@ export function useWorkbenchController({ i18n, translate }) {
     saveBrief,
     ai,
     openAiChat,
+    exitApp,
     aiConsole,
     openAiConsole,
     switchAiConsoleScope,

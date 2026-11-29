@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/dsh-ai-translation"><img alt="npm 版本" src="https://img.shields.io/npm/v/dsh-ai-translation.svg" /></a>
+  <a href="https://github.com/scottzhb-hue/dsh-ai-translation/releases"><img alt="release" src="https://img.shields.io/github/v/tag/scottzhb-hue/dsh-ai-translation.svg" /></a>
   <img alt="DSH 0.2.x" src="https://img.shields.io/badge/DSH-0.2.x-4d6bfe.svg" />
   <img alt="13 套测试" src="https://img.shields.io/badge/tests-13%20suites-brightgreen.svg" />
   <img alt="无需 API Key" src="https://img.shields.io/badge/API%20key-not%20required-6b7280.svg" />
@@ -78,6 +78,16 @@
 
 ### 本插件最近三个版本
 
+#### 1.2.25 交互与文案修正
+
+- 顶栏新增「退出」按钮，直接关闭插件窗口；浏览器拒绝时提示改用窗口的关闭按钮。
+- AI 助理现在带着当前句段提问（此前固定读第 1 段），对话框顶部显示当前句段原文与已有译文。
+- AI 助理底部两个按钮改为「校阅本段并整理为文档预设 / 项目预设」，覆盖提示写明「本篇文档预设优先于项目」。
+- AI 控制台补齐任务定义（AI 审校、AI 助理），统一「AI 助理」命名，修复从设置页打开时的崩溃。
+- CAT 助手五个入口排成一行（翻译记忆库、术语库、AI 助理、检索、检查），高亮条收细到 1.5px，与右侧库按钮同高。
+- 「机器翻译」在子菜单与提示中全部改为「AI 翻译」；品牌名在句子里用更高字重区分。
+
+
 #### 1.2.24 死键检查
 
 - `npm run check:locales` 默认严格：文案键定义了却没人用，直接失败。
@@ -90,12 +100,6 @@
 - 「机器翻译」改称 AI 翻译，「MT provider 路由」改称模型路由，本地端点说明改写并指向 AI 控制台。
 - 术语统一为翻译记忆库 / 已译待确认 / 高风险 / AI 助理 / 本地端点 / 图像识别路由。
 - 清掉 44 个不再使用的文案键与不可达的本地端点弹窗。
-
-#### 1.2.22 文案与状态
-
-- 路由行改名「**AI 翻译**」，并注明它 = 预翻译 + AI 重译，共用一条路由。
-- 本地端点启用时该行置灰、显示「本地端点优先」——它此刻确实不生效；关闭后恢复可选。
-- 修正「使用下面的翻译路由」的方向错误，说明改为「本地端点在 插件设置 → AI 翻译 中配置；启用后 AI 翻译走本地端点，上面的路由暂不生效。」
 
 ### 翻译记忆
 

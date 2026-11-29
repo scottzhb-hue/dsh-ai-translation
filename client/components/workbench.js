@@ -140,6 +140,7 @@ function Workbench({ i18n, translate }) {
     openAiChat,
     aiConsole,
     openAiConsole,
+  exitApp,
     switchAiConsoleScope,
     saveAiConsole,
     previewAiConsole,
@@ -605,7 +606,7 @@ function Workbench({ i18n, translate }) {
                       borderBottom: '1px solid var(--dsw-alias-border-l1)',
                     },
                   },
-                  h('span', { style: { fontSize: 11, opacity: 0.62, whiteSpace: 'nowrap' } }, t('ai.barLabel')),
+                  h('span', { className: 'cait-ai-bar-chip' }, t('ai.barLabel')),
                   h('input', {
                     className: 'cait-input',
                     style: { flex: 1, minWidth: 0 },
@@ -700,6 +701,7 @@ function Workbench({ i18n, translate }) {
                   mtRoutes,
                   tab,
                   setTab,
+                  onOpenAiChat: () => openAiChat('chat'),
                   tmQuery,
                   setTmQuery,
                   tmResults,
@@ -810,6 +812,9 @@ function Workbench({ i18n, translate }) {
           ai,
           busy,
           mode: modal.mode || 'chat',
+          segment: doc.segments?.[index] || null,
+          index,
+          total: doc.segments?.length || 0,
           onClose: () => setModal(null),
           onSend: sendAi,
         onSaveDocPreset: () => saveAiPreset("doc"),
@@ -955,6 +960,7 @@ function Workbench({ i18n, translate }) {
           onSave: saveSettings,
           onTestMtLocal: testLocalMt,
           onOpenAiConsole: () => openAiConsole(),
+  onExit: exitApp,
         })
       : null,
     modal?.type === 'recent'

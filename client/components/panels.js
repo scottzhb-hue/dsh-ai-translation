@@ -53,6 +53,7 @@ function CatPanel({
   onConcordance,
   onApplyConcordance,
   busy,
+  onOpenAiChat,
 }) {
   const tmxInput = useRef(null)
   const glossaryInput = useRef(null)
@@ -129,12 +130,17 @@ function CatPanel({
         t('panel.glossary'),
         h('span', { className: 'cait-count cait-count-glossary' }, data.glossary.length),
       ),
+      // 入口放在标签行里而不是另起按钮：五个入口同一行、同一尺寸，点开的是
+      // AI 助理对话框，不切换面板内容。
       h(
         'button',
-        { className: `cait-tab${tab === 'qa' ? ' active' : ''}`, onClick: () => pickTab('qa') },
-        h(Icon, { name: 'alert', size: 13 }),
-        t('panel.qa'),
-        qa?.issueCount ? h('span', { className: 'cait-count cait-count-qa' }, qa.issueCount) : null,
+        {
+          className: 'cait-tab cait-tab-action',
+          onClick: () => onOpenAiChat?.(),
+          title: t('ai.openAssistant'),
+        },
+        h(Icon, { name: 'sparkles', size: 13 }),
+        t('ai.task.chat'),
       ),
       h(
         'button',
@@ -144,6 +150,13 @@ function CatPanel({
         },
         h(Icon, { name: 'search', size: 13 }),
         t('panel.concordance'),
+      ),
+      h(
+        'button',
+        { className: `cait-tab${tab === 'qa' ? ' active' : ''}`, onClick: () => pickTab('qa') },
+        h(Icon, { name: 'alert', size: 13 }),
+        t('panel.qa'),
+        qa?.issueCount ? h('span', { className: 'cait-count cait-count-qa' }, qa.issueCount) : null,
       ),
     ),
     collapsed

@@ -1,4 +1,5 @@
 import { h, useState, useEffect } from '../react.js'
+import { withBrand } from './brand.js'
 import { rpc } from '../rpc.js'
 import { Spinner, Icon, Modal } from './base.js'
 
@@ -186,7 +187,7 @@ function UsageModal({ t, onClose }) {
       ),
     ),
     error ? h('p', { className: 'cait-usage-empty' }, t('usage.loadError') + error) : null,
-    h('p', { className: 'cait-modal-hint' }, t('usage.tip')),
+    h('p', { className: 'cait-modal-hint' }, withBrand(t, t('usage.tip'))),
     pricing
       ? h(
           'p',

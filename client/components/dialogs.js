@@ -1,4 +1,5 @@
 import { h, useState, useEffect, useRef } from '../react.js'
+import { withBrand } from './brand.js'
 import { LANGUAGES, DEFAULT_FUZZY_THRESHOLD, fuzzyPercent } from '../helpers.js'
 import { UI_LANGS } from '../locales.js'
 import { Spinner, Icon, Modal } from './base.js'
@@ -240,7 +241,7 @@ function SettingsModal({
             ),
           ),
         ),
-        h('p', { className: 'cait-mt-hint', style: { marginTop: 0 } }, t('modal.settings.uiHint')),
+        h('p', { className: 'cait-mt-hint', style: { marginTop: 0 } }, withBrand(t, t('modal.settings.uiHint'))),
         h(
           'label',
           { className: 'cait-check' },
@@ -453,7 +454,7 @@ function SettingsModal({
         h(
           'p',
           { className: 'cait-mt-hint', style: { marginTop: 0 } },
-          t('modal.settings.routeHint'),
+          withBrand(t, t('modal.settings.routeHint')),
         ),
         routes.length === 0 || mtRoutes?.fallback
           ? h('p', { className: 'cait-mt-hint' }, mtRoutes?.message || t('modal.settings.noRoutes'))
@@ -567,7 +568,7 @@ function docBriefHasFields(doc) {
   return DOC_BRIEF_KEYS.some((key) => String(brief[key] ?? "").trim())
 }
 
-function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset, onSaveProjectPreset, onClear, onStartPreTranslate }) {
+function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, onClose, onSend, onSaveDocPreset, onSaveProjectPreset, onClear, onStartPreTranslate }) {
   const [text, setText] = useState("")
   const listRef = useRef(null)
   useEffect(() => {
@@ -612,6 +613,28 @@ function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset,
     Modal,
     { title: t("ai.title"), onClose, wide: true },
     h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, doc ? hint : t("ai.noDocument")),
+    segment
+      ? h(
+          "div",
+          { className: "cait-ai-segctx" },
+          h(
+            "div",
+            { className: "cait-ai-segctx-head" },
+            t("ai.segmentContext")
+              .replace("{index}", String(index + 1))
+              .replace("{total}", String(total)),
+          ),
+          h("p", { className: "cait-ai-segctx-src" }, segment.source || ""),
+          segment.target
+            ? h(
+                "p",
+                { className: "cait-ai-segctx-target" },
+                h("span", { className: "cait-ai-segctx-label" }, t("ai.segmentTarget")),
+                segment.target,
+              )
+            : null,
+        )
+      : null,
     h(
       "div",
       {
@@ -680,10 +703,10 @@ function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset,
       ai.messages.length
         ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onSaveProjectPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveProjectPreset"))
         : null,
+      h("button", { className: "cait-btn cait-btn-ghost", onClick: onClose }, t("ai.close")),
       ai.messages.length
         ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onClear, disabled: Boolean(ai.busy) }, t("ai.clear"))
         : null,
-      h("button", { className: "cait-btn cait-btn-ghost", onClick: onClose }, t("ai.close")),
       mode === "pretranslate"
         ? h(
             "button",

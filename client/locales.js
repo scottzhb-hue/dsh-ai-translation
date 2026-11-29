@@ -2347,7 +2347,6 @@ Object.assign(ZH, {
   "ai.task.revise": "AI 重译",
   "ai.task.review": "AI 审校",
   "ai.task.chat": "AI 对话",
-  "ai.task.chatOnly": "AI 助理对话",
   "ai.feature.suggestion": "显示预翻译结果",
   "ai.feature.revise": "显示 AI 重译",
   "ai.feature.review": "显示 AI 审校",
@@ -2404,7 +2403,6 @@ Object.assign(EN, {
   "ai.task.revise": "AI re-translation",
   "ai.task.review": "AI review",
   "ai.task.chat": "AI chat",
-  "ai.task.chatOnly": "AI assistant chat",
   "ai.feature.suggestion": "Show pre-translation",
   "ai.feature.revise": "Show AI re-translation",
   "ai.feature.review": "Show AI review",
@@ -2461,7 +2459,6 @@ Object.assign(JA, {
   "ai.task.revise": "AI 再翻訳",
   "ai.task.review": "AI 校閲",
   "ai.task.chat": "AI 対話",
-  "ai.task.chatOnly": "AI アシスタント対話",
   "ai.feature.suggestion": "事前翻訳を表示",
   "ai.feature.revise": "AI 再翻訳を表示",
   "ai.feature.review": "AI 校閲を表示",
@@ -2486,6 +2483,96 @@ Object.assign(JA, {
   "ai.gateNewName": "新しいプロジェクト名",
   "ai.gateContinue": "移動して続行",
   "ai.gatePick": "プロジェクトを選択…",
+})
+
+Object.assign(JA, {
+  "empty.desc": "テキストを貼り付けるか、ファイルをドロップするか、デモ文書を読み込みます。{brand} は原文をセグメントに分割し、翻訳メモリと用語集を同時に検索します。確定した訳文は自動で保存されます。",
+  "usage.tip": "{brand} プラグイン自身が送ったモデル呼び出し（AI 翻訳、AI 再翻訳、AI 校閲、AI アシスタント）だけを数えます。DSH セッションのコンテキストは消費しません。",
+  "doc.cleanHint": "これらの文書は閉じていますが {brand} に保存されています。削除すると文書とセグメントは完全に削除されます。",
+  "workbench.loadFailed": "翻訳ワークベンチを読み込めません",
+  "error.NETWORK": "翻訳サービスに接続できません。",
+  "modal.settings.uiHint": "{brand} の表示だけを切り替えます。文書の原文言語・訳文言語には影響しません。",
+  "modal.settings.routeHint": "{brand} はルート名とモデル名だけを保存します。API キーは DSH の認証情報サービスが解決し、{brand} は触れません。",
+  "align.hint": "原文ファイルと訳文ファイルをそれぞれ選んでください。{brand} が段落ごとに 1 対 1 で対応づけます。言語が違っても構いません。",
+  "ai.docOverrideHint": "AI アシスタントの整理は、まず文書プリセットとして保存するのがおすすめです（この文書だけに適用）。プロジェクトプリセットとして保存すれば、同じプロジェクトの他の文書が継承します。文書プリセットはプロジェクトプリセットより優先されるため、この文書で設定済みの項目はプロジェクト側の同名項目を隠します。プロジェクトプリセットとして保存しても、この文書の文書プリセットは書き換わりません。",
+  "ai.barLabel": "AI アシスタント",
+  "ai.localNote": "ローカルエンドポイントは プラグイン設定 → AI 翻訳 で設定します。有効な間は、AI 翻訳はローカルエンドポイントを使い、DSH モデルルートはグレーアウトして無効になります。",
+  "ai.task.chat": "AI アシスタント",
+  "ai.taskReviewDef": "「AI 校閲」= 翻訳プリセットと用語集に照らして現在の訳文を確認し、問題と修正案だけを返します（自動では書き込みません）。",
+  "ai.taskChatDef": "「AI アシスタント」= 現在のセグメントと前後文を踏まえた対話。整理結果は翻訳プリセットとして保存できます。",
+  "ai.segmentContext": "現在のセグメント {index} / {total}",
+  "ai.segmentTarget": "既存の訳文",
+})
+
+Object.assign(EN, {
+  "empty.desc": "Paste text, drop a file, or load the demo document. {brand} splits the source into segments and queries translation memory and the glossary at once; confirmed targets are stored automatically.",
+  "usage.tip": "Only model calls made by the {brand} plugin itself (AI translation, AI re-translation, AI review, AI assistant) are counted; they do not use the DSH session context.",
+  "doc.cleanHint": "These documents are closed but still stored in {brand}. Deleting one permanently removes the document and its segments.",
+  "workbench.loadFailed": "Could not load the translation workbench",
+  "error.NETWORK": "Could not reach the translation service.",
+  "modal.settings.uiHint": "Changes only the {brand} interface; document source and target languages are unaffected.",
+  "modal.settings.routeHint": "{brand} stores only the route and model name; DSH resolves the API key, which {brand} never sees.",
+  "align.hint": "Drop the source file and the translated file. {brand} pairs them paragraph by paragraph — they can be in completely different languages.",
+  "ai.docOverrideHint": "The assistant’s summary is best saved as a document preset (this document only); it can also be saved as a project preset for the other documents in the project. Document presets win over project presets: fields already set on this document hide the project’s same-name fields, so saving as a project preset never rewrites this document’s preset.",
+  "ai.barLabel": "AI assistant",
+  "ai.localNote": "The local endpoint is configured under Plugin settings → AI translation. While it is enabled, AI translation uses the local endpoint; the DSH model route is greyed out and ignored.",
+  "ai.task.chat": "AI assistant",
+  "ai.taskReviewDef": "AI review checks the current target against the preset and glossary and returns issues and suggested fixes; nothing is written back automatically.",
+  "ai.taskChatDef": "AI assistant is a conversation grounded in the current segment and its neighbours; the summary can be saved as a translation preset.",
+  "ai.segmentContext": "Current segment {index} / {total}",
+  "ai.segmentTarget": "Existing target",
+})
+
+Object.assign(ZH, {
+  "empty.desc": "粘贴文本、拖入文件，或加载演示文档。{brand}会把源文切成句段，并同时查询翻译记忆与术语库；确认译文后自动入库。",
+  "usage.tip": "只统计 {brand} 插件自己发出的模型请求（AI 翻译、AI 重译、AI 审校、AI 助理）；这些请求不计入 DSH 会话的上下文用量。",
+  "doc.cleanHint": "这些文档已关闭但仍保存在 {brand} 中。删除后文档及其句段会被永久移除。",
+  "workbench.loadFailed": "无法加载翻译工作台",
+  "error.NETWORK": "无法连接到翻译服务。",
+  "modal.settings.uiHint": "只影响 {brand} 界面，不会改变文档的源语言和目标语言。",
+  "modal.settings.routeHint": "{brand}只保存路由名和模型；API Key 由 DSH 凭据服务解析，{brand}不接触。",
+  "align.hint": "分别放入源文件和译文文件，{brand}会按段落逐句配对。两个文件可以是完全不同的语言。",
+  "ai.docOverrideHint": "AI 助理的整理默认推荐存为文档预设（只影响本篇）；也可存为项目预设，供本项目其他文档继承。注意：文档预设优先于项目预设——本篇文档预设里已填的字段会遮住项目预设同名项；因此存为项目预设不会改写本篇的文档预设。",
+  "ai.barLabel": "AI 助理",
+  "ai.localNote": "本地端点在 插件设置 → AI 翻译 中配置；启用后，AI 翻译走本地端点，DSH 模型路由全部变灰、不会生效。",
+  "ai.task.chat": "AI 助理",
+  "ai.taskReviewDef": "「AI 审校」= 对照翻译预设与术语检查当前译文，只给问题与修改建议，不自动写入。",
+  "ai.taskChatDef": "「AI 助理」= 结合当前句段与前后文的对话；整理结果可以存为翻译预设。",
+  "ai.segmentContext": "当前句段 {index} / {total}",
+  "ai.segmentTarget": "已有译文",
+})
+
+Object.assign(JA, {
+  "ai.saveDocPreset": "このセグメントを校閲して文書プリセットに保存",
+  "ai.saveProjectPreset": "このセグメントを校閲してプロジェクトプリセットに保存",
+})
+
+Object.assign(EN, {
+  "ai.saveDocPreset": "Review this segment and save as document preset",
+  "ai.saveProjectPreset": "Review this segment and save as project preset",
+})
+
+Object.assign(ZH, {
+  "ai.saveDocPreset": "校阅本段并整理为文档预设",
+  "ai.saveProjectPreset": "校阅本段并整理为项目预设",
+})
+
+Object.assign(JA, {
+  "ai.openAssistant": "AI アシスタントを開く",
+  "nav.exit": "終了",
+  "nav.exitHint": "このウィンドウはスクリプトからの終了を許可していません。ウィンドウ右上の閉じるボタンを使ってください。",
+})
+
+Object.assign(EN, {
+  "ai.openAssistant": "Open the AI assistant",
+  "nav.exit": "Exit",
+  "nav.exitHint": "This window does not allow scripts to close it; use the window close button.",
+})
+
+Object.assign(ZH, {
+  "ai.openAssistant": "打开 AI 助理",
+  "nav.exit": "退出",
+  "nav.exitHint": "该窗口不允许脚本关闭，请用窗口右上角的关闭按钮退出。",
 })
 
 const UI_DICTS = {

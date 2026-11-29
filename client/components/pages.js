@@ -1,4 +1,5 @@
 import { h, useState, useEffect, useRef } from '../react.js'
+import { withBrand } from './brand.js'
 import { PAGE_SIZE_OPTIONS, readPageSize, writePageSize, pageBounds } from '../helpers.js'
 import { rpc, downloadFile } from '../rpc.js'
 import { Spinner, Icon, Modal } from './base.js'
@@ -202,7 +203,7 @@ function AlignPage({ t, data, notify, report, onConfirm }) {
         'div',
         null,
         h('h2', null, t('align.title')),
-        h('p', { className: 'cait-mt-hint' }, t('align.hint')),
+        h('p', { className: 'cait-mt-hint' }, withBrand(t, t('align.hint'))),
       ),
       h(
         'div',

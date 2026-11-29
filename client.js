@@ -3116,7 +3116,6 @@ Object.assign(ZH, {
   "ai.task.revise": "AI 重译",
   "ai.task.review": "AI 审校",
   "ai.task.chat": "AI 对话",
-  "ai.task.chatOnly": "AI 助理对话",
   "ai.feature.suggestion": "显示预翻译结果",
   "ai.feature.revise": "显示 AI 重译",
   "ai.feature.review": "显示 AI 审校",
@@ -3172,7 +3171,6 @@ Object.assign(EN, {
   "ai.task.revise": "AI re-translation",
   "ai.task.review": "AI review",
   "ai.task.chat": "AI chat",
-  "ai.task.chatOnly": "AI assistant chat",
   "ai.feature.suggestion": "Show pre-translation",
   "ai.feature.revise": "Show AI re-translation",
   "ai.feature.review": "Show AI review",
@@ -3228,7 +3226,6 @@ Object.assign(JA, {
   "ai.task.revise": "AI 再翻訳",
   "ai.task.review": "AI 校閲",
   "ai.task.chat": "AI 対話",
-  "ai.task.chatOnly": "AI アシスタント対話",
   "ai.feature.suggestion": "事前翻訳を表示",
   "ai.feature.revise": "AI 再翻訳を表示",
   "ai.feature.review": "AI 校閲を表示",
@@ -3253,6 +3250,87 @@ Object.assign(JA, {
   "ai.gateNewName": "新しいプロジェクト名",
   "ai.gateContinue": "移動して続行",
   "ai.gatePick": "プロジェクトを選択…"
+});
+Object.assign(JA, {
+  "empty.desc": "テキストを貼り付けるか、ファイルをドロップするか、デモ文書を読み込みます。{brand} は原文をセグメントに分割し、翻訳メモリと用語集を同時に検索します。確定した訳文は自動で保存されます。",
+  "usage.tip": "{brand} プラグイン自身が送ったモデル呼び出し（AI 翻訳、AI 再翻訳、AI 校閲、AI アシスタント）だけを数えます。DSH セッションのコンテキストは消費しません。",
+  "doc.cleanHint": "これらの文書は閉じていますが {brand} に保存されています。削除すると文書とセグメントは完全に削除されます。",
+  "workbench.loadFailed": "翻訳ワークベンチを読み込めません",
+  "error.NETWORK": "翻訳サービスに接続できません。",
+  "modal.settings.uiHint": "{brand} の表示だけを切り替えます。文書の原文言語・訳文言語には影響しません。",
+  "modal.settings.routeHint": "{brand} はルート名とモデル名だけを保存します。API キーは DSH の認証情報サービスが解決し、{brand} は触れません。",
+  "align.hint": "原文ファイルと訳文ファイルをそれぞれ選んでください。{brand} が段落ごとに 1 対 1 で対応づけます。言語が違っても構いません。",
+  "ai.docOverrideHint": "AI アシスタントの整理は、まず文書プリセットとして保存するのがおすすめです（この文書だけに適用）。プロジェクトプリセットとして保存すれば、同じプロジェクトの他の文書が継承します。文書プリセットはプロジェクトプリセットより優先されるため、この文書で設定済みの項目はプロジェクト側の同名項目を隠します。プロジェクトプリセットとして保存しても、この文書の文書プリセットは書き換わりません。",
+  "ai.barLabel": "AI アシスタント",
+  "ai.localNote": "ローカルエンドポイントは プラグイン設定 → AI 翻訳 で設定します。有効な間は、AI 翻訳はローカルエンドポイントを使い、DSH モデルルートはグレーアウトして無効になります。",
+  "ai.task.chat": "AI アシスタント",
+  "ai.taskReviewDef": "「AI 校閲」= 翻訳プリセットと用語集に照らして現在の訳文を確認し、問題と修正案だけを返します（自動では書き込みません）。",
+  "ai.taskChatDef": "「AI アシスタント」= 現在のセグメントと前後文を踏まえた対話。整理結果は翻訳プリセットとして保存できます。",
+  "ai.segmentContext": "現在のセグメント {index} / {total}",
+  "ai.segmentTarget": "既存の訳文"
+});
+Object.assign(EN, {
+  "empty.desc": "Paste text, drop a file, or load the demo document. {brand} splits the source into segments and queries translation memory and the glossary at once; confirmed targets are stored automatically.",
+  "usage.tip": "Only model calls made by the {brand} plugin itself (AI translation, AI re-translation, AI review, AI assistant) are counted; they do not use the DSH session context.",
+  "doc.cleanHint": "These documents are closed but still stored in {brand}. Deleting one permanently removes the document and its segments.",
+  "workbench.loadFailed": "Could not load the translation workbench",
+  "error.NETWORK": "Could not reach the translation service.",
+  "modal.settings.uiHint": "Changes only the {brand} interface; document source and target languages are unaffected.",
+  "modal.settings.routeHint": "{brand} stores only the route and model name; DSH resolves the API key, which {brand} never sees.",
+  "align.hint": "Drop the source file and the translated file. {brand} pairs them paragraph by paragraph — they can be in completely different languages.",
+  "ai.docOverrideHint": "The assistant’s summary is best saved as a document preset (this document only); it can also be saved as a project preset for the other documents in the project. Document presets win over project presets: fields already set on this document hide the project’s same-name fields, so saving as a project preset never rewrites this document’s preset.",
+  "ai.barLabel": "AI assistant",
+  "ai.localNote": "The local endpoint is configured under Plugin settings → AI translation. While it is enabled, AI translation uses the local endpoint; the DSH model route is greyed out and ignored.",
+  "ai.task.chat": "AI assistant",
+  "ai.taskReviewDef": "AI review checks the current target against the preset and glossary and returns issues and suggested fixes; nothing is written back automatically.",
+  "ai.taskChatDef": "AI assistant is a conversation grounded in the current segment and its neighbours; the summary can be saved as a translation preset.",
+  "ai.segmentContext": "Current segment {index} / {total}",
+  "ai.segmentTarget": "Existing target"
+});
+Object.assign(ZH, {
+  "empty.desc": "粘贴文本、拖入文件，或加载演示文档。{brand}会把源文切成句段，并同时查询翻译记忆与术语库；确认译文后自动入库。",
+  "usage.tip": "只统计 {brand} 插件自己发出的模型请求（AI 翻译、AI 重译、AI 审校、AI 助理）；这些请求不计入 DSH 会话的上下文用量。",
+  "doc.cleanHint": "这些文档已关闭但仍保存在 {brand} 中。删除后文档及其句段会被永久移除。",
+  "workbench.loadFailed": "无法加载翻译工作台",
+  "error.NETWORK": "无法连接到翻译服务。",
+  "modal.settings.uiHint": "只影响 {brand} 界面，不会改变文档的源语言和目标语言。",
+  "modal.settings.routeHint": "{brand}只保存路由名和模型；API Key 由 DSH 凭据服务解析，{brand}不接触。",
+  "align.hint": "分别放入源文件和译文文件，{brand}会按段落逐句配对。两个文件可以是完全不同的语言。",
+  "ai.docOverrideHint": "AI 助理的整理默认推荐存为文档预设（只影响本篇）；也可存为项目预设，供本项目其他文档继承。注意：文档预设优先于项目预设——本篇文档预设里已填的字段会遮住项目预设同名项；因此存为项目预设不会改写本篇的文档预设。",
+  "ai.barLabel": "AI 助理",
+  "ai.localNote": "本地端点在 插件设置 → AI 翻译 中配置；启用后，AI 翻译走本地端点，DSH 模型路由全部变灰、不会生效。",
+  "ai.task.chat": "AI 助理",
+  "ai.taskReviewDef": "「AI 审校」= 对照翻译预设与术语检查当前译文，只给问题与修改建议，不自动写入。",
+  "ai.taskChatDef": "「AI 助理」= 结合当前句段与前后文的对话；整理结果可以存为翻译预设。",
+  "ai.segmentContext": "当前句段 {index} / {total}",
+  "ai.segmentTarget": "已有译文"
+});
+Object.assign(JA, {
+  "ai.saveDocPreset": "このセグメントを校閲して文書プリセットに保存",
+  "ai.saveProjectPreset": "このセグメントを校閲してプロジェクトプリセットに保存"
+});
+Object.assign(EN, {
+  "ai.saveDocPreset": "Review this segment and save as document preset",
+  "ai.saveProjectPreset": "Review this segment and save as project preset"
+});
+Object.assign(ZH, {
+  "ai.saveDocPreset": "校阅本段并整理为文档预设",
+  "ai.saveProjectPreset": "校阅本段并整理为项目预设"
+});
+Object.assign(JA, {
+  "ai.openAssistant": "AI アシスタントを開く",
+  "nav.exit": "終了",
+  "nav.exitHint": "このウィンドウはスクリプトからの終了を許可していません。ウィンドウ右上の閉じるボタンを使ってください。"
+});
+Object.assign(EN, {
+  "ai.openAssistant": "Open the AI assistant",
+  "nav.exit": "Exit",
+  "nav.exitHint": "This window does not allow scripts to close it; use the window close button."
+});
+Object.assign(ZH, {
+  "ai.openAssistant": "打开 AI 助理",
+  "nav.exit": "退出",
+  "nav.exitHint": "该窗口不允许脚本关闭，请用窗口右上角的关闭按钮退出。"
 });
 var UI_DICTS = {
   zh: { ...ZH, ...WORKFLOW_DICTS.zh, ...PROJECT_DICTS.zh },
@@ -3672,9 +3750,11 @@ var CSS = `
 .cait-libcreate .cait-input{height:27px;min-width:0;flex:1}
 .cait-libcreate .cait-btn{height:27px;padding:0 8px;font-size:10px;flex:0 0 auto}
 .cait-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:7px 9px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:0 0 auto}
-.cait-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;white-space:nowrap;height:29px;padding:0 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:10.5px;font-weight:500}
+.cait-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;white-space:nowrap;height:25px;padding:0 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:10.5px;font-weight:500;letter-spacing:.015em}
 .cait-tab:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)}
-.cait-tab.active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 11%,var(--dsw-alias-bg-layer-1));border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 18%,var(--dsw-alias-border-l1));color:var(--dsw-alias-brand-primary);font-weight:650}
+.cait-tab.active{background:var(--dsw-alias-bg-layer-1);border-color:transparent;color:var(--dsw-alias-brand-primary);font-weight:650;box-shadow:inset 0 -1.5px 0 0 color-mix(in srgb,var(--dsw-alias-brand-primary) 70%,transparent)}
+.cait-tab-action{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-border-l1)}
+.cait-tab-action:hover{color:var(--dsw-alias-brand-primary);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 35%,var(--dsw-alias-border-l1))}
 .cait-tab .cait-count{color:inherit;opacity:.72}
 .cait-tab .cait-count-tm{color:var(--dsw-alias-state-business-primary,#4c8dff);opacity:.95}
 .cait-tab .cait-count-glossary{color:var(--dsw-alias-state-warn-primary,#d9a441);opacity:.95}
@@ -4196,8 +4276,36 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-ai-preview{display:flex;flex-direction:column;gap:6px}
 .cait-ai-preview-meta{font-size:11px;color:var(--dsw-alias-label-tertiary)}
 .cait-ai-preview pre{margin:0;max-height:220px;overflow:auto;padding:10px 12px;border-radius:8px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-primary)}
+
+/* 指令条左侧的方框标签，与工具条里的其它方框同高同色。 */
+.cait-ai-bar-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--dsw-alias-label-primary);white-space:nowrap}
+.cait-exit{color:var(--dsw-alias-label-secondary)}
+.cait-exit:hover{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 40%,var(--dsw-alias-border-l1))}
+
+/* 品牌名在句子里单独成节点，字重与颜色和正文区分开。 */
+.cait-brand-inline{font-weight:650;letter-spacing:.02em;color:var(--dsw-alias-label-primary)}
+/* AI 助理顶部：先说明这次对话围绕哪一句，避免“我读的是第几段”这类误解。 */
+.cait-ai-segctx{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-2)}
+.cait-ai-segctx-head{font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.cait-ai-segctx-src{margin:0;font-size:12.5px;line-height:1.55;color:var(--dsw-alias-label-primary);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cait-ai-segctx-target{margin:0;font-size:11.5px;line-height:1.55;color:var(--dsw-alias-label-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cait-ai-segctx-label{margin-right:6px;color:var(--dsw-alias-label-tertiary)}
 `;
 var CSS_SCALED = scaleCssLengths(CSS, CAIT_UNIT_VAR);
+
+// client/components/brand.js
+function withBrand(t, text) {
+  const brand = t("app.title");
+  const parts = String(text ?? "").split("{brand}");
+  const nodes = [];
+  parts.forEach((part, index) => {
+    if (part) nodes.push(part);
+    if (index < parts.length - 1) {
+      nodes.push(h("strong", { key: `brand-${index}`, className: "cait-brand-inline" }, brand));
+    }
+  });
+  return nodes;
+}
 
 // client/rpc.js
 var API = "/cait/api/rpc";
@@ -5019,7 +5127,7 @@ function UsageModal({ t, onClose }) {
       )
     ),
     error ? h("p", { className: "cait-usage-empty" }, t("usage.loadError") + error) : null,
-    h("p", { className: "cait-modal-hint" }, t("usage.tip")),
+    h("p", { className: "cait-modal-hint" }, withBrand(t, t("usage.tip"))),
     pricing ? h(
       "p",
       { className: "cait-modal-hint" },
@@ -5197,7 +5305,7 @@ function RecentDocsModal({ t, documents, busy, onClose, onDelete, onClear }) {
   return h(
     Modal,
     { title: t("doc.cleanTitle"), onClose },
-    h("p", { className: "cait-modal-hint" }, t("doc.cleanHint")),
+    h("p", { className: "cait-modal-hint" }, withBrand(t, t("doc.cleanHint"))),
     documents.length ? h(
       "div",
       { className: "cait-recent-list" },
@@ -5263,6 +5371,7 @@ function Topbar({
   onExport,
   onSettings,
   onOpenAiConsole,
+  onExit,
   onOpenDoc,
   onCloseDoc,
   pre,
@@ -5470,6 +5579,16 @@ function Topbar({
           title: t("nav.settings")
         },
         h(Icon, { name: "settings", size: 15 })
+      ),
+      h(
+        "button",
+        {
+          className: "cait-btn cait-btn-ghost cait-exit",
+          onClick: onExit,
+          title: t("nav.exitHint")
+        },
+        h(Icon, { name: "close", size: 14 }),
+        h("span", { className: "cait-btn-label" }, t("nav.exit"))
       )
     )
   );
@@ -5499,7 +5618,7 @@ function EmptyState({ t, settings, busy, onCreate, onDemo, onBackToProject, onOp
       ),
       h("span", { className: "cait-kicker" }, `${t("app.title")} · CAT WORKBENCH`),
       h("h1", null, t("empty.title")),
-      h("p", { className: "cait-lede" }, t("empty.desc")),
+      h("p", { className: "cait-lede" }, withBrand(t, t("empty.desc"))),
       h(
         "div",
         { className: "cait-features" },
@@ -6730,7 +6849,8 @@ function CatPanel({
   setConcordanceQuery,
   onConcordance,
   onApplyConcordance,
-  busy
+  busy,
+  onOpenAiChat
 }) {
   const tmxInput = useRef(null);
   const glossaryInput = useRef(null);
@@ -6797,12 +6917,17 @@ function CatPanel({
         t("panel.glossary"),
         h("span", { className: "cait-count cait-count-glossary" }, data.glossary.length)
       ),
+      // 入口放在标签行里而不是另起按钮：五个入口同一行、同一尺寸，点开的是
+      // AI 助理对话框，不切换面板内容。
       h(
         "button",
-        { className: `cait-tab${tab === "qa" ? " active" : ""}`, onClick: () => pickTab("qa") },
-        h(Icon, { name: "alert", size: 13 }),
-        t("panel.qa"),
-        qa?.issueCount ? h("span", { className: "cait-count cait-count-qa" }, qa.issueCount) : null
+        {
+          className: "cait-tab cait-tab-action",
+          onClick: () => onOpenAiChat?.(),
+          title: t("ai.openAssistant")
+        },
+        h(Icon, { name: "sparkles", size: 13 }),
+        t("ai.task.chat")
       ),
       h(
         "button",
@@ -6812,6 +6937,13 @@ function CatPanel({
         },
         h(Icon, { name: "search", size: 13 }),
         t("panel.concordance")
+      ),
+      h(
+        "button",
+        { className: `cait-tab${tab === "qa" ? " active" : ""}`, onClick: () => pickTab("qa") },
+        h(Icon, { name: "alert", size: 13 }),
+        t("panel.qa"),
+        qa?.issueCount ? h("span", { className: "cait-count cait-count-qa" }, qa.issueCount) : null
       )
     ),
     collapsed ? null : h(
@@ -7806,7 +7938,7 @@ function AlignPage({ t, data, notify, report, onConfirm }) {
         "div",
         null,
         h("h2", null, t("align.title")),
-        h("p", { className: "cait-mt-hint" }, t("align.hint"))
+        h("p", { className: "cait-mt-hint" }, withBrand(t, t("align.hint")))
       ),
       h(
         "div",
@@ -9586,7 +9718,7 @@ function SettingsModal({
             )
           )
         ),
-        h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, t("modal.settings.uiHint")),
+        h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, withBrand(t, t("modal.settings.uiHint"))),
         h(
           "label",
           { className: "cait-check" },
@@ -9788,7 +9920,7 @@ function SettingsModal({
         h(
           "p",
           { className: "cait-mt-hint", style: { marginTop: 0 } },
-          t("modal.settings.routeHint")
+          withBrand(t, t("modal.settings.routeHint"))
         ),
         routes.length === 0 || mtRoutes?.fallback ? h("p", { className: "cait-mt-hint" }, mtRoutes?.message || t("modal.settings.noRoutes")) : null,
         form.mt.provider === "mock" ? h(
@@ -9891,7 +10023,7 @@ function docBriefHasFields(doc) {
   if (!brief) return false;
   return DOC_BRIEF_KEYS.some((key) => String(brief[key] ?? "").trim());
 }
-function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset, onSaveProjectPreset, onClear, onStartPreTranslate }) {
+function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, onClose, onSend, onSaveDocPreset, onSaveProjectPreset, onClear, onStartPreTranslate }) {
   const [text, setText] = useState("");
   const listRef = useRef(null);
   useEffect(() => {
@@ -9905,10 +10037,10 @@ function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset,
     onSend(value);
   };
   const hint = mode === "pretranslate" ? t("ai.pretranslateHint") : t("ai.hint");
-  const bubble = (item, index) => h(
+  const bubble = (item, index2) => h(
     "div",
     {
-      key: `bubble-${index}`,
+      key: `bubble-${index2}`,
       style: {
         display: "flex",
         gap: 8,
@@ -9931,6 +10063,22 @@ function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset,
     Modal,
     { title: t("ai.title"), onClose, wide: true },
     h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, doc ? hint : t("ai.noDocument")),
+    segment ? h(
+      "div",
+      { className: "cait-ai-segctx" },
+      h(
+        "div",
+        { className: "cait-ai-segctx-head" },
+        t("ai.segmentContext").replace("{index}", String(index + 1)).replace("{total}", String(total))
+      ),
+      h("p", { className: "cait-ai-segctx-src" }, segment.source || ""),
+      segment.target ? h(
+        "p",
+        { className: "cait-ai-segctx-target" },
+        h("span", { className: "cait-ai-segctx-label" }, t("ai.segmentTarget")),
+        segment.target
+      ) : null
+    ) : null,
     h(
       "div",
       {
@@ -9987,8 +10135,8 @@ function AiChatModal({ t, doc, ai, busy, mode, onClose, onSend, onSaveDocPreset,
       ai.messages.length && docBriefHasFields(doc) ? h("span", { className: "cait-mt-hint", style: { marginRight: "auto", maxWidth: 320 } }, t("ai.docOverrideHint")) : null,
       ai.messages.length ? h("button", { className: "cait-btn cait-btn-primary", onClick: onSaveDocPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveDocPreset")) : null,
       ai.messages.length ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onSaveProjectPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveProjectPreset")) : null,
-      ai.messages.length ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onClear, disabled: Boolean(ai.busy) }, t("ai.clear")) : null,
       h("button", { className: "cait-btn cait-btn-ghost", onClick: onClose }, t("ai.close")),
+      ai.messages.length ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onClear, disabled: Boolean(ai.busy) }, t("ai.clear")) : null,
       mode === "pretranslate" ? h(
         "button",
         { className: "cait-btn cait-btn-primary", onClick: onStartPreTranslate, disabled: Boolean(ai.busy) || !doc },
@@ -12696,7 +12844,7 @@ var FEATURES = [
 var CONTEXTS = [
   ["revise", "ai.task.revise"],
   ["review", "ai.task.review"],
-  ["chat", "ai.task.chatOnly"]
+  ["chat", "ai.task.chat"]
 ];
 var PROVIDER_FALLBACK = [{ id: "", name: "" }];
 function clone(value) {
@@ -12863,7 +13011,9 @@ function RouteRow({ t, task, draft, setDraft, mtRoutes, scope, locked = false, c
 function ProjectRequiredModal({ t, projects = [], busy, onClose, onResolve }) {
   const [projectId, setProjectId] = useState("");
   const [newName, setNewName] = useState("");
-  const usable = projects.filter((item) => item.id !== "project_inbox");
+  const usable = (Array.isArray(projects) ? projects : []).filter(
+    (item) => item.id !== "project_inbox"
+  );
   const ready = Boolean(projectId) || Boolean(newName.trim());
   return h(
     Modal,
@@ -12976,6 +13126,8 @@ function AiConsoleModal({
       Section,
       { title: t("ai.sectionRoutes"), hint: t("ai.routesHint") },
       h("p", { className: "cait-ai-hint cait-ai-routehelp" }, t("ai.taskTranslateDef")),
+      h("p", { className: "cait-ai-hint cait-ai-routehelp" }, t("ai.taskReviewDef")),
+      h("p", { className: "cait-ai-hint cait-ai-routehelp" }, t("ai.taskChatDef")),
       TASKS.map(
         ([key]) => h(RouteRow, {
           key,
@@ -13102,7 +13254,7 @@ function AiConsoleModal({
           },
           h("option", { value: "revise" }, t("ai.task.revise")),
           h("option", { value: "review" }, t("ai.task.review")),
-          h("option", { value: "chat" }, t("ai.task.chatOnly"))
+          h("option", { value: "chat" }, t("ai.task.chat"))
         ),
         h(
           "button",
@@ -14275,6 +14427,17 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
+  const exitApp = () => {
+    try {
+      window.close();
+    } catch (error) {
+      notify(describeError(error, t, t("nav.exitHint")), "error");
+      return;
+    }
+    window.setTimeout(() => {
+      if (!window.closed) notify(t("nav.exitHint"), "error");
+    }, 250);
+  };
   const cancelAiGate = () => {
     setPendingAi(null);
     setModal(null);
@@ -14287,6 +14450,9 @@ function useWorkbenchController({ i18n, translate }) {
     try {
       const result = await rpc("aiChat", {
         documentId: doc.id,
+        // The assistant must see the segment the user is actually on; without
+        // this the server falls back to index 0 and answers about segment one.
+        index,
         message: text,
         mode: (modeOverride || ai.mode) === "brief" ? "brief" : "chat"
       });
@@ -16304,6 +16470,7 @@ function useWorkbenchController({ i18n, translate }) {
     saveBrief,
     ai,
     openAiChat,
+    exitApp,
     aiConsole,
     openAiConsole,
     switchAiConsoleScope,
@@ -16549,6 +16716,7 @@ function Workbench({ i18n, translate }) {
     openAiChat,
     aiConsole,
     openAiConsole,
+    exitApp,
     switchAiConsoleScope,
     saveAiConsole,
     previewAiConsole,
@@ -16989,7 +17157,7 @@ function Workbench({ i18n, translate }) {
               borderBottom: "1px solid var(--dsw-alias-border-l1)"
             }
           },
-          h("span", { style: { fontSize: 11, opacity: 0.62, whiteSpace: "nowrap" } }, t("ai.barLabel")),
+          h("span", { className: "cait-ai-bar-chip" }, t("ai.barLabel")),
           h("input", {
             className: "cait-input",
             style: { flex: 1, minWidth: 0 },
@@ -17079,6 +17247,7 @@ function Workbench({ i18n, translate }) {
           mtRoutes,
           tab,
           setTab,
+          onOpenAiChat: () => openAiChat("chat"),
           tmQuery,
           setTmQuery,
           tmResults,
@@ -17178,6 +17347,9 @@ function Workbench({ i18n, translate }) {
       ai,
       busy,
       mode: modal.mode || "chat",
+      segment: doc.segments?.[index] || null,
+      index,
+      total: doc.segments?.length || 0,
       onClose: () => setModal(null),
       onSend: sendAi,
       onSaveDocPreset: () => saveAiPreset("doc"),
@@ -17298,7 +17470,8 @@ function Workbench({ i18n, translate }) {
       onClose: () => setModal(null),
       onSave: saveSettings,
       onTestMtLocal: testLocalMt,
-      onOpenAiConsole: () => openAiConsole()
+      onOpenAiConsole: () => openAiConsole(),
+      onExit: exitApp
     }) : null,
     modal?.type === "recent" ? h(RecentDocsModal, {
       t,

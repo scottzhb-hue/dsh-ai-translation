@@ -8,6 +8,27 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；上游插件的版本更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.25] - 2026-11-29
+
+### Added
+
+- 顶栏「退出」按钮：`window.close()` 关闭插件窗口，被浏览器拒绝时提示改用窗口的关闭按钮。
+- AI 助理对话框顶部显示当前句段（序号按 1 起、原文、已有译文），`aiChat` 请求带上 `index`。
+- CAT 助手新增「AI 助理」入口按钮，五个入口同排：翻译记忆库、术语库、AI 助理、检索、检查。
+
+### Changed
+
+- AI 助理的当前句段此前缺省为第 1 段，现在跟随编辑器选中的句段。
+- 「AI 对话」统一改称「AI 助理」；两个预设按钮改为「校阅本段并整理为文档预设 / 项目预设」。
+- AI 控制台补齐 AI 审校与 AI 助理的任务定义，路由说明不再只解释 AI 翻译。
+- 「机器翻译」在子菜单与提示中全部改为「AI 翻译」；品牌名在句中用 `cait-brand-inline` 独立字重。
+
+### Fixed
+
+- 从设置页打开 AI 控制台时 `projects.filter is not a function` 崩溃（项目列表可能是对象而非数组）。
+- AI 助理的覆盖提示方向写反：现在写明「本篇文档预设优先于项目预设」。
+- README 中、日文徽章指向不存在的 npm 包名，统一为 GitHub Release 徽章。
+- CAT 助手检查标签的高亮条过粗，收细为 1.5px 并与右侧库按钮同高。
 ## [1.2.24] - 2026-11-29
 
 ### Changed

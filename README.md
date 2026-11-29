@@ -82,6 +82,16 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Interaction and copy fixes in 1.2.25
+
+- The top bar gains an Exit button that closes the plugin window; when the browser refuses, the hint points at the window close button.
+- The AI assistant now asks about the current segment (it used to read segment 1 silently); the dialog shows that segment's source and current translation at the top.
+- The two assistant buttons read "Review this segment and save as document preset / project preset", and the override hint says the document preset wins.
+- The AI console documents the AI review and AI assistant tasks, uses the "AI assistant" name everywhere, and no longer crashes when opened from the settings page.
+- The CAT assistant's five entries sit on one row (translation memory, glossary, AI assistant, search, QA); the active bar is a 1.5px inset line and matches the library button height.
+- "Machine translation" becomes "AI translation" in submenus and hints; the product name is set in a heavier weight inside sentences.
+
+
 #### Dead-key check in 1.2.24
 
 - `npm run check:locales` is strict by default: a copy key that nothing references fails the check.
@@ -96,12 +106,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - Terminology unified: translation memory, translated (to confirm), high risk, AI assistant, local endpoint, image-recognition route.
 - Removed 44 unused copy keys and the unreachable local-endpoint dialog.
 
-
-#### Changed in 1.2.22
-
-- The route row is now "**AI translation**", with a line above the rows explaining it covers pre-translation + AI re-translation on one shared route.
-- While a local endpoint is enabled that row is greyed out and shows a "Local endpoint first" chip — it genuinely does not apply then; it becomes editable again once the local endpoint is off.
-- Fixed the direction error in "use the translation route below" (what follows is the context section). The note now reads: configure the local endpoint under Plugin settings → AI translation; while enabled, AI translation uses it and the route above does not apply.
 
 ### Translation memory
 

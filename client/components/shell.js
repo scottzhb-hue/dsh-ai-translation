@@ -1,4 +1,5 @@
 import { h, useEffect, useRef, useState } from '../react.js'
+import { withBrand } from './brand.js'
 import { Spinner, Icon, CaitMark, Modal } from './base.js'
 import { DocumentSourceForm } from './forms.js'
 import { UsageBadge } from './usage.js'
@@ -162,7 +163,7 @@ function RecentDocsModal({ t, documents, busy, onClose, onDelete, onClear }) {
   return h(
     Modal,
     { title: t('doc.cleanTitle'), onClose },
-    h('p', { className: 'cait-modal-hint' }, t('doc.cleanHint')),
+    h('p', { className: 'cait-modal-hint' }, withBrand(t, t('doc.cleanHint'))),
     documents.length
       ? h(
           'div',
@@ -231,6 +232,7 @@ function Topbar({
   onExport,
   onSettings,
   onOpenAiConsole,
+  onExit,
   onOpenDoc,
   onCloseDoc,
   pre,
@@ -460,6 +462,16 @@ function Topbar({
         },
         h(Icon, { name: 'settings', size: 15 }),
       ),
+      h(
+        'button',
+        {
+          className: 'cait-btn cait-btn-ghost cait-exit',
+          onClick: onExit,
+          title: t('nav.exitHint'),
+        },
+        h(Icon, { name: 'close', size: 14 }),
+        h('span', { className: 'cait-btn-label' }, t('nav.exit')),
+      ),
     ),
   )
 }
@@ -489,7 +501,7 @@ function EmptyState({ t, settings, busy, onCreate, onDemo, onBackToProject, onOp
       ),
       h('span', { className: 'cait-kicker' }, `${t('app.title')} · CAT WORKBENCH`),
       h('h1', null, t('empty.title')),
-      h('p', { className: 'cait-lede' }, t('empty.desc')),
+      h('p', { className: 'cait-lede' }, withBrand(t, t('empty.desc'))),
       h(
         'div',
         { className: 'cait-features' },

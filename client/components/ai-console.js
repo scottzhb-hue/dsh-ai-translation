@@ -22,7 +22,7 @@ const FEATURES = [
 const CONTEXTS = [
   ['revise', 'ai.task.revise'],
   ['review', 'ai.task.review'],
-  ['chat', 'ai.task.chatOnly'],
+  ['chat', 'ai.task.chat'],
 ]
 
 const PROVIDER_FALLBACK = [{ id: '', name: '' }]
@@ -210,7 +210,12 @@ function RouteRow({ t, task, draft, setDraft, mtRoutes, scope, locked = false, c
 export function ProjectRequiredModal({ t, projects = [], busy, onClose, onResolve }) {
   const [projectId, setProjectId] = useState('')
   const [newName, setNewName] = useState('')
-  const usable = projects.filter((item) => item.id !== 'project_inbox')
+  // The caller may hand in the projects envelope instead of the list itself;
+  // a non-array here used to throw "projects.filter is not a function" and
+  // take the whole dialog down.
+  const usable = (Array.isArray(projects) ? projects : []).filter(
+    (item) => item.id !== 'project_inbox',
+  )
   const ready = Boolean(projectId) || Boolean(newName.trim())
   return h(
     Modal,
@@ -335,6 +340,8 @@ export function AiConsoleModal({
           Section,
           { title: t('ai.sectionRoutes'), hint: t('ai.routesHint') },
           h('p', { className: 'cait-ai-hint cait-ai-routehelp' }, t('ai.taskTranslateDef')),
+          h('p', { className: 'cait-ai-hint cait-ai-routehelp' }, t('ai.taskReviewDef')),
+          h('p', { className: 'cait-ai-hint cait-ai-routehelp' }, t('ai.taskChatDef')),
           TASKS.map(([key]) =>
             h(RouteRow, {
               key,
@@ -461,7 +468,7 @@ export function AiConsoleModal({
               },
               h('option', { value: 'revise' }, t('ai.task.revise')),
               h('option', { value: 'review' }, t('ai.task.review')),
-              h('option', { value: 'chat' }, t('ai.task.chatOnly')),
+              h('option', { value: 'chat' }, t('ai.task.chat')),
             ),
             h(
               'button',
