@@ -5,7 +5,7 @@ All notable changes to this fork of CAIT are documented here. The project follow
 [Keep a Changelog](https://keepachangelog.com/).
 
 > 本文件只记录本分支 `dsh-ai-translation` 自 `1.0.1` 起的变更。本插件是 CAIT 的修改版
-> （作者 Jovi Lecca，Apache-2.0）；`1.1.8` 及更早的版本属于上游，其更新记录不在本仓库维护，
+> （作者 Jovi Lecca，Apache-2.0）；上游插件的版本更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
 ## [1.2.24] - 2026-11-29
