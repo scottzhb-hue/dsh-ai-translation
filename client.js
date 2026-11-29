@@ -3230,14 +3230,15 @@ Object.assign(ZH, {
   "ai.sectionInjection": "注入内容",
   "ai.sectionPreview": "预览将发送的内容",
   "ai.routesHint": "留空表示跟随全局；温度越低越保守。",
-  "ai.localOn": "本地端点（{model}）已启用：预翻译与 AI 重译会优先走它，下面的翻译路由只在关闭本地端点后生效。",
-  "ai.localOff": "未启用本地端点；预翻译与 AI 重译使用下面的翻译路由。可在 设置 → 机器翻译 里启用本地端点（OpenAI 兼容）。",
+  "ai.localNote": "本地端点在 插件设置 → 机器翻译 中配置；启用后 AI 翻译走本地端点，上面的路由暂不生效。",
+  "ai.localChip": "本地端点优先",
   "ai.saveProject": "保存本项目设置",
   "ai.saveGlobal": "保存全局默认",
   "ai.resetProject": "恢复跟随全局",
   "ai.contextHint": "前文与后文各最多 8 句，合计不超过 8 句。",
   "ai.previewHint": "用当前句段生成真实提示词，不调用模型、不产生费用。",
-  "ai.task.translate": "预翻译 / 重译",
+  "ai.task.translate": "AI 翻译",
+  "ai.taskTranslateDef": "「AI 翻译」= 预翻译 + AI 重译，共用一条路由。",
   "ai.task.revise": "AI 重译",
   "ai.task.review": "AI 审校",
   "ai.task.chat": "AI 对话",
@@ -3285,14 +3286,15 @@ Object.assign(EN, {
   "ai.sectionInjection": "Injected content",
   "ai.sectionPreview": "Preview of what will be sent",
   "ai.routesHint": "Empty means follow the global default; a lower temperature is more conservative.",
-  "ai.localOn": "The local endpoint ({model}) is enabled: pre-translation and AI re-translation use it first. The translation route below only applies once the local endpoint is off.",
-  "ai.localOff": "No local endpoint is enabled; pre-translation and AI re-translation use the translation route below. You can enable a local OpenAI-compatible endpoint under Settings → Machine translation.",
+  "ai.localNote": "Configure the local endpoint under Plugin settings → Machine translation. While it is enabled, AI translation uses it and the route above does not apply.",
+  "ai.localChip": "Local endpoint first",
   "ai.saveProject": "Save this project",
   "ai.saveGlobal": "Save global defaults",
   "ai.resetProject": "Follow global again",
   "ai.contextHint": "At most 8 segments before and after together.",
   "ai.previewHint": "Builds the real prompt for the current segment; no model call, no cost.",
-  "ai.task.translate": "Pre-translation / re-translation",
+  "ai.task.translate": "AI translation",
+  "ai.taskTranslateDef": "AI translation = pre-translation + AI re-translation, on one shared route.",
   "ai.task.revise": "AI re-translation",
   "ai.task.review": "AI review",
   "ai.task.chat": "AI chat",
@@ -3340,14 +3342,15 @@ Object.assign(JA, {
   "ai.sectionInjection": "注入内容",
   "ai.sectionPreview": "送信内容のプレビュー",
   "ai.routesHint": "空欄はグローバル既定に従います。温度が低いほど保守的です。",
-  "ai.localOn": "ローカルエンドポイント（{model}）が有効です。事前翻訳と AI 再翻訳はこれを優先します。下の翻訳ルートはローカルを無効にしたときだけ使われます。",
-  "ai.localOff": "ローカルエンドポイントは無効です。事前翻訳と AI 再翻訳は下の翻訳ルートを使います。設定 → 機械翻訳 で OpenAI 互換のローカルエンドポイントを有効にできます。",
+  "ai.localNote": "ローカルエンドポイントは プラグイン設定 → 機械翻訳 で設定します。有効な間は AI 翻訳がローカルを使い、上のルートは適用されません。",
+  "ai.localChip": "ローカル優先",
   "ai.saveProject": "このプロジェクトを保存",
   "ai.saveGlobal": "グローバル既定を保存",
   "ai.resetProject": "グローバルに戻す",
   "ai.contextHint": "前後の合計は最大 8 セグメントです。",
   "ai.previewHint": "現在のセグメントで実際のプロンプトを組み立てます。モデル呼び出しも課金もありません。",
-  "ai.task.translate": "事前翻訳 / 再翻訳",
+  "ai.task.translate": "AI 翻訳",
+  "ai.taskTranslateDef": "「AI 翻訳」= 事前翻訳 + AI 再翻訳、同じルートを共有します。",
   "ai.task.revise": "AI 再翻訳",
   "ai.task.review": "AI 校閲",
   "ai.task.chat": "AI 対話",
@@ -4303,7 +4306,10 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-ai-section-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .cait-ai-section-head strong{font-size:12px;font-weight:600;color:var(--dsw-alias-label-primary)}
 .cait-ai-section-head span{font-size:11px;color:var(--dsw-alias-label-tertiary)}
-.cait-ai-row{display:grid;grid-template-columns:74px minmax(0,1fr) minmax(0,1fr) 78px;gap:8px;align-items:center}
+.cait-ai-row{display:grid;grid-template-columns:74px minmax(0,1fr) minmax(0,1fr) 78px auto;gap:8px;align-items:center}
+.cait-ai-row.is-locked .cait-ai-label{color:var(--dsw-alias-label-tertiary)}
+.cait-ai-row.is-locked .cait-input:disabled{opacity:.55;cursor:not-allowed}
+.cait-ai-chip{grid-column:5;justify-self:start;font-size:10.5px;line-height:1;padding:5px 8px;border-radius:999px;border:1px solid var(--dsw-alias-state-warn-primary);color:var(--dsw-alias-state-warn-label);background:var(--dsw-alias-bg-layer-2);white-space:nowrap}
 .cait-ai-context-row{grid-template-columns:74px 64px auto 64px auto}
 .cait-ai-label{font-size:11.5px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
 .cait-ai-hint{font-size:11px;color:var(--dsw-alias-label-tertiary);margin:0}
@@ -13104,7 +13110,7 @@ function Section({ title, hint, children }) {
     children
   );
 }
-function RouteRow({ t, task, draft, setDraft, mtRoutes, scope }) {
+function RouteRow({ t, task, draft, setDraft, mtRoutes, scope, locked = false, chip = "" }) {
   const route = draft.routes?.[task] ?? {};
   const providers = providersOf(mtRoutes);
   const models = modelsOf(mtRoutes, route.provider);
@@ -13114,13 +13120,14 @@ function RouteRow({ t, task, draft, setDraft, mtRoutes, scope }) {
   }));
   return h(
     "div",
-    { className: "cait-ai-row" },
+    { className: `cait-ai-row${locked ? " is-locked" : ""}` },
     h("span", { className: "cait-ai-label" }, t(`ai.task.${task}`)),
     h(
       "select",
       {
         className: "cait-input",
         value: route.provider ?? "",
+        disabled: locked,
         onChange: (event) => {
           const provider = event.currentTarget.value;
           const next = modelsOf(mtRoutes, provider);
@@ -13135,6 +13142,7 @@ function RouteRow({ t, task, draft, setDraft, mtRoutes, scope }) {
       {
         className: "cait-input",
         value: route.model ?? "",
+        disabled: locked,
         onChange: (event) => setRoute({ model: event.currentTarget.value })
       },
       models.length ? models.map((item) => h("option", { key: item.id, value: item.id }, item.id)) : h("option", { value: route.model ?? "" }, route.model || t("ai.modelPlaceholder"))
@@ -13146,8 +13154,10 @@ function RouteRow({ t, task, draft, setDraft, mtRoutes, scope }) {
       max: 2,
       step: 0.1,
       value: route.temperature ?? 0.2,
+      disabled: locked,
       onChange: (event) => setRoute({ temperature: Number(event.currentTarget.value) || 0 })
-    })
+    }),
+    locked && chip ? h("span", { className: "cait-ai-chip" }, chip) : null
   );
 }
 function ProjectRequiredModal({ t, projects = [], busy, onClose, onResolve }) {
@@ -13265,12 +13275,21 @@ function AiConsoleModal({
     h(
       Section,
       { title: t("ai.sectionRoutes"), hint: t("ai.routesHint") },
-      TASKS.map(([key]) => h(RouteRow, { key, t, task: key, draft, setDraft, mtRoutes, scope })),
-      h(
-        "p",
-        { className: "cait-ai-hint cait-ai-localhint" },
-        data.local?.enabled ? t("ai.localOn", { model: data.local.model || "-" }) : t("ai.localOff")
-      )
+      h("p", { className: "cait-ai-hint cait-ai-routehelp" }, t("ai.taskTranslateDef")),
+      TASKS.map(
+        ([key]) => h(RouteRow, {
+          key,
+          t,
+          task: key,
+          draft,
+          setDraft,
+          mtRoutes,
+          scope,
+          locked: key === "translate" && Boolean(data.local?.enabled),
+          chip: t("ai.localChip")
+        })
+      ),
+      h("p", { className: "cait-ai-hint cait-ai-localhint" }, t("ai.localNote"))
     ),
     h(
       Section,

@@ -151,7 +151,7 @@ function Section({ title, hint, children }) {
   )
 }
 
-function RouteRow({ t, task, draft, setDraft, mtRoutes, scope }) {
+function RouteRow({ t, task, draft, setDraft, mtRoutes, scope, locked = false, chip = '' }) {
   const route = draft.routes?.[task] ?? {}
   const providers = providersOf(mtRoutes)
   const models = modelsOf(mtRoutes, route.provider)
@@ -162,13 +162,14 @@ function RouteRow({ t, task, draft, setDraft, mtRoutes, scope }) {
     }))
   return h(
     'div',
-    { className: 'cait-ai-row' },
+    { className: `cait-ai-row${locked ? ' is-locked' : ''}` },
     h('span', { className: 'cait-ai-label' }, t(`ai.task.${task}`)),
     h(
       'select',
       {
         className: 'cait-input',
         value: route.provider ?? '',
+        disabled: locked,
         onChange: (event) => {
           const provider = event.currentTarget.value
           const next = modelsOf(mtRoutes, provider)
@@ -185,6 +186,7 @@ function RouteRow({ t, task, draft, setDraft, mtRoutes, scope }) {
       {
         className: 'cait-input',
         value: route.model ?? '',
+        disabled: locked,
         onChange: (event) => setRoute({ model: event.currentTarget.value }),
       },
       models.length
@@ -198,8 +200,10 @@ function RouteRow({ t, task, draft, setDraft, mtRoutes, scope }) {
       max: 2,
       step: 0.1,
       value: route.temperature ?? 0.2,
+      disabled: locked,
       onChange: (event) => setRoute({ temperature: Number(event.currentTarget.value) || 0 }),
     }),
+    locked && chip ? h('span', { className: 'cait-ai-chip' }, chip) : null,
   )
 }
 
@@ -330,14 +334,21 @@ export function AiConsoleModal({
         h(
           Section,
           { title: t('ai.sectionRoutes'), hint: t('ai.routesHint') },
-          TASKS.map(([key]) => h(RouteRow, { key, t, task: key, draft, setDraft, mtRoutes, scope })),
-          h(
-            'p',
-            { className: 'cait-ai-hint cait-ai-localhint' },
-            data.local?.enabled
-              ? t('ai.localOn', { model: data.local.model || '-' })
-              : t('ai.localOff'),
+          h('p', { className: 'cait-ai-hint cait-ai-routehelp' }, t('ai.taskTranslateDef')),
+          TASKS.map(([key]) =>
+            h(RouteRow, {
+              key,
+              t,
+              task: key,
+              draft,
+              setDraft,
+              mtRoutes,
+              scope,
+              locked: key === 'translate' && Boolean(data.local?.enabled),
+              chip: t('ai.localChip'),
+            }),
           ),
+          h('p', { className: 'cait-ai-hint cait-ai-localhint' }, t('ai.localNote')),
         ),
         h(
           Section,

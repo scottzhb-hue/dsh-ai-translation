@@ -82,6 +82,12 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Changed in 1.2.22
+
+- The route row is now "**AI translation**", with a line above the rows explaining it covers pre-translation + AI re-translation on one shared route.
+- While a local endpoint is enabled that row is greyed out and shows a "Local endpoint first" chip — it genuinely does not apply then; it becomes editable again once the local endpoint is off.
+- Fixed the direction error in "use the translation route below" (what follows is the context section). The note now reads: configure the local endpoint under Plugin settings → Machine translation; while enabled, AI translation uses it and the route above does not apply.
+
 #### Fixed in 1.2.21
 
 - **The project AI console no longer saves a screen full of zeros.** The dialog mounted before its data arrived and seeded the form from an empty effective config — every number box 0, temperature back to 0.2 — then wrote those zeros into the project override. The form is now rebuilt once the data is ready, and a new "Follow global again" button clears the override in one click.
@@ -94,11 +100,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **The project page gains an "AI console" section** that shows how many settings this project overrides and opens the same dialog.
 - **Unfiled documents must be moved before AI runs**: pre-translation, re-translation, review, chat and the console all ask you to move the document to a project first (existing or new) and then replay the paused action.
 - Re-translation, review and chat can carry following segments; bulk review no longer hardcodes one neighbour per side but reads the console settings. Chat now has its own route, so it can use a different model from translation.
-
-#### Fixed in 1.2.19
-
-- **Removed six design tokens DSH never defines.** `border-secondary`, `bg-secondary`, `bg-tertiary`, `label-danger`, `label-warning` and `state-info-primary` are not part of the DSH theme, so the browser silently dropped those declarations and 26 occurrences across 18 lines — resource-list borders, analysis stat cards, danger buttons, the home drop zone and progress track, the crash panel — fell back to browser defaults. They now use `border-l2`, `bg-layer-2`, `bg-layer-3`, `label-error`, `state-warn-label` and `state-business-primary` (the blue one ships a `#4c8dff` fallback).
-- **`npm run check:tokens`** keeps it from happening again: a committed snapshot of the 237 real `--dsw-*` tokens (`scripts/token-allowlist.json`) is compared against every reference under `client/`, and unknown names fail the check with file and line. Refresh with `node scripts/check-tokens.mjs --refresh` after a DSH upgrade.
 
 ### Translation memory
 
