@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { projectRoot, readAuthoredClient } from './lib/client-source.mjs'
-import { findDeadKeys } from './lib/locale-usage.mjs'
+import { collectUsage, findDeadKeys } from './lib/locale-usage.mjs'
 
 // 默认严格：死键即失败。只有显式 `--allow-dead-keys` 才降级为提示。
 const strict = !process.argv.includes('--allow-dead-keys')
@@ -72,6 +72,18 @@ for (const [lang, dict] of Object.entries(DICTS)) {
 // 允许清单 `scripts/locale-allowlist.json` 用于保留「暂时没有调用点但有意保留」的键，
 // 每条都要写原因；清单里的键必须真实存在，避免清单本身腐烂。
 const clientText = readAuthoredClient()
+
+// 4b. 缺失键：源码里写死的 t('key') 必须真的存在，否则界面会原样显示键名（1.2.26 的 `modal.cancel`）。
+// 只报「同族前缀存在」的键，避免把文件名、CSS 类名之类的点号字符串误判成文案键。
+const usage = collectUsage(clientText)
+const missingKeys = [...usage.literals].filter((key) => {
+  if (allKeys.has(key)) return false
+  const family = `${key.split('.')[0]}.`
+  return [...allKeys].some((existing) => existing.startsWith(family))
+})
+for (const key of missingKeys) {
+  fail(`缺失键 ${key}：源码里引用了，但三种语言的字典都没有定义`)
+}
 const allowlistPath = join(projectRoot, 'scripts', 'locale-allowlist.json')
 let allowlist = []
 try {

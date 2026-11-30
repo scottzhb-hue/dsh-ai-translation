@@ -82,31 +82,34 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Inbox staging area, document rename and back in 1.2.26
+
+- **Fixed**: closing a tab now returns to that document’s project, and closing a background tab no longer leaves the editor.
+- "Inbox" is now a document staging area: it does not count towards the project total, its detail page keeps only the document table, and it cannot hold a project name, translation preset or resource bindings, nor be translated or used with AI (you are guided to move the document into a project first).
+- The project document table and "All documents" gain a rename action that changes only the name, never the segments or translations.
+- The top bar gains "← Back" (document → project → welcome), also bound to `Alt+←`.
+- The usage dialog gains readable purpose labels (single segment, batch pre-translate, AI assistant, batch review, segment review, AI retranslate, preset learning).
+- Fixed: inbox documents could call pre-translate, retranslate, review and chat directly from the API, bypassing the UI.
+- The inbox detail page keeps only the explanation and the document table; with an inbox document open, "AI console / Pre-translate / Deliver / More" are greyed out and point you to move the document first.
+- The editor header no longer shows project preset or project detail entries for inbox documents.
+- The AI assistant gains a "Help" button; the long explanation moved into a help page and the footer keeps one short line.
+- Fixed the rename dialog's "Cancel" button showing a raw key; `check:locales` now also fails on keys referenced in code but missing from the dictionaries.
+- AI preset conflicts default to filling the blanks; replacing existing text is an explicit choice.
+- Confirming an inbox document now only moves its status forward: nothing is written to translation memory. Replacing an existing preset and importing into a library both ask for confirmation first.
 #### Interaction and copy fixes in 1.2.25
 
-- The top bar gains an Exit button that closes the plugin window; when the browser refuses, the hint points at the window close button.
-- The AI assistant now asks about the current segment (it used to read segment 1 silently); the dialog shows that segment's source and current translation at the top.
-- The two assistant buttons read "Review this segment and save as document preset / project preset", and the override hint says the document preset wins.
-- The AI console documents the AI review and AI assistant tasks, uses the "AI assistant" name everywhere, and no longer crashes when opened from the settings page.
-- The CAT assistant's five entries sit on one row (translation memory, glossary, AI assistant, search, QA); the active bar is a 1.5px inset line and matches the library button height.
-- "Machine translation" becomes "AI translation" in submenus and hints; the product name is set in a heavier weight inside sentences.
-
+- The top bar gains a "Quit" button that closes the plugin window; when the browser refuses, it tells you to use the window's close button.
+- AI chat now asks about the active segment (it always read segment 1 before), and the dialog shows that segment's source and current translation.
+- The two buttons at the bottom of the AI assistant became "Review this segment and save as document/project preset", and the override hint says the document preset takes precedence.
+- The AI console gained task definitions (AI review, AI assistant), uses "AI assistant" consistently, and no longer crashes when opened from Settings.
+- The five CAT assistant entries sit on one row (translation memory, glossary, AI assistant, search, checks), and the active underline is down to 1.5px, level with the library button.
+- "Machine translation" is now "AI translation" in submenus and hints, and the brand name uses a heavier weight inside sentences.
 
 #### Dead-key check in 1.2.24
 
-- `npm run check:locales` is strict by default: a copy key that nothing references fails the check.
-- The scanner understands literals, template prefixes and string concatenation; genuinely reserved keys go in `scripts/locale-allowlist.json`.
-- The scanner has its own unit test so "removing dead keys" cannot remove live ones.
-
-
-#### Copy and settings in 1.2.23
-
-- The settings page drops the AI review section and the temperature field; routes, context and injection live in the AI console.
-- "Machine translation" becomes "AI translation", "MT provider route" becomes "model route", and the local-endpoint hint now points at the AI console.
-- Terminology unified: translation memory, translated (to confirm), high risk, AI assistant, local endpoint, image-recognition route.
-- Removed 44 unused copy keys and the unreachable local-endpoint dialog.
-
-
+- `npm run check:locales` now fails when a copy key is defined but never used.
+- The scanner understands literals, template prefixes and string concatenation; keys that must stay go into `scripts/locale-allowlist.json`.
+- The logic has its own unit test so that dropping dead keys never drops a live one.
 ### Translation memory
 
 - Multiple TM libraries with id, name, mount state, and a default write library.

@@ -1436,8 +1436,8 @@ Object.assign(ZH, {
     'preset.source.manual': '手动编辑',
     'preset.source.ai': 'AI 整理',
     'preset.conflictTitle': 'AI 整理的内容与现有预设冲突',
-    'preset.conflictBody': '下面这些字段你已经填过，AI 给出了不同的写法。选择采用哪一份，或只让 AI 补上你还空着的字段。',
-    'preset.conflictAll': '全部采用 AI 版本',
+    'preset.conflictBody': '下面这些字段你已经填过，AI 给出了不同的写法。默认只补空缺，不会覆盖你已填的内容。',
+    'preset.conflictAll': '替换现有预设',
     'preset.conflictFill': '只补空缺',
     'preset.savedDoc': '已保存文档翻译预设',
     'preset.savedProject': '已保存项目翻译预设',
@@ -1629,8 +1629,8 @@ Object.assign(EN, {
     'preset.source.manual': 'manual edit',
     'preset.source.ai': 'AI draft',
     'preset.conflictTitle': 'The AI draft conflicts with your preset',
-    'preset.conflictBody': 'You already filled these fields and the AI wrote them differently. Take the AI version, or let it fill only the fields you left blank.',
-    'preset.conflictAll': 'Use the AI version',
+    'preset.conflictBody': 'You already filled these fields and the AI wrote them differently. By default only blanks are filled; your own text is kept.',
+    'preset.conflictAll': 'Replace the preset',
     'preset.conflictFill': 'Fill blanks only',
     'preset.savedDoc': 'Document preset saved',
     'preset.savedProject': 'Project preset saved',
@@ -1824,8 +1824,8 @@ Object.assign(JA, {
     'preset.source.manual': '手動編集',
     'preset.source.ai': 'AI 整理',
     'preset.conflictTitle': 'AI の内容が既存のプリセットと競合します',
-    'preset.conflictBody': 'すでに入力した項目に、AI が別の文面を返しました。どちらを採用するか、空欄だけ補完するかを選んでください。',
-    'preset.conflictAll': 'AI 版をすべて採用',
+    'preset.conflictBody': 'すでに入力した項目に、AI が別の文面を返しました。既定では空欄だけを補完し、入力済みの内容は上書きしません。',
+    'preset.conflictAll': '既存のプリセットを置き換える',
     'preset.conflictFill': '空欄だけ補完',
     'preset.savedDoc': '文書プリセットを保存しました',
     'preset.savedProject': 'プロジェクトプリセットを保存しました',
@@ -1987,7 +1987,6 @@ Object.assign(ZH, {
   'ai.briefPreview': 'AI 整理出的文档翻译预设',
   'ai.saveDocPreset': '存为文档预设',
   'ai.saveProjectPreset': '存为项目预设',
-  'ai.docOverrideHint': '这篇文档已有自己的预设，会覆盖项目同名字段；想保留它就改存为文档预设。',
   'ai.mergedDoc': '已合并文档翻译预设（共 {count} 个字段）',
   'ai.mergedProject': '已合并项目翻译预设（{name}，共 {count} 个字段）',
   'ai.placeholder': '例如：读者是中文科普读者；人名保留英文；语气学术但通顺',
@@ -2050,7 +2049,6 @@ Object.assign(EN, {
   'ai.briefPreview': 'Document preset drafted by AI',
   'ai.saveDocPreset': 'Save document preset',
   'ai.saveProjectPreset': 'Save project preset',
-  'ai.docOverrideHint': 'This document already has its own preset, which overrides the same project fields. Save as a document preset instead to keep it.',
   'ai.mergedDoc': 'Merged into the document preset ({count} fields)',
   'ai.mergedProject': 'Merged into the project preset ({name}, {count} fields)',
   'ai.placeholder': 'e.g. readers are Chinese popular-science audience; keep names in English; academic but readable',
@@ -2118,7 +2116,6 @@ Object.assign(JA, {
   'ai.briefPreview': 'AI がまとめた文書翻訳プリセット',
   'ai.saveDocPreset': '文書プリセットを保存',
   'ai.saveProjectPreset': 'プロジェクトプリセットを保存',
-  'ai.docOverrideHint': 'この文書には独自のプリセットがあり、同じ項目はプロジェクトより優先されます。残したい場合は文書プリセットとして保存してください。',
   'ai.mergedDoc': '文書翻訳プリセットに統合しました（{count} 項目）',
   'ai.mergedProject': 'プロジェクト翻訳プリセット（{name}）に統合しました（{count} 項目）',
   'ai.placeholder': '例：読者は中国語の一般読者／人名は英語のまま／学術的だが読みやすく',
@@ -2366,11 +2363,9 @@ Object.assign(ZH, {
   "ai.globalSaved": "全局 AI 默认已保存",
   "ai.gateTitle": "先把这篇文档移出「未分类」",
   "ai.gateBody": "「未分类」是导入时的暂存区，不是项目。AI 设置按项目保存，请先把它放到一个项目里再继续。",
-  "ai.gateMove": "移动到已有项目",
   "ai.gateCreate": "或者新建一个项目并移动",
   "ai.gateNewName": "新项目名称",
   "ai.gateContinue": "移动并继续",
-  "ai.gatePick": "选择一个项目…",
 })
 
 Object.assign(EN, {
@@ -2422,11 +2417,9 @@ Object.assign(EN, {
   "ai.globalSaved": "Global AI defaults saved",
   "ai.gateTitle": "Move this document out of Unfiled first",
   "ai.gateBody": "Unfiled is the import holding area, not a project. AI settings are stored per project, so pick one before continuing.",
-  "ai.gateMove": "Move to an existing project",
   "ai.gateCreate": "Or create a project and move it there",
   "ai.gateNewName": "New project name",
   "ai.gateContinue": "Move and continue",
-  "ai.gatePick": "Choose a project…",
 })
 
 Object.assign(JA, {
@@ -2478,11 +2471,9 @@ Object.assign(JA, {
   "ai.globalSaved": "グローバル AI 既定を保存しました",
   "ai.gateTitle": "先にこの文書を「未分類」から移してください",
   "ai.gateBody": "「未分類」は取り込み時の一時置き場で、プロジェクトではありません。AI 設定はプロジェクト単位で保存されるため、先にプロジェクトへ入れてください。",
-  "ai.gateMove": "既存プロジェクトへ移動",
   "ai.gateCreate": "または新規プロジェクトを作成して移動",
   "ai.gateNewName": "新しいプロジェクト名",
   "ai.gateContinue": "移動して続行",
-  "ai.gatePick": "プロジェクトを選択…",
 })
 
 Object.assign(JA, {
@@ -2494,7 +2485,6 @@ Object.assign(JA, {
   "modal.settings.uiHint": "{brand} の表示だけを切り替えます。文書の原文言語・訳文言語には影響しません。",
   "modal.settings.routeHint": "{brand} はルート名とモデル名だけを保存します。API キーは DSH の認証情報サービスが解決し、{brand} は触れません。",
   "align.hint": "原文ファイルと訳文ファイルをそれぞれ選んでください。{brand} が段落ごとに 1 対 1 で対応づけます。言語が違っても構いません。",
-  "ai.docOverrideHint": "AI アシスタントの整理は、まず文書プリセットとして保存するのがおすすめです（この文書だけに適用）。プロジェクトプリセットとして保存すれば、同じプロジェクトの他の文書が継承します。文書プリセットはプロジェクトプリセットより優先されるため、この文書で設定済みの項目はプロジェクト側の同名項目を隠します。プロジェクトプリセットとして保存しても、この文書の文書プリセットは書き換わりません。",
   "ai.barLabel": "AI アシスタント",
   "ai.localNote": "ローカルエンドポイントは プラグイン設定 → AI 翻訳 で設定します。有効な間は、AI 翻訳はローカルエンドポイントを使い、DSH モデルルートはグレーアウトして無効になります。",
   "ai.task.chat": "AI アシスタント",
@@ -2513,7 +2503,6 @@ Object.assign(EN, {
   "modal.settings.uiHint": "Changes only the {brand} interface; document source and target languages are unaffected.",
   "modal.settings.routeHint": "{brand} stores only the route and model name; DSH resolves the API key, which {brand} never sees.",
   "align.hint": "Drop the source file and the translated file. {brand} pairs them paragraph by paragraph — they can be in completely different languages.",
-  "ai.docOverrideHint": "The assistant’s summary is best saved as a document preset (this document only); it can also be saved as a project preset for the other documents in the project. Document presets win over project presets: fields already set on this document hide the project’s same-name fields, so saving as a project preset never rewrites this document’s preset.",
   "ai.barLabel": "AI assistant",
   "ai.localNote": "The local endpoint is configured under Plugin settings → AI translation. While it is enabled, AI translation uses the local endpoint; the DSH model route is greyed out and ignored.",
   "ai.task.chat": "AI assistant",
@@ -2532,7 +2521,6 @@ Object.assign(ZH, {
   "modal.settings.uiHint": "只影响 {brand} 界面，不会改变文档的源语言和目标语言。",
   "modal.settings.routeHint": "{brand}只保存路由名和模型；API Key 由 DSH 凭据服务解析，{brand}不接触。",
   "align.hint": "分别放入源文件和译文文件，{brand}会按段落逐句配对。两个文件可以是完全不同的语言。",
-  "ai.docOverrideHint": "AI 助理的整理默认推荐存为文档预设（只影响本篇）；也可存为项目预设，供本项目其他文档继承。注意：文档预设优先于项目预设——本篇文档预设里已填的字段会遮住项目预设同名项；因此存为项目预设不会改写本篇的文档预设。",
   "ai.barLabel": "AI 助理",
   "ai.localNote": "本地端点在 插件设置 → AI 翻译 中配置；启用后，AI 翻译走本地端点，DSH 模型路由全部变灰、不会生效。",
   "ai.task.chat": "AI 助理",
@@ -2559,20 +2547,220 @@ Object.assign(ZH, {
 
 Object.assign(JA, {
   "ai.openAssistant": "AI アシスタントを開く",
-  "nav.exit": "終了",
-  "nav.exitHint": "このウィンドウはスクリプトからの終了を許可していません。ウィンドウ右上の閉じるボタンを使ってください。",
 })
 
 Object.assign(EN, {
   "ai.openAssistant": "Open the AI assistant",
-  "nav.exit": "Exit",
-  "nav.exitHint": "This window does not allow scripts to close it; use the window close button.",
 })
 
 Object.assign(ZH, {
   "ai.openAssistant": "打开 AI 助理",
-  "nav.exit": "退出",
-  "nav.exitHint": "该窗口不允许脚本关闭，请用窗口右上角的关闭按钮退出。",
+})
+
+// 1.2.26: usage labels, back navigation, inbox staging and document rename.
+Object.assign(ZH, {
+  'usage.purpose.chat': 'AI 助理',
+  'usage.purpose.review': '批量审校',
+  'usage.purpose.reviewSegment': '单段审校',
+  'usage.purpose.revise': 'AI 重译',
+  'usage.purpose.presetLearn': '预设归纳',
+  'nav.back': '返回',
+  'nav.backHint': '回到上一级',
+  'projects.renameDoc': '重命名',
+  'projects.renameDocTitle': '重命名文档',
+  'projects.renameDocHint': '只改名称，不影响句段与译文。',
+  'projects.renameDocSave': '保存名称',
+  'projects.inboxOnlyTitle': '「未分类」只是暂存区',
+  'projects.renameDocDone': '文档已改名',
+  'projects.renameDocEmpty': '名称不能为空。',
+  'projects.inboxOnly': '「未分类」只是暂存区：可打开、改名、移动、导出，也能出单文档报告；把文档移入项目后才能翻译与使用 AI。',})
+
+Object.assign(EN, {
+  'usage.purpose.chat': 'AI assistant',
+  'usage.purpose.review': 'Batch review',
+  'usage.purpose.reviewSegment': 'Segment review',
+  'usage.purpose.revise': 'AI rewrite',
+  'usage.purpose.presetLearn': 'Preset learning',
+  'nav.back': 'Back',
+  'nav.backHint': 'Go back one level',
+  'projects.renameDoc': 'Rename',
+  'projects.renameDocTitle': 'Rename document',
+  'projects.renameDocHint': 'Changes the name only; segments and translations stay untouched.',
+  'projects.renameDocSave': 'Save name',
+  'projects.inboxOnlyTitle': 'Unfiled is a holding area',
+  'projects.renameDocDone': 'Document renamed',
+  'projects.renameDocEmpty': 'The name cannot be empty.',
+  'projects.inboxOnly': 'Unfiled is a holding area: open, rename, move, export and single-document reports work here; move the document into a project before translating or using AI.',})
+
+Object.assign(JA, {
+  'usage.purpose.chat': 'AI アシスタント',
+  'usage.purpose.review': '一括校閲',
+  'usage.purpose.reviewSegment': '単一セグメント校閲',
+  'usage.purpose.revise': 'AI 再翻訳',
+  'usage.purpose.presetLearn': 'プリセット学習',
+  'nav.back': '戻る',
+  'nav.backHint': '一つ前の階層へ戻る',
+  'projects.renameDoc': '名前を変更',
+  'projects.renameDocTitle': '文書名を変更',
+  'projects.renameDocHint': '名前だけを変更します。セグメントと訳文は変わりません。',
+  'projects.renameDocSave': '名前を保存',
+  'projects.inboxOnlyTitle': '「未分類」は一時置き場です',
+  'projects.renameDocDone': '文書名を変更しました',
+  'projects.renameDocEmpty': '名前を入力してください。',
+  'projects.inboxOnly': '「未分類」は一時置き場です。開く・名前変更・移動・書き出し・単一文書レポートは使えますが、翻訳と AI を使うにはプロジェクトへ移動してください。',})
+
+Object.assign(ZH, {
+  'ai.inboxLocked': '先把这个文档移入项目，才能使用 AI、翻译与交付。',
+})
+
+Object.assign(EN, {
+  'ai.inboxLocked': 'Move this document into a project first to use AI, translation and delivery.',
+})
+
+Object.assign(JA, {
+  'ai.inboxLocked': 'AI・翻訳・納品を使うには、先にこの文書をプロジェクトへ移してください。',
+})
+
+Object.assign(ZH, {
+  'ai.helpTitle': 'AI 助理怎么用',
+  'ai.help': '帮助',
+  'ai.helpBack': '返回对话',
+  'ai.helpPoint1': '提问会带上当前句段与前后文；回答只是参考，不会自动写进译文。',
+  'ai.helpPoint2': '「校阅本段并整理」会把这一段的修改意见整理成翻译预设：默认存到本篇文档，也可以存到项目，供本项目其他文档继承。',
+  'ai.helpPoint3': '文档预设优先于项目预设：本篇文档预设里已填的字段会遮住项目预设的同名项。因此存为项目预设不会改写本篇的文档预设。',
+  'ai.docOverrideShort': '整理结果建议存为文档预设；项目预设只供本项目其他文档继承。'
+})
+Object.assign(EN, {
+  'ai.helpTitle': 'How the AI assistant works',
+  'ai.help': 'Help',
+  'ai.helpBack': 'Back to chat',
+  'ai.helpPoint1': 'Questions carry the current segment and its neighbours; answers are reference only and never written into the translation automatically.',
+  'ai.helpPoint2': '"Review and organise" turns this segment\'s notes into a translation preset: by default for this document, or for the project so other documents inherit it.',
+  'ai.helpPoint3': 'A document preset overrides the project preset: fields already filled in this document hide the project fields with the same name. Saving a project preset therefore never rewrites this document\'s preset.',
+  'ai.docOverrideShort': 'Organised results are best kept as a document preset; a project preset is inherited by the other documents only.'
+})
+Object.assign(JA, {
+  'ai.helpTitle': 'AI アシスタントの使い方',
+  'ai.help': 'ヘルプ',
+  'ai.helpBack': '対話に戻る',
+  'ai.helpPoint1': '質問には現在のセグメントと前後の文脈が添えられます。回答は参考用で、訳文へ自動的に書き込まれることはありません。',
+  'ai.helpPoint2': '「このセグメントを校閲して整理」は修正方針を翻訳プリセットにまとめます。既定ではこの文書に保存し、プロジェクトに保存すれば他の文書も継承します。',
+  'ai.helpPoint3': '文書プリセットはプロジェクトプリセットより優先されます。この文書で入力済みの項目は、同名のプロジェクト項目を覆い隠します。',
+  'ai.docOverrideShort': '整理結果は文書プリセットとして保存するのがおすすめです。プロジェクトプリセットは他の文書だけが継承します。'
+})
+
+Object.assign(ZH, {
+  'ai.gateBody': 'AI 辅助功能只对项目内的文档开放。请先选择本文档的项目归属；移动后，当前操作会自动继续。',
+  'ai.gateExisting': '移到已有项目',
+  'ai.gateDocs': '{count} 篇文档',
+  'ai.gateNoProject': '还没有其它项目，可以在右侧新建一个。',
+  'ai.gatePick': '选择项目…',
+  'ai.gateContinueHint': '移动后会自动继续刚才的操作。',
+})
+Object.assign(EN, {
+  'ai.gateBody': 'AI assistance only works on documents inside a project. Choose where this document belongs; the current action continues automatically once it moves.',
+  'ai.gateExisting': 'Move into an existing project',
+  'ai.gateDocs': '{count} documents',
+  'ai.gateNoProject': 'No other projects yet — create one on the right.',
+  'ai.gatePick': 'Choose a project…',
+  'ai.gateContinueHint': 'The previous action resumes automatically after the move.',
+})
+Object.assign(JA, {
+  'ai.gateBody': 'AI 支援機能はプロジェクト内の文書でのみ使えます。この文書の所属先を選んでください。移動後、現在の操作は自動的に続行されます。',
+  'ai.gateExisting': '既存のプロジェクトへ移動',
+  'ai.gateDocs': '{count} 文書',
+  'ai.gateNoProject': '他のプロジェクトがありません。右側で新規作成できます。',
+  'ai.gatePick': 'プロジェクトを選択…',
+  'ai.gateContinueHint': '移動後、直前の操作が自動的に再開されます。',
+})
+
+Object.assign(ZH, {
+  'ai.hint': 'AI 助理会带上本文档的翻译预设：文档预设优先，文档没填的字段用项目预设补齐；两者都没有时，可以在下面说明本文档的背景、读者与风格要求，整理后存为预设即可复用。',
+  'ai.helpPoint2': '「整理对话为文档预设」会把当前对话整理成翻译预设：默认存到本篇文档，也可以存为项目预设，供本项目其他文档继承。',
+  'ai.saveDocPreset': '整理对话为文档预设',
+  'ai.saveProjectPreset': '整理对话为项目预设',
+})
+Object.assign(EN, {
+  'ai.hint': "The assistant follows this document's translation preset: the document's own fields win, missing fields fall back to the project preset. If both are empty, describe the background, audience and style below — tidy it into a preset and it will be reused.",
+  'ai.helpPoint2': '“Tidy chat into document preset” turns the current conversation into a translation preset: stored on this document by default, or as a project preset for other documents in the project.',
+  'ai.saveDocPreset': 'Tidy chat into document preset',
+  'ai.saveProjectPreset': 'Tidy chat into project preset',
+})
+Object.assign(JA, {
+  'ai.hint': 'AI アシスタントはこの文書の翻訳プリセットを参照します（文書の項目が優先、未記入の項目はプロジェクトのプリセットで補完）。どちらも空の場合は、下で背景・読者・スタイルを説明し、プリセットとして整理すると再利用できます。',
+  'ai.helpPoint2': '「会話を文書プリセットに整理」は現在の会話を翻訳プリセットに整理します。既定ではこの文書に保存し、プロジェクトプリセットとして保存すれば同じプロジェクトの他の文書にも継承されます。',
+  'ai.saveDocPreset': '会話を文書プリセットに整理',
+  'ai.saveProjectPreset': '会話をプロジェクトプリセットに整理',
+})
+
+Object.assign(ZH, {
+  'editor.export': '导出',
+  'editor.exportHint': '导出这篇文档（DOCX、双语对照、TMX 等）',
+  'editor.inboxAiHint': '未分类文档不能使用 AI；把它移入一个项目后即可使用预翻译、AI 重译与 AI 审校。',
+})
+Object.assign(EN, {
+  'editor.export': 'Export',
+  'editor.exportHint': 'Export this document (DOCX, bilingual, TMX and more)',
+  'editor.inboxAiHint': 'AI tools are unavailable for uncategorized documents. Move it into a project to use pre-translation, AI re-translation and AI review.',
+})
+Object.assign(JA, {
+  'editor.export': 'エクスポート',
+  'editor.exportHint': 'この文書をエクスポート（DOCX、対訳、TMX など）',
+  'editor.inboxAiHint': '未分類の文書では AI を使用できません。プロジェクトに移動すると、事前翻訳・AI 再翻訳・AI 校閲が使えます。',
+})
+
+Object.assign(ZH, {
+  'panel.inboxMountsHint': '未分类文档默认挂载全局记忆库与术语库',
+})
+
+Object.assign(EN, {
+  'panel.inboxMountsHint': 'Uncategorized documents use the globally mounted memories and glossaries',
+})
+
+Object.assign(JA, {
+  'panel.inboxMountsHint': '未分類の文書はグローバルにマウントされた翻訳メモリと用語集を使用します',
+})
+
+Object.assign(ZH, {
+  'preset.overwriteWarn': '将用 AI 的内容覆盖这些字段：{fields}。覆盖后无法撤销。',
+  'preset.overwriteConfirm': '确认覆盖',
+  'preset.overwriteBack': '取消替换',
+  'preset.overwriteJoin': '、',
+})
+
+Object.assign(EN, {
+  'preset.overwriteWarn': 'This will replace these fields with the AI version: {fields}. This cannot be undone.',
+  'preset.overwriteConfirm': 'Replace anyway',
+  'preset.overwriteBack': 'Keep my text',
+  'preset.overwriteJoin': ', ',
+})
+
+Object.assign(JA, {
+  'preset.overwriteWarn': 'これらの項目を AI の内容で上書きします：{fields}。この操作は取り消せません。',
+  'preset.overwriteConfirm': '上書きする',
+  'preset.overwriteBack': '上書きしない',
+  'preset.overwriteJoin': '、',
+})
+
+Object.assign(ZH, {
+  'editor.inboxNoTm': '未分类文档不写入记忆库',
+  'modal.confirm.importTitle': '导入到库？',
+  'modal.confirm.importTm': '导入会把文件里的记忆条目写入当前翻译记忆库，并立即影响所有使用它的项目。',
+  'modal.confirm.importGlossary': '导入会把文件里的术语写入当前术语库，并立即影响所有使用它的项目。',
+})
+
+Object.assign(EN, {
+  'editor.inboxNoTm': 'Uncategorized documents are not written to memory',
+  'modal.confirm.importTitle': 'Import into the library?',
+  'modal.confirm.importTm': 'Importing writes these entries into the selected translation memory and affects every project that uses it right away.',
+  'modal.confirm.importGlossary': 'Importing writes these terms into the selected glossary and affects every project that uses it right away.',
+})
+
+Object.assign(JA, {
+  'editor.inboxNoTm': '未分類の文書はメモリに書き込まれません',
+  'modal.confirm.importTitle': 'ライブラリにインポートしますか？',
+  'modal.confirm.importTm': 'インポートすると、選択した翻訳メモリに記憶が追加され、それを使うすべてのプロジェクトにすぐ反映されます。',
+  'modal.confirm.importGlossary': 'インポートすると、選択した用語集に用語が追加され、それを使うすべてのプロジェクトにすぐ反映されます。',
 })
 
 const UI_DICTS = {

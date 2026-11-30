@@ -368,6 +368,7 @@ function ProjectDetail({
   onRefreshAnalysis,
   onEditPreset,
   onOpenAiConsole,
+  onRenameDoc,
 }) {
   const project = state?.project ?? null
   const analysis = state?.analysis ?? null
@@ -654,6 +655,18 @@ function ProjectDetail({
                       {
                         type: 'button',
                         className: 'cait-btn is-mini is-icon',
+                        title: t('projects.renameDoc'),
+                        'aria-label': t('projects.renameDoc'),
+                        disabled: Boolean(busy),
+                        onClick: () => onRenameDoc(doc),
+                      },
+                      h(Icon, { name: 'pencil', size: 13 }),
+                    ),
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'cait-btn is-mini is-icon',
                         title: t('projects.moveUp'),
                         'aria-label': t('projects.moveUp'),
                         disabled: Boolean(busy) || rowIndex === 0,
@@ -757,9 +770,10 @@ function ProjectDetail({
           'h2',
           { className: 'cait-proj-title' },
           project.name,
-          inbox ? h('span', { className: 'cait-proj-tag' }, t('projects.inboxTag')) : null,
         ),
-        h(
+        inbox
+          ? null
+          : h(
           'div',
           { className: 'cait-proj-meta' },
           meta.map(([label, value]) =>
@@ -782,7 +796,9 @@ function ProjectDetail({
           : null,
         dirty ? h('span', { className: 'cait-proj-dirty' }, t('projects.unsavedHint')) : null,
       ),
-      h(
+      inbox
+        ? null
+        : h(
         'div',
         { className: 'cait-proj-hero-actions' },
         h(
@@ -882,6 +898,16 @@ function ProjectDetail({
       docTable,
       addMore,
     ),
+    inbox
+      ? h(
+          Panel,
+          { title: t('projects.inboxOnlyTitle') },
+          h('p', { className: 'cait-hint' }, t('projects.inboxOnly')),
+        )
+      : null,
+    ...(inbox
+      ? []
+      : [
     h(
       Panel,
       {
@@ -1158,6 +1184,7 @@ function ProjectDetail({
           )
         : null,
     ),
+        ]),
   )
 }
 
@@ -1173,6 +1200,7 @@ function AllDocuments({
   onExportDoc,
   onMove,
   onOpenProject,
+  onRenameDoc,
 }) {
   const [filter, setFilter] = useState('')
   const [query, setQuery] = useState('')
@@ -1312,6 +1340,18 @@ function AllDocuments({
                         className: 'cait-proj-rowactions',
                         onClick: (event) => event.stopPropagation(),
                       },
+                      h(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'cait-btn is-mini is-icon',
+                          title: t('projects.renameDoc'),
+                          'aria-label': t('projects.renameDoc'),
+                          disabled: Boolean(busy),
+                          onClick: () => onRenameDoc(doc),
+                        },
+                        h(Icon, { name: 'pencil', size: 13 }),
+                      ),
                       h(Menu, {
                         t,
                         label: t('projects.moveToProject'),
@@ -1411,6 +1451,7 @@ function ProjectsPage({
   onRefreshAnalysis,
   onEditPreset,
   onOpenAiConsole,
+  onRenameDoc,
 }) {
   const list = state?.list?.projects ?? projects ?? []
   const documentsCount = (documents ?? []).length
@@ -1468,6 +1509,7 @@ function ProjectsPage({
           onExportDoc,
           onOpenProject: onSelect,
           onMove: onMoveDoc,
+          onRenameDoc,
         })
       : h(
           'div',
@@ -1503,6 +1545,7 @@ function ProjectsPage({
             onDeleteTime,
             onExport,
             onOpenDoc,
+            onRenameDoc,
             onNewDoc,
             onImportDoc,
             onReorderDoc,

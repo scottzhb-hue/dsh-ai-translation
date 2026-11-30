@@ -1,6 +1,16 @@
 import { h, useState, useEffect } from '../react.js'
 import { Spinner, Icon, highlightSource } from './base.js'
 
+// 未分类文档唯一的导出出口：与「所有文档」表格保持同一组格式。
+const DOC_EXPORT_FORMATS = [
+  ['docx', 'modal.export.docx'],
+  ['bilingual-docx', 'modal.export.bilingualDocx'],
+  ['bilingual-xlsx', 'modal.export.bilingualXlsx'],
+  ['tmx', 'modal.export.tmx'],
+  ['xliff', 'modal.export.xliff'],
+  ['bilingual-csv', 'modal.export.bilingualCsv'],
+]
+
 function EditorPane({
   t,
   doc,
@@ -34,6 +44,7 @@ function EditorPane({
   onOpenProjectDetail,
   onOpenResources,
   onOpenAnalysis,
+  onExport,
   onOpenNotes,
   noteCount,
   qaRisk,
@@ -158,6 +169,8 @@ function EditorPane({
 
   const [termPick, setTermPick] = useState({ source: "", target: "" })
   const [termMenu, setTermMenu] = useState(null)
+  const [exportMenu, setExportMenu] = useState(false)
+  const [exportPos, setExportPos] = useState(null)
   const captureSourcePick = () => {
     const selection =
       typeof window !== "undefined" && window.getSelection ? window.getSelection() : null
@@ -192,6 +205,20 @@ function EditorPane({
     ? clampMenu(termMenu.y, typeof window === "undefined" ? 800 : window.innerHeight, 96)
     : 0
   useEffect(() => {
+    if (!exportMenu) return undefined
+    const closeMenu = () => setExportMenu(false)
+    const onMenuKey = (event) => {
+      if (event.key === 'Escape') closeMenu()
+    }
+    window.addEventListener('mousedown', closeMenu)
+    window.addEventListener('keydown', onMenuKey)
+    return () => {
+      window.removeEventListener('mousedown', closeMenu)
+      window.removeEventListener('keydown', onMenuKey)
+    }
+  }, [exportMenu])
+
+  useEffect(() => {
     if (!termMenu) return undefined
     const closeMenu = () => setTermMenu(null)
     const onMenuKey = (event) => {
@@ -207,6 +234,8 @@ function EditorPane({
     }
   }, [termMenu])
 
+  const inboxDoc = doc.projectId === 'project_inbox'
+
   return h(
     'div',
     { className: 'cait-editor-col' },
@@ -221,18 +250,22 @@ function EditorPane({
         h(Icon, { name: 'arrowRight', size: 11 }),
         h('span', { className: 'cait-langchip' }, doc.targetLang),
         h('span', { className: 'cait-doc-pct' }, `${progress.percent}%`),
-        h(
-          'button',
-          {
-            className: 'cait-linkbtn cait-brieflink',
-            onClick: onOpenBrief,
-            title: doc.brief ? t('panel.briefHint') : t('brief.empty'),
-          },
-          h(Icon, { name: 'file', size: 11 }),
-          t('editor.brief'),
-          doc.brief ? h('span', { className: 'cait-briefdot' }) : null,
-        ),
-        h(
+        inboxDoc
+          ? null
+          : h(
+              'button',
+              {
+                className: 'cait-linkbtn cait-brieflink',
+                onClick: onOpenBrief,
+                title: doc.brief ? t('panel.briefHint') : t('brief.empty'),
+              },
+              h(Icon, { name: 'file', size: 11 }),
+              t('editor.brief'),
+              doc.brief ? h('span', { className: 'cait-briefdot' }) : null,
+            ),
+        inboxDoc
+          ? null
+          : h(
           'button',
           {
             className: 'cait-linkbtn cait-projectlink',
@@ -242,16 +275,18 @@ function EditorPane({
           h(Icon, { name: 'folder', size: 11 }),
           t('editor.projectBrief'),
         ),
-        h(
-          'button',
-          {
-            className: 'cait-linkbtn',
-            onClick: onOpenResources,
-            title: t('resources.hint'),
-          },
-          h(Icon, { name: 'database', size: 11 }),
-          t('editor.resources'),
-        ),
+        inboxDoc
+          ? null
+          : h(
+              'button',
+              {
+                className: 'cait-linkbtn',
+                onClick: onOpenResources,
+                title: t('resources.hint'),
+              },
+              h(Icon, { name: 'database', size: 11 }),
+              t('editor.resources'),
+            ),
         h(
           'button',
           {
@@ -262,7 +297,60 @@ function EditorPane({
           h(Icon, { name: 'chart', size: 11 }),
           t('editor.analysis'),
         ),
-        h(
+        inboxDoc
+          ? h(
+              'span',
+              { className: 'cait-export-wrap' },
+              h(
+                'button',
+                {
+                  className: 'cait-linkbtn',
+                  onClick: (event) => {
+                    event.stopPropagation()
+                    if (!exportMenu) {
+                      const rect = event.currentTarget.getBoundingClientRect()
+                      setExportPos({
+                        top: rect.bottom + 4,
+                        left: Math.max(8, rect.right - 172),
+                      })
+                    }
+                    setExportMenu((open) => !open)
+                  },
+                  title: t('editor.exportHint'),
+                },
+                h(Icon, { name: 'download', size: 11 }),
+                t('editor.export'),
+              ),
+              exportMenu
+                ? h(
+                    'div',
+                    {
+                      className: 'cait-export-menu',
+                      style: exportPos || undefined,
+                      onMouseDown: (event) => event.stopPropagation(),
+                    },
+                    DOC_EXPORT_FORMATS.map(([format, key]) =>
+                      h(
+                        'button',
+                        {
+                          key: format,
+                          className: 'cait-export-item',
+                          onClick: () => {
+                            setExportMenu(false)
+                            onExport?.(doc.id, format)
+                          },
+                        },
+                        h(Icon, { name: 'download', size: 12 }),
+                        t(key),
+                      ),
+                    ),
+                  )
+                : null,
+            )
+          : null,
+        inboxDoc
+          ? null
+          : h(
           'button',
           {
             className: 'cait-linkbtn',
@@ -372,7 +460,14 @@ function EditorPane({
             )
           : null,
       ),
-      h(
+      inboxDoc
+        ? h(
+            'div',
+            { className: 'cait-inbox-ai-hint' },
+            h(Icon, { name: 'sparkles', size: 12 }),
+            h('span', null, t('editor.inboxAiHint')),
+          )
+        : h(
         'section',
         { className: 'cait-revcol cait-rev-sugg cait-ai-col' },
         featureOn('suggestion')
@@ -641,6 +736,7 @@ function EditorPane({
         busy === 'confirm' ? h(Spinner) : h(Icon, { name: 'check', size: 14 }),
         segment.status === 'confirmed' ? t('editor.update') : t('editor.confirm'),
       ),
+      inboxDoc ? h('span', { className: 'cait-inbox-notm' }, t('editor.inboxNoTm')) : null,
       segment.status === 'confirmed'
         ? h(
             'button',

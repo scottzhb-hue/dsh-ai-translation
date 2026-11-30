@@ -23,6 +23,7 @@ import {
   CommandPalette,
   ResourceModal,
   AnalysisModal,
+  RenameDocModal,
 } from './dialogs.js'
 import { DeliveryModal, BatchModal, QuoteModal } from './workflow.js'
 import { ProjectsPage, ProjectPicker, ProjectUnsaved } from './projects.js'
@@ -140,7 +141,6 @@ function Workbench({ i18n, translate }) {
     openAiChat,
     aiConsole,
     openAiConsole,
-  exitApp,
     switchAiConsoleScope,
     saveAiConsole,
     previewAiConsole,
@@ -219,6 +219,9 @@ function Workbench({ i18n, translate }) {
     requestProjectTab,
     requestOpenDocument,
     openHome,
+    goBack,
+    openRenameDocument,
+    saveRenameDocument,
     openProjectFromHome,
     newDocumentInProject,
     resumeLast,
@@ -275,6 +278,7 @@ function Workbench({ i18n, translate }) {
     saveTerm,
   } = useWorkbenchController({ i18n, translate })
   const [aiQuick, setAiQuick] = useState('')
+  const inboxDoc = Boolean(doc && doc.projectId === 'project_inbox')
   const [libraryIo, setLibraryIo] = useState(null)
   const ioOptions = libraryIo ? libraryIoOptions(libraryIo.kind) : { libraries: [], libraryId: '' }
   // 从项目详情打开新建/导入时，弹窗要标明“会进入哪个项目”。
@@ -480,7 +484,10 @@ function Workbench({ i18n, translate }) {
       view,
       onView: requestView,
       onHome: openHome,
+      onBack: goBack,
+      canGoBack: view !== 'home',
       projectOpen: Boolean(projectsState?.project?.id),
+      inboxDoc: doc?.projectId === 'project_inbox',
     }),
     h(SaveBanner, { t, storage: data?.storage, stale, onRefresh: refreshState }),
     view === 'home'
@@ -525,6 +532,7 @@ function Workbench({ i18n, translate }) {
           onDeleteTime: deleteProjectTime,
           onExport: exportProjectDeliveryAction,
           onOpenDoc: requestOpenDocument,
+          onRenameDoc: openRenameDocument,
           onNewDoc: (projectId) => newDocumentInProject(projectId, 'text'),
           onImportDoc: (projectId) => newDocumentInProject(projectId, 'file'),
           onReport: downloadProjectReport,
@@ -606,11 +614,12 @@ function Workbench({ i18n, translate }) {
                       borderBottom: '1px solid var(--dsw-alias-border-l1)',
                     },
                   },
-                  h('span', { className: 'cait-ai-bar-chip' }, t('ai.barLabel')),
+                  h('span', { className: `cait-ai-bar-chip${inboxDoc ? ' is-disabled' : ''}` }, t('ai.barLabel')),
                   h('input', {
                     className: 'cait-input',
                     style: { flex: 1, minWidth: 0 },
                     value: aiQuick,
+                    disabled: inboxDoc,
                     placeholder: t('ai.barPlaceholder'),
                     onChange: (event) => setAiQuick(event.target.value),
                     onKeyDown: (event) => {
@@ -624,7 +633,12 @@ function Workbench({ i18n, translate }) {
                   }),
                   h(
                     'button',
-                    { className: 'cait-btn cait-btn-ghost', onClick: () => openAiChat('chat') },
+                    {
+                      className: 'cait-btn cait-btn-ghost',
+                      onClick: () => openAiChat('chat'),
+                      disabled: inboxDoc,
+                      title: inboxDoc ? t('ai.inboxLocked') : undefined,
+                    },
                     t('ai.barOpen'),
                   ),
                 )
@@ -667,6 +681,7 @@ function Workbench({ i18n, translate }) {
       },
                   onOpenResources: () => setModal({ type: 'resources' }),
                   onOpenAnalysis: openAnalysis,
+                  onExport: exportDocumentAs,
                   onOpenNotes: openNotes,
                   noteCount: segment?.notes?.length || 0,
                   qaRisk,
@@ -695,6 +710,7 @@ function Workbench({ i18n, translate }) {
             doc
               ? h(CatPanel, {
                   t,
+                  inboxDoc,
                   doc,
                   data,
                   settings,
@@ -960,7 +976,6 @@ function Workbench({ i18n, translate }) {
           onSave: saveSettings,
           onTestMtLocal: testLocalMt,
           onOpenAiConsole: () => openAiConsole(),
-  onExit: exitApp,
         })
       : null,
     modal?.type === 'recent'
@@ -1038,6 +1053,15 @@ function Workbench({ i18n, translate }) {
           busy: busy === 'ai-gate',
           onClose: cancelAiGate,
           onResolve: resolveAiGate,
+        })
+      : null,
+    modal?.type === 'renameDoc'
+      ? h(RenameDocModal, {
+          t,
+          doc: { id: modal.docId, name: modal.name },
+          busy: modal.busy,
+          onClose: () => setModal(null),
+          onSave: saveRenameDocument,
         })
       : null,
     pendingNav

@@ -97,7 +97,7 @@ function DocTabs({ t, documents, activeId, busy, onOpen, onClose, onNew }) {
   )
 }
 
-function MoreMenu({ t, items }) {
+function MoreMenu({ t, items, disabled = false, title }) {
   const [open, setOpen] = useState(false)
   const wrapRef = useRef(null)
   useEffect(() => {
@@ -125,7 +125,8 @@ function MoreMenu({ t, items }) {
         className: `cait-btn${open ? ' active' : ''}`,
         'aria-haspopup': 'menu',
         'aria-expanded': open,
-        title: t('nav.more'),
+        disabled,
+        title: title || t('nav.more'),
         onClick: () => setOpen((value) => !value),
       },
       h('span', { className: 'cait-btn-label' }, t('nav.more')),
@@ -231,8 +232,9 @@ function Topbar({
   onImport,
   onExport,
   onSettings,
+  onBack,
+  canGoBack,
   onOpenAiConsole,
-  onExit,
   onOpenDoc,
   onCloseDoc,
   pre,
@@ -242,6 +244,7 @@ function Topbar({
   onOpenQuote,
   onCancelPreTranslate,
   onReplace,
+  inboxDoc,
   view,
   onView,
   onHome,
@@ -333,15 +336,15 @@ function Topbar({
             {
               className: 'cait-btn',
               onClick: onOpenAiConsole,
-              disabled: Boolean(busy) || !doc,
-              title: `${t('ai.consoleTitle')} (Ctrl+Shift+A)`,
+              disabled: Boolean(busy) || !doc || inboxDoc,
+              title: inboxDoc ? t('ai.inboxLocked') : `${t('ai.consoleTitle')} (Ctrl+Shift+A)`,
               'aria-keyshortcuts': 'Control+Shift+A',
             },
             h(Icon, { name: 'sliders', size: 14 }),
             h('span', { className: 'cait-btn-label' }, t('ai.consoleShort')),
           )
         : null,
-      h(UsageBadge, { t, usage, onOpen: onUsage }),
+      h(UsageBadge, { t, usage, onOpen: onUsage, disabled: inboxDoc, title: inboxDoc ? t('ai.inboxLocked') : undefined }),
       documentsView && pre && pre.running
         ? h(
             'span',
@@ -367,8 +370,8 @@ function Topbar({
             {
               className: 'cait-btn',
               onClick: onPreTranslate,
-              disabled: Boolean(busy) || !doc || !(doc.progress?.total > 0),
-              title: t('pretranslate.title'),
+              disabled: Boolean(busy) || !doc || inboxDoc || !(doc.progress?.total > 0),
+              title: inboxDoc ? t('ai.inboxLocked') : t('pretranslate.title'),
             },
             h(Icon, { name: 'sparkles', size: 14 }),
             h('span', { className: 'cait-btn-label' }, t('pretranslate.start')),
@@ -393,8 +396,8 @@ function Topbar({
             {
               className: 'cait-btn',
               onClick: onOpenDelivery,
-              disabled: Boolean(busy) || !doc,
-              title: t('deliver.open'),
+              disabled: Boolean(busy) || !doc || inboxDoc,
+              title: inboxDoc ? t('ai.inboxLocked') : t('deliver.open'),
             },
             h(Icon, { name: 'upload', size: 14 }),
             h('span', { className: 'cait-btn-label' }, t('deliver.open')),
@@ -403,13 +406,15 @@ function Topbar({
       documentsView
         ? h(MoreMenu, {
             t,
+            disabled: inboxDoc,
+            title: inboxDoc ? t('ai.inboxLocked') : undefined,
             items: [
               {
                 key: 'batch',
                 icon: 'list',
                 label: t('batch.open'),
                 title: t('batch.open'),
-                disabled: Boolean(busy) || !doc,
+                disabled: Boolean(busy) || !doc || inboxDoc,
                 onSelect: onOpenBatch,
               },
               {
@@ -417,7 +422,7 @@ function Topbar({
                 icon: 'coins',
                 label: t('quote.open'),
                 title: t('quote.open'),
-                disabled: Boolean(busy) || !doc,
+                disabled: Boolean(busy) || !doc || inboxDoc,
                 onSelect: onOpenQuote,
               },
               {
@@ -425,7 +430,7 @@ function Topbar({
                 icon: 'upload',
                 label: t('nav.export'),
                 title: t('nav.export'),
-                disabled: Boolean(busy) || !doc,
+                disabled: Boolean(busy) || !doc || inboxDoc,
                 onSelect: onExport,
               },
             ],
@@ -452,6 +457,20 @@ function Topbar({
             h('span', { className: 'cait-btn-label' }, t('nav.import')),
           )
         : null,
+      canGoBack
+        ? h(
+            'button',
+            {
+              type: 'button',
+              className: 'cait-btn cait-btn-ghost cait-back',
+              onClick: onBack,
+              title: t('nav.backHint'),
+              'aria-label': t('nav.backHint'),
+            },
+            h(Icon, { name: 'arrowLeft', size: 14 }),
+            h('span', { className: 'cait-btn-label' }, t('nav.back')),
+          )
+        : null,
       h(
         'button',
         {
@@ -461,16 +480,6 @@ function Topbar({
           title: t('nav.settings'),
         },
         h(Icon, { name: 'settings', size: 15 }),
-      ),
-      h(
-        'button',
-        {
-          className: 'cait-btn cait-btn-ghost cait-exit',
-          onClick: onExit,
-          title: t('nav.exitHint'),
-        },
-        h(Icon, { name: 'close', size: 14 }),
-        h('span', { className: 'cait-btn-label' }, t('nav.exit')),
       ),
     ),
   )

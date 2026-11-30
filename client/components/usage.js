@@ -31,7 +31,10 @@ function usagePurposeLabel(t, purpose) {
   if (key === 'cait-mt-batch') return t('usage.purpose.mtBatch')
   if (key === 'cait-chat') return t('usage.purpose.chat')
   if (key === 'cait-review') return t('usage.purpose.review')
-  return key || t('usage.purpose.other')
+  if (key === 'cait-review-segment') return t('usage.purpose.reviewSegment')
+  if (key === 'cait-revise') return t('usage.purpose.revise')
+  if (key === 'cait-preset-learn') return t('usage.purpose.presetLearn')
+  return t('usage.purpose.other')
 }
 
 function formatMoney(value) {
@@ -56,7 +59,7 @@ function usageTooltip(t, usage) {
   })
 }
 
-function UsageBadge({ t, usage, onOpen }) {
+function UsageBadge({ t, usage, onOpen, disabled = false, title }) {
   const today = usage?.today?.totalTokens || 0
   const cost = Number(usage?.today?.costCny) || 0
   return h(
@@ -64,8 +67,9 @@ function UsageBadge({ t, usage, onOpen }) {
     {
       type: 'button',
       className: 'cait-usage',
-      title: usageTooltip(t, usage),
+      title: title || usageTooltip(t, usage),
       onClick: onOpen,
+      disabled,
     },
     h(Icon, { name: 'chart', size: 13 }),
     h('span', null, t('usage.badge')),

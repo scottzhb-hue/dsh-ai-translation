@@ -313,9 +313,14 @@ export function useWorkbenchController({ i18n, translate }) {
   // The client drives pre-translation block by block instead of asking the
   // host for a background job: a block is one RPC, cancellation is simply
   // "stop looping", and every finished block is already persisted.
-  const runPreTranslate = async () => {
+  const runPreTranslate = async (force = false) => {
     const active = data?.activeDocument
     if (!active || pre.running) return
+    if (!force && !active.projectId) {
+      setPendingAi({ kind: 'preTranslate', args: {} })
+      setModal({ type: 'projectRequired', reason: 'translate' })
+      return
+    }
     preCancelRef.current = false
     const initial = active.progress || { confirmed: 0, translated: 0, total: 0 }
     setPre({
@@ -628,6 +633,8 @@ export function useWorkbenchController({ i18n, translate }) {
         documentId: doc.id,
         index: selected,
         target: draft,
+        // 暂存区文档只推进状态，服务端也会再兜一层。
+        addToTm: !aiInInbox(),
         targetTmId: data?.mounts?.defaultTmId,
       })
       if (recoveredUid) void rpc('clearDraftRecovery', { documentId: doc.id, uid: recoveredUid }).catch(() => {})
@@ -706,7 +713,11 @@ export function useWorkbenchController({ i18n, translate }) {
 
   const closeDocumentTab = async (documentId) => {
     if (!documentId || busy) return
-    const projectId = data?.activeDocument?.id === documentId ? data.activeDocument.projectId : ''
+    // 被关的可能是非活动标签，这时 activeDocument 不是它；先按文档列表取它自己的项目。
+    const closing =
+      (data?.documents || []).find((item) => item.id === documentId) ||
+      (data?.activeDocument?.id === documentId ? data.activeDocument : null)
+    const projectId = closing?.projectId || ''
     setBusy('close')
     let remaining = -1
     try {
@@ -716,18 +727,20 @@ export function useWorkbenchController({ i18n, translate }) {
       }
       const result = await rpc('closeDocument', { documentId })
       adoptState(result.state)
-      remaining = Array.isArray(result.state?.openDocIds) ? result.state.openDocIds.length : 0
+      // bootstrap 暴露的是 openDocuments（没有 openDocIds），按它判断还剩几篇。
+      remaining = Array.isArray(result.state?.openDocuments) ? result.state.openDocuments.length : -1
       notify(t('toast.docClosed'))
     } catch (error) {
       report(error)
     } finally {
       setBusy('')
     }
-    // Closing the last tab must not leave the editor pointing at a closed
-    // document: return to the project the user was working in.
     if (remaining === 0) {
+      // 最后一篇关掉后回到「这篇文档所属的项目」，而不是停在空编辑器。
       setView('projects')
       void openProjects(projectId || undefined)
+    } else if (remaining < 0) {
+      void refreshState()
     }
   }
 
@@ -1043,22 +1056,29 @@ export function useWorkbenchController({ i18n, translate }) {
   }
 
   const [ai, setAi] = useState({ messages: [], busy: false, error: "", brief: null, mode: "chat" })
+  const aiDocRef = useRef("")
 
   useEffect(() => {
     if (modal?.type !== "ai" || !doc?.id) return undefined
     let alive = true
-    setAi((current) => ({ ...current, busy: true, error: "" }))
+    // 1.2.26: each document owns its own chat thread. The previous version kept
+    // whichever message list was longer, so opening the assistant on another
+    // document (or in another project) showed the previous conversation.
+    if (aiDocRef.current !== doc.id) {
+      aiDocRef.current = doc.id
+      setAi((current) => ({ messages: [], busy: true, error: "", brief: null, mode: current.mode }))
+    } else {
+      setAi((current) => ({ ...current, busy: true, error: "" }))
+    }
     rpc("aiChatState", { documentId: doc.id })
       .then((state) => {
         if (!alive) return
-        setAi((current) => {
-          const incoming = state.messages || []
-          return {
-            ...current,
-            busy: false,
-            messages: current.messages.length > incoming.length ? current.messages : incoming,
-          }
-        })
+        setAi((current) => ({
+          ...current,
+          busy: false,
+          messages: state.messages || [],
+          brief: state.brief || null,
+        }))
       })
       .catch((error) => {
         if (!alive) return
@@ -1194,6 +1214,7 @@ export function useWorkbenchController({ i18n, translate }) {
     } else if (pending.kind === 'review') await runReview(pending.args?.target || 'page', true)
     else if (pending.kind === 'chat') openAiChat(pending.args?.mode || 'chat', true)
     else if (pending.kind === 'console') await openAiConsole(projectId, true)
+    else if (pending.kind === 'preTranslate') await runPreTranslate(true)
   }
 
   const resolveAiGate = async ({ projectId, newName } = {}) => {
@@ -1228,17 +1249,30 @@ export function useWorkbenchController({ i18n, translate }) {
 
   // 退出：先请求宿主关窗；浏览器只在脚本打开的窗口里允许 window.close()，
   // 被拒时明确告诉用户用窗口按钮，而不是静默失败。
-  const exitApp = () => {
-    try {
-      window.close()
-    } catch (error) {
-      notify(describeError(error, t, t("nav.exitHint")), "error")
-      return
-    }
-    window.setTimeout(() => {
-      if (!window.closed) notify(t("nav.exitHint"), "error")
-    }, 250)
+  /** 1.2.26: 文档改名（项目内文档表、「所有文档」都能打开）。 */
+  const openRenameDocument = (target) => {
+    const id = target?.id || target?.documentId || doc?.id
+    if (!id) return
+    const name = target?.name || doc?.name || ''
+    setModal({ type: 'renameDoc', docId: id, name, busy: false, error: '' })
   }
+
+  const saveRenameDocument = async (nextName) => {
+    if (!modal || modal.type !== 'renameDoc') return
+    const target = modal
+    setModal({ ...target, busy: true, error: '' })
+    try {
+      const result = await rpc('renameDocument', { documentId: target.docId, name: nextName })
+      setModal(null)
+      notify(t('projects.renameDocDone'))
+      if (result?.document) applyDocumentSummary(result.document)
+      await refreshState()
+    } catch (error) {
+      setModal({ ...target, busy: false, error: describeError(error, t) })
+      report(error)
+    }
+  }
+
 
   const cancelAiGate = () => {
     setPendingAi(null)
@@ -1744,6 +1778,17 @@ export function useWorkbenchController({ i18n, translate }) {
     }
     if (guardProjectNav({ kind: 'view', view: next })) return
     setView(next)
+  }
+
+  /** 1.2.26: 返回上一级——文档回到项目、项目/库/对齐回到欢迎页。 */
+  const goBack = () => {
+    if (view === 'documents') {
+      setView('projects')
+      return
+    }
+    if (view === 'home') return
+    if (guardProjectNav({ kind: 'home' })) return
+    setView('home')
   }
 
   /** 回到欢迎页（顶栏品牌区），带未保存设置时同样先拦一下。 */
@@ -2825,7 +2870,15 @@ export function useWorkbenchController({ i18n, translate }) {
     })
   }
 
-  const importTmxFile = async (file) => {
+  const importTmxFile = (file) =>
+    openConfirm({
+      title: t('modal.confirm.importTitle'),
+      message: t('modal.confirm.importTm'),
+      confirmLabel: t('library.import'),
+      action: () => runImportTmx(file),
+    })
+
+  const runImportTmx = async (file) => {
     setBusy('tm-import')
     try {
       const text = await file.text()
@@ -2845,7 +2898,15 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
-  const importGlossaryFile = async (file) => {
+  const importGlossaryFile = (file) =>
+    openConfirm({
+      title: t('modal.confirm.importTitle'),
+      message: t('modal.confirm.importGlossary'),
+      confirmLabel: t('library.import'),
+      action: () => runImportGlossary(file),
+    })
+
+  const runImportGlossary = async (file) => {
     setBusy('glossary-import')
     try {
       const text = await file.text()
@@ -2913,7 +2974,15 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
-  const importLibraryTo = async ({ kind, libraryId, file }) => {
+  const importLibraryTo = (args) =>
+    openConfirm({
+      title: t('modal.confirm.importTitle'),
+      message: args?.kind === 'glossary' ? t('modal.confirm.importGlossary') : t('modal.confirm.importTm'),
+      confirmLabel: t('library.import'),
+      action: () => runImportLibraryTo(args),
+    })
+
+  const runImportLibraryTo = async ({ kind, libraryId, file }) => {
     if (!file || !libraryId) return false
     setBusy('library-import')
     try {
@@ -3386,6 +3455,19 @@ export function useWorkbenchController({ i18n, translate }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [doc?.id, modal])
 
+  // 1.2.26: Alt+← 返回上一级（文档 → 项目 → 欢迎页）。
+  useEffect(() => {
+    const onBackKey = (event) => {
+      if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (event.key !== 'ArrowLeft') return
+      if (modal) return
+      event.preventDefault()
+      goBack()
+    }
+    window.addEventListener('keydown', onBackKey)
+    return () => window.removeEventListener('keydown', onBackKey)
+  }, [view, modal])
+
   return {
     data,
     setData,
@@ -3500,7 +3582,6 @@ export function useWorkbenchController({ i18n, translate }) {
     saveBrief,
     ai,
     openAiChat,
-    exitApp,
     aiConsole,
     openAiConsole,
     switchAiConsoleScope,
@@ -3581,6 +3662,9 @@ export function useWorkbenchController({ i18n, translate }) {
     requestProjectTab,
     requestOpenDocument,
     openHome,
+    openRenameDocument,
+    saveRenameDocument,
+    goBack,
     openProjectFromHome,
     newDocumentInProject,
     reorderDocument,

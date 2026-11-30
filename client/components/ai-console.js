@@ -216,62 +216,79 @@ export function ProjectRequiredModal({ t, projects = [], busy, onClose, onResolv
   const usable = (Array.isArray(projects) ? projects : []).filter(
     (item) => item.id !== 'project_inbox',
   )
-  const ready = Boolean(projectId) || Boolean(newName.trim())
+  const picked = Boolean(projectId)
+  const creating = Boolean(newName.trim())
+  const ready = picked || creating
   return h(
     Modal,
     { title: t('ai.gateTitle'), onClose },
     h('p', { className: 'cait-ai-banner' }, t('ai.gateBody')),
-    usable.length
-      ? h(
-          'div',
-          { className: 'cait-formrow' },
-          h('label', null, t('ai.gateMove')),
-          h(
-            'select',
-            {
-              className: 'cait-input',
-              value: projectId,
-              onChange: (event) => {
-                setProjectId(event.currentTarget.value)
-                if (event.currentTarget.value) setNewName('')
-              },
-            },
-            h('option', { value: '' }, t('ai.gatePick')),
-            usable.map((item) => h('option', { key: item.id, value: item.id }, item.name)),
-          ),
-        )
-      : null,
     h(
       'div',
-      { className: 'cait-formrow' },
-      h('label', null, t('ai.gateCreate')),
-      h('input', {
-        className: 'cait-input',
-        value: newName,
-        placeholder: t('ai.gateNewName'),
-        onChange: (event) => {
-          setNewName(event.currentTarget.value)
-          if (event.currentTarget.value.trim()) setProjectId('')
-        },
-      }),
+      { className: 'cait-gate-grid' },
+      h(
+        'div',
+        { className: `cait-gate-card${picked ? ' is-active' : ' is-idle'}` },
+        h('div', { className: 'cait-gate-head' }, t('ai.gateExisting')),
+        usable.length
+          ? h(
+              'select',
+              {
+                className: 'cait-input',
+                value: projectId,
+                onChange: (event) => {
+                  setProjectId(event.currentTarget.value)
+                  if (event.currentTarget.value) setNewName('')
+                },
+              },
+              h('option', { value: '' }, t('ai.gatePick')),
+              usable.map((item) =>
+                h(
+                  'option',
+                  { key: item.id, value: item.id },
+                  `${item.name} · ${t('ai.gateDocs', { count: Number(item.documents) || 0 })}`,
+                ),
+              ),
+            )
+          : h('p', { className: 'cait-gate-empty' }, t('ai.gateNoProject')),
+      ),
+      h(
+        'div',
+        { className: `cait-gate-card${creating ? ' is-active' : ' is-idle'}` },
+        h('div', { className: 'cait-gate-head' }, t('ai.gateCreate')),
+        h('input', {
+          className: 'cait-input',
+          value: newName,
+          placeholder: t('ai.gateNewName'),
+          onChange: (event) => {
+            setNewName(event.currentTarget.value)
+            if (event.currentTarget.value.trim()) setProjectId('')
+          },
+        }),
+      ),
     ),
     h(
       'div',
-      { className: 'cait-modal-actions' },
+      { className: 'cait-gate-foot' },
+      h('span', { className: 'cait-gate-hint' }, t('ai.gateContinueHint')),
       h(
-        'button',
-        { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose },
-        t('panel.cancel'),
-      ),
-      h(
-        'button',
-        {
-          type: 'button',
-          className: 'cait-btn',
-          disabled: busy || !ready,
-          onClick: () => onResolve({ projectId, newName }),
-        },
-        t('ai.gateContinue'),
+        'div',
+        { className: 'cait-modal-actions' },
+        h(
+          'button',
+          { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose },
+          t('panel.cancel'),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn',
+            disabled: busy || !ready,
+            onClick: () => onResolve({ projectId, newName }),
+          },
+          t('ai.gateContinue'),
+        ),
       ),
     ),
   )

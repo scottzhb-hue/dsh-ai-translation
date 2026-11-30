@@ -54,6 +54,7 @@ function CatPanel({
   onApplyConcordance,
   busy,
   onOpenAiChat,
+  inboxDoc = false,
 }) {
   const tmxInput = useRef(null)
   const glossaryInput = useRef(null)
@@ -92,6 +93,7 @@ function CatPanel({
       'div',
       { className: 'cait-cat-head' },
       h('span', { className: 'cait-cat-title' }, t('panel.title')),
+      inboxDoc ? h('p', { className: 'cait-cat-hint' }, t('panel.inboxMountsHint')) : null,
       h(
         'div',
         { className: 'cait-cat-head-actions' },
@@ -137,7 +139,8 @@ function CatPanel({
         {
           className: 'cait-tab cait-tab-action',
           onClick: () => onOpenAiChat?.(),
-          title: t('ai.openAssistant'),
+          disabled: inboxDoc,
+          title: inboxDoc ? t('ai.inboxLocked') : t('ai.openAssistant'),
         },
         h(Icon, { name: 'sparkles', size: 13 }),
         t('ai.task.chat'),

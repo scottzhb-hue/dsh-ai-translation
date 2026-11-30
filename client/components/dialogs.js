@@ -581,6 +581,30 @@ function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, on
     setText("")
     onSend(value)
   }
+  const [helpOpen, setHelpOpen] = useState(false)
+  if (helpOpen) {
+    return h(
+      Modal,
+      { title: t("ai.helpTitle"), onClose: () => setHelpOpen(false), wide: true },
+      h(
+        "div",
+        { className: "cait-ai-help" },
+        h("p", null, t("ai.helpPoint1")),
+        h("p", null, t("ai.helpPoint2")),
+        h("p", null, t("ai.helpPoint3")),
+      ),
+      h(
+        "div",
+        { className: "cait-modal-actions cait-ai-foot-actions", style: { marginTop: 12 } },
+        h(
+          "button",
+          { className: "cait-btn cait-btn-primary", onClick: () => setHelpOpen(false) },
+          t("ai.helpBack"),
+        ),
+      ),
+    )
+  }
+
   const hint = mode === "pretranslate" ? t("ai.pretranslateHint") : t("ai.hint")
   const bubble = (item, index) =>
     h(
@@ -691,29 +715,49 @@ function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, on
         ai.busy ? h(Spinner) : t("ai.send"),
       ),
     ),
+    ai.messages.length && docBriefHasFields(doc)
+      ? h('p', { className: 'cait-ai-foot-hint' }, t('ai.docOverrideShort'))
+      : null,
     h(
-      "div",
-      { className: "cait-modal-actions" },
-      ai.messages.length && docBriefHasFields(doc)
-        ? h("span", { className: "cait-mt-hint", style: { marginRight: "auto", maxWidth: 320 } }, t("ai.docOverrideHint"))
-        : null,
-      ai.messages.length
-        ? h("button", { className: "cait-btn cait-btn-primary", onClick: onSaveDocPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveDocPreset"))
-        : null,
-      ai.messages.length
-        ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onSaveProjectPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveProjectPreset"))
-        : null,
-      h("button", { className: "cait-btn cait-btn-ghost", onClick: onClose }, t("ai.close")),
-      ai.messages.length
-        ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onClear, disabled: Boolean(ai.busy) }, t("ai.clear"))
-        : null,
-      mode === "pretranslate"
-        ? h(
-            "button",
-            { className: "cait-btn cait-btn-primary", onClick: onStartPreTranslate, disabled: Boolean(ai.busy) || !doc },
-            t("ai.startPreTranslate"),
-          )
-        : null,
+      'div',
+      { className: 'cait-ai-foot' },
+      ai.messages.length && docBriefHasFields(doc) ? null : null,
+      h(
+        'div',
+        { className: 'cait-ai-foot-actions' },
+        ai.messages.length
+          ? h(
+              'button',
+              { className: 'cait-btn cait-btn-primary', onClick: onSaveDocPreset, disabled: Boolean(ai.busy) || !doc },
+              t('ai.saveDocPreset'),
+            )
+          : null,
+        ai.messages.length
+          ? h(
+              'button',
+              { className: 'cait-btn cait-btn-ghost', onClick: onSaveProjectPreset, disabled: Boolean(ai.busy) || !doc },
+              t('ai.saveProjectPreset'),
+            )
+          : null,
+        h('span', { className: 'cait-ai-foot-spacer' }),
+        h(
+          'button',
+          { className: 'cait-btn cait-btn-ghost', onClick: () => setHelpOpen(true), title: t('ai.helpTitle') },
+          h(Icon, { name: 'book', size: 13 }),
+          t('ai.help'),
+        ),
+        h('button', { className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('ai.close')),
+        ai.messages.length
+          ? h('button', { className: 'cait-btn cait-btn-ghost', onClick: onClear, disabled: Boolean(ai.busy) }, t('ai.clear'))
+          : null,
+        mode === 'pretranslate'
+          ? h(
+              'button',
+              { className: 'cait-btn cait-btn-primary', onClick: onStartPreTranslate, disabled: Boolean(ai.busy) || !doc },
+              t('ai.startPreTranslate'),
+            )
+          : null,
+      ),
     ),
   )
 }
@@ -1249,6 +1293,44 @@ function PresetModal({
   )
 }
 
+function RenameDocModal({ t, doc, busy, onClose, onSave }) {
+  const [name, setName] = useState(doc?.name || '')
+  const [error, setError] = useState('')
+  const submit = () => {
+    const next = name.trim().replace(/[\r\n\t]+/g, ' ')
+    if (!next) {
+      setError(t('projects.renameDocEmpty'))
+      return
+    }
+    onSave(next)
+  }
+  return h(
+    Modal,
+    { title: t('projects.renameDocTitle'), onClose: busy ? undefined : onClose },
+    h('p', { className: 'cait-hint' }, t('projects.renameDocHint')),
+    h('input', {
+      className: 'cait-input',
+      value: name,
+      autoFocus: true,
+      disabled: Boolean(busy),
+      onChange: (event) => {
+        setName(event.target.value)
+        setError('')
+      },
+      onKeyDown: (event) => {
+        if (event.key === 'Enter') submit()
+      },
+    }),
+    error ? h('p', { className: 'cait-error' }, error) : null,
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn', disabled: Boolean(busy), onClick: onClose }, t('panel.cancel')),
+      h('button', { type: 'button', className: 'cait-btn cait-btn-primary', disabled: Boolean(busy), onClick: submit }, t('projects.renameDocSave')),
+    ),
+  )
+}
+
 function BriefModal(props) {
   return h(PresetModal, { ...props, scope: 'doc' })
 }
@@ -1258,6 +1340,8 @@ function BriefModal(props) {
 // the proposal is a better wording or a stale one.
 function PresetConflictModal({ t, conflicts, busy, onClose, onChoose }) {
   const rows = Array.isArray(conflicts) ? conflicts : []
+  const [confirming, setConfirming] = useState(false)
+  const fields = rows.map((row) => t(`brief.${row.field}`)).join(t('preset.overwriteJoin'))
   return h(
     Modal,
     { title: t('preset.conflictTitle'), onClose, wide: true },
@@ -1276,21 +1360,45 @@ function PresetConflictModal({ t, conflicts, busy, onClose, onChoose }) {
         ),
       ),
     ),
+    confirming
+      ? h('p', { className: 'cait-conflict-warn' }, t('preset.overwriteWarn').replace('{fields}', fields))
+      : null,
     h(
       'div',
       { className: 'cait-modal-actions' },
-      h('button', { className: 'cait-btn cait-btn-ghost', onClick: onClose, disabled: Boolean(busy) }, t('modal.confirm.cancel')),
-      h(
-        'button',
-        { className: 'cait-btn cait-btn-ghost', onClick: () => onChoose('fill'), disabled: Boolean(busy) },
-        t('preset.conflictFill'),
-      ),
-      h(
-        'button',
-        { className: 'cait-btn cait-btn-primary', onClick: () => onChoose('all'), disabled: Boolean(busy) },
-        busy ? h(Spinner) : null,
-        t('preset.conflictAll'),
-      ),
+      confirming
+        ? [
+            h(
+              'button',
+              { key: 'back', className: 'cait-btn cait-btn-ghost', onClick: () => setConfirming(false), disabled: Boolean(busy) },
+              t('preset.overwriteBack'),
+            ),
+            h(
+              'button',
+              { key: 'fill', className: 'cait-btn cait-btn-ghost', onClick: () => onChoose('fill'), disabled: Boolean(busy) },
+              t('preset.conflictFill'),
+            ),
+            h(
+              'button',
+              { key: 'overwrite', className: 'cait-btn cait-btn-danger', onClick: () => onChoose('all'), disabled: Boolean(busy) },
+              busy ? h(Spinner) : null,
+              t('preset.overwriteConfirm'),
+            ),
+          ]
+        : [
+            h('button', { key: 'cancel', className: 'cait-btn cait-btn-ghost', onClick: onClose, disabled: Boolean(busy) }, t('modal.confirm.cancel')),
+            h(
+              'button',
+              { key: 'replace', className: 'cait-btn cait-btn-ghost', onClick: () => setConfirming(true), disabled: Boolean(busy) },
+              t('preset.conflictAll'),
+            ),
+            h(
+              'button',
+              { key: 'fill', className: 'cait-btn cait-btn-primary', onClick: () => onChoose('fill'), disabled: Boolean(busy) },
+              busy ? h(Spinner) : null,
+              t('preset.conflictFill'),
+            ),
+          ],
     ),
   )
 }
@@ -1937,6 +2045,7 @@ function AnalysisModal({ t, analysis, busy, onClose }) {
 }
 
 export {
+  RenameDocModal,
   ExportModal,
   SettingsModal,
   ConfirmModal,

@@ -2231,8 +2231,8 @@ Object.assign(ZH, {
   "preset.source.manual": "手动编辑",
   "preset.source.ai": "AI 整理",
   "preset.conflictTitle": "AI 整理的内容与现有预设冲突",
-  "preset.conflictBody": "下面这些字段你已经填过，AI 给出了不同的写法。选择采用哪一份，或只让 AI 补上你还空着的字段。",
-  "preset.conflictAll": "全部采用 AI 版本",
+  "preset.conflictBody": "下面这些字段你已经填过，AI 给出了不同的写法。默认只补空缺，不会覆盖你已填的内容。",
+  "preset.conflictAll": "替换现有预设",
   "preset.conflictFill": "只补空缺",
   "preset.savedDoc": "已保存文档翻译预设",
   "preset.savedProject": "已保存项目翻译预设",
@@ -2423,8 +2423,8 @@ Object.assign(EN, {
   "preset.source.manual": "manual edit",
   "preset.source.ai": "AI draft",
   "preset.conflictTitle": "The AI draft conflicts with your preset",
-  "preset.conflictBody": "You already filled these fields and the AI wrote them differently. Take the AI version, or let it fill only the fields you left blank.",
-  "preset.conflictAll": "Use the AI version",
+  "preset.conflictBody": "You already filled these fields and the AI wrote them differently. By default only blanks are filled; your own text is kept.",
+  "preset.conflictAll": "Replace the preset",
   "preset.conflictFill": "Fill blanks only",
   "preset.savedDoc": "Document preset saved",
   "preset.savedProject": "Project preset saved",
@@ -2615,8 +2615,8 @@ Object.assign(JA, {
   "preset.source.manual": "手動編集",
   "preset.source.ai": "AI 整理",
   "preset.conflictTitle": "AI の内容が既存のプリセットと競合します",
-  "preset.conflictBody": "すでに入力した項目に、AI が別の文面を返しました。どちらを採用するか、空欄だけ補完するかを選んでください。",
-  "preset.conflictAll": "AI 版をすべて採用",
+  "preset.conflictBody": "すでに入力した項目に、AI が別の文面を返しました。既定では空欄だけを補完し、入力済みの内容は上書きしません。",
+  "preset.conflictAll": "既存のプリセットを置き換える",
   "preset.conflictFill": "空欄だけ補完",
   "preset.savedDoc": "文書プリセットを保存しました",
   "preset.savedProject": "プロジェクトプリセットを保存しました",
@@ -2773,7 +2773,6 @@ Object.assign(ZH, {
   "ai.briefPreview": "AI 整理出的文档翻译预设",
   "ai.saveDocPreset": "存为文档预设",
   "ai.saveProjectPreset": "存为项目预设",
-  "ai.docOverrideHint": "这篇文档已有自己的预设，会覆盖项目同名字段；想保留它就改存为文档预设。",
   "ai.mergedDoc": "已合并文档翻译预设（共 {count} 个字段）",
   "ai.mergedProject": "已合并项目翻译预设（{name}，共 {count} 个字段）",
   "ai.placeholder": "例如：读者是中文科普读者；人名保留英文；语气学术但通顺",
@@ -2835,7 +2834,6 @@ Object.assign(EN, {
   "ai.briefPreview": "Document preset drafted by AI",
   "ai.saveDocPreset": "Save document preset",
   "ai.saveProjectPreset": "Save project preset",
-  "ai.docOverrideHint": "This document already has its own preset, which overrides the same project fields. Save as a document preset instead to keep it.",
   "ai.mergedDoc": "Merged into the document preset ({count} fields)",
   "ai.mergedProject": "Merged into the project preset ({name}, {count} fields)",
   "ai.placeholder": "e.g. readers are Chinese popular-science audience; keep names in English; academic but readable",
@@ -2897,7 +2895,6 @@ Object.assign(JA, {
   "ai.briefPreview": "AI がまとめた文書翻訳プリセット",
   "ai.saveDocPreset": "文書プリセットを保存",
   "ai.saveProjectPreset": "プロジェクトプリセットを保存",
-  "ai.docOverrideHint": "この文書には独自のプリセットがあり、同じ項目はプロジェクトより優先されます。残したい場合は文書プリセットとして保存してください。",
   "ai.mergedDoc": "文書翻訳プリセットに統合しました（{count} 項目）",
   "ai.mergedProject": "プロジェクト翻訳プリセット（{name}）に統合しました（{count} 項目）",
   "ai.placeholder": "例：読者は中国語の一般読者／人名は英語のまま／学術的だが読みやすく",
@@ -3135,11 +3132,9 @@ Object.assign(ZH, {
   "ai.globalSaved": "全局 AI 默认已保存",
   "ai.gateTitle": "先把这篇文档移出「未分类」",
   "ai.gateBody": "「未分类」是导入时的暂存区，不是项目。AI 设置按项目保存，请先把它放到一个项目里再继续。",
-  "ai.gateMove": "移动到已有项目",
   "ai.gateCreate": "或者新建一个项目并移动",
   "ai.gateNewName": "新项目名称",
-  "ai.gateContinue": "移动并继续",
-  "ai.gatePick": "选择一个项目…"
+  "ai.gateContinue": "移动并继续"
 });
 Object.assign(EN, {
   "ai.consoleTitle": "AI console",
@@ -3190,11 +3185,9 @@ Object.assign(EN, {
   "ai.globalSaved": "Global AI defaults saved",
   "ai.gateTitle": "Move this document out of Unfiled first",
   "ai.gateBody": "Unfiled is the import holding area, not a project. AI settings are stored per project, so pick one before continuing.",
-  "ai.gateMove": "Move to an existing project",
   "ai.gateCreate": "Or create a project and move it there",
   "ai.gateNewName": "New project name",
-  "ai.gateContinue": "Move and continue",
-  "ai.gatePick": "Choose a project…"
+  "ai.gateContinue": "Move and continue"
 });
 Object.assign(JA, {
   "ai.consoleTitle": "AI コンソール",
@@ -3245,11 +3238,9 @@ Object.assign(JA, {
   "ai.globalSaved": "グローバル AI 既定を保存しました",
   "ai.gateTitle": "先にこの文書を「未分類」から移してください",
   "ai.gateBody": "「未分類」は取り込み時の一時置き場で、プロジェクトではありません。AI 設定はプロジェクト単位で保存されるため、先にプロジェクトへ入れてください。",
-  "ai.gateMove": "既存プロジェクトへ移動",
   "ai.gateCreate": "または新規プロジェクトを作成して移動",
   "ai.gateNewName": "新しいプロジェクト名",
-  "ai.gateContinue": "移動して続行",
-  "ai.gatePick": "プロジェクトを選択…"
+  "ai.gateContinue": "移動して続行"
 });
 Object.assign(JA, {
   "empty.desc": "テキストを貼り付けるか、ファイルをドロップするか、デモ文書を読み込みます。{brand} は原文をセグメントに分割し、翻訳メモリと用語集を同時に検索します。確定した訳文は自動で保存されます。",
@@ -3260,7 +3251,6 @@ Object.assign(JA, {
   "modal.settings.uiHint": "{brand} の表示だけを切り替えます。文書の原文言語・訳文言語には影響しません。",
   "modal.settings.routeHint": "{brand} はルート名とモデル名だけを保存します。API キーは DSH の認証情報サービスが解決し、{brand} は触れません。",
   "align.hint": "原文ファイルと訳文ファイルをそれぞれ選んでください。{brand} が段落ごとに 1 対 1 で対応づけます。言語が違っても構いません。",
-  "ai.docOverrideHint": "AI アシスタントの整理は、まず文書プリセットとして保存するのがおすすめです（この文書だけに適用）。プロジェクトプリセットとして保存すれば、同じプロジェクトの他の文書が継承します。文書プリセットはプロジェクトプリセットより優先されるため、この文書で設定済みの項目はプロジェクト側の同名項目を隠します。プロジェクトプリセットとして保存しても、この文書の文書プリセットは書き換わりません。",
   "ai.barLabel": "AI アシスタント",
   "ai.localNote": "ローカルエンドポイントは プラグイン設定 → AI 翻訳 で設定します。有効な間は、AI 翻訳はローカルエンドポイントを使い、DSH モデルルートはグレーアウトして無効になります。",
   "ai.task.chat": "AI アシスタント",
@@ -3278,7 +3268,6 @@ Object.assign(EN, {
   "modal.settings.uiHint": "Changes only the {brand} interface; document source and target languages are unaffected.",
   "modal.settings.routeHint": "{brand} stores only the route and model name; DSH resolves the API key, which {brand} never sees.",
   "align.hint": "Drop the source file and the translated file. {brand} pairs them paragraph by paragraph — they can be in completely different languages.",
-  "ai.docOverrideHint": "The assistant’s summary is best saved as a document preset (this document only); it can also be saved as a project preset for the other documents in the project. Document presets win over project presets: fields already set on this document hide the project’s same-name fields, so saving as a project preset never rewrites this document’s preset.",
   "ai.barLabel": "AI assistant",
   "ai.localNote": "The local endpoint is configured under Plugin settings → AI translation. While it is enabled, AI translation uses the local endpoint; the DSH model route is greyed out and ignored.",
   "ai.task.chat": "AI assistant",
@@ -3296,7 +3285,6 @@ Object.assign(ZH, {
   "modal.settings.uiHint": "只影响 {brand} 界面，不会改变文档的源语言和目标语言。",
   "modal.settings.routeHint": "{brand}只保存路由名和模型；API Key 由 DSH 凭据服务解析，{brand}不接触。",
   "align.hint": "分别放入源文件和译文文件，{brand}会按段落逐句配对。两个文件可以是完全不同的语言。",
-  "ai.docOverrideHint": "AI 助理的整理默认推荐存为文档预设（只影响本篇）；也可存为项目预设，供本项目其他文档继承。注意：文档预设优先于项目预设——本篇文档预设里已填的字段会遮住项目预设同名项；因此存为项目预设不会改写本篇的文档预设。",
   "ai.barLabel": "AI 助理",
   "ai.localNote": "本地端点在 插件设置 → AI 翻译 中配置；启用后，AI 翻译走本地端点，DSH 模型路由全部变灰、不会生效。",
   "ai.task.chat": "AI 助理",
@@ -3318,19 +3306,202 @@ Object.assign(ZH, {
   "ai.saveProjectPreset": "校阅本段并整理为项目预设"
 });
 Object.assign(JA, {
-  "ai.openAssistant": "AI アシスタントを開く",
-  "nav.exit": "終了",
-  "nav.exitHint": "このウィンドウはスクリプトからの終了を許可していません。ウィンドウ右上の閉じるボタンを使ってください。"
+  "ai.openAssistant": "AI アシスタントを開く"
 });
 Object.assign(EN, {
-  "ai.openAssistant": "Open the AI assistant",
-  "nav.exit": "Exit",
-  "nav.exitHint": "This window does not allow scripts to close it; use the window close button."
+  "ai.openAssistant": "Open the AI assistant"
 });
 Object.assign(ZH, {
-  "ai.openAssistant": "打开 AI 助理",
-  "nav.exit": "退出",
-  "nav.exitHint": "该窗口不允许脚本关闭，请用窗口右上角的关闭按钮退出。"
+  "ai.openAssistant": "打开 AI 助理"
+});
+Object.assign(ZH, {
+  "usage.purpose.chat": "AI 助理",
+  "usage.purpose.review": "批量审校",
+  "usage.purpose.reviewSegment": "单段审校",
+  "usage.purpose.revise": "AI 重译",
+  "usage.purpose.presetLearn": "预设归纳",
+  "nav.back": "返回",
+  "nav.backHint": "回到上一级",
+  "projects.renameDoc": "重命名",
+  "projects.renameDocTitle": "重命名文档",
+  "projects.renameDocHint": "只改名称，不影响句段与译文。",
+  "projects.renameDocSave": "保存名称",
+  "projects.inboxOnlyTitle": "「未分类」只是暂存区",
+  "projects.renameDocDone": "文档已改名",
+  "projects.renameDocEmpty": "名称不能为空。",
+  "projects.inboxOnly": "「未分类」只是暂存区：可打开、改名、移动、导出，也能出单文档报告；把文档移入项目后才能翻译与使用 AI。"
+});
+Object.assign(EN, {
+  "usage.purpose.chat": "AI assistant",
+  "usage.purpose.review": "Batch review",
+  "usage.purpose.reviewSegment": "Segment review",
+  "usage.purpose.revise": "AI rewrite",
+  "usage.purpose.presetLearn": "Preset learning",
+  "nav.back": "Back",
+  "nav.backHint": "Go back one level",
+  "projects.renameDoc": "Rename",
+  "projects.renameDocTitle": "Rename document",
+  "projects.renameDocHint": "Changes the name only; segments and translations stay untouched.",
+  "projects.renameDocSave": "Save name",
+  "projects.inboxOnlyTitle": "Unfiled is a holding area",
+  "projects.renameDocDone": "Document renamed",
+  "projects.renameDocEmpty": "The name cannot be empty.",
+  "projects.inboxOnly": "Unfiled is a holding area: open, rename, move, export and single-document reports work here; move the document into a project before translating or using AI."
+});
+Object.assign(JA, {
+  "usage.purpose.chat": "AI アシスタント",
+  "usage.purpose.review": "一括校閲",
+  "usage.purpose.reviewSegment": "単一セグメント校閲",
+  "usage.purpose.revise": "AI 再翻訳",
+  "usage.purpose.presetLearn": "プリセット学習",
+  "nav.back": "戻る",
+  "nav.backHint": "一つ前の階層へ戻る",
+  "projects.renameDoc": "名前を変更",
+  "projects.renameDocTitle": "文書名を変更",
+  "projects.renameDocHint": "名前だけを変更します。セグメントと訳文は変わりません。",
+  "projects.renameDocSave": "名前を保存",
+  "projects.inboxOnlyTitle": "「未分類」は一時置き場です",
+  "projects.renameDocDone": "文書名を変更しました",
+  "projects.renameDocEmpty": "名前を入力してください。",
+  "projects.inboxOnly": "「未分類」は一時置き場です。開く・名前変更・移動・書き出し・単一文書レポートは使えますが、翻訳と AI を使うにはプロジェクトへ移動してください。"
+});
+Object.assign(ZH, {
+  "ai.inboxLocked": "先把这个文档移入项目，才能使用 AI、翻译与交付。"
+});
+Object.assign(EN, {
+  "ai.inboxLocked": "Move this document into a project first to use AI, translation and delivery."
+});
+Object.assign(JA, {
+  "ai.inboxLocked": "AI・翻訳・納品を使うには、先にこの文書をプロジェクトへ移してください。"
+});
+Object.assign(ZH, {
+  "ai.helpTitle": "AI 助理怎么用",
+  "ai.help": "帮助",
+  "ai.helpBack": "返回对话",
+  "ai.helpPoint1": "提问会带上当前句段与前后文；回答只是参考，不会自动写进译文。",
+  "ai.helpPoint2": "「校阅本段并整理」会把这一段的修改意见整理成翻译预设：默认存到本篇文档，也可以存到项目，供本项目其他文档继承。",
+  "ai.helpPoint3": "文档预设优先于项目预设：本篇文档预设里已填的字段会遮住项目预设的同名项。因此存为项目预设不会改写本篇的文档预设。",
+  "ai.docOverrideShort": "整理结果建议存为文档预设；项目预设只供本项目其他文档继承。"
+});
+Object.assign(EN, {
+  "ai.helpTitle": "How the AI assistant works",
+  "ai.help": "Help",
+  "ai.helpBack": "Back to chat",
+  "ai.helpPoint1": "Questions carry the current segment and its neighbours; answers are reference only and never written into the translation automatically.",
+  "ai.helpPoint2": `"Review and organise" turns this segment's notes into a translation preset: by default for this document, or for the project so other documents inherit it.`,
+  "ai.helpPoint3": "A document preset overrides the project preset: fields already filled in this document hide the project fields with the same name. Saving a project preset therefore never rewrites this document's preset.",
+  "ai.docOverrideShort": "Organised results are best kept as a document preset; a project preset is inherited by the other documents only."
+});
+Object.assign(JA, {
+  "ai.helpTitle": "AI アシスタントの使い方",
+  "ai.help": "ヘルプ",
+  "ai.helpBack": "対話に戻る",
+  "ai.helpPoint1": "質問には現在のセグメントと前後の文脈が添えられます。回答は参考用で、訳文へ自動的に書き込まれることはありません。",
+  "ai.helpPoint2": "「このセグメントを校閲して整理」は修正方針を翻訳プリセットにまとめます。既定ではこの文書に保存し、プロジェクトに保存すれば他の文書も継承します。",
+  "ai.helpPoint3": "文書プリセットはプロジェクトプリセットより優先されます。この文書で入力済みの項目は、同名のプロジェクト項目を覆い隠します。",
+  "ai.docOverrideShort": "整理結果は文書プリセットとして保存するのがおすすめです。プロジェクトプリセットは他の文書だけが継承します。"
+});
+Object.assign(ZH, {
+  "ai.gateBody": "AI 辅助功能只对项目内的文档开放。请先选择本文档的项目归属；移动后，当前操作会自动继续。",
+  "ai.gateExisting": "移到已有项目",
+  "ai.gateDocs": "{count} 篇文档",
+  "ai.gateNoProject": "还没有其它项目，可以在右侧新建一个。",
+  "ai.gatePick": "选择项目…",
+  "ai.gateContinueHint": "移动后会自动继续刚才的操作。"
+});
+Object.assign(EN, {
+  "ai.gateBody": "AI assistance only works on documents inside a project. Choose where this document belongs; the current action continues automatically once it moves.",
+  "ai.gateExisting": "Move into an existing project",
+  "ai.gateDocs": "{count} documents",
+  "ai.gateNoProject": "No other projects yet — create one on the right.",
+  "ai.gatePick": "Choose a project…",
+  "ai.gateContinueHint": "The previous action resumes automatically after the move."
+});
+Object.assign(JA, {
+  "ai.gateBody": "AI 支援機能はプロジェクト内の文書でのみ使えます。この文書の所属先を選んでください。移動後、現在の操作は自動的に続行されます。",
+  "ai.gateExisting": "既存のプロジェクトへ移動",
+  "ai.gateDocs": "{count} 文書",
+  "ai.gateNoProject": "他のプロジェクトがありません。右側で新規作成できます。",
+  "ai.gatePick": "プロジェクトを選択…",
+  "ai.gateContinueHint": "移動後、直前の操作が自動的に再開されます。"
+});
+Object.assign(ZH, {
+  "ai.hint": "AI 助理会带上本文档的翻译预设：文档预设优先，文档没填的字段用项目预设补齐；两者都没有时，可以在下面说明本文档的背景、读者与风格要求，整理后存为预设即可复用。",
+  "ai.helpPoint2": "「整理对话为文档预设」会把当前对话整理成翻译预设：默认存到本篇文档，也可以存为项目预设，供本项目其他文档继承。",
+  "ai.saveDocPreset": "整理对话为文档预设",
+  "ai.saveProjectPreset": "整理对话为项目预设"
+});
+Object.assign(EN, {
+  "ai.hint": "The assistant follows this document's translation preset: the document's own fields win, missing fields fall back to the project preset. If both are empty, describe the background, audience and style below — tidy it into a preset and it will be reused.",
+  "ai.helpPoint2": "“Tidy chat into document preset” turns the current conversation into a translation preset: stored on this document by default, or as a project preset for other documents in the project.",
+  "ai.saveDocPreset": "Tidy chat into document preset",
+  "ai.saveProjectPreset": "Tidy chat into project preset"
+});
+Object.assign(JA, {
+  "ai.hint": "AI アシスタントはこの文書の翻訳プリセットを参照します（文書の項目が優先、未記入の項目はプロジェクトのプリセットで補完）。どちらも空の場合は、下で背景・読者・スタイルを説明し、プリセットとして整理すると再利用できます。",
+  "ai.helpPoint2": "「会話を文書プリセットに整理」は現在の会話を翻訳プリセットに整理します。既定ではこの文書に保存し、プロジェクトプリセットとして保存すれば同じプロジェクトの他の文書にも継承されます。",
+  "ai.saveDocPreset": "会話を文書プリセットに整理",
+  "ai.saveProjectPreset": "会話をプロジェクトプリセットに整理"
+});
+Object.assign(ZH, {
+  "editor.export": "导出",
+  "editor.exportHint": "导出这篇文档（DOCX、双语对照、TMX 等）",
+  "editor.inboxAiHint": "未分类文档不能使用 AI；把它移入一个项目后即可使用预翻译、AI 重译与 AI 审校。"
+});
+Object.assign(EN, {
+  "editor.export": "Export",
+  "editor.exportHint": "Export this document (DOCX, bilingual, TMX and more)",
+  "editor.inboxAiHint": "AI tools are unavailable for uncategorized documents. Move it into a project to use pre-translation, AI re-translation and AI review."
+});
+Object.assign(JA, {
+  "editor.export": "エクスポート",
+  "editor.exportHint": "この文書をエクスポート（DOCX、対訳、TMX など）",
+  "editor.inboxAiHint": "未分類の文書では AI を使用できません。プロジェクトに移動すると、事前翻訳・AI 再翻訳・AI 校閲が使えます。"
+});
+Object.assign(ZH, {
+  "panel.inboxMountsHint": "未分类文档默认挂载全局记忆库与术语库"
+});
+Object.assign(EN, {
+  "panel.inboxMountsHint": "Uncategorized documents use the globally mounted memories and glossaries"
+});
+Object.assign(JA, {
+  "panel.inboxMountsHint": "未分類の文書はグローバルにマウントされた翻訳メモリと用語集を使用します"
+});
+Object.assign(ZH, {
+  "preset.overwriteWarn": "将用 AI 的内容覆盖这些字段：{fields}。覆盖后无法撤销。",
+  "preset.overwriteConfirm": "确认覆盖",
+  "preset.overwriteBack": "取消替换",
+  "preset.overwriteJoin": "、"
+});
+Object.assign(EN, {
+  "preset.overwriteWarn": "This will replace these fields with the AI version: {fields}. This cannot be undone.",
+  "preset.overwriteConfirm": "Replace anyway",
+  "preset.overwriteBack": "Keep my text",
+  "preset.overwriteJoin": ", "
+});
+Object.assign(JA, {
+  "preset.overwriteWarn": "これらの項目を AI の内容で上書きします：{fields}。この操作は取り消せません。",
+  "preset.overwriteConfirm": "上書きする",
+  "preset.overwriteBack": "上書きしない",
+  "preset.overwriteJoin": "、"
+});
+Object.assign(ZH, {
+  "editor.inboxNoTm": "未分类文档不写入记忆库",
+  "modal.confirm.importTitle": "导入到库？",
+  "modal.confirm.importTm": "导入会把文件里的记忆条目写入当前翻译记忆库，并立即影响所有使用它的项目。",
+  "modal.confirm.importGlossary": "导入会把文件里的术语写入当前术语库，并立即影响所有使用它的项目。"
+});
+Object.assign(EN, {
+  "editor.inboxNoTm": "Uncategorized documents are not written to memory",
+  "modal.confirm.importTitle": "Import into the library?",
+  "modal.confirm.importTm": "Importing writes these entries into the selected translation memory and affects every project that uses it right away.",
+  "modal.confirm.importGlossary": "Importing writes these terms into the selected glossary and affects every project that uses it right away."
+});
+Object.assign(JA, {
+  "editor.inboxNoTm": "未分類の文書はメモリに書き込まれません",
+  "modal.confirm.importTitle": "ライブラリにインポートしますか？",
+  "modal.confirm.importTm": "インポートすると、選択した翻訳メモリに記憶が追加され、それを使うすべてのプロジェクトにすぐ反映されます。",
+  "modal.confirm.importGlossary": "インポートすると、選択した用語集に用語が追加され、それを使うすべてのプロジェクトにすぐ反映されます。"
 });
 var UI_DICTS = {
   zh: { ...ZH, ...WORKFLOW_DICTS.zh, ...PROJECT_DICTS.zh },
@@ -3689,6 +3860,14 @@ var CSS = `
 .cait-doc-meta .cait-linkbtn:hover{background:var(--dsw-alias-bg-layer-1);text-decoration:none}
 .cait-doc-meta .cait-linkbtn svg{display:block;flex:0 0 auto}
 .cait-doc-meta .cait-langchip,.cait-doc-meta .cait-doc-pct{height:20px}
+
+.cait-export-wrap{position:relative;display:inline-flex}
+.cait-export-menu{position:fixed;z-index:40;min-width:172px;padding:5px;border-radius:9px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);box-shadow:0 12px 30px rgba(0,0,0,.32)}
+.cait-export-item{display:flex;align-items:center;gap:7px;width:100%;padding:7px 9px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font-size:11.5px;line-height:1.2;text-align:left;cursor:pointer}
+.cait-export-item:hover{background:var(--dsw-alias-bg-layer-3)}
+.cait-export-item svg{flex:0 0 auto;opacity:.72}
+.cait-inbox-ai-hint{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.55}
+.cait-inbox-ai-hint svg{flex:0 0 auto;margin-top:1px;opacity:.6}
 .cait-doc-meta .cait-linkbtn{color:var(--dsw-alias-label-secondary)}
 .cait-doc-pct{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary)}
 .cait-langchip{display:inline-flex;align-items:center;height:17px;padding:0 6px;border:1px solid var(--dsw-alias-border-l1);border-radius:5px;background:var(--dsw-alias-bg-layer-1);font-size:9.5px;font-weight:600;color:var(--dsw-alias-label-secondary)}
@@ -3717,6 +3896,7 @@ var CSS = `
 .cait-textarea:focus{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 55%,var(--dsw-alias-border-l1));box-shadow:0 0 0 3px color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,transparent)}
 .cait-textarea::placeholder{color:var(--dsw-alias-label-secondary)}
 .cait-meta{font-size:10.5px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
+.cait-inbox-notm{align-self:center;margin-left:2px;font-size:10.5px;line-height:1.4;color:var(--dsw-alias-label-secondary)}
 .cait-actionbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:13px}
 .cait-subbar{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:3px 6px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-2)}
 .cait-subtime{font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary);white-space:nowrap}
@@ -3728,6 +3908,7 @@ var CSS = `
 .cait-cat{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--dsw-alias-border-l1);background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 32%,var(--dsw-alias-bg-base))}
 .cait-cat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px 10px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:0 0 auto}
 .cait-cat-title{font-size:12px;font-weight:650;letter-spacing:.01em}
+.cait-cat-hint{margin:2px 0 6px;font-size:10.5px;line-height:1.45;color:var(--dsw-alias-label-secondary)}
 .cait-cat-head-actions{display:flex;align-items:center;gap:8px}
 .cait-libopen{height:25px;padding:0 7px;gap:4px;font-size:10px;color:var(--dsw-alias-label-secondary)}
 .cait-libopen:hover{color:var(--dsw-alias-brand-primary);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 30%,var(--dsw-alias-border-l1))}
@@ -3754,6 +3935,10 @@ var CSS = `
 .cait-tab:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)}
 .cait-tab.active{background:var(--dsw-alias-bg-layer-1);border-color:transparent;color:var(--dsw-alias-brand-primary);font-weight:650;box-shadow:inset 0 -1.5px 0 0 color-mix(in srgb,var(--dsw-alias-brand-primary) 70%,transparent)}
 .cait-tab-action{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-border-l1)}
+.cait-tab:disabled{opacity:.45;cursor:not-allowed}
+.cait-ai-bar-chip.is-disabled{opacity:.45}
+.cait-usage:disabled{opacity:.5;cursor:not-allowed}
+
 .cait-tab-action:hover{color:var(--dsw-alias-brand-primary);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 35%,var(--dsw-alias-border-l1))}
 .cait-tab .cait-count{color:inherit;opacity:.72}
 .cait-tab .cait-count-tm{color:var(--dsw-alias-state-business-primary,#4c8dff);opacity:.95}
@@ -3894,6 +4079,21 @@ var CSS = `
 .cait-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 11px;border-bottom:1px solid var(--dsw-alias-border-l1)}
 .cait-modal-head h3{margin:0;font-size:14px;font-weight:650}
 .cait-modal-body{padding:14px 16px 16px}
+.cait-gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+.cait-gate-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-layer-1)}
+.cait-gate-card.is-active{border-color:color-mix(in oklab, var(--dsw-alias-brand-primary) 55%, transparent)}
+.cait-gate-card.is-idle{opacity:.62}
+.cait-gate-foot{display:flex;align-items:center;gap:12px;margin-top:12px}
+.cait-gate-hint{flex:1;font-size:11px;color:var(--dsw-alias-label-secondary)}
+.cait-gate-foot .cait-modal-actions{margin:0;flex:none}
+.cait-gate-head{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--dsw-alias-label-secondary)}
+.cait-gate-list{display:flex;flex-direction:column;gap:6px;max-height:210px;overflow:auto}
+.cait-gate-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-2);color:inherit;font:inherit;font-size:12px;cursor:pointer;text-align:left}
+.cait-gate-item:hover{background:var(--dsw-alias-bg-layer-3)}
+.cait-gate-item.is-active{border-color:color-mix(in oklab, var(--dsw-alias-brand-primary) 60%, transparent);background:var(--dsw-alias-bg-layer-3)}
+.cait-gate-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cait-gate-count{flex:none;font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
+.cait-gate-empty{margin:0;font-size:11px;color:var(--dsw-alias-label-secondary)}
 .cait-modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:14px}
 .cait-confirm-text{margin:0;font-size:12px;line-height:1.65;color:var(--dsw-alias-label-secondary)}
 .cait-modal-hint{margin:0;font-size:11px;line-height:1.6;color:var(--dsw-alias-label-secondary)}
@@ -4241,6 +4441,9 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-preset-meta{font-size:11px;color:var(--dsw-alias-label-tertiary)}
 .cait-preset-loading{display:flex;flex-direction:column;align-items:center;gap:10px;padding:36px 0 40px}
 .cait-conflict-diff{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px;max-height:280px;overflow-y:auto}
+.cait-conflict-warn{margin:8px 0 0;padding:8px 10px;border-radius:7px;border:1px solid color-mix(in oklab, var(--dsw-alias-state-error-primary) 34%, transparent);background:color-mix(in oklab, var(--dsw-alias-state-error-primary) 10%, transparent);color:var(--dsw-alias-label-primary);font-size:11.5px;line-height:1.5}
+.cait-btn-danger{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in oklab, var(--dsw-alias-state-error-primary) 45%, transparent)}
+.cait-btn-danger:hover{background:color-mix(in oklab, var(--dsw-alias-state-error-primary) 14%, transparent);border-color:color-mix(in oklab, var(--dsw-alias-state-error-primary) 60%, transparent)}
 .cait-conflict-diffrow{display:grid;grid-template-columns:82px minmax(0,1fr) 18px minmax(0,1fr);gap:8px;align-items:start;font-size:12px}
 .cait-conflict-field{color:var(--dsw-alias-label-secondary)}
 .cait-conflict-before{color:var(--dsw-alias-label-tertiary);text-decoration:line-through}
@@ -4279,6 +4482,14 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 
 /* 指令条左侧的方框标签，与工具条里的其它方框同高同色。 */
 .cait-ai-bar-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--dsw-alias-label-primary);white-space:nowrap}
+.cait-ai-foot{display:flex;align-items:center;gap:8px;margin-top:10px}
+.cait-ai-foot-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.cait-ai-foot-spacer{flex:1}
+.cait-ai-foot-hint{margin:10px 0 0;font-size:11px;color:var(--dsw-alias-label-secondary)}
+.cait-ai-help{display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+.cait-ai-help p{margin:0;font-size:12.5px;line-height:1.65;color:var(--dsw-alias-label-secondary)}
+.cait-modal-actions.is-wrap{flex-wrap:wrap;gap:8px}
+
 .cait-exit{color:var(--dsw-alias-label-secondary)}
 .cait-exit:hover{color:var(--dsw-alias-state-error-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 40%,var(--dsw-alias-border-l1))}
 
@@ -4443,6 +4654,7 @@ function Icon({ name, size = 16 }) {
     file: ["M4 1.5h5L13 5v9.5H4z", "M9 1.5V5h4"],
     refresh: ["M13 8a5 5 0 1 1-1.5-3.6", "M13 2v3h-3"],
     arrowRight: ["M2 8h11", "M9 4l4 4-4 4"],
+    arrowLeft: ["M14 8H3", "M7 4L3 8l4 4"],
     arrowUp: ["M8 13V3", "M4 7l4-4 4 4"],
     arrowDown: ["M8 3v10", "M4 9l4 4 4-4"],
     play: ["M4 2l9 6-9 6z"],
@@ -4988,7 +5200,10 @@ function usagePurposeLabel(t, purpose) {
   if (key === "cait-mt-batch") return t("usage.purpose.mtBatch");
   if (key === "cait-chat") return t("usage.purpose.chat");
   if (key === "cait-review") return t("usage.purpose.review");
-  return key || t("usage.purpose.other");
+  if (key === "cait-review-segment") return t("usage.purpose.reviewSegment");
+  if (key === "cait-revise") return t("usage.purpose.revise");
+  if (key === "cait-preset-learn") return t("usage.purpose.presetLearn");
+  return t("usage.purpose.other");
 }
 function formatMoney(value) {
   const number = Math.max(0, Number(value) || 0);
@@ -5009,7 +5224,7 @@ function usageTooltip(t, usage) {
     count: usage?.total?.requests || 0
   });
 }
-function UsageBadge({ t, usage, onOpen }) {
+function UsageBadge({ t, usage, onOpen, disabled = false, title }) {
   const today = usage?.today?.totalTokens || 0;
   const cost = Number(usage?.today?.costCny) || 0;
   return h(
@@ -5017,8 +5232,9 @@ function UsageBadge({ t, usage, onOpen }) {
     {
       type: "button",
       className: "cait-usage",
-      title: usageTooltip(t, usage),
-      onClick: onOpen
+      title: title || usageTooltip(t, usage),
+      onClick: onOpen,
+      disabled
     },
     h(Icon, { name: "chart", size: 13 }),
     h("span", null, t("usage.badge")),
@@ -5242,7 +5458,7 @@ function DocTabs({ t, documents, activeId, busy, onOpen, onClose, onNew }) {
     ) : null
   );
 }
-function MoreMenu({ t, items }) {
+function MoreMenu({ t, items, disabled = false, title }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
   useEffect(() => {
@@ -5270,7 +5486,8 @@ function MoreMenu({ t, items }) {
         className: `cait-btn${open ? " active" : ""}`,
         "aria-haspopup": "menu",
         "aria-expanded": open,
-        title: t("nav.more"),
+        disabled,
+        title: title || t("nav.more"),
         onClick: () => setOpen((value) => !value)
       },
       h("span", { className: "cait-btn-label" }, t("nav.more")),
@@ -5370,8 +5587,9 @@ function Topbar({
   onImport,
   onExport,
   onSettings,
+  onBack,
+  canGoBack,
   onOpenAiConsole,
-  onExit,
   onOpenDoc,
   onCloseDoc,
   pre,
@@ -5381,6 +5599,7 @@ function Topbar({
   onOpenQuote,
   onCancelPreTranslate,
   onReplace,
+  inboxDoc,
   view,
   onView,
   onHome,
@@ -5466,14 +5685,14 @@ function Topbar({
         {
           className: "cait-btn",
           onClick: onOpenAiConsole,
-          disabled: Boolean(busy) || !doc,
-          title: `${t("ai.consoleTitle")} (Ctrl+Shift+A)`,
+          disabled: Boolean(busy) || !doc || inboxDoc,
+          title: inboxDoc ? t("ai.inboxLocked") : `${t("ai.consoleTitle")} (Ctrl+Shift+A)`,
           "aria-keyshortcuts": "Control+Shift+A"
         },
         h(Icon, { name: "sliders", size: 14 }),
         h("span", { className: "cait-btn-label" }, t("ai.consoleShort"))
       ) : null,
-      h(UsageBadge, { t, usage, onOpen: onUsage }),
+      h(UsageBadge, { t, usage, onOpen: onUsage, disabled: inboxDoc, title: inboxDoc ? t("ai.inboxLocked") : void 0 }),
       documentsView && pre && pre.running ? h(
         "span",
         { className: "cait-pre-status", title: t("pretranslate.running") },
@@ -5496,8 +5715,8 @@ function Topbar({
         {
           className: "cait-btn",
           onClick: onPreTranslate,
-          disabled: Boolean(busy) || !doc || !(doc.progress?.total > 0),
-          title: t("pretranslate.title")
+          disabled: Boolean(busy) || !doc || inboxDoc || !(doc.progress?.total > 0),
+          title: inboxDoc ? t("ai.inboxLocked") : t("pretranslate.title")
         },
         h(Icon, { name: "sparkles", size: 14 }),
         h("span", { className: "cait-btn-label" }, t("pretranslate.start"))
@@ -5518,21 +5737,23 @@ function Topbar({
         {
           className: "cait-btn",
           onClick: onOpenDelivery,
-          disabled: Boolean(busy) || !doc,
-          title: t("deliver.open")
+          disabled: Boolean(busy) || !doc || inboxDoc,
+          title: inboxDoc ? t("ai.inboxLocked") : t("deliver.open")
         },
         h(Icon, { name: "upload", size: 14 }),
         h("span", { className: "cait-btn-label" }, t("deliver.open"))
       ) : null,
       documentsView ? h(MoreMenu, {
         t,
+        disabled: inboxDoc,
+        title: inboxDoc ? t("ai.inboxLocked") : void 0,
         items: [
           {
             key: "batch",
             icon: "list",
             label: t("batch.open"),
             title: t("batch.open"),
-            disabled: Boolean(busy) || !doc,
+            disabled: Boolean(busy) || !doc || inboxDoc,
             onSelect: onOpenBatch
           },
           {
@@ -5540,7 +5761,7 @@ function Topbar({
             icon: "coins",
             label: t("quote.open"),
             title: t("quote.open"),
-            disabled: Boolean(busy) || !doc,
+            disabled: Boolean(busy) || !doc || inboxDoc,
             onSelect: onOpenQuote
           },
           {
@@ -5548,7 +5769,7 @@ function Topbar({
             icon: "upload",
             label: t("nav.export"),
             title: t("nav.export"),
-            disabled: Boolean(busy) || !doc,
+            disabled: Boolean(busy) || !doc || inboxDoc,
             onSelect: onExport
           }
         ]
@@ -5570,6 +5791,18 @@ function Topbar({
         h(Icon, { name: "download", size: 14 }),
         h("span", { className: "cait-btn-label" }, t("nav.import"))
       ) : null,
+      canGoBack ? h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn cait-btn-ghost cait-back",
+          onClick: onBack,
+          title: t("nav.backHint"),
+          "aria-label": t("nav.backHint")
+        },
+        h(Icon, { name: "arrowLeft", size: 14 }),
+        h("span", { className: "cait-btn-label" }, t("nav.back"))
+      ) : null,
       h(
         "button",
         {
@@ -5579,16 +5812,6 @@ function Topbar({
           title: t("nav.settings")
         },
         h(Icon, { name: "settings", size: 15 })
-      ),
-      h(
-        "button",
-        {
-          className: "cait-btn cait-btn-ghost cait-exit",
-          onClick: onExit,
-          title: t("nav.exitHint")
-        },
-        h(Icon, { name: "close", size: 14 }),
-        h("span", { className: "cait-btn-label" }, t("nav.exit"))
       )
     )
   );
@@ -5959,6 +6182,14 @@ function SegmentRail({
 }
 
 // client/components/editor.js
+var DOC_EXPORT_FORMATS = [
+  ["docx", "modal.export.docx"],
+  ["bilingual-docx", "modal.export.bilingualDocx"],
+  ["bilingual-xlsx", "modal.export.bilingualXlsx"],
+  ["tmx", "modal.export.tmx"],
+  ["xliff", "modal.export.xliff"],
+  ["bilingual-csv", "modal.export.bilingualCsv"]
+];
 function EditorPane({
   t,
   doc,
@@ -5992,6 +6223,7 @@ function EditorPane({
   onOpenProjectDetail,
   onOpenResources,
   onOpenAnalysis,
+  onExport,
   onOpenNotes,
   noteCount,
   qaRisk,
@@ -6101,6 +6333,8 @@ function EditorPane({
   };
   const [termPick, setTermPick] = useState({ source: "", target: "" });
   const [termMenu, setTermMenu] = useState(null);
+  const [exportMenu, setExportMenu] = useState(false);
+  const [exportPos, setExportPos] = useState(null);
   const captureSourcePick = () => {
     const selection = typeof window !== "undefined" && window.getSelection ? window.getSelection() : null;
     const text = selection ? String(selection).replace(/\s+/g, " ").trim() : "";
@@ -6126,6 +6360,19 @@ function EditorPane({
   const menuLeft = termMenu ? clampMenu(termMenu.x, typeof window === "undefined" ? 1280 : window.innerWidth, 236) : 0;
   const menuTop = termMenu ? clampMenu(termMenu.y, typeof window === "undefined" ? 800 : window.innerHeight, 96) : 0;
   useEffect(() => {
+    if (!exportMenu) return void 0;
+    const closeMenu = () => setExportMenu(false);
+    const onMenuKey = (event) => {
+      if (event.key === "Escape") closeMenu();
+    };
+    window.addEventListener("mousedown", closeMenu);
+    window.addEventListener("keydown", onMenuKey);
+    return () => {
+      window.removeEventListener("mousedown", closeMenu);
+      window.removeEventListener("keydown", onMenuKey);
+    };
+  }, [exportMenu]);
+  useEffect(() => {
     if (!termMenu) return void 0;
     const closeMenu = () => setTermMenu(null);
     const onMenuKey = (event) => {
@@ -6140,6 +6387,7 @@ function EditorPane({
       window.removeEventListener("keydown", onMenuKey);
     };
   }, [termMenu]);
+  const inboxDoc = doc.projectId === "project_inbox";
   return h(
     "div",
     { className: "cait-editor-col" },
@@ -6154,7 +6402,7 @@ function EditorPane({
         h(Icon, { name: "arrowRight", size: 11 }),
         h("span", { className: "cait-langchip" }, doc.targetLang),
         h("span", { className: "cait-doc-pct" }, `${progress.percent}%`),
-        h(
+        inboxDoc ? null : h(
           "button",
           {
             className: "cait-linkbtn cait-brieflink",
@@ -6165,7 +6413,7 @@ function EditorPane({
           t("editor.brief"),
           doc.brief ? h("span", { className: "cait-briefdot" }) : null
         ),
-        h(
+        inboxDoc ? null : h(
           "button",
           {
             className: "cait-linkbtn cait-projectlink",
@@ -6175,7 +6423,7 @@ function EditorPane({
           h(Icon, { name: "folder", size: 11 }),
           t("editor.projectBrief")
         ),
-        h(
+        inboxDoc ? null : h(
           "button",
           {
             className: "cait-linkbtn",
@@ -6195,7 +6443,54 @@ function EditorPane({
           h(Icon, { name: "chart", size: 11 }),
           t("editor.analysis")
         ),
-        h(
+        inboxDoc ? h(
+          "span",
+          { className: "cait-export-wrap" },
+          h(
+            "button",
+            {
+              className: "cait-linkbtn",
+              onClick: (event) => {
+                event.stopPropagation();
+                if (!exportMenu) {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  setExportPos({
+                    top: rect.bottom + 4,
+                    left: Math.max(8, rect.right - 172)
+                  });
+                }
+                setExportMenu((open) => !open);
+              },
+              title: t("editor.exportHint")
+            },
+            h(Icon, { name: "download", size: 11 }),
+            t("editor.export")
+          ),
+          exportMenu ? h(
+            "div",
+            {
+              className: "cait-export-menu",
+              style: exportPos || void 0,
+              onMouseDown: (event) => event.stopPropagation()
+            },
+            DOC_EXPORT_FORMATS.map(
+              ([format, key]) => h(
+                "button",
+                {
+                  key: format,
+                  className: "cait-export-item",
+                  onClick: () => {
+                    setExportMenu(false);
+                    onExport?.(doc.id, format);
+                  }
+                },
+                h(Icon, { name: "download", size: 12 }),
+                t(key)
+              )
+            )
+          ) : null
+        ) : null,
+        inboxDoc ? null : h(
           "button",
           {
             className: "cait-linkbtn",
@@ -6301,7 +6596,12 @@ function EditorPane({
           )
         ) : null
       ),
-      h(
+      inboxDoc ? h(
+        "div",
+        { className: "cait-inbox-ai-hint" },
+        h(Icon, { name: "sparkles", size: 12 }),
+        h("span", null, t("editor.inboxAiHint"))
+      ) : h(
         "section",
         { className: "cait-revcol cait-rev-sugg cait-ai-col" },
         featureOn("suggestion") ? h(
@@ -6538,6 +6838,7 @@ function EditorPane({
         busy === "confirm" ? h(Spinner) : h(Icon, { name: "check", size: 14 }),
         segment.status === "confirmed" ? t("editor.update") : t("editor.confirm")
       ),
+      inboxDoc ? h("span", { className: "cait-inbox-notm" }, t("editor.inboxNoTm")) : null,
       segment.status === "confirmed" ? h(
         "button",
         {
@@ -6850,7 +7151,8 @@ function CatPanel({
   onConcordance,
   onApplyConcordance,
   busy,
-  onOpenAiChat
+  onOpenAiChat,
+  inboxDoc = false
 }) {
   const tmxInput = useRef(null);
   const glossaryInput = useRef(null);
@@ -6880,6 +7182,7 @@ function CatPanel({
       "div",
       { className: "cait-cat-head" },
       h("span", { className: "cait-cat-title" }, t("panel.title")),
+      inboxDoc ? h("p", { className: "cait-cat-hint" }, t("panel.inboxMountsHint")) : null,
       h(
         "div",
         { className: "cait-cat-head-actions" },
@@ -6924,7 +7227,8 @@ function CatPanel({
         {
           className: "cait-tab cait-tab-action",
           onClick: () => onOpenAiChat?.(),
-          title: t("ai.openAssistant")
+          disabled: inboxDoc,
+          title: inboxDoc ? t("ai.inboxLocked") : t("ai.openAssistant")
         },
         h(Icon, { name: "sparkles", size: 13 }),
         t("ai.task.chat")
@@ -10036,6 +10340,29 @@ function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, on
     setText("");
     onSend(value);
   };
+  const [helpOpen, setHelpOpen] = useState(false);
+  if (helpOpen) {
+    return h(
+      Modal,
+      { title: t("ai.helpTitle"), onClose: () => setHelpOpen(false), wide: true },
+      h(
+        "div",
+        { className: "cait-ai-help" },
+        h("p", null, t("ai.helpPoint1")),
+        h("p", null, t("ai.helpPoint2")),
+        h("p", null, t("ai.helpPoint3"))
+      ),
+      h(
+        "div",
+        { className: "cait-modal-actions cait-ai-foot-actions", style: { marginTop: 12 } },
+        h(
+          "button",
+          { className: "cait-btn cait-btn-primary", onClick: () => setHelpOpen(false) },
+          t("ai.helpBack")
+        )
+      )
+    );
+  }
   const hint = mode === "pretranslate" ? t("ai.pretranslateHint") : t("ai.hint");
   const bubble = (item, index2) => h(
     "div",
@@ -10129,19 +10456,39 @@ function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, on
         ai.busy ? h(Spinner) : t("ai.send")
       )
     ),
+    ai.messages.length && docBriefHasFields(doc) ? h("p", { className: "cait-ai-foot-hint" }, t("ai.docOverrideShort")) : null,
     h(
       "div",
-      { className: "cait-modal-actions" },
-      ai.messages.length && docBriefHasFields(doc) ? h("span", { className: "cait-mt-hint", style: { marginRight: "auto", maxWidth: 320 } }, t("ai.docOverrideHint")) : null,
-      ai.messages.length ? h("button", { className: "cait-btn cait-btn-primary", onClick: onSaveDocPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveDocPreset")) : null,
-      ai.messages.length ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onSaveProjectPreset, disabled: Boolean(ai.busy) || !doc }, t("ai.saveProjectPreset")) : null,
-      h("button", { className: "cait-btn cait-btn-ghost", onClick: onClose }, t("ai.close")),
-      ai.messages.length ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onClear, disabled: Boolean(ai.busy) }, t("ai.clear")) : null,
-      mode === "pretranslate" ? h(
-        "button",
-        { className: "cait-btn cait-btn-primary", onClick: onStartPreTranslate, disabled: Boolean(ai.busy) || !doc },
-        t("ai.startPreTranslate")
-      ) : null
+      { className: "cait-ai-foot" },
+      ai.messages.length && docBriefHasFields(doc) ? null : null,
+      h(
+        "div",
+        { className: "cait-ai-foot-actions" },
+        ai.messages.length ? h(
+          "button",
+          { className: "cait-btn cait-btn-primary", onClick: onSaveDocPreset, disabled: Boolean(ai.busy) || !doc },
+          t("ai.saveDocPreset")
+        ) : null,
+        ai.messages.length ? h(
+          "button",
+          { className: "cait-btn cait-btn-ghost", onClick: onSaveProjectPreset, disabled: Boolean(ai.busy) || !doc },
+          t("ai.saveProjectPreset")
+        ) : null,
+        h("span", { className: "cait-ai-foot-spacer" }),
+        h(
+          "button",
+          { className: "cait-btn cait-btn-ghost", onClick: () => setHelpOpen(true), title: t("ai.helpTitle") },
+          h(Icon, { name: "book", size: 13 }),
+          t("ai.help")
+        ),
+        h("button", { className: "cait-btn cait-btn-ghost", onClick: onClose }, t("ai.close")),
+        ai.messages.length ? h("button", { className: "cait-btn cait-btn-ghost", onClick: onClear, disabled: Boolean(ai.busy) }, t("ai.clear")) : null,
+        mode === "pretranslate" ? h(
+          "button",
+          { className: "cait-btn cait-btn-primary", onClick: onStartPreTranslate, disabled: Boolean(ai.busy) || !doc },
+          t("ai.startPreTranslate")
+        ) : null
+      )
     )
   );
 }
@@ -10640,11 +10987,50 @@ ${value}` : value;
     )
   );
 }
+function RenameDocModal({ t, doc, busy, onClose, onSave }) {
+  const [name, setName] = useState(doc?.name || "");
+  const [error, setError] = useState("");
+  const submit = () => {
+    const next = name.trim().replace(/[\r\n\t]+/g, " ");
+    if (!next) {
+      setError(t("projects.renameDocEmpty"));
+      return;
+    }
+    onSave(next);
+  };
+  return h(
+    Modal,
+    { title: t("projects.renameDocTitle"), onClose: busy ? void 0 : onClose },
+    h("p", { className: "cait-hint" }, t("projects.renameDocHint")),
+    h("input", {
+      className: "cait-input",
+      value: name,
+      autoFocus: true,
+      disabled: Boolean(busy),
+      onChange: (event) => {
+        setName(event.target.value);
+        setError("");
+      },
+      onKeyDown: (event) => {
+        if (event.key === "Enter") submit();
+      }
+    }),
+    error ? h("p", { className: "cait-error" }, error) : null,
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn", disabled: Boolean(busy), onClick: onClose }, t("panel.cancel")),
+      h("button", { type: "button", className: "cait-btn cait-btn-primary", disabled: Boolean(busy), onClick: submit }, t("projects.renameDocSave"))
+    )
+  );
+}
 function BriefModal(props) {
   return h(PresetModal, { ...props, scope: "doc" });
 }
 function PresetConflictModal({ t, conflicts, busy, onClose, onChoose }) {
   const rows = Array.isArray(conflicts) ? conflicts : [];
+  const [confirming, setConfirming] = useState(false);
+  const fields = rows.map((row) => t(`brief.${row.field}`)).join(t("preset.overwriteJoin"));
   return h(
     Modal,
     { title: t("preset.conflictTitle"), onClose, wide: true },
@@ -10663,21 +11049,41 @@ function PresetConflictModal({ t, conflicts, busy, onClose, onChoose }) {
         )
       )
     ),
+    confirming ? h("p", { className: "cait-conflict-warn" }, t("preset.overwriteWarn").replace("{fields}", fields)) : null,
     h(
       "div",
       { className: "cait-modal-actions" },
-      h("button", { className: "cait-btn cait-btn-ghost", onClick: onClose, disabled: Boolean(busy) }, t("modal.confirm.cancel")),
-      h(
-        "button",
-        { className: "cait-btn cait-btn-ghost", onClick: () => onChoose("fill"), disabled: Boolean(busy) },
-        t("preset.conflictFill")
-      ),
-      h(
-        "button",
-        { className: "cait-btn cait-btn-primary", onClick: () => onChoose("all"), disabled: Boolean(busy) },
-        busy ? h(Spinner) : null,
-        t("preset.conflictAll")
-      )
+      confirming ? [
+        h(
+          "button",
+          { key: "back", className: "cait-btn cait-btn-ghost", onClick: () => setConfirming(false), disabled: Boolean(busy) },
+          t("preset.overwriteBack")
+        ),
+        h(
+          "button",
+          { key: "fill", className: "cait-btn cait-btn-ghost", onClick: () => onChoose("fill"), disabled: Boolean(busy) },
+          t("preset.conflictFill")
+        ),
+        h(
+          "button",
+          { key: "overwrite", className: "cait-btn cait-btn-danger", onClick: () => onChoose("all"), disabled: Boolean(busy) },
+          busy ? h(Spinner) : null,
+          t("preset.overwriteConfirm")
+        )
+      ] : [
+        h("button", { key: "cancel", className: "cait-btn cait-btn-ghost", onClick: onClose, disabled: Boolean(busy) }, t("modal.confirm.cancel")),
+        h(
+          "button",
+          { key: "replace", className: "cait-btn cait-btn-ghost", onClick: () => setConfirming(true), disabled: Boolean(busy) },
+          t("preset.conflictAll")
+        ),
+        h(
+          "button",
+          { key: "fill", className: "cait-btn cait-btn-primary", onClick: () => onChoose("fill"), disabled: Boolean(busy) },
+          busy ? h(Spinner) : null,
+          t("preset.conflictFill")
+        )
+      ]
     )
   );
 }
@@ -11275,7 +11681,7 @@ function AnalysisModal({ t, analysis, busy, onClose }) {
 }
 
 // client/components/projects.js
-var DOC_EXPORT_FORMATS = [
+var DOC_EXPORT_FORMATS2 = [
   ["docx", "modal.export.docx"],
   ["bilingual-docx", "modal.export.bilingualDocx"],
   ["bilingual-xlsx", "modal.export.bilingualXlsx"],
@@ -11575,7 +11981,8 @@ function ProjectDetail({
   onPickReport,
   onRefreshAnalysis,
   onEditPreset,
-  onOpenAiConsole
+  onOpenAiConsole,
+  onRenameDoc
 }) {
   const project = state?.project ?? null;
   const analysis = state?.analysis ?? null;
@@ -11836,6 +12243,18 @@ function ProjectDetail({
                   {
                     type: "button",
                     className: "cait-btn is-mini is-icon",
+                    title: t("projects.renameDoc"),
+                    "aria-label": t("projects.renameDoc"),
+                    disabled: Boolean(busy),
+                    onClick: () => onRenameDoc(doc)
+                  },
+                  h(Icon, { name: "pencil", size: 13 })
+                ),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "cait-btn is-mini is-icon",
                     title: t("projects.moveUp"),
                     "aria-label": t("projects.moveUp"),
                     disabled: Boolean(busy) || rowIndex === 0,
@@ -11931,10 +12350,9 @@ function ProjectDetail({
         h(
           "h2",
           { className: "cait-proj-title" },
-          project.name,
-          inbox ? h("span", { className: "cait-proj-tag" }, t("projects.inboxTag")) : null
+          project.name
         ),
-        h(
+        inbox ? null : h(
           "div",
           { className: "cait-proj-meta" },
           meta.map(
@@ -11953,7 +12371,7 @@ function ProjectDetail({
         ) : null,
         dirty ? h("span", { className: "cait-proj-dirty" }, t("projects.unsavedHint")) : null
       ),
-      h(
+      inbox ? null : h(
         "div",
         { className: "cait-proj-hero-actions" },
         h(
@@ -12049,276 +12467,283 @@ function ProjectDetail({
       docTable,
       addMore
     ),
-    h(
+    inbox ? h(
       Panel,
-      {
-        title: t("projects.settings"),
-        open: sectionOpen("settings"),
-        onToggle: () => toggleSection("settings")
-      },
+      { title: t("projects.inboxOnlyTitle") },
+      h("p", { className: "cait-hint" }, t("projects.inboxOnly"))
+    ) : null,
+    ...inbox ? [] : [
       h(
-        "div",
-        { className: "cait-formrow" },
+        Panel,
+        {
+          title: t("projects.settings"),
+          open: sectionOpen("settings"),
+          onToggle: () => toggleSection("settings")
+        },
         h(
-          "label",
-          { className: "cait-field" },
-          h("span", null, t("projects.fieldName")),
-          h("input", {
-            className: "cait-input",
-            value: fields.name,
-            onChange: (event) => setField("name", event.target.value)
-          })
-        ),
-        h(
-          "label",
-          { className: "cait-field" },
-          h("span", null, t("projects.client")),
-          h("input", {
-            className: "cait-input",
-            value: fields.client,
-            onChange: (event) => setField("client", event.target.value)
-          })
-        ),
-        h(
-          "label",
-          { className: "cait-field" },
-          h("span", null, t("projects.dueAt")),
-          h("input", {
-            className: "cait-input",
-            type: "date",
-            value: fields.dueAt,
-            onChange: (event) => setField("dueAt", event.target.value)
-          })
-        )
-      ),
-      h(
-        "label",
-        { className: "cait-field" },
-        h("span", null, t("projects.note")),
-        h("textarea", {
-          className: "cait-input",
-          rows: 2,
-          value: fields.note,
-          onChange: (event) => setField("note", event.target.value)
-        })
-      )
-    ),
-    h(
-      Panel,
-      {
-        title: t("projects.brief"),
-        open: sectionOpen("brief"),
-        onToggle: () => toggleSection("brief"),
-        hint: t("projects.briefHint")
-      },
-      h(
-        "div",
-        { className: "cait-preset-summary" },
-        h(
-          "p",
-          { className: "cait-preset-line" },
-          briefText(t, brief) || t("preset.empty")
-        ),
-        brief?.updatedAt ? h(
-          "span",
-          { className: "cait-preset-meta" },
-          t("preset.meta", {
-            source: brief.source === "ai" ? t("preset.source.ai") : t("preset.source.manual"),
-            time: String(brief.updatedAt).replace("T", " ").slice(0, 16)
-          })
-        ) : null,
-        h(
-          "button",
-          { className: "cait-btn cait-btn-ghost", onClick: () => onEditPreset(project.id) },
-          h(Icon, { name: "pencil", size: 13 }),
-          t("preset.edit")
-        )
-      )
-    ),
-    h(
-      Panel,
-      {
-        title: t("ai.consoleShort"),
-        count: project.aiOverrides || void 0,
-        open: sectionOpen("ai"),
-        onToggle: () => toggleSection("ai"),
-        hint: t("ai.panelHint"),
-        actions: h(
-          "button",
-          { className: "cait-btn cait-btn-ghost", onClick: () => onOpenAiConsole(project.id) },
-          t("ai.openConsole")
-        )
-      },
-      h(
-        "p",
-        { className: "cait-hint" },
-        project.aiOverrides ? t("ai.panelOverrides", { count: project.aiOverrides }) : t("ai.panelFollow")
-      )
-    ),
-    h(
-      Panel,
-      {
-        title: t("projects.resources"),
-        open: sectionOpen("resources"),
-        onToggle: () => toggleSection("resources")
-      },
-      h(
-        "div",
-        { className: "cait-formrow" },
-        h(
-          "label",
-          { className: "cait-field" },
-          h("span", null, t("projects.tm")),
+          "div",
+          { className: "cait-formrow" },
           h(
-            "select",
-            { className: "cait-input", value: tmValue, onChange: (event) => chooseTm(event.target.value) },
-            h("option", { value: "" }, t("projects.inherit")),
-            tmLibraries.map((lib) => h("option", { key: lib.tmId, value: lib.tmId }, lib.name)),
-            h("option", { value: "__none__" }, t("projects.none"))
-          )
-        ),
-        h(
-          "label",
-          { className: "cait-field" },
-          h("span", null, t("projects.glossary")),
-          h(
-            "select",
-            {
+            "label",
+            { className: "cait-field" },
+            h("span", null, t("projects.fieldName")),
+            h("input", {
               className: "cait-input",
-              value: glossaryValue,
-              onChange: (event) => chooseGlossary(event.target.value)
-            },
-            h("option", { value: "" }, t("projects.inherit")),
-            glossaryLibraries.map(
-              (lib) => h("option", { key: lib.glossaryId, value: lib.glossaryId }, lib.name)
-            ),
-            h("option", { value: "__none__" }, t("projects.none"))
-          )
-        ),
-        h(
-          "label",
-          { className: "cait-field" },
-          h("span", null, t("projects.defaultTm")),
+              value: fields.name,
+              onChange: (event) => setField("name", event.target.value)
+            })
+          ),
           h(
-            "select",
-            {
+            "label",
+            { className: "cait-field" },
+            h("span", null, t("projects.client")),
+            h("input", {
               className: "cait-input",
-              value: effectiveTm.includes(defaultTm) ? defaultTm : "",
-              onChange: (event) => chooseDefaultTm(event.target.value)
-            },
-            h("option", { value: "" }, t("projects.auto")),
-            effectiveTm.map((id) => {
-              const lib = tmLibraries.find((item) => item.tmId === id);
-              return h("option", { key: id, value: id }, lib?.name ?? id);
+              value: fields.client,
+              onChange: (event) => setField("client", event.target.value)
+            })
+          ),
+          h(
+            "label",
+            { className: "cait-field" },
+            h("span", null, t("projects.dueAt")),
+            h("input", {
+              className: "cait-input",
+              type: "date",
+              value: fields.dueAt,
+              onChange: (event) => setField("dueAt", event.target.value)
             })
           )
+        ),
+        h(
+          "label",
+          { className: "cait-field" },
+          h("span", null, t("projects.note")),
+          h("textarea", {
+            className: "cait-input",
+            rows: 2,
+            value: fields.note,
+            onChange: (event) => setField("note", event.target.value)
+          })
         )
-      )
-    ),
-    h(
-      Panel,
-      {
-        title: t("projects.deliveryTime"),
-        open: sectionOpen("delivery"),
-        onToggle: () => toggleSection("delivery")
-      },
+      ),
       h(
-        "div",
-        { className: "cait-checks" },
-        INCLUDE_KEYS.map(
-          ([key, label]) => h(
-            "label",
-            { key, className: "cait-check" },
-            h("input", {
-              type: "checkbox",
-              checked: include[key],
-              onChange: () => toggleInclude(key)
-            }),
-            h("span", null, t(label))
+        Panel,
+        {
+          title: t("projects.brief"),
+          open: sectionOpen("brief"),
+          onToggle: () => toggleSection("brief"),
+          hint: t("projects.briefHint")
+        },
+        h(
+          "div",
+          { className: "cait-preset-summary" },
+          h(
+            "p",
+            { className: "cait-preset-line" },
+            briefText(t, brief) || t("preset.empty")
+          ),
+          brief?.updatedAt ? h(
+            "span",
+            { className: "cait-preset-meta" },
+            t("preset.meta", {
+              source: brief.source === "ai" ? t("preset.source.ai") : t("preset.source.manual"),
+              time: String(brief.updatedAt).replace("T", " ").slice(0, 16)
+            })
+          ) : null,
+          h(
+            "button",
+            { className: "cait-btn cait-btn-ghost", onClick: () => onEditPreset(project.id) },
+            h(Icon, { name: "pencil", size: 13 }),
+            t("preset.edit")
           )
         )
       ),
-      h("h5", { className: "cait-panel-sub" }, t("projects.time")),
       h(
-        "div",
-        { className: "cait-chips cait-proj-timer" },
+        Panel,
+        {
+          title: t("ai.consoleShort"),
+          count: project.aiOverrides || void 0,
+          open: sectionOpen("ai"),
+          onToggle: () => toggleSection("ai"),
+          hint: t("ai.panelHint"),
+          actions: h(
+            "button",
+            { className: "cait-btn cait-btn-ghost", onClick: () => onOpenAiConsole(project.id) },
+            t("ai.openConsole")
+          )
+        },
         h(
-          "button",
-          {
-            type: "button",
-            className: "cait-btn",
-            disabled: Boolean(busy) || project.running,
-            onClick: () => onStart()
-          },
-          h(Icon, { name: "play", size: 12 }),
-          h("span", null, t("projects.start"))
-        ),
-        h(
-          "button",
-          {
-            type: "button",
-            className: "cait-btn",
-            disabled: Boolean(busy) || !project.running,
-            onClick: () => onStop()
-          },
-          h(Icon, { name: "check", size: 12 }),
-          h("span", null, t("projects.stop"))
-        ),
-        h("span", { className: "cait-hint" }, project.running ? t("projects.running") : "")
-      ),
-      h(
-        "div",
-        { className: "cait-formrow" },
-        h("input", {
-          className: "cait-input",
-          style: { width: "80px" },
-          value: minutes,
-          onChange: (event) => editMinutes(event.target.value)
-        }),
-        h("input", {
-          className: "cait-input",
-          placeholder: t("projects.timeNote"),
-          value: timeNote,
-          onChange: (event) => editTimeNote(event.target.value)
-        }),
-        h(
-          "button",
-          {
-            type: "button",
-            className: "cait-btn",
-            disabled: Boolean(busy),
-            onClick: async () => {
-              const ok = await onAddTime(Number(minutes), timeNote);
-              if (ok) {
-                setTimeNote("");
-                pushDraft({ ...base(), timeNote: "" }, false);
-              }
-            }
-          },
-          t("projects.addTime")
+          "p",
+          { className: "cait-hint" },
+          project.aiOverrides ? t("ai.panelOverrides", { count: project.aiOverrides }) : t("ai.panelFollow")
         )
       ),
-      (project.time?.entries ?? []).length ? h(
-        "ul",
-        { className: "cait-time-list" },
-        project.time.entries.map(
-          (entry2) => h(
-            "li",
-            { key: entry2.id },
+      h(
+        Panel,
+        {
+          title: t("projects.resources"),
+          open: sectionOpen("resources"),
+          onToggle: () => toggleSection("resources")
+        },
+        h(
+          "div",
+          { className: "cait-formrow" },
+          h(
+            "label",
+            { className: "cait-field" },
+            h("span", null, t("projects.tm")),
             h(
-              "span",
-              null,
-              `${entry2.at.slice(0, 10)} · ${entry2.minutes} ${t("projects.minutesUnit")}${entry2.note ? ` · ${entry2.note}` : ""}`
-            ),
+              "select",
+              { className: "cait-input", value: tmValue, onChange: (event) => chooseTm(event.target.value) },
+              h("option", { value: "" }, t("projects.inherit")),
+              tmLibraries.map((lib) => h("option", { key: lib.tmId, value: lib.tmId }, lib.name)),
+              h("option", { value: "__none__" }, t("projects.none"))
+            )
+          ),
+          h(
+            "label",
+            { className: "cait-field" },
+            h("span", null, t("projects.glossary")),
             h(
-              "button",
-              { type: "button", className: "cait-linkbtn", title: t("projects.deleteTime"), onClick: () => onDeleteTime(entry2.id) },
-              h(Icon, { name: "trash", size: 12 })
+              "select",
+              {
+                className: "cait-input",
+                value: glossaryValue,
+                onChange: (event) => chooseGlossary(event.target.value)
+              },
+              h("option", { value: "" }, t("projects.inherit")),
+              glossaryLibraries.map(
+                (lib) => h("option", { key: lib.glossaryId, value: lib.glossaryId }, lib.name)
+              ),
+              h("option", { value: "__none__" }, t("projects.none"))
+            )
+          ),
+          h(
+            "label",
+            { className: "cait-field" },
+            h("span", null, t("projects.defaultTm")),
+            h(
+              "select",
+              {
+                className: "cait-input",
+                value: effectiveTm.includes(defaultTm) ? defaultTm : "",
+                onChange: (event) => chooseDefaultTm(event.target.value)
+              },
+              h("option", { value: "" }, t("projects.auto")),
+              effectiveTm.map((id) => {
+                const lib = tmLibraries.find((item) => item.tmId === id);
+                return h("option", { key: id, value: id }, lib?.name ?? id);
+              })
             )
           )
         )
-      ) : null
-    )
+      ),
+      h(
+        Panel,
+        {
+          title: t("projects.deliveryTime"),
+          open: sectionOpen("delivery"),
+          onToggle: () => toggleSection("delivery")
+        },
+        h(
+          "div",
+          { className: "cait-checks" },
+          INCLUDE_KEYS.map(
+            ([key, label]) => h(
+              "label",
+              { key, className: "cait-check" },
+              h("input", {
+                type: "checkbox",
+                checked: include[key],
+                onChange: () => toggleInclude(key)
+              }),
+              h("span", null, t(label))
+            )
+          )
+        ),
+        h("h5", { className: "cait-panel-sub" }, t("projects.time")),
+        h(
+          "div",
+          { className: "cait-chips cait-proj-timer" },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cait-btn",
+              disabled: Boolean(busy) || project.running,
+              onClick: () => onStart()
+            },
+            h(Icon, { name: "play", size: 12 }),
+            h("span", null, t("projects.start"))
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cait-btn",
+              disabled: Boolean(busy) || !project.running,
+              onClick: () => onStop()
+            },
+            h(Icon, { name: "check", size: 12 }),
+            h("span", null, t("projects.stop"))
+          ),
+          h("span", { className: "cait-hint" }, project.running ? t("projects.running") : "")
+        ),
+        h(
+          "div",
+          { className: "cait-formrow" },
+          h("input", {
+            className: "cait-input",
+            style: { width: "80px" },
+            value: minutes,
+            onChange: (event) => editMinutes(event.target.value)
+          }),
+          h("input", {
+            className: "cait-input",
+            placeholder: t("projects.timeNote"),
+            value: timeNote,
+            onChange: (event) => editTimeNote(event.target.value)
+          }),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cait-btn",
+              disabled: Boolean(busy),
+              onClick: async () => {
+                const ok = await onAddTime(Number(minutes), timeNote);
+                if (ok) {
+                  setTimeNote("");
+                  pushDraft({ ...base(), timeNote: "" }, false);
+                }
+              }
+            },
+            t("projects.addTime")
+          )
+        ),
+        (project.time?.entries ?? []).length ? h(
+          "ul",
+          { className: "cait-time-list" },
+          project.time.entries.map(
+            (entry2) => h(
+              "li",
+              { key: entry2.id },
+              h(
+                "span",
+                null,
+                `${entry2.at.slice(0, 10)} · ${entry2.minutes} ${t("projects.minutesUnit")}${entry2.note ? ` · ${entry2.note}` : ""}`
+              ),
+              h(
+                "button",
+                { type: "button", className: "cait-linkbtn", title: t("projects.deleteTime"), onClick: () => onDeleteTime(entry2.id) },
+                h(Icon, { name: "trash", size: 12 })
+              )
+            )
+          )
+        ) : null
+      )
+    ]
   );
 }
 function AllDocuments({
@@ -12331,7 +12756,8 @@ function AllDocuments({
   onPickReport,
   onExportDoc,
   onMove,
-  onOpenProject
+  onOpenProject,
+  onRenameDoc
 }) {
   const [filter, setFilter] = useState("");
   const [query, setQuery] = useState("");
@@ -12469,6 +12895,18 @@ function AllDocuments({
                     className: "cait-proj-rowactions",
                     onClick: (event) => event.stopPropagation()
                   },
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "cait-btn is-mini is-icon",
+                      title: t("projects.renameDoc"),
+                      "aria-label": t("projects.renameDoc"),
+                      disabled: Boolean(busy),
+                      onClick: () => onRenameDoc(doc)
+                    },
+                    h(Icon, { name: "pencil", size: 13 })
+                  ),
                   h(Menu, {
                     t,
                     label: t("projects.moveToProject"),
@@ -12491,7 +12929,7 @@ function AllDocuments({
                     t,
                     label: t("projects.format"),
                     disabled: Boolean(busy),
-                    items: DOC_EXPORT_FORMATS.map(([format, key]) => ({
+                    items: DOC_EXPORT_FORMATS2.map(([format, key]) => ({
                       key: format,
                       label: t(key),
                       icon: "download",
@@ -12565,7 +13003,8 @@ function ProjectsPage({
   onReorderDoc,
   onRefreshAnalysis,
   onEditPreset,
-  onOpenAiConsole
+  onOpenAiConsole,
+  onRenameDoc
 }) {
   const list = state?.list?.projects ?? projects ?? [];
   const documentsCount = (documents ?? []).length;
@@ -12619,7 +13058,8 @@ function ProjectsPage({
       onPickReport: pickReport,
       onExportDoc,
       onOpenProject: onSelect,
-      onMove: onMoveDoc
+      onMove: onMoveDoc,
+      onRenameDoc
     }) : h(
       "div",
       { className: "cait-proj-body" },
@@ -12654,6 +13094,7 @@ function ProjectsPage({
         onDeleteTime,
         onExport,
         onOpenDoc,
+        onRenameDoc,
         onNewDoc,
         onImportDoc,
         onReorderDoc,
@@ -13014,60 +13455,77 @@ function ProjectRequiredModal({ t, projects = [], busy, onClose, onResolve }) {
   const usable = (Array.isArray(projects) ? projects : []).filter(
     (item) => item.id !== "project_inbox"
   );
-  const ready = Boolean(projectId) || Boolean(newName.trim());
+  const picked = Boolean(projectId);
+  const creating = Boolean(newName.trim());
+  const ready = picked || creating;
   return h(
     Modal,
     { title: t("ai.gateTitle"), onClose },
     h("p", { className: "cait-ai-banner" }, t("ai.gateBody")),
-    usable.length ? h(
-      "div",
-      { className: "cait-formrow" },
-      h("label", null, t("ai.gateMove")),
-      h(
-        "select",
-        {
-          className: "cait-input",
-          value: projectId,
-          onChange: (event) => {
-            setProjectId(event.currentTarget.value);
-            if (event.currentTarget.value) setNewName("");
-          }
-        },
-        h("option", { value: "" }, t("ai.gatePick")),
-        usable.map((item) => h("option", { key: item.id, value: item.id }, item.name))
-      )
-    ) : null,
     h(
       "div",
-      { className: "cait-formrow" },
-      h("label", null, t("ai.gateCreate")),
-      h("input", {
-        className: "cait-input",
-        value: newName,
-        placeholder: t("ai.gateNewName"),
-        onChange: (event) => {
-          setNewName(event.currentTarget.value);
-          if (event.currentTarget.value.trim()) setProjectId("");
-        }
-      })
+      { className: "cait-gate-grid" },
+      h(
+        "div",
+        { className: `cait-gate-card${picked ? " is-active" : " is-idle"}` },
+        h("div", { className: "cait-gate-head" }, t("ai.gateExisting")),
+        usable.length ? h(
+          "select",
+          {
+            className: "cait-input",
+            value: projectId,
+            onChange: (event) => {
+              setProjectId(event.currentTarget.value);
+              if (event.currentTarget.value) setNewName("");
+            }
+          },
+          h("option", { value: "" }, t("ai.gatePick")),
+          usable.map(
+            (item) => h(
+              "option",
+              { key: item.id, value: item.id },
+              `${item.name} · ${t("ai.gateDocs", { count: Number(item.documents) || 0 })}`
+            )
+          )
+        ) : h("p", { className: "cait-gate-empty" }, t("ai.gateNoProject"))
+      ),
+      h(
+        "div",
+        { className: `cait-gate-card${creating ? " is-active" : " is-idle"}` },
+        h("div", { className: "cait-gate-head" }, t("ai.gateCreate")),
+        h("input", {
+          className: "cait-input",
+          value: newName,
+          placeholder: t("ai.gateNewName"),
+          onChange: (event) => {
+            setNewName(event.currentTarget.value);
+            if (event.currentTarget.value.trim()) setProjectId("");
+          }
+        })
+      )
     ),
     h(
       "div",
-      { className: "cait-modal-actions" },
+      { className: "cait-gate-foot" },
+      h("span", { className: "cait-gate-hint" }, t("ai.gateContinueHint")),
       h(
-        "button",
-        { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose },
-        t("panel.cancel")
-      ),
-      h(
-        "button",
-        {
-          type: "button",
-          className: "cait-btn",
-          disabled: busy || !ready,
-          onClick: () => onResolve({ projectId, newName })
-        },
-        t("ai.gateContinue")
+        "div",
+        { className: "cait-modal-actions" },
+        h(
+          "button",
+          { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose },
+          t("panel.cancel")
+        ),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "cait-btn",
+            disabled: busy || !ready,
+            onClick: () => onResolve({ projectId, newName })
+          },
+          t("ai.gateContinue")
+        )
       )
     )
   );
@@ -13596,9 +14054,14 @@ function useWorkbenchController({ i18n, translate }) {
   useEffect(() => {
     if (!busy) refreshUsage();
   }, [busy]);
-  const runPreTranslate = async () => {
+  const runPreTranslate = async (force = false) => {
     const active = data?.activeDocument;
     if (!active || pre.running) return;
+    if (!force && !active.projectId) {
+      setPendingAi({ kind: "preTranslate", args: {} });
+      setModal({ type: "projectRequired", reason: "translate" });
+      return;
+    }
     preCancelRef.current = false;
     const initial = active.progress || { confirmed: 0, translated: 0, total: 0 };
     setPre({
@@ -13880,6 +14343,8 @@ function useWorkbenchController({ i18n, translate }) {
         documentId: doc.id,
         index: selected,
         target: draft,
+        // 暂存区文档只推进状态，服务端也会再兜一层。
+        addToTm: !aiInInbox(),
         targetTmId: data?.mounts?.defaultTmId
       });
       if (recoveredUid) void rpc("clearDraftRecovery", { documentId: doc.id, uid: recoveredUid }).catch(() => {
@@ -13954,7 +14419,8 @@ function useWorkbenchController({ i18n, translate }) {
   };
   const closeDocumentTab = async (documentId) => {
     if (!documentId || busy) return;
-    const projectId = data?.activeDocument?.id === documentId ? data.activeDocument.projectId : "";
+    const closing = (data?.documents || []).find((item) => item.id === documentId) || (data?.activeDocument?.id === documentId ? data.activeDocument : null);
+    const projectId = closing?.projectId || "";
     setBusy("close");
     let remaining = -1;
     try {
@@ -13964,7 +14430,7 @@ function useWorkbenchController({ i18n, translate }) {
       }
       const result = await rpc("closeDocument", { documentId });
       adoptState(result.state);
-      remaining = Array.isArray(result.state?.openDocIds) ? result.state.openDocIds.length : 0;
+      remaining = Array.isArray(result.state?.openDocuments) ? result.state.openDocuments.length : -1;
       notify(t("toast.docClosed"));
     } catch (error) {
       report(error);
@@ -13974,6 +14440,8 @@ function useWorkbenchController({ i18n, translate }) {
     if (remaining === 0) {
       setView("projects");
       void openProjects(projectId || void 0);
+    } else if (remaining < 0) {
+      void refreshState();
     }
   };
   const createFromForm = async (form) => {
@@ -14262,20 +14730,24 @@ function useWorkbenchController({ i18n, translate }) {
     });
   };
   const [ai, setAi] = useState({ messages: [], busy: false, error: "", brief: null, mode: "chat" });
+  const aiDocRef = useRef("");
   useEffect(() => {
     if (modal?.type !== "ai" || !doc?.id) return void 0;
     let alive = true;
-    setAi((current) => ({ ...current, busy: true, error: "" }));
+    if (aiDocRef.current !== doc.id) {
+      aiDocRef.current = doc.id;
+      setAi((current) => ({ messages: [], busy: true, error: "", brief: null, mode: current.mode }));
+    } else {
+      setAi((current) => ({ ...current, busy: true, error: "" }));
+    }
     rpc("aiChatState", { documentId: doc.id }).then((state) => {
       if (!alive) return;
-      setAi((current) => {
-        const incoming = state.messages || [];
-        return {
-          ...current,
-          busy: false,
-          messages: current.messages.length > incoming.length ? current.messages : incoming
-        };
-      });
+      setAi((current) => ({
+        ...current,
+        busy: false,
+        messages: state.messages || [],
+        brief: state.brief || null
+      }));
     }).catch((error) => {
       if (!alive) return;
       setAi((current) => ({
@@ -14397,6 +14869,7 @@ function useWorkbenchController({ i18n, translate }) {
     } else if (pending.kind === "review") await runReview(pending.args?.target || "page", true);
     else if (pending.kind === "chat") openAiChat(pending.args?.mode || "chat", true);
     else if (pending.kind === "console") await openAiConsole(projectId, true);
+    else if (pending.kind === "preTranslate") await runPreTranslate(true);
   };
   const resolveAiGate = async ({ projectId, newName } = {}) => {
     const pending = pendingAi;
@@ -14427,16 +14900,26 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
-  const exitApp = () => {
+  const openRenameDocument = (target) => {
+    const id = target?.id || target?.documentId || doc?.id;
+    if (!id) return;
+    const name = target?.name || doc?.name || "";
+    setModal({ type: "renameDoc", docId: id, name, busy: false, error: "" });
+  };
+  const saveRenameDocument = async (nextName) => {
+    if (!modal || modal.type !== "renameDoc") return;
+    const target = modal;
+    setModal({ ...target, busy: true, error: "" });
     try {
-      window.close();
+      const result = await rpc("renameDocument", { documentId: target.docId, name: nextName });
+      setModal(null);
+      notify(t("projects.renameDocDone"));
+      if (result?.document) applyDocumentSummary(result.document);
+      await refreshState();
     } catch (error) {
-      notify(describeError(error, t, t("nav.exitHint")), "error");
-      return;
+      setModal({ ...target, busy: false, error: describeError(error, t) });
+      report(error);
     }
-    window.setTimeout(() => {
-      if (!window.closed) notify(t("nav.exitHint"), "error");
-    }, 250);
   };
   const cancelAiGate = () => {
     setPendingAi(null);
@@ -14895,6 +15378,15 @@ function useWorkbenchController({ i18n, translate }) {
     }
     if (guardProjectNav({ kind: "view", view: next })) return;
     setView(next);
+  };
+  const goBack = () => {
+    if (view === "documents") {
+      setView("projects");
+      return;
+    }
+    if (view === "home") return;
+    if (guardProjectNav({ kind: "home" })) return;
+    setView("home");
   };
   const openHome = () => {
     if (view === "home") return;
@@ -15855,7 +16347,13 @@ function useWorkbenchController({ i18n, translate }) {
       }
     });
   };
-  const importTmxFile = async (file) => {
+  const importTmxFile = (file) => openConfirm({
+    title: t("modal.confirm.importTitle"),
+    message: t("modal.confirm.importTm"),
+    confirmLabel: t("library.import"),
+    action: () => runImportTmx(file)
+  });
+  const runImportTmx = async (file) => {
     setBusy("tm-import");
     try {
       const text = await file.text();
@@ -15874,7 +16372,13 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
-  const importGlossaryFile = async (file) => {
+  const importGlossaryFile = (file) => openConfirm({
+    title: t("modal.confirm.importTitle"),
+    message: t("modal.confirm.importGlossary"),
+    confirmLabel: t("library.import"),
+    action: () => runImportGlossary(file)
+  });
+  const runImportGlossary = async (file) => {
     setBusy("glossary-import");
     try {
       const text = await file.text();
@@ -15930,7 +16434,13 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
-  const importLibraryTo = async ({ kind, libraryId, file }) => {
+  const importLibraryTo = (args) => openConfirm({
+    title: t("modal.confirm.importTitle"),
+    message: args?.kind === "glossary" ? t("modal.confirm.importGlossary") : t("modal.confirm.importTm"),
+    confirmLabel: t("library.import"),
+    action: () => runImportLibraryTo(args)
+  });
+  const runImportLibraryTo = async ({ kind, libraryId, file }) => {
     if (!file || !libraryId) return false;
     setBusy("library-import");
     try {
@@ -16356,6 +16866,17 @@ function useWorkbenchController({ i18n, translate }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [doc?.id, modal]);
+  useEffect(() => {
+    const onBackKey = (event) => {
+      if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft") return;
+      if (modal) return;
+      event.preventDefault();
+      goBack();
+    };
+    window.addEventListener("keydown", onBackKey);
+    return () => window.removeEventListener("keydown", onBackKey);
+  }, [view, modal]);
   return {
     data,
     setData,
@@ -16470,7 +16991,6 @@ function useWorkbenchController({ i18n, translate }) {
     saveBrief,
     ai,
     openAiChat,
-    exitApp,
     aiConsole,
     openAiConsole,
     switchAiConsoleScope,
@@ -16551,6 +17071,9 @@ function useWorkbenchController({ i18n, translate }) {
     requestProjectTab,
     requestOpenDocument,
     openHome,
+    openRenameDocument,
+    saveRenameDocument,
+    goBack,
     openProjectFromHome,
     newDocumentInProject,
     reorderDocument,
@@ -16716,7 +17239,6 @@ function Workbench({ i18n, translate }) {
     openAiChat,
     aiConsole,
     openAiConsole,
-    exitApp,
     switchAiConsoleScope,
     saveAiConsole,
     previewAiConsole,
@@ -16795,6 +17317,9 @@ function Workbench({ i18n, translate }) {
     requestProjectTab,
     requestOpenDocument,
     openHome,
+    goBack,
+    openRenameDocument,
+    saveRenameDocument,
     openProjectFromHome,
     newDocumentInProject,
     resumeLast,
@@ -16851,6 +17376,7 @@ function Workbench({ i18n, translate }) {
     saveTerm
   } = useWorkbenchController({ i18n, translate });
   const [aiQuick, setAiQuick] = useState("");
+  const inboxDoc = Boolean(doc && doc.projectId === "project_inbox");
   const [libraryIo, setLibraryIo] = useState(null);
   const ioOptions = libraryIo ? libraryIoOptions(libraryIo.kind) : { libraries: [], libraryId: "" };
   const newDocProjectName = modal?.projectId ? (data?.projects?.projects ?? []).find((item) => item.id === modal.projectId)?.name ?? "" : "";
@@ -17043,7 +17569,10 @@ function Workbench({ i18n, translate }) {
       view,
       onView: requestView,
       onHome: openHome,
-      projectOpen: Boolean(projectsState?.project?.id)
+      onBack: goBack,
+      canGoBack: view !== "home",
+      projectOpen: Boolean(projectsState?.project?.id),
+      inboxDoc: doc?.projectId === "project_inbox"
     }),
     h(SaveBanner, { t, storage: data?.storage, stale, onRefresh: refreshState }),
     view === "home" ? h(HomePage, {
@@ -17085,6 +17614,7 @@ function Workbench({ i18n, translate }) {
       onDeleteTime: deleteProjectTime,
       onExport: exportProjectDeliveryAction,
       onOpenDoc: requestOpenDocument,
+      onRenameDoc: openRenameDocument,
       onNewDoc: (projectId) => newDocumentInProject(projectId, "text"),
       onImportDoc: (projectId) => newDocumentInProject(projectId, "file"),
       onReport: downloadProjectReport,
@@ -17157,11 +17687,12 @@ function Workbench({ i18n, translate }) {
               borderBottom: "1px solid var(--dsw-alias-border-l1)"
             }
           },
-          h("span", { className: "cait-ai-bar-chip" }, t("ai.barLabel")),
+          h("span", { className: `cait-ai-bar-chip${inboxDoc ? " is-disabled" : ""}` }, t("ai.barLabel")),
           h("input", {
             className: "cait-input",
             style: { flex: 1, minWidth: 0 },
             value: aiQuick,
+            disabled: inboxDoc,
             placeholder: t("ai.barPlaceholder"),
             onChange: (event) => setAiQuick(event.target.value),
             onKeyDown: (event) => {
@@ -17175,7 +17706,12 @@ function Workbench({ i18n, translate }) {
           }),
           h(
             "button",
-            { className: "cait-btn cait-btn-ghost", onClick: () => openAiChat("chat") },
+            {
+              className: "cait-btn cait-btn-ghost",
+              onClick: () => openAiChat("chat"),
+              disabled: inboxDoc,
+              title: inboxDoc ? t("ai.inboxLocked") : void 0
+            },
             t("ai.barOpen")
           )
         ) : null,
@@ -17215,6 +17751,7 @@ function Workbench({ i18n, translate }) {
           },
           onOpenResources: () => setModal({ type: "resources" }),
           onOpenAnalysis: openAnalysis,
+          onExport: exportDocumentAs,
           onOpenNotes: openNotes,
           noteCount: segment?.notes?.length || 0,
           qaRisk,
@@ -17241,6 +17778,7 @@ function Workbench({ i18n, translate }) {
         }),
         doc ? h(CatPanel, {
           t,
+          inboxDoc,
           doc,
           data,
           settings,
@@ -17470,8 +18008,7 @@ function Workbench({ i18n, translate }) {
       onClose: () => setModal(null),
       onSave: saveSettings,
       onTestMtLocal: testLocalMt,
-      onOpenAiConsole: () => openAiConsole(),
-      onExit: exitApp
+      onOpenAiConsole: () => openAiConsole()
     }) : null,
     modal?.type === "recent" ? h(RecentDocsModal, {
       t,
@@ -17537,6 +18074,13 @@ function Workbench({ i18n, translate }) {
       busy: busy === "ai-gate",
       onClose: cancelAiGate,
       onResolve: resolveAiGate
+    }) : null,
+    modal?.type === "renameDoc" ? h(RenameDocModal, {
+      t,
+      doc: { id: modal.docId, name: modal.name },
+      busy: modal.busy,
+      onClose: () => setModal(null),
+      onSave: saveRenameDocument
     }) : null,
     pendingNav ? h(ProjectUnsaved, { t, onChoose: resolvePendingNav }) : null,
     toast ? h(Toast, { toast }) : null
