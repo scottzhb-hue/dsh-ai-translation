@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://github.com/scottzhb-hue/dsh-ai-translation/releases"><img alt="release" src="https://img.shields.io/github/v/tag/scottzhb-hue/dsh-ai-translation.svg" /></a>
   <img alt="DSH 0.2.x" src="https://img.shields.io/badge/DSH-0.2.x-4d6bfe.svg" />
-  <img alt="Tests: 13 suites" src="https://img.shields.io/badge/tests-13%20suites-brightgreen.svg" />
+  <img alt="Tests: 17 suites" src="https://img.shields.io/badge/tests-17%20suites-brightgreen.svg" />
   <img alt="No API key required" src="https://img.shields.io/badge/API%20key-not%20required-6b7280.svg" />
 </p>
 
@@ -39,7 +39,7 @@ translated document.
 This repository is a **modified fork of CAIT**, not an original project:
 
 - **Upstream**: CAIT (`dsh-cait`) by **Jovi Lecca** — <https://github.com/JoviLecca/dsh-CAIT>, Apache-2.0.
-- **This fork**: `@scottzhb-hue/dsh-ai-translation`, based on upstream `1.1.8`, with 39 documented enhancements (numbered 01–39) in [OPTIMIZATIONS.md](OPTIMIZATIONS.md) — most notably a **project layer** (multi-file briefs, shared TM/glossaries, project-level analysis / quote / report / delivery / time tracking), a delivery and business workflow (pre-delivery checks, batch actions, quotes, post-editing metrics, local endpoints), and a reworked, task-oriented UI.
+- **This fork**: `@scottzhb-hue/dsh-ai-translation`, based on upstream `1.1.8`, with 43 documented enhancements (numbered 01–43) in [OPTIMIZATIONS.md](OPTIMIZATIONS.md) — most notably a **project layer** (multi-file briefs, shared TM/glossaries, project-level analysis / quote / report / delivery / time tracking), a delivery and business workflow (pre-delivery checks, batch actions, quotes, post-editing metrics, local endpoints), and a reworked, task-oriented UI.
 - **Naming**: this fork shows up in DSH as **AI Translation** (Chinese 「AI辅助翻译」, Japanese 「AI翻訳」) — sidebar entry, workbench header and in-app hints all use that name; `CAIT` / `dsh-cait` appear only as the upstream project name.
 - **License and attribution**: still Apache-2.0. [LICENSE](LICENSE) is kept verbatim; [NOTICE](NOTICE) keeps the upstream notice and adds this fork's information. Any redistribution must keep both files.
 - **Thanks**: the vast majority of this code base is upstream work — the CAT workbench, translation memory, glossary, multi-format import/export and the 21 MCP tools are all Jovi Lecca's design and implementation. The upstream project's documentation and full release history are maintained in its own repository: <https://github.com/JoviLecca/dsh-CAIT>.
@@ -82,36 +82,26 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+
+#### Learn help and doc numbers in 1.2.29
+
+- A **Help** button next to “learn from reference files” explains the three modes, the default “fill gaps only” merge, the priority order, the quota and the learning history.
+- Documented numbers now match the release: 17 test suites, 43 enhancements (01–43) and 1109 locale keys.
+
+#### Multi-file preset learning and inbox AI in 1.2.28
+
+- **Separate entries**: “Pre-translate” only pre-translates and “AI assistant” only chats; the assistant dialog no longer starts pre-translation.
+- Learn from several reference files at once: up to 3 per side in the two-file mode, 3 in each single-file mode, each removable.
+- Merge results with “fill gaps only” (default), “replace all”, or per-field confirmation.
+- Each run records which files were used (12 entries max); a project may accumulate 12 files and 200k characters.
+- Documents in “uncategorised” can pre-translate and chat too: pre-translation confirms model and pending segments first and only uses global settings; re-translation and review still need a project.
+
 #### Staging-area confirm in 1.2.27
 
 - Confirming an uncategorized document is now labelled "Confirm into draft"; the first click explains that only the status changes, and offers "Don't remind me again".
 - The language pair on the welcome page and in the new/import dialogs is now a readable dropdown (20 built-in tags including en-US, zh-TW, pt-BR and es-419) with a one-click swap; a custom code is still available under "Other".
 - Projects now carry a language pair chosen when the project is created and fixed afterwards; documents inside a project reuse it, and a document with a different pair is refused when you try to move it in.
 - Creating a project is now a dialog (name + pair); legacy codes such as `eng`, `zho` or `zh-hans` are normalised when a store is opened.
-
-#### Inbox staging area, document rename and back in 1.2.26
-
-- **Fixed**: closing a tab now returns to that document’s project, and closing a background tab no longer leaves the editor.
-- "Inbox" is now a document staging area: it does not count towards the project total, its detail page keeps only the document table, and it cannot hold a project name, translation preset or resource bindings, nor be translated or used with AI (you are guided to move the document into a project first).
-- The project document table and "All documents" gain a rename action that changes only the name, never the segments or translations.
-- The top bar gains "← Back" (document → project → welcome), also bound to `Alt+←`.
-- The usage dialog gains readable purpose labels (single segment, batch pre-translate, AI assistant, batch review, segment review, AI retranslate, preset learning).
-- Fixed: inbox documents could call pre-translate, retranslate, review and chat directly from the API, bypassing the UI.
-- The inbox detail page keeps only the explanation and the document table; with an inbox document open, "AI console / Pre-translate / Deliver / More" are greyed out and point you to move the document first.
-- The editor header no longer shows project preset or project detail entries for inbox documents.
-- The AI assistant gains a "Help" button; the long explanation moved into a help page and the footer keeps one short line.
-- Fixed the rename dialog's "Cancel" button showing a raw key; `check:locales` now also fails on keys referenced in code but missing from the dictionaries.
-- AI preset conflicts default to filling the blanks; replacing existing text is an explicit choice.
-- Confirming an inbox document now only moves its status forward: nothing is written to translation memory. Replacing an existing preset and importing into a library both ask for confirmation first.
-#### Interaction and copy fixes in 1.2.25
-
-- The top bar gains a "Quit" button that closes the plugin window; when the browser refuses, it tells you to use the window's close button.
-- AI chat now asks about the active segment (it always read segment 1 before), and the dialog shows that segment's source and current translation.
-- The two buttons at the bottom of the AI assistant became "Review this segment and save as document/project preset", and the override hint says the document preset takes precedence.
-- The AI console gained task definitions (AI review, AI assistant), uses "AI assistant" consistently, and no longer crashes when opened from Settings.
-- The five CAT assistant entries sit on one row (translation memory, glossary, AI assistant, search, checks), and the active underline is down to 1.5px, level with the library button.
-- "Machine translation" is now "AI translation" in submenus and hints, and the brand name uses a heavier weight inside sentences.
-
 ### Translation memory
 
 - Multiple TM libraries with id, name, mount state, and a default write library.
@@ -508,7 +498,7 @@ cait/
 │  ├─ errors.js             # error code → message lookup
 │  ├─ react.js              # the only module that imports React
 │  ├─ styles.js             # CSS + px→var(--cait-u) scaling
-│  ├─ locales.js            # ZH/EN/JA dictionaries (1031 keys each)
+│  ├─ locales.js            # ZH/EN/JA dictionaries (1109 keys each)
 │  ├─ components/           # one module per surface
 │  └─ workbench/            # controller.js (state) + workbench.js (view)
 ├─ lib/                     # Host modules; the file map is OPTIMIZATIONS.md, appendix B
@@ -538,7 +528,7 @@ Requires Node.js 22+ and DSH `0.2.x`. Tested with DSH `0.2.2-rc.1` and Node
 ```sh
 npm install               # once
 npm run build:client      # regenerate client.js from client/
-npm test                  # the 13 suites in _dev/
+npm test                  # the 17 suites in _dev/
 npm run check:publish     # the artefact gate CI runs (every packaged module parses as ESM)
 ```
 
@@ -546,7 +536,7 @@ Contract checks:
 
 | Step | What it proves |
 | --- | --- |
-| `check:locales` | ZH/EN/JA have the same 1031 keys and the same `{placeholders}`; strict by default, so dead keys fail |
+| `check:locales` | ZH/EN/JA have the same 1109 keys and the same `{placeholders}`; strict by default, so dead keys fail |
 | `check:errors` | every error code raised in `lib/` resolves to a message |
 | `check:store` | every store mixin is registered and no name is shadowed |
 | `check:formats` | every export format and import extension is wired and offered |
@@ -555,7 +545,7 @@ Contract checks:
 | `check:api` | every RPC handler exists on the store and every client call exists |
 | `check:client` | `client.js` on disk equals what `client/` builds |
 | `check:undef` | no undefined identifiers in the sources |
-| `test` | 13 suites in `_dev/`, run one process at a time |
+| `test` | 17 suites in `_dev/`, run one process at a time |
 
 CI (`.github/workflows/publish-github-packages.yml`) runs `check:publish` only, on
 `v*` tags: it parses every packaged module as ESM with
@@ -631,16 +621,7 @@ Next candidates: multimodal image/vision input through DSH routes, Office paragr
 
 ## Changelog and versioning
 
-See [CHANGELOG.md](CHANGELOG.md). This fork has been numbered independently since `1.0.1`: `1.0.x` brought the plugin into DSH, settled the trilingual naming and set up the release pipeline; `1.1.x` completed the delivery package, batch actions, quoting, local endpoints and post-editing metrics; `1.2.x` introduced the project layer, reports and delivery bundles, the AI workspace, the AI console and the preset system. The current release is `1.2.24`. Versions `1.1.8` and earlier belong to upstream CAIT — see <https://github.com/JoviLecca/dsh-CAIT> for their history.
+See [CHANGELOG.md](CHANGELOG.md). This fork has been numbered independently since `1.0.1`: `1.0.x` brought the plugin into DSH, settled the trilingual naming and set up the release pipeline; `1.1.x` completed the delivery package, batch actions, quoting, local endpoints and post-editing metrics; `1.2.x` introduced the project layer, reports and delivery bundles, the AI workspace, the AI console and the preset system. The current release is `1.2.29`. Versions `1.1.8` and earlier belong to upstream CAIT — see <https://github.com/JoviLecca/dsh-CAIT> for their history.
 
 > **License:** Apache License 2.0 — see [LICENSE](LICENSE). Redistributions must
 > retain the attribution in [NOTICE](NOTICE).
-
-#### Multi-file preset learning in 1.2.28
-
-- **Separate entries**: "Pre-translate" only pre-translates (top bar and command palette start it directly; staging documents confirm first), and "AI assistant" only chats; the assistant dialog no longer holds a pre-translate button.
-- Learn from several references at once: up to three source and three translation files in pair mode, or three files in either single-file mode, each removable.
-- Merge the result as "fill empties only" (default), "replace all", or "ask per field"; the choice applies immediately.
-- Each round records which files it used (up to 12, for traceability only). A project may use 12 files and 200k characters in total, and the limit message says what is already used.
-
-- Inbox documents can be pre-translated and can use the AI assistant. Pre-translation asks once for the model and the number of segments, and only the global AI settings apply; AI rewrite and review still need a project.

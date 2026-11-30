@@ -1016,6 +1016,7 @@ function PresetModal({
   )
   const [imported, setImported] = useState(null)
   const [importError, setImportError] = useState('')
+  const [learnHelp, setLearnHelp] = useState(false)
   const learned = learn?.fields || null
   const sourceFields = learned || imported?.fields || null
   const sourceKeys = sourceFields ? Object.keys(sourceFields) : []
@@ -1220,7 +1221,35 @@ function PresetModal({
         { className: 'cait-learn-title' },
         h(Icon, { name: 'sparkles', size: 12 }),
         h('span', null, t('preset.learnTitle')),
+        h(
+          'button',
+          {
+            className: 'cait-btn cait-btn-ghost cait-learn-help-btn',
+            onClick: () => setLearnHelp((open) => !open),
+            title: t('preset.helpTitle'),
+          },
+          h(Icon, { name: 'book', size: 12 }),
+          t('preset.help'),
+        ),
       ),
+      learnHelp
+        ? h(
+            'div',
+            { className: 'cait-learn-help' },
+            h('strong', null, t('preset.helpTitle')),
+            h('p', null, t('preset.helpWhat')),
+            h('p', null, t('preset.helpModes')),
+            h('p', null, t('preset.helpRepeat')),
+            h('p', null, t('preset.helpPriority')),
+            h('p', null, t('preset.helpQuota')),
+            h('p', null, t('preset.helpRecords')),
+            h(
+              'button',
+              { className: 'cait-btn cait-btn-ghost', onClick: () => setLearnHelp(false) },
+              t('preset.helpClose'),
+            ),
+          )
+        : null,
       h(
         'div',
         { className: 'cait-learn-modes' },

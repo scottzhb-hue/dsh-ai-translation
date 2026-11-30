@@ -778,6 +778,11 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 /* —— 翻译预设对话框：归纳入口与冲突选择 —— */
 .cait-preset-learn{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin-bottom:10px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1)}
 .cait-learn-modes{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;align-self:flex-start;max-width:100%;box-sizing:border-box;padding:5px;border:1px solid var(--dsw-alias-border-l1);border-radius:26px;background:var(--dsw-alias-bg-base)}
+.cait-learn-help-btn{margin-left:auto;height:24px;padding:0 8px;font-size:11.5px;gap:4px}
+.cait-learn-help{padding:10px 12px;margin:2px 0 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.7}
+.cait-learn-help strong{display:block;margin-bottom:4px;color:var(--dsw-alias-label-primary);font-size:12px}
+.cait-learn-help p{margin:0 0 5px}
+.cait-learn-help .cait-btn{margin-top:2px}
 .cait-learn-title{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:600;color:var(--dsw-alias-label-primary)}
 .cait-learn-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cait-learn-actions .cait-learn-go{margin-left:auto}

@@ -2168,6 +2168,15 @@ var JA = {
   "usage.tooltip": "本日 {today} トークン · 累計 {total} トークン · {count} 回のリクエスト"
 };
 Object.assign(ZH, {
+  "preset.help": "帮助",
+  "preset.helpTitle": "怎么用参考文件归纳预设",
+  "preset.helpWhat": "从你已有的译稿里学「领域、读者、语气、补充说明、不译项、风格样例」，只回填下面的表单，不会自动保存。",
+  "preset.helpModes": "三种模式：双文档要原文与译文各一组并按列表一一对应；双语对照是一份两列的 DOCX/XLSX；仅译文只看译文，学的是文风与用词。",
+  "preset.helpRepeat": "重复归纳默认「只补空缺」，不会覆盖你手改过的字段；也可以选「全部替换」。",
+  "preset.helpPriority": "优先级：手工编辑 > 预设文件导入 > 参考文件归纳。",
+  "preset.helpQuota": "配额：每侧最多 3 份；同一项目累计 12 份、20 万字符；模型只读合计 3 万字符（每份前 60 行），超出会截断并在结果里标出。",
+  "preset.helpRecords": "每次归纳会记在预设的「学习记录」里（最多 12 条），只用于追溯，不会进入提示词。",
+  "preset.helpClose": "收起说明",
   "panel.qa": "检查",
   "panel.concordance": "检索",
   "panel.concordancePlaceholder": "在翻译记忆中检索…",
@@ -2358,6 +2367,15 @@ Object.assign(ZH, {
   "cmd.settings": "设置"
 });
 Object.assign(EN, {
+  "preset.help": "Help",
+  "preset.helpTitle": "How reference files become a preset",
+  "preset.helpWhat": "Reads your existing translations for domain, audience, tone, notes, do-not-translate terms and style samples, and only fills the form below. Nothing is saved automatically.",
+  "preset.helpModes": "Three modes: separate source and target files pair up by the two lists; a bilingual DOCX/XLSX has source and target columns; target-only learns wording and style from the target side.",
+  "preset.helpRepeat": "A repeat run fills only empty fields by default, so your hand edits survive; “replace all” overwrites them.",
+  "preset.helpPriority": "Priority: manual edits > imported preset file > learned from reference files.",
+  "preset.helpQuota": "Quota: up to 3 files per side; 12 files and 200k characters per project; the model reads 30k characters in total (first 60 lines of each file) and marks anything truncated.",
+  "preset.helpRecords": "Each run is recorded under “learning history” on the preset (12 entries max). It is for traceability only and never enters the prompt.",
+  "preset.helpClose": "Hide the notes",
   "panel.qa": "Checks",
   "panel.concordance": "Concordance",
   "panel.concordancePlaceholder": "Search translation memory…",
@@ -2548,6 +2566,15 @@ Object.assign(EN, {
   "cmd.settings": "Settings"
 });
 Object.assign(JA, {
+  "preset.help": "ヘルプ",
+  "preset.helpTitle": "参考ファイルからプリセットを作るには",
+  "preset.helpWhat": "既存の訳文から「領域・読者・トーン・補足・訳さない語・スタイル例」を学び、下のフォームに入れるだけです。自動保存はしません。",
+  "preset.helpModes": "3 つのモード：原文と訳文を別々に選ぶとリストの順に対応します。バイリンガルは 2 列の DOCX/XLSX。訳文のみは訳文の語彙と文体を学びます。",
+  "preset.helpRepeat": "再実行は既定で空欄だけを埋めるので、手で直した内容は残ります。「すべて置換」も選べます。",
+  "preset.helpPriority": "優先順位：手動編集 > プリセットファイルの読み込み > 参考ファイルからの学習。",
+  "preset.helpQuota": "上限：片側 3 件まで。1 プロジェクトで 12 件・20 万文字まで。モデルが読むのは合計 3 万文字（各ファイル先頭 60 行）で、超えた分は切り詰めて結果に表示します。",
+  "preset.helpRecords": "実行のたびにプリセットの「学習履歴」に残ります（最大 12 件）。追跡用で、プロンプトには入りません。",
+  "preset.helpClose": "説明を閉じる",
   "panel.qa": "チェック",
   "panel.concordance": "検索",
   "panel.concordancePlaceholder": "翻訳メモリを検索…",
@@ -3089,7 +3116,6 @@ Object.assign(ZH, {
   "ai.sectionInjection": "注入内容",
   "ai.sectionPreview": "预览将发送的内容",
   "ai.routesHint": "留空表示跟随全局；温度越低越保守。",
-  "ai.localNote": "本地端点在 插件设置 → 机器翻译 中配置；启用后 AI 翻译走本地端点，上面的路由暂不生效。",
   "ai.localChip": "本地端点优先",
   "ai.saveProject": "保存本项目设置",
   "ai.saveGlobal": "保存全局默认",
@@ -3142,7 +3168,6 @@ Object.assign(EN, {
   "ai.sectionInjection": "Injected content",
   "ai.sectionPreview": "Preview of what will be sent",
   "ai.routesHint": "Empty means follow the global default; a lower temperature is more conservative.",
-  "ai.localNote": "Configure the local endpoint under Plugin settings → Machine translation. While it is enabled, AI translation uses it and the route above does not apply.",
   "ai.localChip": "Local endpoint first",
   "ai.saveProject": "Save this project",
   "ai.saveGlobal": "Save global defaults",
@@ -3195,7 +3220,6 @@ Object.assign(JA, {
   "ai.sectionInjection": "注入内容",
   "ai.sectionPreview": "送信内容のプレビュー",
   "ai.routesHint": "空欄はグローバル既定に従います。温度が低いほど保守的です。",
-  "ai.localNote": "ローカルエンドポイントは プラグイン設定 → 機械翻訳 で設定します。有効な間は AI 翻訳がローカルを使い、上のルートは適用されません。",
   "ai.localChip": "ローカル優先",
   "ai.saveProject": "このプロジェクトを保存",
   "ai.saveGlobal": "グローバル既定を保存",
@@ -4543,6 +4567,11 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 /* —— 翻译预设对话框：归纳入口与冲突选择 —— */
 .cait-preset-learn{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin-bottom:10px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1)}
 .cait-learn-modes{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;align-self:flex-start;max-width:100%;box-sizing:border-box;padding:5px;border:1px solid var(--dsw-alias-border-l1);border-radius:26px;background:var(--dsw-alias-bg-base)}
+.cait-learn-help-btn{margin-left:auto;height:24px;padding:0 8px;font-size:11.5px;gap:4px}
+.cait-learn-help{padding:10px 12px;margin:2px 0 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.7}
+.cait-learn-help strong{display:block;margin-bottom:4px;color:var(--dsw-alias-label-primary);font-size:12px}
+.cait-learn-help p{margin:0 0 5px}
+.cait-learn-help .cait-btn{margin-top:2px}
 .cait-learn-title{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:600;color:var(--dsw-alias-label-primary)}
 .cait-learn-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cait-learn-actions .cait-learn-go{margin-left:auto}
@@ -11043,6 +11072,7 @@ function PresetModal({
   );
   const [imported, setImported] = useState(null);
   const [importError, setImportError] = useState("");
+  const [learnHelp, setLearnHelp] = useState(false);
   const learned = learn?.fields || null;
   const sourceFields = learned || imported?.fields || null;
   const sourceKeys = sourceFields ? Object.keys(sourceFields) : [];
@@ -11217,8 +11247,34 @@ ${value}` : value;
         "div",
         { className: "cait-learn-title" },
         h(Icon, { name: "sparkles", size: 12 }),
-        h("span", null, t("preset.learnTitle"))
+        h("span", null, t("preset.learnTitle")),
+        h(
+          "button",
+          {
+            className: "cait-btn cait-btn-ghost cait-learn-help-btn",
+            onClick: () => setLearnHelp((open) => !open),
+            title: t("preset.helpTitle")
+          },
+          h(Icon, { name: "book", size: 12 }),
+          t("preset.help")
+        )
       ),
+      learnHelp ? h(
+        "div",
+        { className: "cait-learn-help" },
+        h("strong", null, t("preset.helpTitle")),
+        h("p", null, t("preset.helpWhat")),
+        h("p", null, t("preset.helpModes")),
+        h("p", null, t("preset.helpRepeat")),
+        h("p", null, t("preset.helpPriority")),
+        h("p", null, t("preset.helpQuota")),
+        h("p", null, t("preset.helpRecords")),
+        h(
+          "button",
+          { className: "cait-btn cait-btn-ghost", onClick: () => setLearnHelp(false) },
+          t("preset.helpClose")
+        )
+      ) : null,
       h(
         "div",
         { className: "cait-learn-modes" },
