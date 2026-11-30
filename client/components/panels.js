@@ -139,8 +139,7 @@ function CatPanel({
         {
           className: 'cait-tab cait-tab-action',
           onClick: () => onOpenAiChat?.(),
-          disabled: inboxDoc,
-          title: inboxDoc ? t('ai.inboxLocked') : t('ai.openAssistant'),
+          title: t('ai.openAssistant'),
         },
         h(Icon, { name: 'sparkles', size: 13 }),
         t('ai.task.chat'),

@@ -463,9 +463,37 @@ function EditorPane({
       inboxDoc
         ? h(
             'div',
-            { className: 'cait-inbox-ai-hint' },
-            h(Icon, { name: 'sparkles', size: 12 }),
-            h('span', null, t('editor.inboxAiHint')),
+            { className: 'cait-revcol cait-rev-sugg cait-ai-col' },
+            h(
+              'section',
+              { className: 'cait-card cait-ai-card is-open' },
+              h(
+                'div',
+                { className: 'cait-ai-title' },
+                h('span', { className: 'cait-card-pill' }, t('editor.suggestion')),
+                baselineText
+                  ? h(
+                      'span',
+                      { className: 'cait-ai-tools' },
+                      h(
+                        'button',
+                        { className: 'cait-minibtn', type: 'button', onClick: () => onCopy(baselineText) },
+                        t('panel.copy'),
+                      ),
+                    )
+                  : null,
+              ),
+              baselineText
+                ? h('div', { className: 'cait-suggest-text' }, baselineText)
+                : h('div', { className: 'cait-suggest-empty' }, t('editor.noSuggestion')),
+              h('div', { className: 'cait-rev-hint' }, t('editor.baselineHint')),
+            ),
+            h(
+              'div',
+              { className: 'cait-inbox-ai-hint' },
+              h(Icon, { name: 'sparkles', size: 12 }),
+              h('span', null, t('editor.inboxAiNote')),
+            ),
           )
         : h(
         'section',

@@ -635,3 +635,12 @@ See [CHANGELOG.md](CHANGELOG.md). This fork has been numbered independently sinc
 
 > **License:** Apache License 2.0 — see [LICENSE](LICENSE). Redistributions must
 > retain the attribution in [NOTICE](NOTICE).
+
+#### Multi-file preset learning in 1.2.28
+
+- **Separate entries**: "Pre-translate" only pre-translates (top bar and command palette start it directly; staging documents confirm first), and "AI assistant" only chats; the assistant dialog no longer holds a pre-translate button.
+- Learn from several references at once: up to three source and three translation files in pair mode, or three files in either single-file mode, each removable.
+- Merge the result as "fill empties only" (default), "replace all", or "ask per field"; the choice applies immediately.
+- Each round records which files it used (up to 12, for traceability only). A project may use 12 files and 200k characters in total, and the limit message says what is already used.
+
+- Inbox documents can be pre-translated and can use the AI assistant. Pre-translation asks once for the model and the number of segments, and only the global AI settings apply; AI rewrite and review still need a project.

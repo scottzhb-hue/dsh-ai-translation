@@ -215,6 +215,10 @@ const CSS = `
 .cait-export-item{display:flex;align-items:center;gap:7px;width:100%;padding:7px 9px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font-size:11.5px;line-height:1.2;text-align:left;cursor:pointer}
 .cait-export-item:hover{background:var(--dsw-alias-bg-layer-3)}
 .cait-export-item svg{flex:0 0 auto;opacity:.72}
+.cait-prefill-facts{display:flex;flex-direction:column;gap:6px;padding:10px 12px;margin:10px 0;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-2)}
+.cait-prefill-facts>div{display:flex;gap:10px;font-size:12px}
+.cait-prefill-k{min-width:84px;color:var(--dsw-alias-label-secondary)}
+.cait-prefill-v{color:var(--dsw-alias-label-primary);font-weight:600}
 .cait-inbox-ai-hint{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.55}
 .cait-inbox-ai-hint svg{flex:0 0 auto;margin-top:1px;opacity:.6}
 .cait-doc-meta .cait-linkbtn{color:var(--dsw-alias-label-secondary)}
@@ -778,6 +782,17 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-learn-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cait-learn-actions .cait-learn-go{margin-left:auto}
 .cait-learn-hint{margin:0;line-height:1.45}
+.cait-learn-lists{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cait-learn-lists:has(.cait-learn-side:only-child){grid-template-columns:1fr}
+.cait-learn-side{display:flex;flex-direction:column;gap:6px;min-width:0;padding:9px 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-layer-1)}
+.cait-learn-side-label{font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--dsw-alias-label-tertiary)}
+.cait-learn-files{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cait-learn-file{display:flex;align-items:center;gap:6px;min-width:0;padding:3px 6px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-2)}
+.cait-learn-file-name{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--dsw-alias-label-secondary)}
+.cait-learn-file-x{border:0;background:transparent;color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:1;cursor:pointer;padding:0 2px}
+.cait-learn-file-x:hover{color:var(--dsw-alias-state-error-primary)}
+.cait-learn-merge{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cait-learn-side .cait-learn-btn{align-self:flex-start}
 .cait-chipbtn{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);border-radius:18px;padding:5px 12px;font-size:11.5px;font-weight:500;line-height:1.3;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease}
 .cait-chipbtn:hover:not(:disabled){border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 35%,var(--dsw-alias-border-l2));color:var(--dsw-alias-label-primary)}
 .cait-chipbtn.is-active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 20%,transparent);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 62%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dsw-alias-brand-primary) 32%,transparent);color:var(--dsw-alias-brand-primary);font-weight:600}

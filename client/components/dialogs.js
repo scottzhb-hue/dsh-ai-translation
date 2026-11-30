@@ -584,7 +584,7 @@ function docBriefHasFields(doc) {
   return DOC_BRIEF_KEYS.some((key) => String(brief[key] ?? "").trim())
 }
 
-function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, onClose, onSend, onSaveDocPreset, onSaveProjectPreset, onClear, onStartPreTranslate }) {
+function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, onClose, onSend, onSaveDocPreset, onSaveProjectPreset, onClear }) {
   const [text, setText] = useState("")
   const listRef = useRef(null)
   useEffect(() => {
@@ -621,7 +621,8 @@ function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, on
     )
   }
 
-  const hint = mode === "pretranslate" ? t("ai.pretranslateHint") : t("ai.hint")
+  const hint = t("ai.hint")
+  const inboxDoc = doc?.projectId === 'project_inbox'
   const bubble = (item, index) =>
     h(
       "div",
@@ -748,7 +749,7 @@ function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, on
               t('ai.saveDocPreset'),
             )
           : null,
-        ai.messages.length
+        ai.messages.length && !inboxDoc
           ? h(
               'button',
               { className: 'cait-btn cait-btn-ghost', onClick: onSaveProjectPreset, disabled: Boolean(ai.busy) || !doc },
@@ -765,13 +766,6 @@ function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, on
         h('button', { className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('ai.close')),
         ai.messages.length
           ? h('button', { className: 'cait-btn cait-btn-ghost', onClick: onClear, disabled: Boolean(ai.busy) }, t('ai.clear'))
-          : null,
-        mode === 'pretranslate'
-          ? h(
-              'button',
-              { className: 'cait-btn cait-btn-primary', onClick: onStartPreTranslate, disabled: Boolean(ai.busy) || !doc },
-              t('ai.startPreTranslate'),
-            )
           : null,
       ),
     ),
@@ -1015,7 +1009,11 @@ function PresetModal({
   })
   const [choices, setChoices] = useState({})
   const [learnMode, setLearnMode] = useState('bilingual')
-  const [picked, setPicked] = useState({ source: null, target: null, single: null })
+  const [mergeMode, setMergeMode] = useState('fill')
+  const [picked, setPicked] = useState({ source: [], target: [], single: [] })
+  const [learnSources, setLearnSources] = useState(
+    Array.isArray(initial.learnSources) ? initial.learnSources : [],
+  )
   const [imported, setImported] = useState(null)
   const [importError, setImportError] = useState('')
   const learned = learn?.fields || null
@@ -1025,22 +1023,33 @@ function PresetModal({
 
   useEffect(() => {
     if (!sourceFields) return
+    const replaceAll = mergeMode === 'all'
     setChoices((prev) => {
       const next = { ...prev }
       for (const key of sourceKeys) {
         const before = String(initial[key] || '').trim()
-        next[key] = next[key] || (before ? 'keep' : 'replace')
+        next[key] = next[key] || (replaceAll ? 'replace' : before ? 'keep' : 'replace')
       }
       return next
     })
     setForm((prev) => {
       const next = { ...prev }
       for (const key of sourceKeys) {
-        if (!String(initial[key] || '').trim()) next[key] = sourceFields[key]
+        if (replaceAll) next[key] = sourceFields[key]
+        else if (!String(prev[key] || '').trim()) next[key] = sourceFields[key]
       }
       return next
     })
-  }, [learned, imported])
+  }, [learned, imported, mergeMode])
+
+  useEffect(() => {
+    const entry = learn?.entry
+    if (!entry) return
+    setLearnSources((prev) => {
+      if (prev.some((item) => item.at === entry.at && item.round === entry.round)) return prev
+      return [...prev, entry].slice(-12)
+    })
+  }, [learn?.entry])
 
   const applyChoice = (key, mode) => {
     const value = sourceFields?.[key]
@@ -1054,33 +1063,86 @@ function PresetModal({
   const conflictRows = sourceKeys.filter((key) => String(initial[key] || '').trim())
 
 
+  const MAX_PER_SIDE = 3
   const canLearn =
-    learnMode === 'pair' ? Boolean(picked.source && picked.target) : Boolean(picked.single)
+    learnMode === 'pair'
+      ? picked.source.length > 0 && picked.target.length > 0
+      : picked.single.length > 0
+
+  const addFiles = (slot, list) => {
+    const merged = [...picked[slot], ...Array.from(list || [])].slice(0, MAX_PER_SIDE)
+    setPicked((prev) => ({ ...prev, [slot]: merged }))
+  }
+  const removeFile = (slot, index) =>
+    setPicked((prev) => ({ ...prev, [slot]: prev[slot].filter((_, at) => at !== index) }))
 
   const pickerInput = (slot, labelKey) =>
     h(
       'label',
       { className: 'cait-btn cait-btn-ghost cait-learn-btn' },
       h(Icon, { name: 'upload', size: 13 }),
-      picked[slot]?.name || t(labelKey),
+      t(labelKey),
       h('input', {
         type: 'file',
+        multiple: true,
         accept: '.docx,.xlsx,.txt,.md,.csv',
         style: { display: 'none' },
         disabled: Boolean(busy) || Boolean(learn?.busy),
         onChange: (event) => {
-          const file = event.target.files?.[0] || null
+          const files = Array.from(event.target.files || [])
           event.target.value = ''
-          if (file) setPicked((prev) => ({ ...prev, [slot]: file }))
+          if (files.length) addFiles(slot, files)
         },
       }),
     )
 
+  const fileList = (slot, labelKey) =>
+    h(
+      'div',
+      { className: 'cait-learn-side' },
+      h('span', { className: 'cait-learn-side-label' }, t(labelKey)),
+      picked[slot].length
+        ? h(
+            'div',
+            { className: 'cait-learn-files' },
+            picked[slot].map((file, index) =>
+              h(
+                'span',
+                { className: 'cait-learn-file', key: `${file.name}-${index}`, title: file.name },
+                h('span', { className: 'cait-learn-file-name' }, file.name),
+                h(
+                  'button',
+                  {
+                    className: 'cait-learn-file-x',
+                    title: t('preset.removeFile'),
+                    onClick: () => removeFile(slot, index),
+                    disabled: Boolean(busy) || Boolean(learn?.busy),
+                  },
+                  '×',
+                ),
+              ),
+            ),
+          )
+        : h('span', { className: 'cait-mt-hint' }, t('preset.noFile')),
+      pickerInput(slot, 'preset.pickFile'),
+      h(
+        'span',
+        { className: 'cait-mt-hint' },
+        t('preset.sideCount', { n: picked[slot].length, max: MAX_PER_SIDE }),
+      ),
+    )
+
   const startLearn = () => {
     if (!canLearn) return
-    const files = learnMode === 'pair' ? [picked.source, picked.target] : [picked.single]
-    setPicked({ source: null, target: null, single: null })
-    onLearn(files, learnMode)
+    const entries =
+      learnMode === 'pair'
+        ? [
+            ...picked.source.map((file) => ({ file, role: 'source' })),
+            ...picked.target.map((file) => ({ file, role: 'target' })),
+          ]
+        : picked.single.map((file) => ({ file, role: 'single' }))
+    setPicked({ source: [], target: [], single: [] })
+    onLearn(entries, learnMode)
   }
 
   const pickPresetFile = (event) => {
@@ -1181,9 +1243,14 @@ function PresetModal({
       ),
       h(
         'div',
+        { className: 'cait-learn-lists' },
+        learnMode === 'pair'
+          ? [fileList('source', 'preset.side.source'), fileList('target', 'preset.side.target')]
+          : fileList('single', 'preset.side.single'),
+      ),
+      h(
+        'div',
         { className: 'cait-learn-actions' },
-        learnMode === 'pair' ? pickerInput('source', 'preset.pickSource') : pickerInput('single', 'preset.pickFile'),
-        learnMode === 'pair' ? pickerInput('target', 'preset.pickTarget') : null,
         h(
           'button',
           {
@@ -1196,13 +1263,40 @@ function PresetModal({
         ),
       ),
       h(
-        'span',
-        { className: 'cait-mt-hint cait-learn-hint' },
-        t('preset.learnSummary'),
+        'div',
+        { className: 'cait-learn-merge' },
+        h('span', { className: 'cait-learn-side-label' }, t('preset.merge.title')),
+        ['fill', 'all', 'confirm'].map((id) =>
+          h(
+            'button',
+            {
+              key: id,
+              className: `cait-chipbtn${mergeMode === id ? ' is-active' : ''}`,
+              onClick: () => setMergeMode(id),
+              disabled: Boolean(busy) || Boolean(learn?.busy),
+            },
+            t(`preset.merge.${id}`),
+          ),
+        ),
       ),
+      h('span', { className: 'cait-mt-hint cait-learn-hint' }, t('preset.learnSummary')),
+      learn?.quota
+        ? h(
+            'span',
+            { className: 'cait-mt-hint' },
+            t('preset.quota', { files: learn.quota.files, maxFiles: learn.quota.maxFiles, chars: Math.round(learn.quota.chars / 1000), maxChars: Math.round(learn.quota.maxChars / 10000) }),
+          )
+        : h('span', { className: 'cait-mt-hint' }, t('preset.quotaHint')),
       learn?.error ? h('span', { className: 'cait-mt-error' }, learn.error) : null,
       learn?.sources?.length
         ? h('span', { className: 'cait-mt-hint' }, t('preset.learnedFrom', { names: learn.sources.join('、') }))
+        : null,
+      learnSources.length
+        ? h(
+            'span',
+            { className: 'cait-mt-hint' },
+            t('preset.learnSourcesCount', { n: learnSources.length }),
+          )
         : null,
     ),
     imported
@@ -1299,7 +1393,7 @@ function PresetModal({
         'button',
         {
           className: 'cait-btn cait-btn-primary',
-          onClick: () => onSave(form),
+          onClick: () => onSave({ ...form, learnSources: learnSources.length ? learnSources : undefined }),
           disabled: Boolean(busy),
         },
         busy ? h(Spinner) : null,
@@ -1343,6 +1437,28 @@ function RenameDocModal({ t, doc, busy, onClose, onSave }) {
       { className: 'cait-modal-actions' },
       h('button', { type: 'button', className: 'cait-btn', disabled: Boolean(busy), onClick: onClose }, t('panel.cancel')),
       h('button', { type: 'button', className: 'cait-btn cait-btn-primary', disabled: Boolean(busy), onClick: submit }, t('projects.renameDocSave')),
+    ),
+  )
+}
+
+function PrefillConfirmModal({ t, doc, pending, route, busy, onClose, onConfirm }) {
+  const model = [route?.provider, route?.model].filter(Boolean).join(' / ')
+  return h(
+    Modal,
+    { title: t('ai.prefillTitle'), onClose: busy ? undefined : onClose },
+    h('p', { className: 'cait-hint' }, t('ai.prefillBody')),
+    h(
+      'div',
+      { className: 'cait-prefill-facts' },
+      h('div', null, h('span', { className: 'cait-prefill-k' }, t('ai.prefillRoute')), h('span', { className: 'cait-prefill-v' }, model || t('ai.prefillFollows'))),
+      h('div', null, h('span', { className: 'cait-prefill-k' }, t('ai.prefillCount')), h('span', { className: 'cait-prefill-v' }, String(pending ?? 0))),
+    ),
+    h('p', { className: 'cait-hint' }, t('ai.prefillScope')),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn', disabled: Boolean(busy), onClick: onClose }, t('panel.cancel')),
+      h('button', { type: 'button', className: 'cait-btn cait-btn-primary', disabled: Boolean(busy), onClick: onConfirm }, busy ? h(Spinner) : t('ai.prefillGo')),
     ),
   )
 }
@@ -2061,6 +2177,7 @@ function AnalysisModal({ t, analysis, busy, onClose }) {
 }
 
 export {
+  PrefillConfirmModal,
   RenameDocModal,
   ExportModal,
   SettingsModal,

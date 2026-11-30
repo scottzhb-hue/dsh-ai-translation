@@ -24,6 +24,7 @@ import {
   ResourceModal,
   AnalysisModal,
   RenameDocModal,
+  PrefillConfirmModal,
 } from './dialogs.js'
 import { DeliveryModal, BatchModal, QuoteModal } from './workflow.js'
 import { ProjectsPage, ProjectPicker, ProjectUnsaved } from './projects.js'
@@ -113,6 +114,7 @@ function Workbench({ i18n, translate }) {
     report,
     refreshState,
     runPreTranslate,
+    startPreTranslate,
     cancelPreTranslate,
     saveDraft,
     chooseSegment,
@@ -222,6 +224,8 @@ function Workbench({ i18n, translate }) {
     openHome,
     goBack,
     openRenameDocument,
+    openPrefillConfirm,
+    confirmPrefill,
     saveRenameDocument,
     openProjectFromHome,
     newDocumentInProject,
@@ -382,7 +386,7 @@ function Workbench({ i18n, translate }) {
       title: t('cmd.pretranslate'),
       hint: '',
       docOnly: true,
-      run: () => openAiChat('pretranslate'),
+      run: () => startPreTranslate(),
     },
     {
       id: 'replace',
@@ -485,7 +489,7 @@ function Workbench({ i18n, translate }) {
       onOpenDoc: requestOpenDocument,
       onCloseDoc: closeDocumentTab,
       pre,
-      onPreTranslate: () => openAiChat('pretranslate'),
+      onPreTranslate: () => startPreTranslate(),
       onCancelPreTranslate: cancelPreTranslate,
       onOpenDelivery: openDelivery,
       onOpenBatch: openBatch,
@@ -625,12 +629,11 @@ function Workbench({ i18n, translate }) {
                       borderBottom: '1px solid var(--dsw-alias-border-l1)',
                     },
                   },
-                  h('span', { className: `cait-ai-bar-chip${inboxDoc ? ' is-disabled' : ''}` }, t('ai.barLabel')),
+                  h('span', { className: 'cait-ai-bar-chip' }, t('ai.barLabel')),
                   h('input', {
                     className: 'cait-input',
                     style: { flex: 1, minWidth: 0 },
                     value: aiQuick,
-                    disabled: inboxDoc,
                     placeholder: t('ai.barPlaceholder'),
                     onChange: (event) => setAiQuick(event.target.value),
                     onKeyDown: (event) => {
@@ -647,7 +650,6 @@ function Workbench({ i18n, translate }) {
                     {
                       className: 'cait-btn cait-btn-ghost',
                       onClick: () => openAiChat('chat'),
-                      disabled: inboxDoc,
                       title: inboxDoc ? t('ai.inboxLocked') : undefined,
                     },
                     t('ai.barOpen'),
@@ -840,7 +842,7 @@ function Workbench({ i18n, translate }) {
           doc,
           ai,
           busy,
-          mode: modal.mode || 'chat',
+          mode: modal.mode === 'brief' ? 'brief' : 'chat',
           segment: doc.segments?.[index] || null,
           index,
           total: doc.segments?.length || 0,
@@ -849,10 +851,6 @@ function Workbench({ i18n, translate }) {
         onSaveDocPreset: () => saveAiPreset("doc"),
         onSaveProjectPreset: () => saveAiPreset("project"),
           onClear: clearAi,
-          onStartPreTranslate: () => {
-            setModal(null)
-            runPreTranslate()
-          },
         })
       : null,
     modal?.type === 'term'
@@ -1067,6 +1065,19 @@ function Workbench({ i18n, translate }) {
           busy: busy === 'ai-gate',
           onClose: cancelAiGate,
           onResolve: resolveAiGate,
+        })
+      : null,
+    modal?.type === 'prefillConfirm'
+      ? h(PrefillConfirmModal, {
+          t,
+          doc:
+            (data.documents || []).find((item) => item.id === modal.documentId) ||
+            data.activeDocument || { id: modal.documentId },
+          pending: modal.pending,
+          route: modal.route,
+          busy: pre.running,
+          onClose: () => setModal(null),
+          onConfirm: confirmPrefill,
         })
       : null,
     modal?.type === 'renameDoc'

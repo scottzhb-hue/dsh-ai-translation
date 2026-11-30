@@ -344,7 +344,7 @@ function Topbar({
             h('span', { className: 'cait-btn-label' }, t('ai.consoleShort')),
           )
         : null,
-      h(UsageBadge, { t, usage, onOpen: onUsage, disabled: inboxDoc, title: inboxDoc ? t('ai.inboxLocked') : undefined }),
+      h(UsageBadge, { t, usage, onOpen: onUsage, disabled: !usage }),
       documentsView && pre && pre.running
         ? h(
             'span',
@@ -370,8 +370,8 @@ function Topbar({
             {
               className: 'cait-btn',
               onClick: onPreTranslate,
-              disabled: Boolean(busy) || !doc || inboxDoc || !(doc.progress?.total > 0),
-              title: inboxDoc ? t('ai.inboxLocked') : t('pretranslate.title'),
+              disabled: Boolean(busy) || !doc || !(doc.progress?.total > 0),
+              title: t('pretranslate.title'),
             },
             h(Icon, { name: 'sparkles', size: 14 }),
             h('span', { className: 'cait-btn-label' }, t('pretranslate.start')),

@@ -310,15 +310,66 @@ export function useWorkbenchController({ i18n, translate }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [busy])
 
+  const inboxDocument = (target) => Boolean(target && target.projectId === 'project_inbox')
+
+  /**
+   * Inbox documents may be pre-translated, but only after an explicit
+   * confirmation: the run uses the global AI settings and spends real tokens.
+   */
+  const openPrefillConfirm = async () => {
+    const active = data?.activeDocument
+    if (!active) return
+    const progress = active.progress || { confirmed: 0, translated: 0, total: 0 }
+    const pending = Math.max(
+      0,
+      (progress.total || 0) - (progress.confirmed || 0) - (progress.translated || 0),
+    )
+    let route = null
+    try {
+      const preview = await rpc('previewAiContext', { documentId: active.id, index: 0, task: 'revise' })
+      route = preview?.route ?? null
+    } catch {
+      route = null
+    }
+    setModal({ type: 'prefillConfirm', documentId: active.id, pending, route })
+  }
+
+  const confirmPrefill = async () => {
+    setModal(null)
+    await runPreTranslate(true)
+  }
+
+  /**
+   * 预翻译是独立功能：先判断有没有待译句段，未分类再弹确认，其余直接开跑。
+   * 与 AI 助理完全分开，任何入口（顶栏、命令面板）都走这里。
+   */
+  const startPreTranslate = async () => {
+    const active = data?.activeDocument
+    if (!active || pre.running) return
+    const progress = active.progress || { confirmed: 0, translated: 0, total: 0 }
+    const pending = Math.max(
+      0,
+      (progress.total || 0) - (progress.confirmed || 0) - (progress.translated || 0),
+    )
+    if (pending <= 0) {
+      notify(t('toast.preNothing'))
+      return
+    }
+    if (inboxDocument(active)) {
+      await openPrefillConfirm()
+      return
+    }
+    await runPreTranslate()
+  }
+
   // The client drives pre-translation block by block instead of asking the
   // host for a background job: a block is one RPC, cancellation is simply
   // "stop looping", and every finished block is already persisted.
   const runPreTranslate = async (force = false) => {
     const active = data?.activeDocument
     if (!active || pre.running) return
-    if (!force && !active.projectId) {
-      setPendingAi({ kind: 'preTranslate', args: {} })
-      setModal({ type: 'projectRequired', reason: 'translate' })
+    if (!force && inboxDocument(active)) {
+      await openPrefillConfirm()
       return
     }
     preCancelRef.current = false
@@ -1116,14 +1167,9 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }, [modal?.type, doc?.id])
 
-  const openAiChat = (mode, force = false) => {
+  const openAiChat = (mode) => {
     if (!doc) {
       notify(t("ai.noDocument"), "error")
-      return
-    }
-    if (!force && aiInInbox()) {
-      setPendingAi({ kind: "chat", args: { mode } })
-      setModal({ type: "projectRequired", reason: "chat" })
       return
     }
     const nextMode = mode || "chat"
@@ -1252,7 +1298,7 @@ export function useWorkbenchController({ i18n, translate }) {
     else if (pending.kind === 'segmentReview') {
       await runSegmentReview(pending.args?.pasted || '', true)
     } else if (pending.kind === 'review') await runReview(pending.args?.target || 'page', true)
-    else if (pending.kind === 'chat') openAiChat(pending.args?.mode || 'chat', true)
+    else if (pending.kind === 'chat') openAiChat(pending.args?.mode || 'chat')
     else if (pending.kind === 'console') await openAiConsole(projectId, true)
     else if (pending.kind === 'preTranslate') await runPreTranslate(true)
   }
@@ -1696,13 +1742,17 @@ export function useWorkbenchController({ i18n, translate }) {
       setBusy('')
     }
   }
-  const learnPreset = async (files, mode = 'bilingual') => {
+  const learnPreset = async (entries, mode = 'bilingual') => {
     if (!presetModal) return
     setPresetModal((prev) => (prev ? { ...prev, learn: { ...(prev.learn || {}), busy: true, error: '' } } : prev))
     try {
       const payload = []
-      for (const file of files.slice(0, 3)) {
-        payload.push({ name: file.name, base64: await fileToBase64(file) })
+      for (const entry of entries.slice(0, 6)) {
+        payload.push({
+          name: entry.file.name,
+          base64: await fileToBase64(entry.file),
+          role: entry.role === 'target' ? 'target' : entry.role === 'source' ? 'source' : 'single',
+        })
       }
       const result = await rpc('learnPreset', {
         files: payload,
@@ -1710,9 +1760,22 @@ export function useWorkbenchController({ i18n, translate }) {
         target: presetModal.scope === 'project' ? 'project' : 'doc',
         documentId: doc?.id,
         projectId: presetModal.projectId || doc?.projectId || 'project_inbox',
+        learnSources: presetModal.brief?.learnSources || [],
       })
       setPresetModal((prev) =>
-        prev ? { ...prev, learn: { busy: false, error: '', fields: result.fields, sources: result.sources } } : prev,
+        prev
+          ? {
+              ...prev,
+              learn: {
+                busy: false,
+                error: '',
+                fields: result.fields,
+                sources: result.sources,
+                entry: result.entry,
+                quota: result.quota,
+              },
+            }
+          : prev,
       )
     } catch (error) {
       const message = describeError(error, t)
@@ -3724,6 +3787,9 @@ export function useWorkbenchController({ i18n, translate }) {
     openRenameDocument,
     saveRenameDocument,
     goBack,
+    openPrefillConfirm,
+    confirmPrefill,
+    startPreTranslate,
     openProjectFromHome,
     newDocumentInProject,
     reorderDocument,
