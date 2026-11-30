@@ -1,5 +1,5 @@
 import { h, useState, useEffect, useRef } from '../react.js'
-import { LANGUAGES } from '../helpers.js'
+import { LanguageField, SwapLanguages } from './language-field.js'
 import { formatBytes, stripExtension } from '../rpc.js'
 import { Spinner, Icon, Modal } from './base.js'
 
@@ -129,21 +129,32 @@ function DocumentSourceForm({
   fixedMode = '',
   progress = null,
   onCancelImport = null,
+  languageLock = null,
 }) {
   const [mode, setMode] = useState(fixedMode || defaultMode)
   const [name, setName] = useState('')
   const [text, setText] = useState('')
   const [files, setFiles] = useState([])
   const [skipped, setSkipped] = useState([])
-  const [sourceLang, setSourceLang] = useState(settings.sourceLang || 'en')
-  const [targetLang, setTargetLang] = useState(settings.targetLang || 'zh-CN')
+  const [sourceLang, setSourceLang] = useState(
+    languageLock?.sourceLang || settings.sourceLang || 'en',
+  )
+  const [targetLang, setTargetLang] = useState(
+    languageLock?.targetLang || settings.targetLang || 'zh-CN',
+  )
   const [csvSourceColumn, setCsvSourceColumn] = useState('')
   const [csvTargetColumn, setCsvTargetColumn] = useState('')
 
   useEffect(() => {
+    // 项目内新建文档：语言对由项目决定，创建后不可改。
+    if (languageLock?.sourceLang) {
+      setSourceLang(languageLock.sourceLang)
+      setTargetLang(languageLock.targetLang)
+      return
+    }
     if (settings.sourceLang) setSourceLang(settings.sourceLang)
     if (settings.targetLang) setTargetLang(settings.targetLang)
-  }, [settings.sourceLang, settings.targetLang])
+  }, [settings.sourceLang, settings.targetLang, languageLock?.sourceLang, languageLock?.targetLang])
 
   // 独立入口（新建 / 导入）没有标签页，模式由调用方固定。
   useEffect(() => {
@@ -232,33 +243,31 @@ function DocumentSourceForm({
         'label',
         { className: 'cait-field' },
         h('span', null, t('modal.new.sourceLang')),
-        h(
-          'select',
-          {
-            className: 'cait-input',
-            value: sourceLang,
-            onChange: (event) => setSourceLang(event.target.value),
-          },
-          LANGUAGES.map(([code, label]) =>
-            h('option', { key: code, value: code }, `${label} (${code})`),
-          ),
-        ),
+        h(LanguageField, {
+          t,
+          value: sourceLang,
+          onChange: setSourceLang,
+          disabled: Boolean(busy) || Boolean(languageLock),
+        }),
       ),
+      h(SwapLanguages, {
+        t,
+        disabled: Boolean(busy) || Boolean(languageLock),
+        onSwap: () => {
+          setSourceLang(targetLang)
+          setTargetLang(sourceLang)
+        },
+      }),
       h(
         'label',
         { className: 'cait-field' },
         h('span', null, t('modal.new.targetLang')),
-        h(
-          'select',
-          {
-            className: 'cait-input',
-            value: targetLang,
-            onChange: (event) => setTargetLang(event.target.value),
-          },
-          LANGUAGES.map(([code, label]) =>
-            h('option', { key: code, value: code }, `${label} (${code})`),
-          ),
-        ),
+        h(LanguageField, {
+          t,
+          value: targetLang,
+          onChange: setTargetLang,
+          disabled: Boolean(busy) || Boolean(languageLock),
+        }),
       ),
     ),
     isCsv
@@ -385,7 +394,15 @@ function DocModalShell({
   )
 }
 
-function NewDocModal({ t, settings, busy, projectName = '', onClose, onCreate }) {
+function NewDocModal({
+  t,
+  settings,
+  busy,
+  projectName = '',
+  languageLock = null,
+  onClose,
+  onCreate,
+}) {
   return h(DocModalShell, {
     t,
     settings,
@@ -394,6 +411,7 @@ function NewDocModal({ t, settings, busy, projectName = '', onClose, onCreate })
     projectName,
     submitLabel: t('modal.new.create'),
     fixedMode: 'text',
+    languageLock,
     onClose,
     onCreate,
   })
@@ -404,6 +422,7 @@ function ImportDocModal({
   settings,
   busy,
   projectName = '',
+  languageLock = null,
   progress = null,
   onCancelImport,
   onClose,
@@ -417,6 +436,7 @@ function ImportDocModal({
     projectName,
     submitLabel: t('modal.import.submit'),
     fixedMode: 'file',
+    languageLock,
     onClose,
     onCreate,
     progress,

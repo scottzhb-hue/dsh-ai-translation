@@ -536,11 +536,23 @@ function SettingsModal({
   )
 }
 
-function ConfirmModal({ t, state, busy, onClose, onConfirm }) {
+function ConfirmModal({ t, state, busy, onClose, onConfirm, onRemember }) {
   return h(
     Modal,
     { title: state.title || t('modal.confirm.title'), onClose },
     h('p', { className: 'cait-confirm-text' }, state.message),
+    state.checkbox
+      ? h(
+          'label',
+          { className: 'cait-confirm-check' },
+          h('input', {
+            type: 'checkbox',
+            checked: Boolean(state.remember),
+            onChange: (event) => onRemember?.(event.currentTarget.checked),
+          }),
+          h('span', null, state.checkbox),
+        )
+      : null,
     h(
       'div',
       { className: 'cait-modal-actions' },
@@ -551,7 +563,11 @@ function ConfirmModal({ t, state, busy, onClose, onConfirm }) {
       ),
       h(
         'button',
-        { className: 'cait-btn cait-btn-danger', onClick: onConfirm, disabled: Boolean(busy) },
+        {
+          className: state.danger === false ? 'cait-btn cait-btn-primary' : 'cait-btn cait-btn-danger',
+          onClick: onConfirm,
+          disabled: Boolean(busy),
+        },
         busy ? h(Spinner) : null,
         state.confirmLabel || t('modal.confirm.ok'),
       ),

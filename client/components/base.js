@@ -44,6 +44,7 @@ function Icon({ name, size = 16 }) {
     refresh: ['M13 8a5 5 0 1 1-1.5-3.6', 'M13 2v3h-3'],
     arrowRight: ['M2 8h11', 'M9 4l4 4-4 4'],
     arrowLeft: ['M14 8H3', 'M7 4L3 8l4 4'],
+    swap: ['M3 4h8', 'M8.5 1.8L11 4l-2.5 2.2', 'M13 12H5', 'M7.5 9.8L5 12l2.5 2.2'],
   arrowUp: ['M8 13V3', 'M4 7l4-4 4 4'],
   arrowDown: ['M8 3v10', 'M4 9l4 4 4-4'],
     play: ['M4 2l9 6-9 6z'],

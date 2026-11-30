@@ -734,9 +734,12 @@ function EditorPane({
           disabled: Boolean(busy) || Boolean(segment.locked) || !draft.trim(),
         },
         busy === 'confirm' ? h(Spinner) : h(Icon, { name: 'check', size: 14 }),
-        segment.status === 'confirmed' ? t('editor.update') : t('editor.confirm'),
+        inboxDoc
+          ? t('editor.confirmDraft')
+          : segment.status === 'confirmed'
+            ? t('editor.update')
+            : t('editor.confirm'),
       ),
-      inboxDoc ? h('span', { className: 'cait-inbox-notm' }, t('editor.inboxNoTm')) : null,
       segment.status === 'confirmed'
         ? h(
             'button',

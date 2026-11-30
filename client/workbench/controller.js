@@ -619,7 +619,7 @@ export function useWorkbenchController({ i18n, translate }) {
     setDirty(value !== (segment?.target || ''))
   }
 
-  const confirmSegment = async () => {
+  const doConfirmSegment = async () => {
     if (!doc || busy) return
     if (!draft.trim()) {
       notify(t('editor.emptyTarget'), 'error')
@@ -646,6 +646,29 @@ export function useWorkbenchController({ i18n, translate }) {
     } finally {
       setBusy('')
     }
+  }
+
+  // 「确认」在暂存区不写记忆库：第一次点击前给出说明，允许勾选「不再提醒」。
+  const confirmSegment = async () => {
+    if (!doc || busy) return
+    if (!draft.trim()) {
+      notify(t('editor.emptyTarget'), 'error')
+      textareaRef.current?.focus()
+      return
+    }
+    if (aiInInbox() && !inboxConfirmSilenced()) {
+      openConfirm({
+        title: t('editor.inboxNoTmTitle'),
+        message: t('editor.inboxNoTmBody'),
+        confirmLabel: t('editor.confirmDraft'),
+        checkbox: t('editor.inboxNoTmDontAsk'),
+        remember: false,
+        danger: false,
+        action: doConfirmSegment,
+      })
+      return
+    }
+    await doConfirmSegment()
   }
 
   const adoptSuggestion = async () => {
@@ -1110,6 +1133,23 @@ export function useWorkbenchController({ i18n, translate }) {
 
   // ── 未分类：先移出，再继续原来的动作 ──────────────────────────────────────
   const INBOX_PROJECT_ID = 'project_inbox'
+  const INBOX_CONFIRM_SILENCE_KEY = 'cait.inboxConfirmSilenced'
+  const inboxConfirmSilenced = () => {
+    try {
+      return window.localStorage.getItem(INBOX_CONFIRM_SILENCE_KEY) === '1'
+    } catch {
+      return false
+    }
+  }
+  const inboxConfirmSilence = () => {
+    try {
+      window.localStorage.setItem(INBOX_CONFIRM_SILENCE_KEY, '1')
+    } catch {
+      // 浏览器禁用存储时保持每次提醒，不影响主流程。
+    }
+  }
+  const rememberConfirmChoice = (value) =>
+    setModal((current) => (current ? { ...current, remember: Boolean(value) } : current))
   const aiInInbox = () => Boolean(doc && (!doc.projectId || doc.projectId === INBOX_PROJECT_ID))
 
   const emptyConsolePreview = () => ({ busy: false, error: '', result: null })
@@ -1227,7 +1267,12 @@ export function useWorkbenchController({ i18n, translate }) {
     let targetId = String(projectId || '')
     try {
       if (!targetId && String(newName || '').trim()) {
-        const created = await rpc('createProject', { name: String(newName).trim() })
+        // 新建的项目直接沿用当前文档的语言对，避免之后因不一致被拒绝。
+        const created = await rpc('createProject', {
+          name: String(newName).trim(),
+          sourceLang: doc.sourceLang,
+          targetLang: doc.targetLang,
+        })
         targetId = created.project.id
       }
       if (!targetId) return
@@ -2000,10 +2045,15 @@ export function useWorkbenchController({ i18n, translate }) {
     setProjectTab(next)
   }
 
-  const createProjectAction = async (name) => {
+  const createProjectAction = async (name, pair = null) => {
     setBusy('projects')
     try {
-      const result = await rpc('createProject', { name })
+      const result = await rpc('createProject', {
+        name,
+        ...(pair?.sourceLang && pair?.targetLang
+          ? { sourceLang: pair.sourceLang, targetLang: pair.targetLang }
+          : {}),
+      })
       clearProjectDraft(result.project.id)
       await refreshProjectList()
       await loadProjectDetail(result.project.id)
@@ -2349,7 +2399,14 @@ export function useWorkbenchController({ i18n, translate }) {
     try {
       targetId = String(projectId ?? '')
       if (!targetId && String(newName ?? '').trim()) {
-        const created = await rpc('createProject', { name: String(newName).trim() })
+        const ownerId = pending.documentId ?? (pending.documentIds || [])[0]
+        const owner = (data.documents || []).find((item) => item.id === ownerId)
+        const created = await rpc('createProject', {
+          name: String(newName).trim(),
+          ...(owner
+            ? { sourceLang: owner.sourceLang, targetLang: owner.targetLang }
+            : {}),
+        })
         targetId = created.project.id
       }
       const batch = pending.documentIds || []
@@ -3332,6 +3389,7 @@ export function useWorkbenchController({ i18n, translate }) {
 
   const runConfirm = async () => {
     if (!modal?.action) return
+    if (modal.checkbox && modal.remember) inboxConfirmSilence()
     setBusy('confirm-action')
     try {
       await modal.action()
@@ -3561,6 +3619,7 @@ export function useWorkbenchController({ i18n, translate }) {
     undoDraft,
     redoDraft,
     confirmSegment,
+    rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
     openDocument,

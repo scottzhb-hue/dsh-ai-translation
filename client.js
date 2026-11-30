@@ -3486,22 +3486,73 @@ Object.assign(JA, {
   "preset.overwriteJoin": "、"
 });
 Object.assign(ZH, {
-  "editor.inboxNoTm": "未分类文档不写入记忆库",
   "modal.confirm.importTitle": "导入到库？",
   "modal.confirm.importTm": "导入会把文件里的记忆条目写入当前翻译记忆库，并立即影响所有使用它的项目。",
   "modal.confirm.importGlossary": "导入会把文件里的术语写入当前术语库，并立即影响所有使用它的项目。"
 });
 Object.assign(EN, {
-  "editor.inboxNoTm": "Uncategorized documents are not written to memory",
   "modal.confirm.importTitle": "Import into the library?",
   "modal.confirm.importTm": "Importing writes these entries into the selected translation memory and affects every project that uses it right away.",
   "modal.confirm.importGlossary": "Importing writes these terms into the selected glossary and affects every project that uses it right away."
 });
 Object.assign(JA, {
-  "editor.inboxNoTm": "未分類の文書はメモリに書き込まれません",
   "modal.confirm.importTitle": "ライブラリにインポートしますか？",
   "modal.confirm.importTm": "インポートすると、選択した翻訳メモリに記憶が追加され、それを使うすべてのプロジェクトにすぐ反映されます。",
   "modal.confirm.importGlossary": "インポートすると、選択した用語集に用語が追加され、それを使うすべてのプロジェクトにすぐ反映されます。"
+});
+Object.assign(ZH, {
+  "editor.confirmDraft": "确认并写入草稿",
+  "editor.inboxNoTmTitle": "未分类文档不写入翻译记忆库",
+  "editor.inboxNoTmBody": "未分类是暂存区：这里的「确认」只把句段标记为已确认，译文不会进入记忆库。草稿（译文与确认状态）会随文档一起转移；移到项目后再确认，就会写入该项目的记忆库。在暂存区已经确认过的句段不会自动补写，需要重新确认一次。",
+  "editor.inboxNoTmDontAsk": "不再提醒"
+});
+Object.assign(EN, {
+  "editor.confirmDraft": "Confirm into draft",
+  "editor.inboxNoTmTitle": "Uncategorized documents skip translation memory",
+  "editor.inboxNoTmBody": "Uncategorized is a staging area: confirming here only marks the segment as confirmed, and the translation is not written to memory. Drafts (translations and confirmed state) move together with the document; confirm again after moving it into a project and the entry goes into that project memory. Segments already confirmed while in staging are not backfilled - confirm them once more to write them.",
+  "editor.inboxNoTmDontAsk": "Don't remind me again"
+});
+Object.assign(JA, {
+  "editor.confirmDraft": "確認して草稿へ",
+  "editor.inboxNoTmTitle": "未分類の文書は翻訳メモリに書き込まれません",
+  "editor.inboxNoTmBody": "未分類は一時置き場です：ここでの「確認」はセグメントを確認済みにするだけで、訳文は翻訳メモリに書き込まれません。草稿（訳文と確認状態）は文書と一緒に移動します。プロジェクトへ移動した後に確認すると、そのプロジェクトの翻訳メモリへ書き込まれます。一時置き場で確認済みのセグメントは自動では補われません。もう一度確認すると書き込まれます。",
+  "editor.inboxNoTmDontAsk": "今後は表示しない"
+});
+Object.assign(ZH, {
+  "lang.swap": "交换语言",
+  "lang.custom": "其它（自定义代码）",
+  "lang.customPlaceholder": "例如 xx 或 xx-YY",
+  "lang.unknown": "未知语言 {code}",
+  "lang.samePair": "源语言与目标语言不能相同。",
+  "projects.createTitle": "新建项目",
+  "projects.nameLabel": "项目名称",
+  "projects.create": "新建项目",
+  "projects.languagePair": "语言对",
+  "projects.langLockedHint": "语言对在创建项目时确定，之后不能修改；本项目内新建的文档沿用这一对语言。"
+});
+Object.assign(EN, {
+  "lang.swap": "Swap source and target",
+  "lang.custom": "Other (custom code)",
+  "lang.customPlaceholder": "e.g. xx or xx-YY",
+  "lang.unknown": "Unknown language {code}",
+  "lang.samePair": "Source and target languages must differ.",
+  "projects.createTitle": "New project",
+  "projects.nameLabel": "Project name",
+  "projects.create": "New project",
+  "projects.languagePair": "Language pair",
+  "projects.langLockedHint": "The pair is fixed when the project is created and cannot be changed later. Documents created in this project reuse it."
+});
+Object.assign(JA, {
+  "lang.swap": "言語を入れ替える",
+  "lang.custom": "その他（コードを入力）",
+  "lang.customPlaceholder": "例：xx または xx-YY",
+  "lang.unknown": "不明な言語 {code}",
+  "lang.samePair": "原文と訳文の言語は同じにできません。",
+  "projects.createTitle": "新規プロジェクト",
+  "projects.nameLabel": "プロジェクト名",
+  "projects.create": "新規プロジェクト",
+  "projects.languagePair": "言語ペア",
+  "projects.langLockedHint": "言語ペアはプロジェクト作成時に決まり、後から変更できません。このプロジェクトで作成するドキュメントはこのペアを引き継ぎます。"
 });
 var UI_DICTS = {
   zh: { ...ZH, ...WORKFLOW_DICTS.zh, ...PROJECT_DICTS.zh },
@@ -4095,6 +4146,8 @@ var CSS = `
 .cait-gate-count{flex:none;font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
 .cait-gate-empty{margin:0;font-size:11px;color:var(--dsw-alias-label-secondary)}
 .cait-modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:14px}
+.cait-confirm-check{display:inline-flex;align-items:center;gap:7px;margin:10px 0 2px;font-size:11.5px;color:var(--dsw-alias-label-secondary);cursor:pointer;user-select:none}
+.cait-confirm-check input{width:13px;height:13px;accent-color:var(--dsw-alias-brand-primary)}
 .cait-confirm-text{margin:0;font-size:12px;line-height:1.65;color:var(--dsw-alias-label-secondary)}
 .cait-modal-hint{margin:0;font-size:11px;line-height:1.6;color:var(--dsw-alias-label-secondary)}
 .cait-modal-project{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:6px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary)}
@@ -4655,6 +4708,7 @@ function Icon({ name, size = 16 }) {
     refresh: ["M13 8a5 5 0 1 1-1.5-3.6", "M13 2v3h-3"],
     arrowRight: ["M2 8h11", "M9 4l4 4-4 4"],
     arrowLeft: ["M14 8H3", "M7 4L3 8l4 4"],
+    swap: ["M3 4h8", "M8.5 1.8L11 4l-2.5 2.2", "M13 12H5", "M7.5 9.8L5 12l2.5 2.2"],
     arrowUp: ["M8 13V3", "M4 7l4-4 4 4"],
     arrowDown: ["M8 3v10", "M4 9l4 4 4-4"],
     play: ["M4 2l9 6-9 6z"],
@@ -4813,6 +4867,130 @@ function Toast({ toast }) {
   );
 }
 
+// client/components/language-field.js
+var BUILTIN_LANGUAGE_CODES = [
+  "en",
+  "en-US",
+  "en-GB",
+  "zh-CN",
+  "zh-TW",
+  "pt",
+  "pt-BR",
+  "pt-PT",
+  "es",
+  "es-ES",
+  "es-419",
+  "fr",
+  "fr-FR",
+  "fr-CA",
+  "ja",
+  "ko",
+  "de",
+  "ru",
+  "ar",
+  "it"
+];
+var CUSTOM = "__custom__";
+var displayNames = null;
+function uiLocale() {
+  if (typeof document !== "undefined" && document.documentElement?.lang) {
+    return document.documentElement.lang;
+  }
+  if (typeof navigator !== "undefined" && navigator.language) return navigator.language;
+  return "en";
+}
+function languageNames() {
+  if (displayNames) return displayNames;
+  try {
+    displayNames = new Intl.DisplayNames([uiLocale()], { type: "language", fallback: "code" });
+  } catch {
+    displayNames = null;
+  }
+  return displayNames;
+}
+function languageLabel(code, t) {
+  const value = String(code || "");
+  if (!value) return "";
+  const api = languageNames();
+  if (api) {
+    try {
+      const name = api.of(value);
+      if (name && name !== value) return name;
+    } catch {
+    }
+  }
+  return t ? t("lang.unknown", { code: value }) : value;
+}
+function isBuiltin(code) {
+  return BUILTIN_LANGUAGE_CODES.includes(code);
+}
+function LanguageField({ t, value, onChange, disabled = false, id }) {
+  const [custom, setCustom] = useState(() => Boolean(value) && !isBuiltin(value));
+  const [draft, setDraft] = useState(() => isBuiltin(value) ? "" : String(value || ""));
+  useEffect(() => {
+    const builtin = isBuiltin(value);
+    setCustom(!builtin && Boolean(value));
+    setDraft(builtin ? "" : String(value || ""));
+  }, [value]);
+  const selectValue = custom ? CUSTOM : value || "";
+  return h(
+    "span",
+    { className: "cait-langfield" },
+    h(
+      "select",
+      {
+        id,
+        className: "cait-input cait-langfield-select",
+        value: selectValue,
+        disabled,
+        onChange: (event) => {
+          const next = event.target.value;
+          if (next === CUSTOM) {
+            setCustom(true);
+            setDraft("");
+            onChange("");
+            return;
+          }
+          setCustom(false);
+          setDraft("");
+          onChange(next);
+        }
+      },
+      BUILTIN_LANGUAGE_CODES.map(
+        (code) => h("option", { key: code, value: code }, `${languageLabel(code, t)} · ${code}`)
+      ),
+      custom && value && !isBuiltin(value) ? h("option", { key: "__current", value }, `${value} · ${t("lang.custom")}`) : null,
+      h("option", { key: CUSTOM, value: CUSTOM }, t("lang.custom"))
+    ),
+    custom ? h("input", {
+      className: "cait-input cait-langfield-code",
+      value: draft,
+      disabled,
+      placeholder: t("lang.customPlaceholder"),
+      spellCheck: false,
+      onChange: (event) => {
+        const next = event.target.value.trim();
+        setDraft(next);
+        onChange(next);
+      }
+    }) : null
+  );
+}
+function SwapLanguages({ t, disabled, onSwap }) {
+  return h(
+    "button",
+    {
+      type: "button",
+      className: "cait-btn cait-btn-ghost cait-langswap",
+      title: t("lang.swap"),
+      "aria-label": t("lang.swap"),
+      disabled,
+      onClick: onSwap
+    },
+    h(Icon, { name: "swap", size: 13 })
+  );
+}
+
 // client/components/forms.js
 var MAX_IMPORT_FILES = 20;
 var MAX_FILE_BYTES = 28 * 1024 * 1024;
@@ -4913,21 +5091,31 @@ function DocumentSourceForm({
   defaultMode = "text",
   fixedMode = "",
   progress = null,
-  onCancelImport = null
+  onCancelImport = null,
+  languageLock = null
 }) {
   const [mode, setMode] = useState(fixedMode || defaultMode);
   const [name, setName] = useState("");
   const [text, setText] = useState("");
   const [files, setFiles] = useState([]);
   const [skipped, setSkipped] = useState([]);
-  const [sourceLang, setSourceLang] = useState(settings.sourceLang || "en");
-  const [targetLang, setTargetLang] = useState(settings.targetLang || "zh-CN");
+  const [sourceLang, setSourceLang] = useState(
+    languageLock?.sourceLang || settings.sourceLang || "en"
+  );
+  const [targetLang, setTargetLang] = useState(
+    languageLock?.targetLang || settings.targetLang || "zh-CN"
+  );
   const [csvSourceColumn, setCsvSourceColumn] = useState("");
   const [csvTargetColumn, setCsvTargetColumn] = useState("");
   useEffect(() => {
+    if (languageLock?.sourceLang) {
+      setSourceLang(languageLock.sourceLang);
+      setTargetLang(languageLock.targetLang);
+      return;
+    }
     if (settings.sourceLang) setSourceLang(settings.sourceLang);
     if (settings.targetLang) setTargetLang(settings.targetLang);
-  }, [settings.sourceLang, settings.targetLang]);
+  }, [settings.sourceLang, settings.targetLang, languageLock?.sourceLang, languageLock?.targetLang]);
   useEffect(() => {
     if (fixedMode) setMode(fixedMode);
   }, [fixedMode]);
@@ -5002,33 +5190,31 @@ function DocumentSourceForm({
         "label",
         { className: "cait-field" },
         h("span", null, t("modal.new.sourceLang")),
-        h(
-          "select",
-          {
-            className: "cait-input",
-            value: sourceLang,
-            onChange: (event) => setSourceLang(event.target.value)
-          },
-          LANGUAGES.map(
-            ([code, label]) => h("option", { key: code, value: code }, `${label} (${code})`)
-          )
-        )
+        h(LanguageField, {
+          t,
+          value: sourceLang,
+          onChange: setSourceLang,
+          disabled: Boolean(busy) || Boolean(languageLock)
+        })
       ),
+      h(SwapLanguages, {
+        t,
+        disabled: Boolean(busy) || Boolean(languageLock),
+        onSwap: () => {
+          setSourceLang(targetLang);
+          setTargetLang(sourceLang);
+        }
+      }),
       h(
         "label",
         { className: "cait-field" },
         h("span", null, t("modal.new.targetLang")),
-        h(
-          "select",
-          {
-            className: "cait-input",
-            value: targetLang,
-            onChange: (event) => setTargetLang(event.target.value)
-          },
-          LANGUAGES.map(
-            ([code, label]) => h("option", { key: code, value: code }, `${label} (${code})`)
-          )
-        )
+        h(LanguageField, {
+          t,
+          value: targetLang,
+          onChange: setTargetLang,
+          disabled: Boolean(busy) || Boolean(languageLock)
+        })
       )
     ),
     isCsv ? h(
@@ -5139,7 +5325,15 @@ function DocModalShell({
     ) : null
   );
 }
-function NewDocModal({ t, settings, busy, projectName = "", onClose, onCreate }) {
+function NewDocModal({
+  t,
+  settings,
+  busy,
+  projectName = "",
+  languageLock = null,
+  onClose,
+  onCreate
+}) {
   return h(DocModalShell, {
     t,
     settings,
@@ -5148,6 +5342,7 @@ function NewDocModal({ t, settings, busy, projectName = "", onClose, onCreate })
     projectName,
     submitLabel: t("modal.new.create"),
     fixedMode: "text",
+    languageLock,
     onClose,
     onCreate
   });
@@ -5157,6 +5352,7 @@ function ImportDocModal({
   settings,
   busy,
   projectName = "",
+  languageLock = null,
   progress = null,
   onCancelImport,
   onClose,
@@ -5170,6 +5366,7 @@ function ImportDocModal({
     projectName,
     submitLabel: t("modal.import.submit"),
     fixedMode: "file",
+    languageLock,
     onClose,
     onCreate,
     progress,
@@ -6836,9 +7033,8 @@ function EditorPane({
           disabled: Boolean(busy) || Boolean(segment.locked) || !draft.trim()
         },
         busy === "confirm" ? h(Spinner) : h(Icon, { name: "check", size: 14 }),
-        segment.status === "confirmed" ? t("editor.update") : t("editor.confirm")
+        inboxDoc ? t("editor.confirmDraft") : segment.status === "confirmed" ? t("editor.update") : t("editor.confirm")
       ),
-      inboxDoc ? h("span", { className: "cait-inbox-notm" }, t("editor.inboxNoTm")) : null,
       segment.status === "confirmed" ? h(
         "button",
         {
@@ -7960,20 +8156,30 @@ function HomePage({
           "label",
           { className: "cait-field cait-field-sm" },
           h("span", null, t("modal.new.sourceLang")),
-          h("input", {
-            className: "cait-input",
+          h(LanguageField, {
+            t,
             value: sourceLang,
-            onChange: (event) => setSourceLang(event.target.value)
+            onChange: setSourceLang,
+            disabled: Boolean(busy)
           })
         ),
+        h(SwapLanguages, {
+          t,
+          disabled: Boolean(busy),
+          onSwap: () => {
+            setSourceLang(targetLang);
+            setTargetLang(sourceLang);
+          }
+        }),
         h(
           "label",
           { className: "cait-field cait-field-sm" },
           h("span", null, t("modal.new.targetLang")),
-          h("input", {
-            className: "cait-input",
+          h(LanguageField, {
+            t,
             value: targetLang,
-            onChange: (event) => setTargetLang(event.target.value)
+            onChange: setTargetLang,
+            disabled: Boolean(busy)
           })
         )
       ),
@@ -10299,11 +10505,21 @@ function SettingsModal({
     )
   );
 }
-function ConfirmModal({ t, state, busy, onClose, onConfirm }) {
+function ConfirmModal({ t, state, busy, onClose, onConfirm, onRemember }) {
   return h(
     Modal,
     { title: state.title || t("modal.confirm.title"), onClose },
     h("p", { className: "cait-confirm-text" }, state.message),
+    state.checkbox ? h(
+      "label",
+      { className: "cait-confirm-check" },
+      h("input", {
+        type: "checkbox",
+        checked: Boolean(state.remember),
+        onChange: (event) => onRemember?.(event.currentTarget.checked)
+      }),
+      h("span", null, state.checkbox)
+    ) : null,
     h(
       "div",
       { className: "cait-modal-actions" },
@@ -10314,7 +10530,11 @@ function ConfirmModal({ t, state, busy, onClose, onConfirm }) {
       ),
       h(
         "button",
-        { className: "cait-btn cait-btn-danger", onClick: onConfirm, disabled: Boolean(busy) },
+        {
+          className: state.danger === false ? "cait-btn cait-btn-primary" : "cait-btn cait-btn-danger",
+          onClick: onConfirm,
+          disabled: Boolean(busy)
+        },
         busy ? h(Spinner) : null,
         state.confirmLabel || t("modal.confirm.ok")
       )
@@ -11756,42 +11976,107 @@ function statusChip(t, doc) {
   const label = doc.status?.label ?? doc.statusLabel ?? t(STATUS_LABEL[code] ?? "projects.statusUntranslated");
   return h("span", { className: `cait-proj-status is-${code}` }, label);
 }
-function ProjectList({ t, busy, state, projects: projectsProp, onSelect, onCreate }) {
+function ProjectCreateModal({ t, busy, settings, onClose, onCreate }) {
+  const [name, setName] = useState("");
+  const [sourceLang, setSourceLang] = useState(settings?.sourceLang || "en");
+  const [targetLang, setTargetLang] = useState(settings?.targetLang || "zh-CN");
+  const same = sourceLang === targetLang;
+  return h(
+    Modal,
+    { title: t("projects.createTitle"), onClose },
+    h(
+      "label",
+      { className: "cait-field" },
+      h("span", null, t("projects.nameLabel")),
+      h("input", {
+        className: "cait-input",
+        placeholder: t("projects.newPlaceholder"),
+        value: name,
+        autoFocus: true,
+        onChange: (event) => setName(event.target.value),
+        onKeyDown: (event) => {
+          if (event.key === "Enter" && name.trim() && !same) {
+            onCreate({ name: name.trim(), sourceLang, targetLang });
+          }
+        }
+      })
+    ),
+    h(
+      "div",
+      { className: "cait-formrow cait-langrow" },
+      h(
+        "label",
+        { className: "cait-field" },
+        h("span", null, t("modal.new.sourceLang")),
+        h(LanguageField, { t, value: sourceLang, onChange: setSourceLang, disabled: busy })
+      ),
+      h(SwapLanguages, {
+        t,
+        disabled: busy,
+        onSwap: () => {
+          setSourceLang(targetLang);
+          setTargetLang(sourceLang);
+        }
+      }),
+      h(
+        "label",
+        { className: "cait-field" },
+        h("span", null, t("modal.new.targetLang")),
+        h(LanguageField, { t, value: targetLang, onChange: setTargetLang, disabled: busy })
+      )
+    ),
+    same ? h("p", { className: "cait-hint is-warn" }, t("lang.samePair")) : null,
+    h("p", { className: "cait-hint" }, t("projects.langLockedHint")),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn", onClick: onClose }, t("panel.cancel")),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn cait-btn-primary",
+          disabled: busy || !name.trim() || same,
+          onClick: () => onCreate({ name: name.trim(), sourceLang, targetLang })
+        },
+        busy ? h(Spinner, { size: 13 }) : h(Icon, { name: "plus", size: 13 }),
+        h("span", null, t("projects.create"))
+      )
+    )
+  );
+}
+function ProjectList({ t, busy, state, settings, projects: projectsProp, onSelect, onCreate }) {
   const projects = projectsProp ?? state?.list?.projects ?? [];
   const active = state?.project?.id ?? "";
-  const [name, setName] = useState("");
+  const [creating, setCreating] = useState(false);
   return h(
     "div",
     { className: "cait-proj-list" },
     h(
       "div",
       { className: "cait-proj-new" },
-      h("input", {
-        className: "cait-input",
-        placeholder: t("projects.newPlaceholder"),
-        value: name,
-        onChange: (event) => setName(event.target.value),
-        onKeyDown: (event) => {
-          if (event.key !== "Enter" || !name.trim()) return;
-          onCreate(name.trim()).then((created) => {
-            if (created) setName("");
-          });
-        }
-      }),
       h(
         "button",
         {
           type: "button",
-          className: "cait-btn cait-btn-primary",
-          disabled: Boolean(busy) || !name.trim(),
-          onClick: async () => {
-            const created = await onCreate(name.trim());
-            if (created) setName("");
-          }
+          className: "cait-btn cait-proj-newbtn",
+          disabled: Boolean(busy),
+          onClick: () => setCreating(true)
         },
-        h(Icon, { name: "plus", size: 13 })
+        h(Icon, { name: "plus", size: 13 }),
+        h("span", null, t("projects.create"))
       )
     ),
+    creating ? h(ProjectCreateModal, {
+      t,
+      busy: Boolean(busy),
+      settings: settings ?? {},
+      onClose: () => setCreating(false),
+      onCreate: async (payload) => {
+        const created = await onCreate(payload);
+        if (created) setCreating(false);
+      }
+    }) : null,
     projects.length ? h(
       "ul",
       { className: "cait-proj-items" },
@@ -12105,6 +12390,7 @@ function ProjectDetail({
   });
   const sectionOpen = (key) => Boolean(openSections[key]);
   const meta = [
+    [t("projects.languagePair"), `${project.sourceLang || "—"} → ${project.targetLang || "—"}`],
     [t("projects.client"), fields.client || "—"],
     [t("projects.dueAt"), fields.dueAt || "—"],
     [t("projects.documents"), String(project.documents ?? 0)],
@@ -12972,6 +13258,7 @@ function ProjectsPage({
   saving,
   dirty,
   state,
+  settings,
   documents,
   libraries,
   projects,
@@ -13067,6 +13354,7 @@ function ProjectsPage({
         t,
         busy,
         state,
+        settings,
         projects: list,
         onSelect,
         onCreate
@@ -14329,7 +14617,7 @@ function useWorkbenchController({ i18n, translate }) {
     setDraft(value);
     setDirty(value !== (segment?.target || ""));
   };
-  const confirmSegment = async () => {
+  const doConfirmSegment = async () => {
     if (!doc || busy) return;
     if (!draft.trim()) {
       notify(t("editor.emptyTarget"), "error");
@@ -14357,6 +14645,27 @@ function useWorkbenchController({ i18n, translate }) {
     } finally {
       setBusy("");
     }
+  };
+  const confirmSegment = async () => {
+    if (!doc || busy) return;
+    if (!draft.trim()) {
+      notify(t("editor.emptyTarget"), "error");
+      textareaRef.current?.focus();
+      return;
+    }
+    if (aiInInbox() && !inboxConfirmSilenced()) {
+      openConfirm({
+        title: t("editor.inboxNoTmTitle"),
+        message: t("editor.inboxNoTmBody"),
+        confirmLabel: t("editor.confirmDraft"),
+        checkbox: t("editor.inboxNoTmDontAsk"),
+        remember: false,
+        danger: false,
+        action: doConfirmSegment
+      });
+      return;
+    }
+    await doConfirmSegment();
   };
   const adoptSuggestion = async () => {
     if (!doc || busy || !segment?.suggestion) return;
@@ -14775,6 +15084,21 @@ function useWorkbenchController({ i18n, translate }) {
     setModal({ type: "ai", mode: nextMode });
   };
   const INBOX_PROJECT_ID = "project_inbox";
+  const INBOX_CONFIRM_SILENCE_KEY = "cait.inboxConfirmSilenced";
+  const inboxConfirmSilenced = () => {
+    try {
+      return window.localStorage.getItem(INBOX_CONFIRM_SILENCE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  };
+  const inboxConfirmSilence = () => {
+    try {
+      window.localStorage.setItem(INBOX_CONFIRM_SILENCE_KEY, "1");
+    } catch {
+    }
+  };
+  const rememberConfirmChoice = (value) => setModal((current) => current ? { ...current, remember: Boolean(value) } : current);
   const aiInInbox = () => Boolean(doc && (!doc.projectId || doc.projectId === INBOX_PROJECT_ID));
   const emptyConsolePreview = () => ({ busy: false, error: "", result: null });
   const loadAiConsole = async (target = {}) => {
@@ -14881,7 +15205,11 @@ function useWorkbenchController({ i18n, translate }) {
     let targetId = String(projectId || "");
     try {
       if (!targetId && String(newName || "").trim()) {
-        const created = await rpc("createProject", { name: String(newName).trim() });
+        const created = await rpc("createProject", {
+          name: String(newName).trim(),
+          sourceLang: doc.sourceLang,
+          targetLang: doc.targetLang
+        });
         targetId = created.project.id;
       }
       if (!targetId) return;
@@ -15554,10 +15882,13 @@ function useWorkbenchController({ i18n, translate }) {
     if (guardProjectNav({ kind: "tab", tab: next })) return;
     setProjectTab(next);
   };
-  const createProjectAction = async (name) => {
+  const createProjectAction = async (name, pair = null) => {
     setBusy("projects");
     try {
-      const result = await rpc("createProject", { name });
+      const result = await rpc("createProject", {
+        name,
+        ...pair?.sourceLang && pair?.targetLang ? { sourceLang: pair.sourceLang, targetLang: pair.targetLang } : {}
+      });
       clearProjectDraft(result.project.id);
       await refreshProjectList();
       await loadProjectDetail(result.project.id);
@@ -15866,7 +16197,12 @@ function useWorkbenchController({ i18n, translate }) {
     try {
       targetId = String(projectId ?? "");
       if (!targetId && String(newName ?? "").trim()) {
-        const created = await rpc("createProject", { name: String(newName).trim() });
+        const ownerId = pending.documentId ?? (pending.documentIds || [])[0];
+        const owner = (data.documents || []).find((item) => item.id === ownerId);
+        const created = await rpc("createProject", {
+          name: String(newName).trim(),
+          ...owner ? { sourceLang: owner.sourceLang, targetLang: owner.targetLang } : {}
+        });
         targetId = created.project.id;
       }
       const batch = pending.documentIds || [];
@@ -16760,6 +17096,7 @@ function useWorkbenchController({ i18n, translate }) {
   });
   const runConfirm = async () => {
     if (!modal?.action) return;
+    if (modal.checkbox && modal.remember) inboxConfirmSilence();
     setBusy("confirm-action");
     try {
       await modal.action();
@@ -16970,6 +17307,7 @@ function useWorkbenchController({ i18n, translate }) {
     undoDraft,
     redoDraft,
     confirmSegment,
+    rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
     openDocument,
@@ -17218,6 +17556,7 @@ function Workbench({ i18n, translate }) {
     undoDraft,
     redoDraft,
     confirmSegment,
+    rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
     openDocument,
@@ -17380,6 +17719,11 @@ function Workbench({ i18n, translate }) {
   const [libraryIo, setLibraryIo] = useState(null);
   const ioOptions = libraryIo ? libraryIoOptions(libraryIo.kind) : { libraries: [], libraryId: "" };
   const newDocProjectName = modal?.projectId ? (data?.projects?.projects ?? []).find((item) => item.id === modal.projectId)?.name ?? "" : "";
+  const newDocLanguageLock = (() => {
+    const project = modal?.projectId ? (data?.projects?.projects ?? []).find((item) => item.id === modal.projectId) ?? (projectsState?.project?.id === modal.projectId ? projectsState.project : null) : null;
+    if (!project?.sourceLang || !project?.targetLang) return null;
+    return { sourceLang: project.sourceLang, targetLang: project.targetLang };
+  })();
   const [bootStuck, setBootStuck] = useState(false);
   useEffect(() => {
     if (!loading) {
@@ -17592,6 +17936,7 @@ function Workbench({ i18n, translate }) {
       saving: busy === "project-save",
       dirty: Boolean(projectsState?.dirty),
       state: projectsState,
+      settings,
       documents: data?.documents ?? [],
       libraries: data?.libraries,
       projects: data?.projects?.projects ?? [],
@@ -17858,6 +18203,7 @@ function Workbench({ i18n, translate }) {
       settings,
       busy,
       projectName: newDocProjectName,
+      languageLock: newDocLanguageLock,
       onClose: () => setModal(null),
       onCreate: createFromForm
     }) : modal?.type === "import" ? h(ImportDocModal, {
@@ -17865,6 +18211,7 @@ function Workbench({ i18n, translate }) {
       settings,
       busy,
       projectName: newDocProjectName,
+      languageLock: newDocLanguageLock,
       progress: importProgress,
       onCancelImport: cancelImport,
       onClose: () => setModal(null),
@@ -18023,7 +18370,8 @@ function Workbench({ i18n, translate }) {
       state: modal,
       busy,
       onClose: () => setModal(null),
-      onConfirm: runConfirm
+      onConfirm: runConfirm,
+      onRemember: rememberConfirmChoice
     }) : null,
     h(ProjectPicker, {
       t,

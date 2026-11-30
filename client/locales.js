@@ -2743,24 +2743,83 @@ Object.assign(JA, {
 })
 
 Object.assign(ZH, {
-  'editor.inboxNoTm': '未分类文档不写入记忆库',
   'modal.confirm.importTitle': '导入到库？',
   'modal.confirm.importTm': '导入会把文件里的记忆条目写入当前翻译记忆库，并立即影响所有使用它的项目。',
   'modal.confirm.importGlossary': '导入会把文件里的术语写入当前术语库，并立即影响所有使用它的项目。',
 })
 
 Object.assign(EN, {
-  'editor.inboxNoTm': 'Uncategorized documents are not written to memory',
   'modal.confirm.importTitle': 'Import into the library?',
   'modal.confirm.importTm': 'Importing writes these entries into the selected translation memory and affects every project that uses it right away.',
   'modal.confirm.importGlossary': 'Importing writes these terms into the selected glossary and affects every project that uses it right away.',
 })
 
 Object.assign(JA, {
-  'editor.inboxNoTm': '未分類の文書はメモリに書き込まれません',
   'modal.confirm.importTitle': 'ライブラリにインポートしますか？',
   'modal.confirm.importTm': 'インポートすると、選択した翻訳メモリに記憶が追加され、それを使うすべてのプロジェクトにすぐ反映されます。',
   'modal.confirm.importGlossary': 'インポートすると、選択した用語集に用語が追加され、それを使うすべてのプロジェクトにすぐ反映されます。',
+})
+
+Object.assign(ZH, {
+  'editor.confirmDraft': '确认并写入草稿',
+  'editor.inboxNoTmTitle': '未分类文档不写入翻译记忆库',
+  'editor.inboxNoTmBody': '未分类是暂存区：这里的「确认」只把句段标记为已确认，译文不会进入记忆库。草稿（译文与确认状态）会随文档一起转移；移到项目后再确认，就会写入该项目的记忆库。在暂存区已经确认过的句段不会自动补写，需要重新确认一次。',
+  'editor.inboxNoTmDontAsk': '不再提醒',
+})
+
+Object.assign(EN, {
+  'editor.confirmDraft': 'Confirm into draft',
+  'editor.inboxNoTmTitle': 'Uncategorized documents skip translation memory',
+  'editor.inboxNoTmBody': 'Uncategorized is a staging area: confirming here only marks the segment as confirmed, and the translation is not written to memory. Drafts (translations and confirmed state) move together with the document; confirm again after moving it into a project and the entry goes into that project memory. Segments already confirmed while in staging are not backfilled - confirm them once more to write them.',
+  'editor.inboxNoTmDontAsk': "Don't remind me again",
+})
+
+Object.assign(JA, {
+  'editor.confirmDraft': '確認して草稿へ',
+  'editor.inboxNoTmTitle': '未分類の文書は翻訳メモリに書き込まれません',
+  'editor.inboxNoTmBody': '未分類は一時置き場です：ここでの「確認」はセグメントを確認済みにするだけで、訳文は翻訳メモリに書き込まれません。草稿（訳文と確認状態）は文書と一緒に移動します。プロジェクトへ移動した後に確認すると、そのプロジェクトの翻訳メモリへ書き込まれます。一時置き場で確認済みのセグメントは自動では補われません。もう一度確認すると書き込まれます。',
+  'editor.inboxNoTmDontAsk': '今後は表示しない',
+})
+
+// 1.2.27 语言对：语言选择器与项目语言锁定。
+Object.assign(ZH, {
+  'lang.swap': '交换语言',
+  'lang.custom': '其它（自定义代码）',
+  'lang.customPlaceholder': '例如 xx 或 xx-YY',
+  'lang.unknown': '未知语言 {code}',
+  'lang.samePair': '源语言与目标语言不能相同。',
+  'projects.createTitle': '新建项目',
+  'projects.nameLabel': '项目名称',
+  'projects.create': '新建项目',
+  'projects.languagePair': '语言对',
+  'projects.langLockedHint':
+    '语言对在创建项目时确定，之后不能修改；本项目内新建的文档沿用这一对语言。',
+})
+Object.assign(EN, {
+  'lang.swap': 'Swap source and target',
+  'lang.custom': 'Other (custom code)',
+  'lang.customPlaceholder': 'e.g. xx or xx-YY',
+  'lang.unknown': 'Unknown language {code}',
+  'lang.samePair': 'Source and target languages must differ.',
+  'projects.createTitle': 'New project',
+  'projects.nameLabel': 'Project name',
+  'projects.create': 'New project',
+  'projects.languagePair': 'Language pair',
+  'projects.langLockedHint':
+    'The pair is fixed when the project is created and cannot be changed later. Documents created in this project reuse it.',
+})
+Object.assign(JA, {
+  'lang.swap': '言語を入れ替える',
+  'lang.custom': 'その他（コードを入力）',
+  'lang.customPlaceholder': '例：xx または xx-YY',
+  'lang.unknown': '不明な言語 {code}',
+  'lang.samePair': '原文と訳文の言語は同じにできません。',
+  'projects.createTitle': '新規プロジェクト',
+  'projects.nameLabel': 'プロジェクト名',
+  'projects.create': '新規プロジェクト',
+  'projects.languagePair': '言語ペア',
+  'projects.langLockedHint':
+    '言語ペアはプロジェクト作成時に決まり、後から変更できません。このプロジェクトで作成するドキュメントはこのペアを引き継ぎます。',
 })
 
 const UI_DICTS = {

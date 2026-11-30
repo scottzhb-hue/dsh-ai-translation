@@ -444,6 +444,8 @@ const CSS = `
 .cait-gate-count{flex:none;font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
 .cait-gate-empty{margin:0;font-size:11px;color:var(--dsw-alias-label-secondary)}
 .cait-modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:14px}
+.cait-confirm-check{display:inline-flex;align-items:center;gap:7px;margin:10px 0 2px;font-size:11.5px;color:var(--dsw-alias-label-secondary);cursor:pointer;user-select:none}
+.cait-confirm-check input{width:13px;height:13px;accent-color:var(--dsw-alias-brand-primary)}
 .cait-confirm-text{margin:0;font-size:12px;line-height:1.65;color:var(--dsw-alias-label-secondary)}
 .cait-modal-hint{margin:0;font-size:11px;line-height:1.6;color:var(--dsw-alias-label-secondary)}
 .cait-modal-project{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:6px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary)}

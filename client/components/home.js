@@ -1,6 +1,7 @@
 import { h, useMemo, useState } from '../react.js'
 import { Icon, Spinner } from './base.js'
 import { FileDropField, filterImportFiles } from './forms.js'
+import { LanguageField, SwapLanguages } from './language-field.js'
 
 /** Relative "5 minutes ago" style stamp used by the continue-working list. */
 export function relativeStamp(t, iso) {
@@ -196,20 +197,30 @@ export function HomePage({
           'label',
           { className: 'cait-field cait-field-sm' },
           h('span', null, t('modal.new.sourceLang')),
-          h('input', {
-            className: 'cait-input',
+          h(LanguageField, {
+            t,
             value: sourceLang,
-            onChange: (event) => setSourceLang(event.target.value),
+            onChange: setSourceLang,
+            disabled: Boolean(busy),
           }),
         ),
+        h(SwapLanguages, {
+          t,
+          disabled: Boolean(busy),
+          onSwap: () => {
+            setSourceLang(targetLang)
+            setTargetLang(sourceLang)
+          },
+        }),
         h(
           'label',
           { className: 'cait-field cait-field-sm' },
           h('span', null, t('modal.new.targetLang')),
-          h('input', {
-            className: 'cait-input',
+          h(LanguageField, {
+            t,
             value: targetLang,
-            onChange: (event) => setTargetLang(event.target.value),
+            onChange: setTargetLang,
+            disabled: Boolean(busy),
           }),
         ),
       ),

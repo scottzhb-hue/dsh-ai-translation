@@ -120,6 +120,7 @@ function Workbench({ i18n, translate }) {
     undoDraft,
     redoDraft,
     confirmSegment,
+    rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
     openDocument,
@@ -285,6 +286,15 @@ function Workbench({ i18n, translate }) {
   const newDocProjectName = modal?.projectId
     ? ((data?.projects?.projects ?? []).find((item) => item.id === modal.projectId)?.name ?? '')
     : ''
+  // 项目一旦有语言对，项目内新建的文档直接继承，界面上锁住不让改。
+  const newDocLanguageLock = (() => {
+    const project = modal?.projectId
+      ? ((data?.projects?.projects ?? []).find((item) => item.id === modal.projectId) ??
+        (projectsState?.project?.id === modal.projectId ? projectsState.project : null))
+      : null
+    if (!project?.sourceLang || !project?.targetLang) return null
+    return { sourceLang: project.sourceLang, targetLang: project.targetLang }
+  })()
 
   // A hung bootstrap must not look like a frozen plugin: after 12s offer a
   // reload instead of an endless spinner.
@@ -510,6 +520,7 @@ function Workbench({ i18n, translate }) {
           saving: busy === 'project-save',
           dirty: Boolean(projectsState?.dirty),
           state: projectsState,
+          settings,
           documents: data?.documents ?? [],
           libraries: data?.libraries,
           projects: data?.projects?.projects ?? [],
@@ -793,6 +804,7 @@ function Workbench({ i18n, translate }) {
           settings,
           busy,
           projectName: newDocProjectName,
+          languageLock: newDocLanguageLock,
           onClose: () => setModal(null),
           onCreate: createFromForm,
         })
@@ -802,6 +814,7 @@ function Workbench({ i18n, translate }) {
             settings,
             busy,
             projectName: newDocProjectName,
+            languageLock: newDocLanguageLock,
             progress: importProgress,
             onCancelImport: cancelImport,
             onClose: () => setModal(null),
@@ -995,6 +1008,7 @@ function Workbench({ i18n, translate }) {
           busy,
           onClose: () => setModal(null),
           onConfirm: runConfirm,
+          onRemember: rememberConfirmChoice,
         })
       : null,
     h(ProjectPicker, {

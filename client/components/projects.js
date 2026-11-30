@@ -8,6 +8,7 @@
 
 import { h, useState, useEffect, useRef } from '../react.js'
 import { Spinner, Icon, Modal } from './base.js'
+import { LanguageField, SwapLanguages } from './language-field.js'
 
 // 「所有文档」草稿导出：客户/评审最常用的六种，完整格式仍在文档视图的导出对话框里。
 const DOC_EXPORT_FORMATS = [
@@ -108,10 +109,81 @@ function statusChip(t, doc) {  const code = doc.status?.code ?? doc.status ?? ''
   return h('span', { className: `cait-proj-status is-${code}` }, label)
 }
 
-function ProjectList({ t, busy, state, projects: projectsProp, onSelect, onCreate }) {
+/** 新建项目：名称 + 语言对（语言对创建后不可改）。 */
+function ProjectCreateModal({ t, busy, settings, onClose, onCreate }) {
+  const [name, setName] = useState('')
+  const [sourceLang, setSourceLang] = useState(settings?.sourceLang || 'en')
+  const [targetLang, setTargetLang] = useState(settings?.targetLang || 'zh-CN')
+  const same = sourceLang === targetLang
+  return h(
+    Modal,
+    { title: t('projects.createTitle'), onClose },
+    h(
+      'label',
+      { className: 'cait-field' },
+      h('span', null, t('projects.nameLabel')),
+      h('input', {
+        className: 'cait-input',
+        placeholder: t('projects.newPlaceholder'),
+        value: name,
+        autoFocus: true,
+        onChange: (event) => setName(event.target.value),
+        onKeyDown: (event) => {
+          if (event.key === 'Enter' && name.trim() && !same) {
+            onCreate({ name: name.trim(), sourceLang, targetLang })
+          }
+        },
+      }),
+    ),
+    h(
+      'div',
+      { className: 'cait-formrow cait-langrow' },
+      h(
+        'label',
+        { className: 'cait-field' },
+        h('span', null, t('modal.new.sourceLang')),
+        h(LanguageField, { t, value: sourceLang, onChange: setSourceLang, disabled: busy }),
+      ),
+      h(SwapLanguages, {
+        t,
+        disabled: busy,
+        onSwap: () => {
+          setSourceLang(targetLang)
+          setTargetLang(sourceLang)
+        },
+      }),
+      h(
+        'label',
+        { className: 'cait-field' },
+        h('span', null, t('modal.new.targetLang')),
+        h(LanguageField, { t, value: targetLang, onChange: setTargetLang, disabled: busy }),
+      ),
+    ),
+    same ? h('p', { className: 'cait-hint is-warn' }, t('lang.samePair')) : null,
+    h('p', { className: 'cait-hint' }, t('projects.langLockedHint')),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn', onClick: onClose }, t('panel.cancel')),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-btn cait-btn-primary',
+          disabled: busy || !name.trim() || same,
+          onClick: () => onCreate({ name: name.trim(), sourceLang, targetLang }),
+        },
+        busy ? h(Spinner, { size: 13 }) : h(Icon, { name: 'plus', size: 13 }),
+        h('span', null, t('projects.create')),
+      ),
+    ),
+  )
+}
+
+function ProjectList({ t, busy, state, settings, projects: projectsProp, onSelect, onCreate }) {
   const projects = projectsProp ?? state?.list?.projects ?? []
   const active = state?.project?.id ?? ''
-  const [name, setName] = useState('')
+  const [creating, setCreating] = useState(false)
 
   return h(
     'div',
@@ -119,32 +191,30 @@ function ProjectList({ t, busy, state, projects: projectsProp, onSelect, onCreat
     h(
       'div',
       { className: 'cait-proj-new' },
-      h('input', {
-        className: 'cait-input',
-        placeholder: t('projects.newPlaceholder'),
-        value: name,
-        onChange: (event) => setName(event.target.value),
-        onKeyDown: (event) => {
-          if (event.key !== 'Enter' || !name.trim()) return
-          onCreate(name.trim()).then((created) => {
-            if (created) setName('')
-          })
-        },
-      }),
       h(
         'button',
         {
           type: 'button',
-          className: 'cait-btn cait-btn-primary',
-          disabled: Boolean(busy) || !name.trim(),
-          onClick: async () => {
-            const created = await onCreate(name.trim())
-            if (created) setName('')
-          },
+          className: 'cait-btn cait-proj-newbtn',
+          disabled: Boolean(busy),
+          onClick: () => setCreating(true),
         },
         h(Icon, { name: 'plus', size: 13 }),
+        h('span', null, t('projects.create')),
       ),
     ),
+    creating
+      ? h(ProjectCreateModal, {
+          t,
+          busy: Boolean(busy),
+          settings: settings ?? {},
+          onClose: () => setCreating(false),
+          onCreate: async (payload) => {
+            const created = await onCreate(payload)
+            if (created) setCreating(false)
+          },
+        })
+      : null,
     projects.length
       ? h(
           'ul',
@@ -514,6 +584,7 @@ function ProjectDetail({
   const sectionOpen = (key) => Boolean(openSections[key])
 
   const meta = [
+    [t('projects.languagePair'), `${project.sourceLang || '—'} → ${project.targetLang || '—'}`],
     [t('projects.client'), fields.client || '—'],
     [t('projects.dueAt'), fields.dueAt || '—'],
     [t('projects.documents'), String(project.documents ?? 0)],
@@ -1419,6 +1490,7 @@ function ProjectsPage({
   saving,
   dirty,
   state,
+  settings,
   documents,
   libraries,
   projects,
@@ -1518,6 +1590,7 @@ function ProjectsPage({
             t,
             busy,
             state,
+            settings,
             projects: list,
             onSelect,
             onCreate,

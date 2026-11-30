@@ -82,6 +82,13 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's three most recent releases
 
+#### Staging-area confirm in 1.2.27
+
+- Confirming an uncategorized document is now labelled "Confirm into draft"; the first click explains that only the status changes, and offers "Don't remind me again".
+- The language pair on the welcome page and in the new/import dialogs is now a readable dropdown (20 built-in tags including en-US, zh-TW, pt-BR and es-419) with a one-click swap; a custom code is still available under "Other".
+- Projects now carry a language pair chosen when the project is created and fixed afterwards; documents inside a project reuse it, and a document with a different pair is refused when you try to move it in.
+- Creating a project is now a dialog (name + pair); legacy codes such as `eng`, `zho` or `zh-hans` are normalised when a store is opened.
+
 #### Inbox staging area, document rename and back in 1.2.26
 
 - **Fixed**: closing a tab now returns to that document’s project, and closing a background tab no longer leaves the editor.
@@ -105,11 +112,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - The five CAT assistant entries sit on one row (translation memory, glossary, AI assistant, search, checks), and the active underline is down to 1.5px, level with the library button.
 - "Machine translation" is now "AI translation" in submenus and hints, and the brand name uses a heavier weight inside sentences.
 
-#### Dead-key check in 1.2.24
-
-- `npm run check:locales` now fails when a copy key is defined but never used.
-- The scanner understands literals, template prefixes and string concatenation; keys that must stay go into `scripts/locale-allowlist.json`.
-- The logic has its own unit test so that dropping dead keys never drops a live one.
 ### Translation memory
 
 - Multiple TM libraries with id, name, mount state, and a default write library.
