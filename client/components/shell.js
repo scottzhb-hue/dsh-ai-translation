@@ -463,32 +463,6 @@ function Topbar({
             ),
           )
         : null,
-      documentsView && !(pre && pre.running)
-        ? h(
-            'button',
-            {
-              className: 'cait-btn',
-              onClick: onPreTranslate,
-              disabled: Boolean(busy) || !doc || !(doc.progress?.total > 0),
-              title: t('pretranslate.title'),
-            },
-            h(Icon, { name: 'sparkles', size: 14 }),
-            h('span', { className: 'cait-btn-label' }, t('pretranslate.start')),
-          )
-        : null,
-      documentsView
-        ? h(
-            'button',
-            {
-              className: 'cait-btn',
-              onClick: onReplace,
-              disabled: Boolean(busy) || !doc,
-              title: t('replace.open'),
-            },
-            h(Icon, { name: 'search', size: 14 }),
-            h('span', { className: 'cait-btn-label' }, t('replace.open')),
-          )
-        : null,
       canCreateHere
         ? h(
             'button',

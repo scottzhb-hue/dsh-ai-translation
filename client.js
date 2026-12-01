@@ -4249,6 +4249,9 @@ var CSS = `
 .cait-tab .cait-count-tm{color:var(--dsw-alias-state-business-primary,#4c8dff);opacity:.95}
 .cait-tab .cait-count-glossary{color:var(--dsw-alias-state-warn-primary,#d9a441);opacity:.95}
 .cait-tab .cait-count-qa{color:var(--dsw-alias-state-error-primary,#de5b56);opacity:.95}
+.cait-tab.cait-tab-action{opacity:.9}
+.cait-tab-open{margin-left:2px;font-size:11px;opacity:.65}
+
 .cait-tabbody{flex:1;min-height:0;overflow-y:auto;padding:11px}
 .cait-search{display:flex;align-items:center;gap:5px;height:30px;padding:0 4px 0 8px;margin-bottom:9px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary)}
 .cait-search:focus-within{border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 55%,var(--dsw-alias-border-l1))}
@@ -6368,28 +6371,6 @@ function Topbar({
           h(Icon, { name: "close", size: 13 })
         )
       ) : null,
-      documentsView && !(pre && pre.running) ? h(
-        "button",
-        {
-          className: "cait-btn",
-          onClick: onPreTranslate,
-          disabled: Boolean(busy) || !doc || !(doc.progress?.total > 0),
-          title: t("pretranslate.title")
-        },
-        h(Icon, { name: "sparkles", size: 14 }),
-        h("span", { className: "cait-btn-label" }, t("pretranslate.start"))
-      ) : null,
-      documentsView ? h(
-        "button",
-        {
-          className: "cait-btn",
-          onClick: onReplace,
-          disabled: Boolean(busy) || !doc,
-          title: t("replace.open")
-        },
-        h(Icon, { name: "search", size: 14 }),
-        h("span", { className: "cait-btn-label" }, t("replace.open"))
-      ) : null,
       canCreateHere ? h(
         "button",
         { className: "cait-btn", onClick: onNew, disabled: Boolean(busy), title: t("nav.new") },
@@ -7814,7 +7795,10 @@ function CatPanel({
   onConcordance,
   onApplyConcordance,
   busy,
-  inboxDoc = false
+  inboxDoc = false,
+  onPreTranslate,
+  onOpenReplace,
+  onOpenBatch
 }) {
   const tmxInput = useRef(null);
   const glossaryInput = useRef(null);
@@ -7887,6 +7871,43 @@ function CatPanel({
     h(
       "div",
       { className: "cait-tabs" },
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-tab cait-tab-action",
+          title: t("pretranslate.title"),
+          disabled: Boolean(busy) || inboxDoc,
+          onClick: () => onPreTranslate?.()
+        },
+        h(Icon, { name: "sparkles", size: 13 }),
+        t("pretranslate.start")
+      ),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-tab cait-tab-action",
+          title: t("replace.open"),
+          disabled: Boolean(busy) || inboxDoc,
+          onClick: () => onOpenReplace?.()
+        },
+        h(Icon, { name: "search", size: 13 }),
+        t("replace.open"),
+        h("span", { className: "cait-tab-open" }, "↗")
+      ),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-tab cait-tab-action",
+          title: t("batch.open"),
+          disabled: Boolean(busy) || inboxDoc,
+          onClick: () => onOpenBatch?.()
+        },
+        h(Icon, { name: "list", size: 13 }),
+        t("batch.open")
+      ),
       h(
         "button",
         { className: `cait-tab${tab === "tm" ? " active" : ""}`, onClick: () => pickTab("tm") },
@@ -19295,6 +19316,9 @@ function Workbench({ i18n, translate }) {
           tab,
           setTab,
           onOpenAiChat: () => openAiChat("chat"),
+          onPreTranslate: () => startPreTranslate(),
+          onOpenReplace: openReplace,
+          onOpenBatch: openBatch,
           tmQuery,
           setTmQuery,
           tmResults,

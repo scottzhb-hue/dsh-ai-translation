@@ -54,6 +54,9 @@ function CatPanel({
   onApplyConcordance,
   busy,
   inboxDoc = false,
+  onPreTranslate,
+  onOpenReplace,
+  onOpenBatch,
 }) {
   const tmxInput = useRef(null)
   const glossaryInput = useRef(null)
@@ -140,6 +143,43 @@ function CatPanel({
     h(
       'div',
       { className: 'cait-tabs' },
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-tab cait-tab-action',
+          title: t('pretranslate.title'),
+          disabled: Boolean(busy) || inboxDoc,
+          onClick: () => onPreTranslate?.(),
+        },
+        h(Icon, { name: 'sparkles', size: 13 }),
+        t('pretranslate.start'),
+      ),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-tab cait-tab-action',
+          title: t('replace.open'),
+          disabled: Boolean(busy) || inboxDoc,
+          onClick: () => onOpenReplace?.(),
+        },
+        h(Icon, { name: 'search', size: 13 }),
+        t('replace.open'),
+        h('span', { className: 'cait-tab-open' }, '↗'),
+      ),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-tab cait-tab-action',
+          title: t('batch.open'),
+          disabled: Boolean(busy) || inboxDoc,
+          onClick: () => onOpenBatch?.(),
+        },
+        h(Icon, { name: 'list', size: 13 }),
+        t('batch.open'),
+      ),
       h(
         'button',
         { className: `cait-tab${tab === 'tm' ? ' active' : ''}`, onClick: () => pickTab('tm') },

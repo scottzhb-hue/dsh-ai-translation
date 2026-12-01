@@ -8,6 +8,18 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；上游插件的版本更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.39] - 2026-12-01
+
+### Changed
+
+- 预翻译、查找替换与批量三个入口移入文档右侧「CAT 助手」，排在翻译记忆库等标签之前；
+  工具栏因此只保留 AI 控制台、用量、返回与设置。
+- 查找替换在 CAT 助手里以带 ↗ 的标签出现，点击仍打开查找替换弹窗，不在面板里原位展开。
+
+### Notes
+
+- 未分类收件箱里的文档这三个标签不可用（与之前的工具栏按钮一致）。
+- 预翻译进行中，工具栏仍会显示进度与取消按钮。
 ## [1.2.38] - 2026-12-01
 
 ### Added
