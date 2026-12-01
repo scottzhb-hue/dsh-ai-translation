@@ -910,6 +910,58 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
   background: var(--dsw-alias-state-error-primary);
 }
 
+
+.cait-toast-action {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cait-toast-action:hover { background: var(--dsw-alias-bg-layer-3); }
+.cait-backfill p { margin: 0 0 12px; line-height: 1.7; }
+
+.cait-preset-fold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cait-preset-fold-meta { margin-left: auto; font-weight: 400; font-size: 11px; color: var(--dsw-alias-label-tertiary); }
+.cait-preset-clear { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cait-preset-clear .cait-clear-warn { color: var(--dsw-alias-state-error-primary); font-size: 11.5px; }
+
+.cait-preset-learn.is-collapsed > *:not(.cait-learn-title) {
+  display: none;
+}
+.cait-learn-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cait-learn-toggle:hover {
+  color: var(--dsw-alias-brand-primary);
+}
 `
 
 // Every fixed pixel length scales through --cait-u; see helpers.js.

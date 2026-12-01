@@ -15,6 +15,7 @@ import {
   BriefModal,
   PresetModal,
   PresetConflictModal,
+  MemoryBackfillModal,
   LibraryIoModal,
   AiChatModal,
   TermModal,
@@ -148,6 +149,7 @@ function Workbench({ i18n, translate }) {
     saveAiConsole,
     previewAiConsole,
     resolveAiGate,
+    confirmMemoryBackfill,
     cancelAiGate,
     sendAi,
   saveAiPreset,
@@ -1042,6 +1044,17 @@ function Workbench({ i18n, translate }) {
           busy: ai.busy,
           onClose: () => setModal(null),
           onChoose: resolvePresetConflict,
+        })
+      : null,
+    modal?.type === 'memoryBackfill'
+      ? h(MemoryBackfillModal, {
+          key: 'memory-backfill',
+          t,
+          busy: Boolean(modal.busy),
+          onClose: () => setModal(null),
+          onConfirm: confirmMemoryBackfill,
+          allowGlobal: Boolean(modal.allowGlobal),
+          globalTmName: modal.globalTmName || '',
         })
       : null,
     modal?.type === 'aiConsole'

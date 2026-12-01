@@ -3656,6 +3656,63 @@ Object.assign(JA, {
   "editor.moveDocHint": "この文書をプロジェクトへ移動して AI と納品機能を有効にします",
   "projects.inboxDocsHint": "各文書は単獨でプレビュー・エクスポートできます。納品パッケージとプロジェクトレポートにはプロジェクトが必要です。"
 });
+Object.assign(ZH, { "projects.backfillUndo": "撤销", "projects.backfillDone": "已把 {count} 条已确认译文补写进项目记忆库" });
+Object.assign(EN, { "projects.backfillUndo": "Undo", "projects.backfillDone": "Copied {count} confirmed segments into the project memory" });
+Object.assign(JA, { "projects.backfillUndo": "元に戻す", "projects.backfillDone": "確認済みの {count} 件をプロジェクトメモリに書き込みました" });
+Object.assign(ZH, {
+  "projects.backfillTitle": "把已确认的译文补写进记忆库？",
+  "projects.backfillRisk": "记忆库是共享的：补写会影响所有挂载该库的项目和文档，之后在其他文档里也会命中这些条目。写入后 10 秒内可以撤销。",
+  "projects.backfillConfirm": "补写并继续",
+  "projects.backfillCancel": "先不补写",
+  "projects.backfillUndone": "已撤销这次补写"
+});
+Object.assign(EN, {
+  "projects.backfillTitle": "Copy confirmed segments into the memory?",
+  "projects.backfillRisk": "Translation memories are shared: this affects every project and document mounted on that memory, and the entries will match elsewhere later. You can undo within 10 seconds.",
+  "projects.backfillConfirm": "Copy and continue",
+  "projects.backfillCancel": "Not now",
+  "projects.backfillUndone": "That copy was undone"
+});
+Object.assign(JA, {
+  "projects.backfillTitle": "確認済みの訳文をメモリに書き込みますか？",
+  "projects.backfillRisk": "翻訳メモリは共有です。同じメモリを使うすべてのプロジェクトと文書に影響し、以後ほかの文書でも一致します。10 秒以内なら元に戻せます。",
+  "projects.backfillConfirm": "書き込んで続ける",
+  "projects.backfillCancel": "今はしない",
+  "projects.backfillUndone": "書き込みを取り消しました"
+});
+Object.assign(ZH, {
+  "projects.backfillGlobalWarn": "这个项目没有设置默认写库，将改为写入全局记忆库「{name}」，所有挂载该库的项目都会看到这些条目。"
+});
+Object.assign(EN, {
+  "projects.backfillGlobalWarn": 'This project has no default write memory, so the segments go to the global memory "{name}". Every project mounted on it will see them.'
+});
+Object.assign(JA, {
+  "projects.backfillGlobalWarn": "このプロジェクトには既定の書き込みメモリがないため、グローバルメモリ「{name}」に書き込みます。"
+});
+Object.assign(ZH, {
+  "preset.fieldsTitle": "翻译预设字段",
+  "preset.fieldsCount": "领域 / 读者 / 语气 / 备注 / 不译项 / 风格样例",
+  "preset.clear": "清空预设",
+  "preset.clearWarn": "将清空这六个字段，保存后生效，且无法撤销。",
+  "preset.clearConfirm": "确认清空"
+});
+Object.assign(EN, {
+  "preset.fieldsTitle": "Preset fields",
+  "preset.fieldsCount": "Domain / audience / tone / notes / do-not-translate / style sample",
+  "preset.clear": "Clear preset",
+  "preset.clearWarn": "This clears the six fields. It takes effect after saving and cannot be undone.",
+  "preset.clearConfirm": "Clear them"
+});
+Object.assign(JA, {
+  "preset.fieldsTitle": "翻訳プリセットの項目",
+  "preset.fieldsCount": "領域 / 読者 / トーン / メモ / 訳さない語 / スタイル例",
+  "preset.clear": "プリセットを空にする",
+  "preset.clearWarn": "六つの項目を空にします。保存後に反映され、元に戻せません。",
+  "preset.clearConfirm": "空にする"
+});
+Object.assign(ZH, { "preset.title": "翻译预设" });
+Object.assign(EN, { "preset.title": "Translation preset" });
+Object.assign(JA, { "preset.title": "翻訳プリセット" });
 var UI_DICTS = {
   zh: { ...ZH, ...WORKFLOW_DICTS.zh, ...PROJECT_DICTS.zh },
   en: { ...EN, ...WORKFLOW_DICTS.en, ...PROJECT_DICTS.en },
@@ -4714,6 +4771,58 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
   background: var(--dsw-alias-state-error-primary);
 }
 
+
+.cait-toast-action {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cait-toast-action:hover { background: var(--dsw-alias-bg-layer-3); }
+.cait-backfill p { margin: 0 0 12px; line-height: 1.7; }
+
+.cait-preset-fold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cait-preset-fold-meta { margin-left: auto; font-weight: 400; font-size: 11px; color: var(--dsw-alias-label-tertiary); }
+.cait-preset-clear { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cait-preset-clear .cait-clear-warn { color: var(--dsw-alias-state-error-primary); font-size: 11.5px; }
+
+.cait-preset-learn.is-collapsed > *:not(.cait-learn-title) {
+  display: none;
+}
+.cait-learn-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cait-learn-toggle:hover {
+  color: var(--dsw-alias-brand-primary);
+}
 `;
 var CSS_SCALED = scaleCssLengths(CSS, CAIT_UNIT_VAR);
 
@@ -5023,7 +5132,16 @@ function Toast({ toast }) {
     "div",
     { className: `cait-toast cait-toast-${toast.kind || "success"}`, role: "status" },
     h(Icon, { name: icon, size: 14 }),
-    h("span", null, toast.message)
+    h("span", null, toast.message),
+    toast.action ? h(
+      "button",
+      {
+        type: "button",
+        className: "cait-toast-action",
+        onClick: () => toast.action.onClick()
+      },
+      toast.action.label
+    ) : null
   );
 }
 
@@ -11159,6 +11277,9 @@ function PresetModal({
   const [imported, setImported] = useState(null);
   const [importError, setImportError] = useState("");
   const [learnHelp, setLearnHelp] = useState(false);
+  const [learnOpen, setLearnOpen] = useState(true);
+  const [fieldsOpen, setFieldsOpen] = useState(true);
+  const [clearStep, setClearStep] = useState(0);
   const learned = learn?.fields || null;
   const sourceFields = learned || imported?.fields || null;
   const sourceKeys = sourceFields ? Object.keys(sourceFields) : [];
@@ -11305,7 +11426,7 @@ ${value}` : value;
     return h(
       Modal,
       {
-        title: scope === "project" ? t("preset.projectTitle") : t("preset.docTitle"),
+        title: t("preset.title"),
         onClose,
         wide: true
       },
@@ -11320,20 +11441,31 @@ ${value}` : value;
   return h(
     Modal,
     {
-      title: scope === "project" ? t("preset.projectTitle") : t("preset.docTitle"),
+      title: t("preset.title"),
       onClose,
       wide: true
     },
+    h("span", { className: "cait-preset-scope" }, t(scope === "project" ? "preset.projectTitle" : "preset.docTitle")),
     h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, t(scope === "project" ? "preset.projectHint" : "preset.docHint")),
     stamp ? h("span", { className: "cait-preset-meta" }, t("preset.meta", { source: stampSource, time: stamp })) : null,
     h(
       "div",
-      { className: "cait-preset-learn" },
+      { className: `cait-preset-learn${learnOpen ? "" : " is-collapsed"}` },
       h(
         "div",
         { className: "cait-learn-title" },
         h(Icon, { name: "sparkles", size: 12 }),
-        h("span", null, t("preset.learnTitle")),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "cait-learn-toggle",
+            onClick: () => setLearnOpen((open) => !open),
+            "aria-expanded": learnOpen
+          },
+          h("span", { className: `cait-caret${learnOpen ? " is-open" : ""}` }, "▸"),
+          t("preset.learnTitle")
+        ),
         h(
           "button",
           {
@@ -11466,8 +11598,20 @@ ${value}` : value;
       )
     ) : null,
     h(
+      "button",
+      {
+        type: "button",
+        className: "cait-preset-fold",
+        onClick: () => setFieldsOpen((open) => !open),
+        "aria-expanded": fieldsOpen
+      },
+      h("span", { className: `cait-caret${fieldsOpen ? " is-open" : ""}` }, "▸"),
+      h("span", { className: "cait-preset-fold-title" }, t("preset.fieldsTitle")),
+      h("span", { className: "cait-preset-fold-meta" }, t("preset.fieldsCount"))
+    ),
+    h(
       "div",
-      { className: "cait-briefform" },
+      { className: "cait-briefform", style: fieldsOpen ? void 0 : { display: "none" } },
       h(
         "div",
         { className: "cait-grid2" },
@@ -11477,7 +11621,26 @@ ${value}` : value;
       field("tone", "brief.tone", "brief.placeholder.tone"),
       field("notes", "brief.notes", "brief.placeholder.notes", 3),
       field("doNotTranslate", "brief.doNotTranslate", "brief.placeholder.doNotTranslate", 3),
-      field("styleSample", "brief.styleSample", "brief.placeholder.styleSample", 4)
+      field("styleSample", "brief.styleSample", "brief.placeholder.styleSample", 4),
+      h(
+        "div",
+        { className: "cait-preset-clear" },
+        clearStep === 0 ? h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: () => setClearStep(1), disabled: Boolean(busy) }, t("preset.clear")) : h("span", { className: "cait-clear-warn" }, t("preset.clearWarn")),
+        clearStep === 1 ? h(
+          "button",
+          {
+            type: "button",
+            className: "cait-btn cait-btn-danger",
+            onClick: () => {
+              setForm({ domain: "", audience: "", tone: "", notes: "", doNotTranslate: "", styleSample: "" });
+              setChoices({});
+              setClearStep(0);
+            }
+          },
+          t("preset.clearConfirm")
+        ) : null,
+        clearStep === 1 ? h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: () => setClearStep(0) }, t("panel.cancel")) : null
+      )
     ),
     h(
       "div",
@@ -11588,6 +11751,29 @@ function PrefillConfirmModal({ t, doc, pending, route, busy, onClose, onConfirm 
 }
 function BriefModal(props) {
   return h(PresetModal, { ...props, scope: "doc" });
+}
+function MemoryBackfillModal({ t, busy, onClose, onConfirm, allowGlobal = false, globalTmName = "" }) {
+  return h(
+    Modal,
+    { title: t("projects.backfillTitle"), onClose },
+    h(
+      "div",
+      { className: "cait-backfill" },
+      h("p", null, t("projects.backfillRisk")),
+      allowGlobal ? h("p", { className: "cait-backfill-warn" }, t("projects.backfillGlobalWarn").replace("{name}", globalTmName || "")) : null,
+      h(
+        "div",
+        { className: "cait-modal-actions" },
+        h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("projects.backfillCancel")),
+        h(
+          "button",
+          { type: "button", className: "cait-btn cait-btn-primary", disabled: busy, onClick: onConfirm },
+          busy ? h(Spinner, { size: 13 }) : null,
+          t("projects.backfillConfirm")
+        )
+      )
+    )
+  );
 }
 function PresetConflictModal({ t, conflicts, busy, onClose, onChoose }) {
   const rows = Array.isArray(conflicts) ? conflicts : [];
@@ -14635,7 +14821,7 @@ function useWorkbenchController({ i18n, translate }) {
     if (!nextDoc || selected >= (nextDoc.segments?.length || 0)) adoptState(next);
     else setData(next);
   };
-  const notify = (message, kind = "success") => setToast({ message, kind, id: Date.now() });
+  const notify = (message, kind = "success", action = null) => setToast({ message, kind, id: Date.now(), action });
   const report = (error) => notify(describeError(error, t), "error");
   const importNotice = (result, fallback) => {
     const warning = result?.warnings?.[0];
@@ -15577,6 +15763,40 @@ function useWorkbenchController({ i18n, translate }) {
     else if (pending.kind === "preTranslate") await runPreTranslate(true);
     else if (pending.kind === "move") return;
   };
+  const confirmMemoryBackfill = async () => {
+    const open = modal && modal.type === "memoryBackfill" ? modal : null;
+    if (!open) return;
+    setModal({ ...open, busy: true });
+    try {
+      const back = await rpc("backfillProjectMemory", {
+        projectId: open.projectId,
+        documentId: open.documentId,
+        allowGlobal: Boolean(open.allowGlobal)
+      });
+      if (back && back.needsGlobal && !open.allowGlobal) {
+        setModal({ ...open, busy: false, allowGlobal: true, globalTmName: back.globalTmName });
+        return;
+      }
+      setModal(null);
+      if (back && back.written > 0) {
+        const results = back.results || [];
+        notify(t("projects.backfillDone").replace("{count}", String(back.written)), "success", {
+          label: t("projects.backfillUndo"),
+          onClick: async () => {
+            try {
+              await rpc("undoProjectMemory", { results });
+              notify(t("projects.backfillUndone"), "info");
+            } catch (error) {
+              report(error);
+            }
+          }
+        });
+      }
+    } catch (error) {
+      setModal({ ...open, busy: false });
+      report(error);
+    }
+  };
   const resolveAiGate = async ({ projectId, newName } = {}) => {
     const pending = pendingAi;
     if (!doc || !pending) {
@@ -15604,6 +15824,10 @@ function useWorkbenchController({ i18n, translate }) {
       setPendingAi(null);
       setModal(null);
       await runPendingAi(pending, targetId);
+      if (pending.kind === "move") {
+        setModal({ type: "memoryBackfill", projectId: targetId, documentId: doc.id, busy: false });
+        return;
+      }
     } catch (error) {
       report(error);
     } finally {
@@ -17733,6 +17957,7 @@ function useWorkbenchController({ i18n, translate }) {
     previewAiConsole,
     pendingAi,
     resolveAiGate,
+    confirmMemoryBackfill,
     cancelAiGate,
     sendAi,
     saveAiPreset,
@@ -17984,6 +18209,7 @@ function Workbench({ i18n, translate }) {
     saveAiConsole,
     previewAiConsole,
     resolveAiGate,
+    confirmMemoryBackfill,
     cancelAiGate,
     sendAi,
     saveAiPreset,
@@ -18801,6 +19027,15 @@ function Workbench({ i18n, translate }) {
       busy: ai.busy,
       onClose: () => setModal(null),
       onChoose: resolvePresetConflict
+    }) : null,
+    modal?.type === "memoryBackfill" ? h(MemoryBackfillModal, {
+      key: "memory-backfill",
+      t,
+      busy: Boolean(modal.busy),
+      onClose: () => setModal(null),
+      onConfirm: confirmMemoryBackfill,
+      allowGlobal: Boolean(modal.allowGlobal),
+      globalTmName: modal.globalTmName || ""
     }) : null,
     modal?.type === "aiConsole" ? h(AiConsoleModal, {
       t,

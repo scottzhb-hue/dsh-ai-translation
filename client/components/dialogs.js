@@ -1017,6 +1017,9 @@ function PresetModal({
   const [imported, setImported] = useState(null)
   const [importError, setImportError] = useState('')
   const [learnHelp, setLearnHelp] = useState(false)
+  const [learnOpen, setLearnOpen] = useState(true)
+  const [fieldsOpen, setFieldsOpen] = useState(true)
+  const [clearStep, setClearStep] = useState(0)
   const learned = learn?.fields || null
   const sourceFields = learned || imported?.fields || null
   const sourceKeys = sourceFields ? Object.keys(sourceFields) : []
@@ -1189,7 +1192,7 @@ function PresetModal({
     return h(
       Modal,
       {
-        title: scope === 'project' ? t('preset.projectTitle') : t('preset.docTitle'),
+        title: t('preset.title'),
         onClose,
         wide: true,
       },
@@ -1205,22 +1208,33 @@ function PresetModal({
   return h(
     Modal,
     {
-      title: scope === 'project' ? t('preset.projectTitle') : t('preset.docTitle'),
+      title: t('preset.title'),
       onClose,
       wide: true,
     },
+    h('span', { className: 'cait-preset-scope' }, t(scope === 'project' ? 'preset.projectTitle' : 'preset.docTitle')),
     h('p', { className: 'cait-mt-hint', style: { marginTop: 0 } }, t(scope === 'project' ? 'preset.projectHint' : 'preset.docHint')),
     stamp
       ? h('span', { className: 'cait-preset-meta' }, t('preset.meta', { source: stampSource, time: stamp }))
       : null,
     h(
       'div',
-      { className: 'cait-preset-learn' },
+      { className: `cait-preset-learn${learnOpen ? '' : ' is-collapsed'}` },
       h(
         'div',
         { className: 'cait-learn-title' },
         h(Icon, { name: 'sparkles', size: 12 }),
-        h('span', null, t('preset.learnTitle')),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-learn-toggle',
+            onClick: () => setLearnOpen((open) => !open),
+            'aria-expanded': learnOpen,
+          },
+          h('span', { className: `cait-caret${learnOpen ? ' is-open' : ''}` }, '▸'),
+          t('preset.learnTitle'),
+        ),
         h(
           'button',
           {
@@ -1368,9 +1382,21 @@ function PresetModal({
           ),
         )
       : null,
-    h(
+h(
+  'button',
+  {
+    type: 'button',
+    className: 'cait-preset-fold',
+    onClick: () => setFieldsOpen((open) => !open),
+    'aria-expanded': fieldsOpen,
+  },
+  h('span', { className: `cait-caret${fieldsOpen ? ' is-open' : ''}` }, '\u25B8'),
+  h('span', { className: 'cait-preset-fold-title' }, t('preset.fieldsTitle')),
+  h('span', { className: 'cait-preset-fold-meta' }, t('preset.fieldsCount')),
+),
+        h(
       'div',
-      { className: 'cait-briefform' },
+      { className: 'cait-briefform', style: fieldsOpen ? undefined : { display: 'none' } },
       h(
         'div',
         { className: 'cait-grid2' },
@@ -1381,6 +1407,31 @@ function PresetModal({
       field('notes', 'brief.notes', 'brief.placeholder.notes', 3),
       field('doNotTranslate', 'brief.doNotTranslate', 'brief.placeholder.doNotTranslate', 3),
       field('styleSample', 'brief.styleSample', 'brief.placeholder.styleSample', 4),
+      h(
+        'div',
+        { className: 'cait-preset-clear' },
+        clearStep === 0
+          ? h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: () => setClearStep(1), disabled: Boolean(busy) }, t('preset.clear'))
+          : h('span', { className: 'cait-clear-warn' }, t('preset.clearWarn')),
+        clearStep === 1
+          ? h(
+              'button',
+              {
+                type: 'button',
+                className: 'cait-btn cait-btn-danger',
+                onClick: () => {
+                  setForm({ domain: '', audience: '', tone: '', notes: '', doNotTranslate: '', styleSample: '' })
+                  setChoices({})
+                  setClearStep(0)
+                },
+              },
+              t('preset.clearConfirm'),
+            )
+          : null,
+        clearStep === 1
+          ? h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: () => setClearStep(0) }, t('panel.cancel'))
+          : null,
+      ),
     ),
     h(
       'div',
@@ -1499,6 +1550,32 @@ function BriefModal(props) {
 // Used only when an AI-written preset would overwrite fields the human already
 // filled in. Showing the difference is the point: the translator decides whether
 // the proposal is a better wording or a stale one.
+function MemoryBackfillModal({ t, busy, onClose, onConfirm, allowGlobal = false, globalTmName = "" }) {
+  return h(
+    Modal,
+    { title: t('projects.backfillTitle'), onClose },
+    h(
+      'div',
+      { className: 'cait-backfill' },
+      h('p', null, t('projects.backfillRisk')),
+      allowGlobal
+        ? h('p', { className: 'cait-backfill-warn' }, t('projects.backfillGlobalWarn').replace('{name}', globalTmName || ''))
+        : null,
+      h(
+        'div',
+        { className: 'cait-modal-actions' },
+        h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('projects.backfillCancel')),
+        h(
+          'button',
+          { type: 'button', className: 'cait-btn cait-btn-primary', disabled: busy, onClick: onConfirm },
+          busy ? h(Spinner, { size: 13 }) : null,
+          t('projects.backfillConfirm'),
+        ),
+      ),
+    ),
+  )
+}
+
 function PresetConflictModal({ t, conflicts, busy, onClose, onChoose }) {
   const rows = Array.isArray(conflicts) ? conflicts : []
   const [confirming, setConfirming] = useState(false)
@@ -2206,6 +2283,7 @@ function AnalysisModal({ t, analysis, busy, onClose }) {
 }
 
 export {
+  MemoryBackfillModal,
   PrefillConfirmModal,
   RenameDocModal,
   ExportModal,

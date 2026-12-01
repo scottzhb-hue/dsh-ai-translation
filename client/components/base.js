@@ -207,6 +207,17 @@ function Toast({ toast }) {
     { className: `cait-toast cait-toast-${toast.kind || 'success'}`, role: 'status' },
     h(Icon, { name: icon, size: 14 }),
     h('span', null, toast.message),
+    toast.action
+      ? h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-toast-action',
+            onClick: () => toast.action.onClick(),
+          },
+          toast.action.label,
+        )
+      : null,
   )
 }
 

@@ -242,7 +242,8 @@ export function useWorkbenchController({ i18n, translate }) {
     else setData(next)
   }
 
-  const notify = (message, kind = 'success') => setToast({ message, kind, id: Date.now() })
+  const notify = (message, kind = 'success', action = null) =>
+    setToast({ message, kind, id: Date.now(), action })
   const report = (error) => notify(describeError(error, t), 'error')
   const importNotice = (result, fallback) => {
     const warning = result?.warnings?.[0]
@@ -1311,6 +1312,41 @@ export function useWorkbenchController({ i18n, translate }) {
     else if (pending.kind === 'move') return
   }
 
+  const confirmMemoryBackfill = async () => {
+    const open = modal && modal.type === 'memoryBackfill' ? modal : null
+    if (!open) return
+    setModal({ ...open, busy: true })
+    try {
+      const back = await rpc('backfillProjectMemory', {
+        projectId: open.projectId,
+        documentId: open.documentId,
+        allowGlobal: Boolean(open.allowGlobal),
+      })
+      if (back && back.needsGlobal && !open.allowGlobal) {
+        setModal({ ...open, busy: false, allowGlobal: true, globalTmName: back.globalTmName })
+        return
+      }
+      setModal(null)
+      if (back && back.written > 0) {
+        const results = back.results || []
+        notify(t('projects.backfillDone').replace('{count}', String(back.written)), 'success', {
+          label: t('projects.backfillUndo'),
+          onClick: async () => {
+            try {
+              await rpc('undoProjectMemory', { results })
+              notify(t('projects.backfillUndone'), 'info')
+            } catch (error) {
+              report(error)
+            }
+          },
+        })
+      }
+    } catch (error) {
+      setModal({ ...open, busy: false })
+      report(error)
+    }
+  }
+
   const resolveAiGate = async ({ projectId, newName } = {}) => {
     const pending = pendingAi
     if (!doc || !pending) {
@@ -1339,6 +1375,11 @@ export function useWorkbenchController({ i18n, translate }) {
       setPendingAi(null)
       setModal(null)
       await runPendingAi(pending, targetId)
+      if (pending.kind === 'move') {
+        // 移入后先问一次，再决定要不要把已确认译文写进共享记忆库。
+        setModal({ type: 'memoryBackfill', projectId: targetId, documentId: doc.id, busy: false })
+        return
+      }
     } catch (error) {
       report(error)
     } finally {
@@ -3719,6 +3760,7 @@ export function useWorkbenchController({ i18n, translate }) {
     previewAiConsole,
     pendingAi,
     resolveAiGate,
+    confirmMemoryBackfill,
     cancelAiGate,
     sendAi,
   saveAiPreset,
