@@ -98,6 +98,22 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **Preset fields are six stacked collapsible cards** (Subject / Audience / Tone / Notes / Do-not-translate / Style sample), each with a summary line, all inside the "Preset fields" fold.
 - Field and learning-section labels renamed; the staging note now lists supported vs unavailable actions.
 
+#### 1.2.39 — pretranslate, replace and batch moved into the CAT assistant
+
+- The CAT assistant on the right of the editor now starts with three entries: Pre-translate, Find & replace (marked ↗, it still opens the original dialog) and Batch. They keep the same busy and inbox restrictions as the old toolbar buttons.
+- The document toolbar therefore only keeps AI console, usage, back and settings.
+
+#### 1.2.38 — per-document finalize, document-subset quotes, project batch
+
+- Each document row has a Finalize action: it writes the translation in the source format (subtitles stay subtitles, spreadsheets stay spreadsheets) with an optional bilingual copy (DOCX / XLSX only).
+- A quote panel above Delivery & time totals the whole project or a checked subset, with per-document subtotals and a CSV export; projects gained a batch field.
+- Delivery and More were removed from the toolbar since batch, quote and export now live elsewhere.
+
+#### 1.2.37 — project detail table cleanup
+
+- The report column merged into the row actions behind one Report button; the Open button is gone and rename moved next to the document name.
+- Move up / down folded into a Sort menu, export joined the row actions, and cells wrap instead of being clipped.
+
 #### 1.2.32 — fixes for project name, move dialog and staging copy
 
 - New projects no longer show `[object Object]` as their name.
