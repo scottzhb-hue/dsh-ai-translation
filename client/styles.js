@@ -28,6 +28,18 @@ const CSS = `
 .cait-doctab-close:hover{color:var(--dsw-alias-state-error-primary);background:var(--dsw-alias-bg-layer-2);opacity:1}
 .cait-doctab-new{display:flex;align-items:center;gap:3px;height:26px;padding:0 7px;border:0;border-radius:5px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer;white-space:nowrap}
 .cait-doctab-new:hover{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
+.cait-opendocs{position:relative;display:flex;align-items:center;min-width:0}
+.cait-opendocs-btn{display:flex;align-items:center;gap:5px;height:26px;padding:0 9px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer;white-space:nowrap}
+.cait-opendocs-btn:hover,.cait-opendocs-btn.open{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
+.cait-opendocs-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:80;width:282px;max-height:300px;overflow:auto;padding:6px;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.cait-opendocs-title{margin:2px 6px 5px;font-size:11px;color:var(--dsw-alias-label-secondary)}
+.cait-opendocs-row{display:flex;align-items:center;border-radius:7px}
+.cait-opendocs-row:hover{background:var(--dsw-alias-bg-layer-2)}
+.cait-opendocs-main{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;height:28px;padding:0 4px 0 8px;border:0;background:transparent;color:var(--dsw-alias-label-primary);font-size:12px;text-align:left;cursor:pointer}
+.cait-opendocs-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cait-opendocs-progress{font-size:10px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
+.cait-opendocs-close{display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:4px;padding:0;border:0;border-radius:5px;background:transparent;color:var(--dsw-alias-label-secondary);opacity:.7;cursor:pointer}
+.cait-opendocs-close:hover{color:var(--dsw-alias-state-error-primary);opacity:1}
 .cait-closed-docs{min-width:0}
 .cait-closed-docs .cait-doc-select{max-width:160px}
 .cait-doc-clean{display:flex;align-items:center;justify-content:center;width:29px;height:29px;padding:0;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);cursor:pointer;flex:0 0 auto}

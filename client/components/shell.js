@@ -97,6 +97,95 @@ function DocTabs({ t, documents, activeId, busy, onOpen, onClose, onNew }) {
   )
 }
 
+// 非文档视图里的常驻入口：文档视图用标签条，其它视图用这个下拉，
+// 这样切到项目 / 库 / 对齐 / 首页时也能直接回到已打开的文档。
+function OpenDocsMenu({ t, documents, busy, onOpen, onClose }) {
+  const [open, setOpen] = useState(false)
+  const wrapRef = useRef(null)
+  useEffect(() => {
+    if (!open) return undefined
+    const onPointer = (event) => {
+      if (wrapRef.current && !wrapRef.current.contains(event.target)) setOpen(false)
+    }
+    const onKey = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('mousedown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  const list = documents || []
+  if (!list.length) return null
+  return h(
+    'div',
+    { className: 'cait-opendocs', ref: wrapRef },
+    h(
+      'button',
+      {
+        type: 'button',
+        className: `cait-opendocs-btn${open ? ' open' : ''}`,
+        'aria-haspopup': 'true',
+        'aria-expanded': open,
+        title: t('tabs.openList'),
+        onClick: () => setOpen(!open),
+      },
+      h(Icon, { name: 'folder', size: 12 }),
+      h('span', { className: 'cait-opendocs-count' }, t('tabs.openCount', { count: list.length })),
+      h(Icon, { name: 'chevronDown', size: 11 }),
+    ),
+    open
+      ? h(
+          'div',
+          { className: 'cait-opendocs-menu', role: 'menu', 'aria-label': t('tabs.openList') },
+          h('p', { className: 'cait-opendocs-title' }, t('tabs.openList')),
+          list.map((item) =>
+            h(
+              'div',
+              { key: item.id, className: 'cait-opendocs-row' },
+              h(
+                'button',
+                {
+                  type: 'button',
+                  role: 'menuitem',
+                  className: 'cait-opendocs-main',
+                  title: item.name,
+                  onClick: () => {
+                    setOpen(false)
+                    onOpen(item.id)
+                  },
+                },
+                h('span', { className: 'cait-opendocs-name' }, item.name),
+                h(
+                  'span',
+                  { className: 'cait-opendocs-progress' },
+                  `${item.progress?.percent ?? 0}%`,
+                ),
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'cait-opendocs-close',
+                  title: t('tabs.close'),
+                  'aria-label': t('tabs.close'),
+                  disabled: Boolean(busy),
+                  onClick: (event) => {
+                    event.stopPropagation()
+                    onClose(item.id)
+                  },
+                },
+                h(Icon, { name: 'close', size: 11 }),
+              ),
+            ),
+          ),
+        )
+      : null,
+  )
+}
+
 function MoreMenu({ t, items, disabled = false, title }) {
   const [open, setOpen] = useState(false)
   const wrapRef = useRef(null)
@@ -326,7 +415,17 @@ function Topbar({
               )
             : null,
         )
-      : h('div', { className: 'cait-docbar' }),
+      : h(
+          'div',
+          { className: 'cait-docbar' },
+          h(OpenDocsMenu, {
+            t,
+            documents: data?.openDocuments || data?.documents || [],
+            busy,
+            onOpen: onOpenDoc,
+            onClose: onCloseDoc,
+          }),
+        ),
     h(
       'div',
       { className: 'cait-actions' },
@@ -558,6 +657,7 @@ export {
   CaitSidebarIcon,
   SaveBanner,
   DocTabs,
+  OpenDocsMenu,
   RecentDocsModal,
   Topbar,
   EmptyState,

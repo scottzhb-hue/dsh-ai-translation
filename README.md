@@ -82,6 +82,10 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's recent releases
 
+#### Added in 1.2.36 — an open-documents entry in every view
+
+- The top bar now shows an **Open N** button in every non-document view (projects, libraries, alignment, home), in the same slot the document tabs occupy while editing. Click it to list the open documents with their progress, click a row to jump back to that document, or press × to close one without leaving the current page. The button is hidden when nothing is open.
+
 #### Added in 1.2.35 — a readable preset dialog (includes 1.2.34)
 
 - The preset dialog now opens fully folded: the learning block, the field block and all six field cards start collapsed, each card showing only its name plus a one-line summary.

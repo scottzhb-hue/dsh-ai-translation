@@ -8,6 +8,16 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；上游插件的版本更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.36] - 2026-12-01
+
+### Added
+
+- **「已打开文档」常驻入口**：顶栏在项目 / 库 / 对齐 / 首页这些非文档视图里显示「已打开 N」按钮，点开列出已打开的文档（名称与进度），点一行切到该文档，点右侧 × 直接关闭；没有打开的文档时不显示，文档视图仍用标签条。
+
+### Notes
+
+- 新增三语文案键 `tabs.openCount`、`tabs.openList`；关闭按钮在导出等忙碌状态下禁用，避免中途换文档。
+
 ## [1.2.35] - 2026-12-01
 
 ### Changed
