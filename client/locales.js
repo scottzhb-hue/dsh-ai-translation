@@ -1393,12 +1393,12 @@ Object.assign(ZH, {
   'panel.termPreferred': '必用',
   'brief.title': '文档翻译预设',
   'brief.hint': '这些信息会注入 AI 翻译、AI 重译、AI 审校与 AI 助理的上下文；留空表示不限制。',
-  'brief.domain': '领域',
-  'brief.audience': '读者',
-  'brief.tone': '语气',
-  'brief.notes': '补充说明',
-  'brief.doNotTranslate': '不要翻译',
-  'brief.styleSample': '风格示例',
+  'brief.domain': '学科背景',
+  'brief.audience': '目标读者',
+  'brief.tone': '译文风格',
+  'brief.notes': '翻译细则',
+  'brief.doNotTranslate': '不译说明',
+  'brief.styleSample': '风格样例',
   'brief.save': '保存文档翻译预设',
   'brief.empty': '尚未填写文档翻译预设',
   'brief.placeholder.domain': '例如：法律、医疗、游戏',
@@ -1431,7 +1431,7 @@ Object.assign(ZH, {
     'preset.mode.pair': '双文档（原文 + 译文）',
     'preset.mode.bilingual': '单文档 · 双语对照',
     'preset.mode.target': '单文档 · 仅译文',
-  'preset.learnTitle': '从本地参考文件中归纳',
+  'preset.learnTitle': '参考文档归纳',
   'preset.learnSummary': '双文档：原文与译文分开上传；双语对照：一表两列的 DOCX/XLSX；仅译文：借鉴目的语参考文档的文风',
     'preset.pickFile': '选择文件',
     'preset.conflictHint': '这些字段与现有内容冲突，选择保留、替换或合并：',
@@ -1593,12 +1593,12 @@ Object.assign(EN, {
   'panel.termPreferred': 'Required',
   'brief.title': 'Document translation preset',
   'brief.hint': 'These fields feed AI translation, re-translation, review and the assistant; empty means unconstrained.',
-  'brief.domain': 'Domain',
-  'brief.audience': 'Audience',
-  'brief.tone': 'Tone',
-  'brief.notes': 'Notes',
-  'brief.doNotTranslate': 'Do not translate',
-  'brief.styleSample': 'Style sample',
+  'brief.domain': '学科背景',
+  'brief.audience': '目标读者',
+  'brief.tone': '译文风格',
+  'brief.notes': '翻译细则',
+  'brief.doNotTranslate': '不译说明',
+  'brief.styleSample': '风格样例',
   'brief.save': 'Save document preset',
   'brief.empty': 'No document preset yet',
   'brief.placeholder.domain': 'e.g. legal, medical, games',
@@ -1631,7 +1631,7 @@ Object.assign(EN, {
     'preset.mode.pair': 'Two files (source + target)',
     'preset.mode.bilingual': 'One file · bilingual pairs',
     'preset.mode.target': 'One file · target only',
-  'preset.learnTitle': 'Learn from local references',
+  'preset.learnTitle': '参考文档归纳',
   'preset.learnSummary': 'Two files: upload source and target separately; Bilingual: a DOCX/XLSX with two columns; Target only: borrow the style of a target-language reference',
     'preset.pickFile': 'Choose file',
     'preset.conflictHint': 'These fields differ from the current preset — keep, replace or merge:',
@@ -1795,12 +1795,12 @@ Object.assign(JA, {
   'panel.termPreferred': '必須',
   'brief.title': '文書翻訳プリセット',
   'brief.hint': 'この情報は AI 翻訳・AI 再翻訳・AI 校閲・AI アシスタントの文脈に渡されます。空欄は制約なし。',
-  'brief.domain': '分野',
-  'brief.audience': '読者',
-  'brief.tone': 'トーン',
-  'brief.notes': '補足',
-  'brief.doNotTranslate': '翻訳しない語句',
-  'brief.styleSample': 'スタイル例',
+  'brief.domain': '学科背景',
+  'brief.audience': '目标读者',
+  'brief.tone': '译文风格',
+  'brief.notes': '翻译细则',
+  'brief.doNotTranslate': '不译说明',
+  'brief.styleSample': '风格样例',
   'brief.save': '文書プリセットを保存',
   'brief.empty': '文書プリセットは未入力です',
   'brief.placeholder.domain': '例：法律、医療、ゲーム',
@@ -1833,7 +1833,7 @@ Object.assign(JA, {
     'preset.mode.pair': '2 ファイル（原文＋訳文）',
     'preset.mode.bilingual': '1 ファイル・対訳',
     'preset.mode.target': '1 ファイル・訳文のみ',
-  'preset.learnTitle': 'ローカル参考文書から学習',
+  'preset.learnTitle': '参考文档归纳',
   'preset.learnSummary': '二文書：原文と訳文を別々にアップロード。バイリンガル：2列の DOCX/XLSX。訳文のみ：目的語の参考文書から文体を学ぶ',
     'preset.pickFile': 'ファイルを選択',
     'preset.conflictHint': '既存の内容と異なる項目です。保持・置換・統合を選んでください：',
@@ -2579,10 +2579,9 @@ Object.assign(ZH, {
   'projects.renameDocTitle': '重命名文档',
   'projects.renameDocHint': '只改名称，不影响句段与译文。',
   'projects.renameDocSave': '保存名称',
-  'projects.inboxOnlyTitle': '「未分类」只是暂存区',
   'projects.renameDocDone': '文档已改名',
   'projects.renameDocEmpty': '名称不能为空。',
-  'projects.inboxOnly': '「未分类」只是暂存区：可打开、改名、移动、导出，也能出单文档报告；把文档移入项目后才能翻译与使用 AI。',})
+})
 
 Object.assign(EN, {
   'usage.purpose.chat': 'AI assistant',
@@ -2596,10 +2595,9 @@ Object.assign(EN, {
   'projects.renameDocTitle': 'Rename document',
   'projects.renameDocHint': 'Changes the name only; segments and translations stay untouched.',
   'projects.renameDocSave': 'Save name',
-  'projects.inboxOnlyTitle': 'Unfiled is a holding area',
   'projects.renameDocDone': 'Document renamed',
   'projects.renameDocEmpty': 'The name cannot be empty.',
-  'projects.inboxOnly': 'Unfiled is a holding area: open, rename, move, export and single-document reports work here; move the document into a project before translating or using AI.',})
+})
 
 Object.assign(JA, {
   'usage.purpose.chat': 'AI アシスタント',
@@ -2613,10 +2611,9 @@ Object.assign(JA, {
   'projects.renameDocTitle': '文書名を変更',
   'projects.renameDocHint': '名前だけを変更します。セグメントと訳文は変わりません。',
   'projects.renameDocSave': '名前を保存',
-  'projects.inboxOnlyTitle': '「未分類」は一時置き場です',
   'projects.renameDocDone': '文書名を変更しました',
   'projects.renameDocEmpty': '名前を入力してください。',
-  'projects.inboxOnly': '「未分類」は一時置き場です。開く・名前変更・移動・書き出し・単一文書レポートは使えますが、翻訳と AI を使うにはプロジェクトへ移動してください。',})
+})
 
 Object.assign(ZH, {
   'ai.inboxLocked': '先把这个文档移入项目，才能使用 AI、翻译与交付。',
@@ -2914,7 +2911,6 @@ Object.assign(ZH, {
   'editor.inboxAiTip': '当前只能使用「预翻译」和「AI 助理」。需要 AI 重译、AI 审校、项目预设与交付时，请点标题行的「移至」把文档放进项目。',
   'editor.moveDoc': '移至',
   'editor.moveDocHint': '把这篇文档移入项目，解锁完整的 AI 与交付能力',
-  'projects.inboxDocsHint': '每篇文档都可以单独预览与导出；交付包与项目报告需要在项目中使用。',
 })
 Object.assign(EN, {
   'common.remind': 'Reminder',
@@ -2923,7 +2919,6 @@ Object.assign(EN, {
   'editor.inboxAiTip': 'Only Pre-translate and AI assistant are available here. To use AI re-translation, AI review, project presets and delivery, use Move in the title row to put the document into a project.',
   'editor.moveDoc': 'Move',
   'editor.moveDocHint': 'Move this document into a project to unlock full AI and delivery',
-  'projects.inboxDocsHint': 'Each document can be previewed and exported on its own; delivery packages and project reports need a project.',
 })
 Object.assign(JA, {
   'common.remind': 'リマインド',
@@ -2932,7 +2927,6 @@ Object.assign(JA, {
   'editor.inboxAiTip': 'ここでは「事前翻訳」と「AI アシスタント」のみ利用できます。AI 再翻訳・AI レビュー・プロジェクトプリセット・納品には、タイトル行の「移動」で文書をプロジェクトへ移してください。',
   'editor.moveDoc': '移動',
   'editor.moveDocHint': 'この文書をプロジェクトへ移動して AI と納品機能を有効にします',
-  'projects.inboxDocsHint': '各文書は単獨でプレビュー・エクスポートできます。納品パッケージとプロジェクトレポートにはプロジェクトが必要です。',
 })
 Object.assign(ZH, { 'projects.backfillUndo': '撤销', 'projects.backfillDone': '已把 {count} 条已确认译文补写进项目记忆库' })
 Object.assign(EN, { 'projects.backfillUndo': 'Undo', 'projects.backfillDone': 'Copied {count} confirmed segments into the project memory' })
@@ -2972,21 +2966,21 @@ Object.assign(JA, {
 
 Object.assign(ZH, {
   'preset.fieldsTitle': '翻译预设字段',
-  'preset.fieldsCount': '领域 / 读者 / 语气 / 备注 / 不译项 / 风格样例',
+  'preset.fieldsCount': '学科背景 / 目标读者 / 译文风格 / 翻译细则 / 不译说明 / 风格样例',
   'preset.clear': '清空预设',
   'preset.clearWarn': '将清空这六个字段，保存后生效，且无法撤销。',
   'preset.clearConfirm': '确认清空',
 })
 Object.assign(EN, {
   'preset.fieldsTitle': 'Preset fields',
-  'preset.fieldsCount': 'Domain / audience / tone / notes / do-not-translate / style sample',
+  'preset.fieldsCount': '学科背景 / 目标读者 / 译文风格 / 翻译细则 / 不译说明 / 风格样例',
   'preset.clear': 'Clear preset',
   'preset.clearWarn': 'This clears the six fields. It takes effect after saving and cannot be undone.',
   'preset.clearConfirm': 'Clear them',
 })
 Object.assign(JA, {
   'preset.fieldsTitle': '翻訳プリセットの項目',
-  'preset.fieldsCount': '領域 / 読者 / トーン / メモ / 訳さない語 / スタイル例',
+  'preset.fieldsCount': '学科背景 / 目标读者 / 译文风格 / 翻译细则 / 不译说明 / 风格样例',
   'preset.clear': 'プリセットを空にする',
   'preset.clearWarn': '六つの項目を空にします。保存後に反映され、元に戻せません。',
   'preset.clearConfirm': '空にする',
@@ -2995,6 +2989,14 @@ Object.assign(JA, {
 Object.assign(ZH, { 'preset.title': '翻译预设' })
 Object.assign(EN, { 'preset.title': 'Translation preset' })
 Object.assign(JA, { 'preset.title': '翻訳プリセット' })
+
+Object.assign(ZH, { 'projects.inboxTitle': '未分类 · 暂存区', 'projects.inboxIntro': '未定项目归属的文档暂存在这里；移入常规项目后即可使用完整功能。', 'projects.inboxCan': '当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告', 'projects.inboxCannot': '当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库' })
+Object.assign(EN, { 'projects.inboxTitle': 'Uncategorized · staging', 'projects.inboxIntro': 'Documents without a project live here; move one into a project to unlock everything.', 'projects.inboxCan': '当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告', 'projects.inboxCannot': '当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库' })
+Object.assign(JA, { 'projects.inboxTitle': '未分類 · 一時置き場', 'projects.inboxIntro': 'プロジェクト未定の文書はここに置かれます。通常のプロジェクトへ移すと全機能を使えます。', 'projects.inboxCan': '当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告', 'projects.inboxCannot': '当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库' })
+
+Object.assign(ZH, { 'preset.fieldEmpty': '未填写' })
+Object.assign(EN, { 'preset.fieldEmpty': 'Not set' })
+Object.assign(JA, { 'preset.fieldEmpty': '未入力' })
 
 const UI_DICTS = {
   zh: { ...ZH, ...WORKFLOW_DICTS.zh, ...PROJECT_DICTS.zh },

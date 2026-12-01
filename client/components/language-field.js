@@ -31,6 +31,17 @@ export const BUILTIN_LANGUAGE_CODES = [
 ]
 
 const CUSTOM = '__custom__'
+const BASE_WITH_VARIANTS = ['en', 'fr', 'pt', 'es']
+
+/** 有地区变体时隐藏基础项（en 与 en-US/en-GB 并列容易误读），当前值仍显示。 */
+function visibleLanguageCodes(current) {
+  return BUILTIN_LANGUAGE_CODES.filter((code) => {
+    if (BASE_WITH_VARIANTS.includes(code) && code !== current) {
+      return !BUILTIN_LANGUAGE_CODES.some((other) => other.startsWith(code + '-'))
+    }
+    return true
+  })
+}
 let displayNames = null
 
 function uiLocale() {
@@ -112,7 +123,7 @@ export function LanguageField({ t, value, onChange, disabled = false, id }) {
           onChange(next)
         },
       },
-      BUILTIN_LANGUAGE_CODES.map((code) =>
+      visibleLanguageCodes(value).map((code) =>
         h('option', { key: code, value: code }, `${languageLabel(code, t)} · ${code}`),
       ),
       custom && value && !isBuiltin(value)

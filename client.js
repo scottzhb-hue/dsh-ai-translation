@@ -2188,12 +2188,12 @@ Object.assign(ZH, {
   "panel.termPreferred": "必用",
   "brief.title": "文档翻译预设",
   "brief.hint": "这些信息会注入 AI 翻译、AI 重译、AI 审校与 AI 助理的上下文；留空表示不限制。",
-  "brief.domain": "领域",
-  "brief.audience": "读者",
-  "brief.tone": "语气",
-  "brief.notes": "补充说明",
-  "brief.doNotTranslate": "不要翻译",
-  "brief.styleSample": "风格示例",
+  "brief.domain": "学科背景",
+  "brief.audience": "目标读者",
+  "brief.tone": "译文风格",
+  "brief.notes": "翻译细则",
+  "brief.doNotTranslate": "不译说明",
+  "brief.styleSample": "风格样例",
   "brief.save": "保存文档翻译预设",
   "brief.empty": "尚未填写文档翻译预设",
   "brief.placeholder.domain": "例如：法律、医疗、游戏",
@@ -2226,7 +2226,7 @@ Object.assign(ZH, {
   "preset.mode.pair": "双文档（原文 + 译文）",
   "preset.mode.bilingual": "单文档 · 双语对照",
   "preset.mode.target": "单文档 · 仅译文",
-  "preset.learnTitle": "从本地参考文件中归纳",
+  "preset.learnTitle": "参考文档归纳",
   "preset.learnSummary": "双文档：原文与译文分开上传；双语对照：一表两列的 DOCX/XLSX；仅译文：借鉴目的语参考文档的文风",
   "preset.pickFile": "选择文件",
   "preset.conflictHint": "这些字段与现有内容冲突，选择保留、替换或合并：",
@@ -2387,12 +2387,12 @@ Object.assign(EN, {
   "panel.termPreferred": "Required",
   "brief.title": "Document translation preset",
   "brief.hint": "These fields feed AI translation, re-translation, review and the assistant; empty means unconstrained.",
-  "brief.domain": "Domain",
-  "brief.audience": "Audience",
-  "brief.tone": "Tone",
-  "brief.notes": "Notes",
-  "brief.doNotTranslate": "Do not translate",
-  "brief.styleSample": "Style sample",
+  "brief.domain": "学科背景",
+  "brief.audience": "目标读者",
+  "brief.tone": "译文风格",
+  "brief.notes": "翻译细则",
+  "brief.doNotTranslate": "不译说明",
+  "brief.styleSample": "风格样例",
   "brief.save": "Save document preset",
   "brief.empty": "No document preset yet",
   "brief.placeholder.domain": "e.g. legal, medical, games",
@@ -2425,7 +2425,7 @@ Object.assign(EN, {
   "preset.mode.pair": "Two files (source + target)",
   "preset.mode.bilingual": "One file · bilingual pairs",
   "preset.mode.target": "One file · target only",
-  "preset.learnTitle": "Learn from local references",
+  "preset.learnTitle": "参考文档归纳",
   "preset.learnSummary": "Two files: upload source and target separately; Bilingual: a DOCX/XLSX with two columns; Target only: borrow the style of a target-language reference",
   "preset.pickFile": "Choose file",
   "preset.conflictHint": "These fields differ from the current preset — keep, replace or merge:",
@@ -2586,12 +2586,12 @@ Object.assign(JA, {
   "panel.termPreferred": "必須",
   "brief.title": "文書翻訳プリセット",
   "brief.hint": "この情報は AI 翻訳・AI 再翻訳・AI 校閲・AI アシスタントの文脈に渡されます。空欄は制約なし。",
-  "brief.domain": "分野",
-  "brief.audience": "読者",
-  "brief.tone": "トーン",
-  "brief.notes": "補足",
-  "brief.doNotTranslate": "翻訳しない語句",
-  "brief.styleSample": "スタイル例",
+  "brief.domain": "学科背景",
+  "brief.audience": "目标读者",
+  "brief.tone": "译文风格",
+  "brief.notes": "翻译细则",
+  "brief.doNotTranslate": "不译说明",
+  "brief.styleSample": "风格样例",
   "brief.save": "文書プリセットを保存",
   "brief.empty": "文書プリセットは未入力です",
   "brief.placeholder.domain": "例：法律、医療、ゲーム",
@@ -2624,7 +2624,7 @@ Object.assign(JA, {
   "preset.mode.pair": "2 ファイル（原文＋訳文）",
   "preset.mode.bilingual": "1 ファイル・対訳",
   "preset.mode.target": "1 ファイル・訳文のみ",
-  "preset.learnTitle": "ローカル参考文書から学習",
+  "preset.learnTitle": "参考文档归纳",
   "preset.learnSummary": "二文書：原文と訳文を別々にアップロード。バイリンガル：2列の DOCX/XLSX。訳文のみ：目的語の参考文書から文体を学ぶ",
   "preset.pickFile": "ファイルを選択",
   "preset.conflictHint": "既存の内容と異なる項目です。保持・置換・統合を選んでください：",
@@ -3332,10 +3332,8 @@ Object.assign(ZH, {
   "projects.renameDocTitle": "重命名文档",
   "projects.renameDocHint": "只改名称，不影响句段与译文。",
   "projects.renameDocSave": "保存名称",
-  "projects.inboxOnlyTitle": "「未分类」只是暂存区",
   "projects.renameDocDone": "文档已改名",
-  "projects.renameDocEmpty": "名称不能为空。",
-  "projects.inboxOnly": "「未分类」只是暂存区：可打开、改名、移动、导出，也能出单文档报告；把文档移入项目后才能翻译与使用 AI。"
+  "projects.renameDocEmpty": "名称不能为空。"
 });
 Object.assign(EN, {
   "usage.purpose.chat": "AI assistant",
@@ -3349,10 +3347,8 @@ Object.assign(EN, {
   "projects.renameDocTitle": "Rename document",
   "projects.renameDocHint": "Changes the name only; segments and translations stay untouched.",
   "projects.renameDocSave": "Save name",
-  "projects.inboxOnlyTitle": "Unfiled is a holding area",
   "projects.renameDocDone": "Document renamed",
-  "projects.renameDocEmpty": "The name cannot be empty.",
-  "projects.inboxOnly": "Unfiled is a holding area: open, rename, move, export and single-document reports work here; move the document into a project before translating or using AI."
+  "projects.renameDocEmpty": "The name cannot be empty."
 });
 Object.assign(JA, {
   "usage.purpose.chat": "AI アシスタント",
@@ -3366,10 +3362,8 @@ Object.assign(JA, {
   "projects.renameDocTitle": "文書名を変更",
   "projects.renameDocHint": "名前だけを変更します。セグメントと訳文は変わりません。",
   "projects.renameDocSave": "名前を保存",
-  "projects.inboxOnlyTitle": "「未分類」は一時置き場です",
   "projects.renameDocDone": "文書名を変更しました",
-  "projects.renameDocEmpty": "名前を入力してください。",
-  "projects.inboxOnly": "「未分類」は一時置き場です。開く・名前変更・移動・書き出し・単一文書レポートは使えますが、翻訳と AI を使うにはプロジェクトへ移動してください。"
+  "projects.renameDocEmpty": "名前を入力してください。"
 });
 Object.assign(ZH, {
   "ai.inboxLocked": "先把这个文档移入项目，才能使用 AI、翻译与交付。"
@@ -3635,8 +3629,7 @@ Object.assign(ZH, {
   "panel.inboxMountsBody": "命中：只用已挂载的库做匹配与术语高亮，不读取任何项目的库绑定。\n写入：确认句段时不会写入记忆库（移入项目后才按项目规则入库）。\n修改：导入、清空、编辑会立即影响所有挂载这些库的项目，请谨慎操作。",
   "editor.inboxAiTip": "当前只能使用「预翻译」和「AI 助理」。需要 AI 重译、AI 审校、项目预设与交付时，请点标题行的「移至」把文档放进项目。",
   "editor.moveDoc": "移至",
-  "editor.moveDocHint": "把这篇文档移入项目，解锁完整的 AI 与交付能力",
-  "projects.inboxDocsHint": "每篇文档都可以单独预览与导出；交付包与项目报告需要在项目中使用。"
+  "editor.moveDocHint": "把这篇文档移入项目，解锁完整的 AI 与交付能力"
 });
 Object.assign(EN, {
   "common.remind": "Reminder",
@@ -3644,8 +3637,7 @@ Object.assign(EN, {
   "panel.inboxMountsBody": "Hit: only mounted libraries are used for matching and term highlighting; no project binding is read.\nWrite: confirming a segment does not write to the memory (only after moving into a project).\nEdit: importing, clearing or editing affects every project that mounts these libraries.",
   "editor.inboxAiTip": "Only Pre-translate and AI assistant are available here. To use AI re-translation, AI review, project presets and delivery, use Move in the title row to put the document into a project.",
   "editor.moveDoc": "Move",
-  "editor.moveDocHint": "Move this document into a project to unlock full AI and delivery",
-  "projects.inboxDocsHint": "Each document can be previewed and exported on its own; delivery packages and project reports need a project."
+  "editor.moveDocHint": "Move this document into a project to unlock full AI and delivery"
 });
 Object.assign(JA, {
   "common.remind": "リマインド",
@@ -3653,8 +3645,7 @@ Object.assign(JA, {
   "panel.inboxMountsBody": "一致：マウント済みのライブラリのみで照合と用語ハイライトを行い、プロジェクトのバインドは読みません。\n書き込み：セグメント確定時にメモリへは書き込みません（プロジェクト移動後）。\n変更：インポート・クリア・編集は、これらのライブラリをマウントするすべてのプロジェクトに即時反映されます。",
   "editor.inboxAiTip": "ここでは「事前翻訳」と「AI アシスタント」のみ利用できます。AI 再翻訳・AI レビュー・プロジェクトプリセット・納品には、タイトル行の「移動」で文書をプロジェクトへ移してください。",
   "editor.moveDoc": "移動",
-  "editor.moveDocHint": "この文書をプロジェクトへ移動して AI と納品機能を有効にします",
-  "projects.inboxDocsHint": "各文書は単獨でプレビュー・エクスポートできます。納品パッケージとプロジェクトレポートにはプロジェクトが必要です。"
+  "editor.moveDocHint": "この文書をプロジェクトへ移動して AI と納品機能を有効にします"
 });
 Object.assign(ZH, { "projects.backfillUndo": "撤销", "projects.backfillDone": "已把 {count} 条已确认译文补写进项目记忆库" });
 Object.assign(EN, { "projects.backfillUndo": "Undo", "projects.backfillDone": "Copied {count} confirmed segments into the project memory" });
@@ -3691,21 +3682,21 @@ Object.assign(JA, {
 });
 Object.assign(ZH, {
   "preset.fieldsTitle": "翻译预设字段",
-  "preset.fieldsCount": "领域 / 读者 / 语气 / 备注 / 不译项 / 风格样例",
+  "preset.fieldsCount": "学科背景 / 目标读者 / 译文风格 / 翻译细则 / 不译说明 / 风格样例",
   "preset.clear": "清空预设",
   "preset.clearWarn": "将清空这六个字段，保存后生效，且无法撤销。",
   "preset.clearConfirm": "确认清空"
 });
 Object.assign(EN, {
   "preset.fieldsTitle": "Preset fields",
-  "preset.fieldsCount": "Domain / audience / tone / notes / do-not-translate / style sample",
+  "preset.fieldsCount": "学科背景 / 目标读者 / 译文风格 / 翻译细则 / 不译说明 / 风格样例",
   "preset.clear": "Clear preset",
   "preset.clearWarn": "This clears the six fields. It takes effect after saving and cannot be undone.",
   "preset.clearConfirm": "Clear them"
 });
 Object.assign(JA, {
   "preset.fieldsTitle": "翻訳プリセットの項目",
-  "preset.fieldsCount": "領域 / 読者 / トーン / メモ / 訳さない語 / スタイル例",
+  "preset.fieldsCount": "学科背景 / 目标读者 / 译文风格 / 翻译细则 / 不译说明 / 风格样例",
   "preset.clear": "プリセットを空にする",
   "preset.clearWarn": "六つの項目を空にします。保存後に反映され、元に戻せません。",
   "preset.clearConfirm": "空にする"
@@ -3713,6 +3704,12 @@ Object.assign(JA, {
 Object.assign(ZH, { "preset.title": "翻译预设" });
 Object.assign(EN, { "preset.title": "Translation preset" });
 Object.assign(JA, { "preset.title": "翻訳プリセット" });
+Object.assign(ZH, { "projects.inboxTitle": "未分类 · 暂存区", "projects.inboxIntro": "未定项目归属的文档暂存在这里；移入常规项目后即可使用完整功能。", "projects.inboxCan": "当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告", "projects.inboxCannot": "当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库" });
+Object.assign(EN, { "projects.inboxTitle": "Uncategorized · staging", "projects.inboxIntro": "Documents without a project live here; move one into a project to unlock everything.", "projects.inboxCan": "当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告", "projects.inboxCannot": "当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库" });
+Object.assign(JA, { "projects.inboxTitle": "未分類 · 一時置き場", "projects.inboxIntro": "プロジェクト未定の文書はここに置かれます。通常のプロジェクトへ移すと全機能を使えます。", "projects.inboxCan": "当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告", "projects.inboxCannot": "当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库" });
+Object.assign(ZH, { "preset.fieldEmpty": "未填写" });
+Object.assign(EN, { "preset.fieldEmpty": "Not set" });
+Object.assign(JA, { "preset.fieldEmpty": "未入力" });
 var UI_DICTS = {
   zh: { ...ZH, ...WORKFLOW_DICTS.zh, ...PROJECT_DICTS.zh },
   en: { ...EN, ...WORKFLOW_DICTS.en, ...PROJECT_DICTS.en },
@@ -4802,6 +4799,12 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
   cursor: pointer;
 }
 .cait-preset-fold-meta { margin-left: auto; font-weight: 400; font-size: 11px; color: var(--dsw-alias-label-tertiary); }
+.cait-field-card{display:flex;flex-direction:column;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;margin:0 0 8px;overflow:hidden;background:var(--dsw-alias-bg-layer-2)}
+.cait-field-head{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;background:transparent;border:0;text-align:left;cursor:pointer;color:var(--dsw-alias-label-primary);font-size:12.5px;font-weight:700}
+.cait-field-head:hover{background:var(--dsw-alias-bg-layer-3)}
+.cait-field-title{white-space:nowrap}
+.cait-field-summary{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary)}
+.cait-field-body{padding:0 10px 10px}
 .cait-preset-clear { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .cait-preset-clear .cait-clear-warn { color: var(--dsw-alias-state-error-primary); font-size: 11.5px; }
 
@@ -4823,6 +4826,19 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-learn-toggle:hover {
   color: var(--dsw-alias-brand-primary);
 }
+
+.cait-inbox-intro {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-state-warn-primary);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 8%, transparent);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.cait-inbox-intro p { margin: 0; }
+.cait-inbox-can { margin-top: 4px !important; color: var(--dsw-alias-label-primary); }
+.cait-inbox-cannot { color: var(--dsw-alias-label-secondary); }
 `;
 var CSS_SCALED = scaleCssLengths(CSS, CAIT_UNIT_VAR);
 
@@ -5169,6 +5185,15 @@ var BUILTIN_LANGUAGE_CODES = [
   "it"
 ];
 var CUSTOM = "__custom__";
+var BASE_WITH_VARIANTS = ["en", "fr", "pt", "es"];
+function visibleLanguageCodes(current) {
+  return BUILTIN_LANGUAGE_CODES.filter((code) => {
+    if (BASE_WITH_VARIANTS.includes(code) && code !== current) {
+      return !BUILTIN_LANGUAGE_CODES.some((other) => other.startsWith(code + "-"));
+    }
+    return true;
+  });
+}
 var displayNames = null;
 function uiLocale() {
   if (typeof document !== "undefined" && document.documentElement?.lang) {
@@ -5234,7 +5259,7 @@ function LanguageField({ t, value, onChange, disabled = false, id }) {
           onChange(next);
         }
       },
-      BUILTIN_LANGUAGE_CODES.map(
+      visibleLanguageCodes(value).map(
         (code) => h("option", { key: code, value: code }, `${languageLabel(code, t)} · ${code}`)
       ),
       custom && value && !isBuiltin(value) ? h("option", { key: "__current", value }, `${value} · ${t("lang.custom")}`) : null,
@@ -11279,6 +11304,7 @@ function PresetModal({
   const [learnHelp, setLearnHelp] = useState(false);
   const [learnOpen, setLearnOpen] = useState(true);
   const [fieldsOpen, setFieldsOpen] = useState(true);
+  const [fieldOpen, setFieldOpen] = useState({});
   const [clearStep, setClearStep] = useState(0);
   const learned = learn?.fields || null;
   const sourceFields = learned || imported?.fields || null;
@@ -11403,23 +11429,41 @@ ${value}` : value;
       setImported(result);
     });
   };
-  const field = (key, label, placeholder, rows) => h(
-    "label",
-    { className: "cait-field" },
-    h("span", null, t(label)),
-    rows ? h("textarea", {
-      className: "cait-textarea",
-      rows,
-      value: form[key],
-      placeholder: t(placeholder),
-      onChange: (event) => setForm({ ...form, [key]: event.target.value })
-    }) : h("input", {
-      className: "cait-input",
-      value: form[key],
-      placeholder: t(placeholder),
-      onChange: (event) => setForm({ ...form, [key]: event.target.value })
-    })
-  );
+  const fieldInput = (key, placeholder, rows) => rows ? h("textarea", {
+    className: "cait-textarea",
+    rows,
+    value: form[key],
+    placeholder: t(placeholder),
+    onChange: (event) => setForm({ ...form, [key]: event.target.value })
+  }) : h("input", {
+    className: "cait-input",
+    value: form[key],
+    placeholder: t(placeholder),
+    onChange: (event) => setForm({ ...form, [key]: event.target.value })
+  });
+  const field = (key, label, placeholder, rows) => h("label", { className: "cait-field" }, h("span", null, t(label)), fieldInput(key, placeholder, rows));
+  const fieldCard = (key, label, placeholder, rows) => {
+    const open = fieldOpen[key] !== false;
+    const raw = String(form[key] || "").replace(/\s+/g, " ").trim();
+    const summary = !raw ? t("preset.fieldEmpty") : raw.length > 30 ? `${raw.slice(0, 30)}…` : raw;
+    return h(
+      "div",
+      { className: "cait-field-card" },
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-field-head",
+          "aria-expanded": open,
+          onClick: () => setFieldOpen((state) => ({ ...state, [key]: !open }))
+        },
+        h("span", { className: `cait-caret${open ? " is-open" : ""}` }, "▸"),
+        h("span", { className: "cait-field-title" }, t(label)),
+        h("span", { className: "cait-field-summary" }, summary)
+      ),
+      open ? h("div", { className: "cait-field-body" }, fieldInput(key, placeholder, rows)) : null
+    );
+  };
   const stamp = meta?.updatedAt ? String(meta.updatedAt).replace("T", " ").slice(0, 16) : "";
   const stampSource = meta?.source === "ai" ? t("preset.source.ai") : t("preset.source.manual");
   if (loading) {
@@ -11612,16 +11656,12 @@ ${value}` : value;
     h(
       "div",
       { className: "cait-briefform", style: fieldsOpen ? void 0 : { display: "none" } },
-      h(
-        "div",
-        { className: "cait-grid2" },
-        field("domain", "brief.domain", "brief.placeholder.domain"),
-        field("audience", "brief.audience", "brief.placeholder.audience")
-      ),
-      field("tone", "brief.tone", "brief.placeholder.tone"),
-      field("notes", "brief.notes", "brief.placeholder.notes", 3),
-      field("doNotTranslate", "brief.doNotTranslate", "brief.placeholder.doNotTranslate", 3),
-      field("styleSample", "brief.styleSample", "brief.placeholder.styleSample", 4),
+      fieldCard("domain", "brief.domain", "brief.placeholder.domain"),
+      fieldCard("audience", "brief.audience", "brief.placeholder.audience"),
+      fieldCard("tone", "brief.tone", "brief.placeholder.tone"),
+      fieldCard("notes", "brief.notes", "brief.placeholder.notes", 3),
+      fieldCard("doNotTranslate", "brief.doNotTranslate", "brief.placeholder.doNotTranslate", 3),
+      fieldCard("styleSample", "brief.styleSample", "brief.placeholder.styleSample", 4),
       h(
         "div",
         { className: "cait-preset-clear" },
@@ -13164,7 +13204,7 @@ function ProjectDetail({
         h(
           "h2",
           { className: "cait-proj-title" },
-          project.name
+          inbox ? t("projects.inboxTitle") : project.name
         ),
         inbox ? null : h(
           "div",
@@ -13173,7 +13213,13 @@ function ProjectDetail({
             ([label, value]) => h("span", { key: label }, h("b", null, label), value)
           )
         ),
-        h("p", { className: "cait-hint" }, inbox ? t("projects.inboxHint") : t("projects.detailHint")),
+        inbox ? h(
+          "div",
+          { className: "cait-inbox-intro" },
+          h("p", null, t("projects.inboxIntro")),
+          h("p", { className: "cait-inbox-can" }, t("projects.inboxCan")),
+          h("p", { className: "cait-inbox-cannot" }, t("projects.inboxCannot"))
+        ) : h("p", { className: "cait-hint" }, t("projects.detailHint")),
         project.overdue ? h("p", { className: "cait-hint is-danger" }, t("projects.overdue", { dueAt: project.dueAt })) : null,
         analysis ? h(
           "p",
@@ -13276,16 +13322,11 @@ function ProjectDetail({
         title: t("projects.docs"),
         count: rows.length,
         actions: docActions,
-        hint: inbox ? t("projects.inboxDocsHint") : t("projects.docsHint")
+        hint: inbox ? void 0 : t("projects.docsHint")
       },
       docTable,
       addMore
     ),
-    inbox ? h(
-      Panel,
-      { title: t("projects.inboxOnlyTitle") },
-      h("p", { className: "cait-hint" }, t("projects.inboxOnly"))
-    ) : null,
     ...inbox ? [] : [
       h(
         Panel,
@@ -15679,7 +15720,8 @@ function useWorkbenchController({ i18n, translate }) {
       return null;
     }
   };
-  const openMoveGate = () => {
+  const openMoveGate = async () => {
+    await refreshProjectList();
     if (!doc) return;
     setPendingAi({ kind: "move" });
     setModal({ type: "projectRequired", reason: "move" });
@@ -16504,11 +16546,12 @@ function useWorkbenchController({ i18n, translate }) {
     setProjectTab(next);
   };
   const createProjectAction = async (name, pair = null) => {
+    const payload = name && typeof name === "object" ? name : { name, ...pair || {} };
     setBusy("projects");
     try {
       const result = await rpc("createProject", {
-        name,
-        ...pair?.sourceLang && pair?.targetLang ? { sourceLang: pair.sourceLang, targetLang: pair.targetLang } : {}
+        name: payload.name,
+        ...payload.sourceLang && payload.targetLang ? { sourceLang: payload.sourceLang, targetLang: payload.targetLang } : {}
       });
       clearProjectDraft(result.project.id);
       await refreshProjectList();

@@ -1019,6 +1019,7 @@ function PresetModal({
   const [learnHelp, setLearnHelp] = useState(false)
   const [learnOpen, setLearnOpen] = useState(true)
   const [fieldsOpen, setFieldsOpen] = useState(true)
+  const [fieldOpen, setFieldOpen] = useState({})
   const [clearStep, setClearStep] = useState(0)
   const learned = learn?.fields || null
   const sourceFields = learned || imported?.fields || null
@@ -1164,26 +1165,47 @@ function PresetModal({
     })
   }
 
+  const fieldInput = (key, placeholder, rows) =>
+    rows
+      ? h('textarea', {
+          className: 'cait-textarea',
+          rows,
+          value: form[key],
+          placeholder: t(placeholder),
+          onChange: (event) => setForm({ ...form, [key]: event.target.value }),
+        })
+      : h('input', {
+          className: 'cait-input',
+          value: form[key],
+          placeholder: t(placeholder),
+          onChange: (event) => setForm({ ...form, [key]: event.target.value }),
+        })
+
   const field = (key, label, placeholder, rows) =>
-    h(
-      'label',
-      { className: 'cait-field' },
-      h('span', null, t(label)),
-      rows
-        ? h('textarea', {
-            className: 'cait-textarea',
-            rows,
-            value: form[key],
-            placeholder: t(placeholder),
-            onChange: (event) => setForm({ ...form, [key]: event.target.value }),
-          })
-        : h('input', {
-            className: 'cait-input',
-            value: form[key],
-            placeholder: t(placeholder),
-            onChange: (event) => setForm({ ...form, [key]: event.target.value }),
-          }),
+    h('label', { className: 'cait-field' }, h('span', null, t(label)), fieldInput(key, placeholder, rows))
+
+  const fieldCard = (key, label, placeholder, rows) => {
+    const open = fieldOpen[key] !== false
+    const raw = String(form[key] || '').replace(/\s+/g, ' ').trim()
+    const summary = !raw ? t('preset.fieldEmpty') : raw.length > 30 ? `${raw.slice(0, 30)}…` : raw
+    return h(
+      'div',
+      { className: 'cait-field-card' },
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-field-head',
+          'aria-expanded': open,
+          onClick: () => setFieldOpen((state) => ({ ...state, [key]: !open })),
+        },
+        h('span', { className: `cait-caret${open ? ' is-open' : ''}` }, '\u25B8'),
+        h('span', { className: 'cait-field-title' }, t(label)),
+        h('span', { className: 'cait-field-summary' }, summary),
+      ),
+      open ? h('div', { className: 'cait-field-body' }, fieldInput(key, placeholder, rows)) : null,
     )
+  }
 
   const stamp = meta?.updatedAt ? String(meta.updatedAt).replace('T', ' ').slice(0, 16) : ''
   const stampSource = meta?.source === 'ai' ? t('preset.source.ai') : t('preset.source.manual')
@@ -1397,16 +1419,12 @@ h(
         h(
       'div',
       { className: 'cait-briefform', style: fieldsOpen ? undefined : { display: 'none' } },
-      h(
-        'div',
-        { className: 'cait-grid2' },
-        field('domain', 'brief.domain', 'brief.placeholder.domain'),
-        field('audience', 'brief.audience', 'brief.placeholder.audience'),
-      ),
-      field('tone', 'brief.tone', 'brief.placeholder.tone'),
-      field('notes', 'brief.notes', 'brief.placeholder.notes', 3),
-      field('doNotTranslate', 'brief.doNotTranslate', 'brief.placeholder.doNotTranslate', 3),
-      field('styleSample', 'brief.styleSample', 'brief.placeholder.styleSample', 4),
+      fieldCard('domain', 'brief.domain', 'brief.placeholder.domain'),
+      fieldCard('audience', 'brief.audience', 'brief.placeholder.audience'),
+      fieldCard('tone', 'brief.tone', 'brief.placeholder.tone'),
+      fieldCard('notes', 'brief.notes', 'brief.placeholder.notes', 3),
+      fieldCard('doNotTranslate', 'brief.doNotTranslate', 'brief.placeholder.doNotTranslate', 3),
+      fieldCard('styleSample', 'brief.styleSample', 'brief.placeholder.styleSample', 4),
       h(
         'div',
         { className: 'cait-preset-clear' },

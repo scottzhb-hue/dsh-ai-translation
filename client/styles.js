@@ -941,6 +941,12 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
   cursor: pointer;
 }
 .cait-preset-fold-meta { margin-left: auto; font-weight: 400; font-size: 11px; color: var(--dsw-alias-label-tertiary); }
+.cait-field-card{display:flex;flex-direction:column;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;margin:0 0 8px;overflow:hidden;background:var(--dsw-alias-bg-layer-2)}
+.cait-field-head{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;background:transparent;border:0;text-align:left;cursor:pointer;color:var(--dsw-alias-label-primary);font-size:12.5px;font-weight:700}
+.cait-field-head:hover{background:var(--dsw-alias-bg-layer-3)}
+.cait-field-title{white-space:nowrap}
+.cait-field-summary{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary)}
+.cait-field-body{padding:0 10px 10px}
 .cait-preset-clear { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .cait-preset-clear .cait-clear-warn { color: var(--dsw-alias-state-error-primary); font-size: 11.5px; }
 
@@ -962,6 +968,19 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-learn-toggle:hover {
   color: var(--dsw-alias-brand-primary);
 }
+
+.cait-inbox-intro {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-state-warn-primary);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 8%, transparent);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.cait-inbox-intro p { margin: 0; }
+.cait-inbox-can { margin-top: 4px !important; color: var(--dsw-alias-label-primary); }
+.cait-inbox-cannot { color: var(--dsw-alias-label-secondary); }
 `
 
 // Every fixed pixel length scales through --cait-u; see helpers.js.

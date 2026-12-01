@@ -840,7 +840,7 @@ function ProjectDetail({
         h(
           'h2',
           { className: 'cait-proj-title' },
-          project.name,
+          inbox ? t('projects.inboxTitle') : project.name,
         ),
         inbox
           ? null
@@ -851,7 +851,15 @@ function ProjectDetail({
             h('span', { key: label }, h('b', null, label), value),
           ),
         ),
-        h('p', { className: 'cait-hint' }, inbox ? t('projects.inboxHint') : t('projects.detailHint')),
+        inbox
+          ? h(
+              'div',
+              { className: 'cait-inbox-intro' },
+              h('p', null, t('projects.inboxIntro')),
+              h('p', { className: 'cait-inbox-can' }, t('projects.inboxCan')),
+              h('p', { className: 'cait-inbox-cannot' }, t('projects.inboxCannot')),
+            )
+          : h('p', { className: 'cait-hint' }, t('projects.detailHint')),
         project.overdue
           ? h('p', { className: 'cait-hint is-danger' }, t('projects.overdue', { dueAt: project.dueAt }))
           : null,
@@ -964,18 +972,11 @@ function ProjectDetail({
         title: t('projects.docs'),
         count: rows.length,
         actions: docActions,
-        hint: inbox ? t('projects.inboxDocsHint') : t('projects.docsHint'),
+        hint: inbox ? undefined : t('projects.docsHint'),
       },
       docTable,
       addMore,
     ),
-    inbox
-      ? h(
-          Panel,
-          { title: t('projects.inboxOnlyTitle') },
-          h('p', { className: 'cait-hint' }, t('projects.inboxOnly')),
-        )
-      : null,
     ...(inbox
       ? []
       : [

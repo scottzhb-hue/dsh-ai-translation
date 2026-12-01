@@ -1219,7 +1219,8 @@ export function useWorkbenchController({ i18n, translate }) {
   }
 
   /** 1.2.30: 未分类文档的「移至」按钮——只移动，不重放任何 AI 动作。 */
-  const openMoveGate = () => {
+  const openMoveGate = async () => {
+    await refreshProjectList()
     if (!doc) return
     setPendingAi({ kind: 'move' })
     setModal({ type: 'projectRequired', reason: 'move' })
@@ -2158,12 +2159,13 @@ export function useWorkbenchController({ i18n, translate }) {
   }
 
   const createProjectAction = async (name, pair = null) => {
+    const payload = name && typeof name === 'object' ? name : { name, ...(pair || {}) }
     setBusy('projects')
     try {
       const result = await rpc('createProject', {
-        name,
-        ...(pair?.sourceLang && pair?.targetLang
-          ? { sourceLang: pair.sourceLang, targetLang: pair.targetLang }
+        name: payload.name,
+        ...(payload.sourceLang && payload.targetLang
+          ? { sourceLang: payload.sourceLang, targetLang: payload.targetLang }
           : {}),
       })
       clearProjectDraft(result.project.id)
