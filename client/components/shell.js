@@ -42,43 +42,130 @@ function SaveBanner({ t, storage, stale, onRefresh }) {
 }
 
 function DocTabs({ t, documents, activeId, busy, onOpen, onClose, onNew }) {
+  const [open, setOpen] = useState(false)
+  const wrapRef = useRef(null)
+  useEffect(() => {
+    if (!open) return undefined
+    const onPointer = (event) => {
+      if (wrapRef.current && !wrapRef.current.contains(event.target)) setOpen(false)
+    }
+    const onKey = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('mousedown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  const list = documents || []
+  const active = list.find((doc) => doc.id === activeId) || list[0]
+  const others = list.filter((doc) => doc.id !== active?.id)
+  const renderTab = (doc, extra = '') =>
+    h(
+      'div',
+      { key: doc.id, className: `cait-doctab${doc.id === activeId ? ' active' : ''}${extra}` },
+      h(
+        'button',
+        {
+          type: 'button',
+          role: 'tab',
+          className: 'cait-doctab-main',
+          'aria-selected': doc.id === activeId,
+          title: `${doc.name} · ${doc.progress.percent}%`,
+          onClick: () => onOpen(doc.id),
+        },
+        h('span', { className: 'cait-doctab-name' }, doc.name),
+        h('span', { className: 'cait-doctab-progress' }, `${doc.progress.percent}%`),
+      ),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-doctab-close',
+          title: t('tabs.close'),
+          'aria-label': t('tabs.close'),
+          disabled: Boolean(busy),
+          onClick: (event) => {
+            event.stopPropagation()
+            onClose(doc.id)
+          },
+        },
+        h(Icon, { name: 'close', size: 11 }),
+      ),
+    )
   return h(
     'div',
     { className: 'cait-doctabs', role: 'tablist', 'aria-label': t('tabs.title') },
-    documents.map((doc) =>
-      h(
-        'div',
-        { key: doc.id, className: `cait-doctab${doc.id === activeId ? ' active' : ''}` },
-        h(
-          'button',
-          {
-            type: 'button',
-            role: 'tab',
-            className: 'cait-doctab-main',
-            'aria-selected': doc.id === activeId,
-            title: `${doc.name} · ${doc.progress.percent}%`,
-            onClick: () => onOpen(doc.id),
-          },
-          h('span', { className: 'cait-doctab-name' }, doc.name),
-          h('span', { className: 'cait-doctab-progress' }, `${doc.progress.percent}%`),
-        ),
-        h(
-          'button',
-          {
-            type: 'button',
-            className: 'cait-doctab-close',
-            title: t('tabs.close'),
-            'aria-label': t('tabs.close'),
-            disabled: Boolean(busy),
-            onClick: (event) => {
-              event.stopPropagation()
-              onClose(doc.id)
+    active
+      ? renderTab(active, others.length ? ' is-current' : '')
+      : null,
+    others.length
+      ? h(
+          'div',
+          { className: 'cait-doctabs-more', ref: wrapRef },
+          h(
+            'button',
+            {
+              type: 'button',
+              className: `cait-doctabs-morebtn${open ? ' open' : ''}`,
+              'aria-haspopup': 'true',
+              'aria-expanded': open,
+              title: t('tabs.restTabs', { count: others.length }),
+              onClick: () => setOpen(!open),
             },
-          },
-          h(Icon, { name: 'close', size: 11 }),
-        ),
-      ),
-    ),
+            h('span', null, t('tabs.restTabs', { count: others.length })),
+            h(Icon, { name: 'chevronDown', size: 11 }),
+          ),
+          open
+            ? h(
+                'div',
+                { className: 'cait-opendocs-menu cait-doctabs-menu', role: 'menu' },
+                others.map((doc) =>
+                  h(
+                    'div',
+                    { key: doc.id, className: 'cait-opendocs-row' },
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        role: 'menuitem',
+                        className: 'cait-opendocs-main',
+                        title: doc.name,
+                        onClick: () => {
+                          setOpen(false)
+                          onOpen(doc.id)
+                        },
+                      },
+                      h('span', { className: 'cait-opendocs-name' }, doc.name),
+                      h(
+                        'span',
+                        { className: 'cait-opendocs-progress' },
+                        `${doc.progress?.percent ?? 0}%`,
+                      ),
+                    ),
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'cait-opendocs-close',
+                        title: t('tabs.close'),
+                        'aria-label': t('tabs.close'),
+                        disabled: Boolean(busy),
+                        onClick: (event) => {
+                          event.stopPropagation()
+                          onClose(doc.id)
+                        },
+                      },
+                      h(Icon, { name: 'close', size: 11 }),
+                    ),
+                  ),
+                ),
+              )
+            : null,
+        )
+      : null,
     onNew
       ? h(
           'button',

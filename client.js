@@ -937,6 +937,7 @@ var ZH = {
   "tabs.new": "新开页面",
   "tabs.openCount": "已打开 {count}",
   "tabs.openList": "已打开的文档",
+  "tabs.restTabs": "其余 {count} 个",
   "status.pending": "待翻译",
   "status.confirmed": "已确认",
   "common.loading": "正在加载工作台…",
@@ -1037,6 +1038,8 @@ var ZH = {
   "modal.import.submitMany": "导入 {count} 个文件",
   "modal.import.pickedMany": "已选 {count} 个文件",
   "modal.import.limits": "可多选，最多 20 个文件、合计 800 万字符；单文件超过 28 MB 或超长时会跳过。导入按顺序进行。",
+  "modal.import.duplicate": "已存在同名同内容的文档「{name}」。仍然导入一篇副本吗？",
+  "modal.import.stillImport": "仍然导入",
   "modal.import.importing": "正在导入 {done}/{total} · {name}",
   "modal.import.cancel": "取消导入",
   "toast.importCancelled": "已取消导入：成功 {done} 篇，剩余 {rest} 篇未导入",
@@ -1372,6 +1375,7 @@ var EN = {
   "tabs.new": "New page",
   "tabs.openCount": "Open {count}",
   "tabs.openList": "Open documents",
+  "tabs.restTabs": "{count} more",
   "status.pending": "Pending",
   "status.confirmed": "Confirmed",
   "common.loading": "Loading workbench…",
@@ -1472,6 +1476,8 @@ var EN = {
   "modal.import.submitMany": "Import {count} files",
   "modal.import.pickedMany": "{count} files selected",
   "modal.import.limits": "Select several files: up to 20 files and 8M characters per batch. Files over 28 MB or too long are skipped. Imports run one at a time.",
+  "modal.import.duplicate": 'A document named "{name}" with identical content already exists. Import a copy anyway?',
+  "modal.import.stillImport": "Import anyway",
   "modal.import.importing": "Importing {done}/{total} · {name}",
   "modal.import.cancel": "Cancel import",
   "toast.importCancelled": "Import cancelled: {done} added, {rest} skipped",
@@ -1807,6 +1813,7 @@ var JA = {
   "tabs.new": "新しいタブ",
   "tabs.openCount": "開いている {count}",
   "tabs.openList": "開いている文書",
+  "tabs.restTabs": "他 {count} 件",
   "status.pending": "未翻訳",
   "status.confirmed": "確認済み",
   "common.loading": "ワークベンチを読み込み中…",
@@ -1907,6 +1914,8 @@ var JA = {
   "modal.import.submitMany": "{count} 件を取り込む",
   "modal.import.pickedMany": "{count} 件を選択済み",
   "modal.import.limits": "複数選択可：1 回あたり最大 20 件・合計 800 万文字。28 MB を超えるファイルや長すぎるファイルはスキップされます。取り込みは順番に実行します。",
+  "modal.import.duplicate": "同名・同一内容の文書「{name}」が既にあります。コピーとして取り込みますか？",
+  "modal.import.stillImport": "それでも取り込む",
   "modal.import.importing": "取り込み中 {done}/{total} · {name}",
   "modal.import.cancel": "取り込みを中止",
   "toast.importCancelled": "取り込みを中止しました：{done} 件を追加、残り {rest} 件",
@@ -3964,6 +3973,11 @@ var CSS = `
 .cait-doctab.active{background:var(--dsw-alias-bg-base);box-shadow:0 0 0 1px var(--dsw-alias-border-l1) inset}
 .cait-doctab-main{display:flex;align-items:center;gap:6px;min-width:0;height:26px;padding:0 3px 0 8px;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer}
 .cait-doctab.active .cait-doctab-main{color:var(--dsw-alias-label-primary)}
+.cait-doctab.is-current .cait-doctab-name{max-width:220px}
+.cait-doctabs-more{position:relative;display:flex;align-items:center;margin-left:2px}
+.cait-doctabs-morebtn{display:flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer;white-space:nowrap}
+.cait-doctabs-morebtn:hover,.cait-doctabs-morebtn.open{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
+.cait-doctabs-menu{left:auto;right:0;width:262px}
 .cait-doctab-name{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cait-doctab-progress{font-size:10px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
 .cait-doctab-close{display:flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:3px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--dsw-alias-label-secondary);opacity:.65;cursor:pointer}
@@ -4607,14 +4621,14 @@ var CSS = `
 .cait-proj-rowactions{flex-wrap:wrap;row-gap:4px}
 .cait-proj-table{width:100%;table-layout:fixed;border-collapse:collapse}
 .cait-table.cait-proj-table th{font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;text-align:left;padding:8px 10px;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}
-.cait-table.cait-proj-table td{overflow:hidden;text-overflow:ellipsis;text-align:left;border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}
+.cait-table.cait-proj-table td{text-align:left;border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}
 .cait-table.cait-proj-table th+th,.cait-table.cait-proj-table td+td{border-left:1px solid var(--dsw-alias-border-l1)}
 .cait-table.cait-proj-table th:last-child,.cait-table.cait-proj-table td:last-child{border-right:none}
 .cait-confirm{display:inline-flex;gap:6px;align-items:center}
 .cait-btn.is-danger{color:var(--dsw-alias-label-error,#d9534f);border-color:var(--dsw-alias-label-error,#d9534f)}
 .cait-btn.is-danger:hover{background:color-mix(in srgb,var(--dsw-alias-label-error,#d9534f) 14%,transparent);border-color:var(--dsw-alias-label-error,#d9534f)}
 .cait-proj-title{font-size:17px;font-weight:650;line-height:1.3}
-.cait-proj-docname{font-size:13px;font-weight:600}
+.cait-proj-docname{font-size:13px;font-weight:600;white-space:normal;word-break:break-word;text-align:left;max-width:100%}
 .cait-proj-progress{display:flex;align-items:center;gap:8px;justify-content:center}
 .cait-proj-progress .cait-proj-bar{width:90px}
 .cait-proj-percent{min-width:32px;font-size:11px;color:var(--dsw-alias-label-secondary)}
@@ -5338,9 +5352,21 @@ function languageNames() {
   }
   return displayNames;
 }
+var ZH_VARIANT_NAMES = {
+  "zh-cn": "简体中文",
+  "zh-hans": "简体中文",
+  "zh-sg": "简体中文",
+  "zh-tw": "繁體中文（台灣）",
+  "zh-hk": "繁體中文（香港）",
+  "zh-hant": "繁體中文"
+};
 function languageLabel(code, t) {
   const value = String(code || "");
   if (!value) return "";
+  if (uiLocale().toLowerCase().startsWith("zh")) {
+    const fixed = ZH_VARIANT_NAMES[value.toLowerCase()];
+    if (fixed) return fixed;
+  }
   const api = languageNames();
   if (api) {
     try {
@@ -6033,43 +6059,123 @@ function SaveBanner({ t, storage, stale, onRefresh }) {
   );
 }
 function DocTabs({ t, documents, activeId, busy, onOpen, onClose, onNew }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+  useEffect(() => {
+    if (!open) return void 0;
+    const onPointer = (event) => {
+      if (wrapRef.current && !wrapRef.current.contains(event.target)) setOpen(false);
+    };
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const list = documents || [];
+  const active = list.find((doc) => doc.id === activeId) || list[0];
+  const others = list.filter((doc) => doc.id !== active?.id);
+  const renderTab = (doc, extra = "") => h(
+    "div",
+    { key: doc.id, className: `cait-doctab${doc.id === activeId ? " active" : ""}${extra}` },
+    h(
+      "button",
+      {
+        type: "button",
+        role: "tab",
+        className: "cait-doctab-main",
+        "aria-selected": doc.id === activeId,
+        title: `${doc.name} · ${doc.progress.percent}%`,
+        onClick: () => onOpen(doc.id)
+      },
+      h("span", { className: "cait-doctab-name" }, doc.name),
+      h("span", { className: "cait-doctab-progress" }, `${doc.progress.percent}%`)
+    ),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-doctab-close",
+        title: t("tabs.close"),
+        "aria-label": t("tabs.close"),
+        disabled: Boolean(busy),
+        onClick: (event) => {
+          event.stopPropagation();
+          onClose(doc.id);
+        }
+      },
+      h(Icon, { name: "close", size: 11 })
+    )
+  );
   return h(
     "div",
     { className: "cait-doctabs", role: "tablist", "aria-label": t("tabs.title") },
-    documents.map(
-      (doc) => h(
+    active ? renderTab(active, others.length ? " is-current" : "") : null,
+    others.length ? h(
+      "div",
+      { className: "cait-doctabs-more", ref: wrapRef },
+      h(
+        "button",
+        {
+          type: "button",
+          className: `cait-doctabs-morebtn${open ? " open" : ""}`,
+          "aria-haspopup": "true",
+          "aria-expanded": open,
+          title: t("tabs.restTabs", { count: others.length }),
+          onClick: () => setOpen(!open)
+        },
+        h("span", null, t("tabs.restTabs", { count: others.length })),
+        h(Icon, { name: "chevronDown", size: 11 })
+      ),
+      open ? h(
         "div",
-        { key: doc.id, className: `cait-doctab${doc.id === activeId ? " active" : ""}` },
-        h(
-          "button",
-          {
-            type: "button",
-            role: "tab",
-            className: "cait-doctab-main",
-            "aria-selected": doc.id === activeId,
-            title: `${doc.name} · ${doc.progress.percent}%`,
-            onClick: () => onOpen(doc.id)
-          },
-          h("span", { className: "cait-doctab-name" }, doc.name),
-          h("span", { className: "cait-doctab-progress" }, `${doc.progress.percent}%`)
-        ),
-        h(
-          "button",
-          {
-            type: "button",
-            className: "cait-doctab-close",
-            title: t("tabs.close"),
-            "aria-label": t("tabs.close"),
-            disabled: Boolean(busy),
-            onClick: (event) => {
-              event.stopPropagation();
-              onClose(doc.id);
-            }
-          },
-          h(Icon, { name: "close", size: 11 })
+        { className: "cait-opendocs-menu cait-doctabs-menu", role: "menu" },
+        others.map(
+          (doc) => h(
+            "div",
+            { key: doc.id, className: "cait-opendocs-row" },
+            h(
+              "button",
+              {
+                type: "button",
+                role: "menuitem",
+                className: "cait-opendocs-main",
+                title: doc.name,
+                onClick: () => {
+                  setOpen(false);
+                  onOpen(doc.id);
+                }
+              },
+              h("span", { className: "cait-opendocs-name" }, doc.name),
+              h(
+                "span",
+                { className: "cait-opendocs-progress" },
+                `${doc.progress?.percent ?? 0}%`
+              )
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "cait-opendocs-close",
+                title: t("tabs.close"),
+                "aria-label": t("tabs.close"),
+                disabled: Boolean(busy),
+                onClick: (event) => {
+                  event.stopPropagation();
+                  onClose(doc.id);
+                }
+              },
+              h(Icon, { name: "close", size: 11 })
+            )
+          )
         )
-      )
-    ),
+      ) : null
+    ) : null,
     onNew ? h(
       "button",
       {
@@ -7877,7 +7983,7 @@ function CatPanel({
           type: "button",
           className: "cait-tab cait-tab-action",
           title: t("pretranslate.title"),
-          disabled: Boolean(busy) || inboxDoc,
+          disabled: Boolean(busy),
           onClick: () => onPreTranslate?.()
         },
         h(Icon, { name: "sparkles", size: 13 }),
@@ -7889,7 +7995,7 @@ function CatPanel({
           type: "button",
           className: "cait-tab cait-tab-action",
           title: t("replace.open"),
-          disabled: Boolean(busy) || inboxDoc,
+          disabled: Boolean(busy),
           onClick: () => onOpenReplace?.()
         },
         h(Icon, { name: "search", size: 13 }),
@@ -7902,7 +8008,7 @@ function CatPanel({
           type: "button",
           className: "cait-tab cait-tab-action",
           title: t("batch.open"),
-          disabled: Boolean(busy) || inboxDoc,
+          disabled: Boolean(busy),
           onClick: () => onOpenBatch?.()
         },
         h(Icon, { name: "list", size: 13 }),
@@ -10900,66 +11006,69 @@ function SettingsModal({
             result: mtResult,
             hasKey: Boolean(mtLocal?.hasKey) && !form.mtLocal.clearKey
           })
-        ) : null,
-        h(
-          "label",
-          { className: "cait-field" },
-          h("span", null, t("modal.settings.provider")),
-          h(
-            "select",
-            {
-              className: "cait-input",
-              value: form.mt.provider,
-              onChange: (event) => selectProvider(event.target.value)
-            },
-            h("option", { value: "mock" }, t("mt.mock")),
-            routes.map(
-              (item) => h(
-                "option",
-                { key: item.id, value: item.id, disabled: item.hasModels === false },
-                routeLabel(item)
-              )
-            ),
-            routeMissing ? h("option", { value: form.mt.provider }, t("modal.settings.routeMissing")) : null
-          )
-        ),
-        h(
-          "p",
-          { className: "cait-mt-hint", style: { marginTop: 0 } },
-          withBrand(t, t("modal.settings.routeHint"))
-        ),
-        routes.length === 0 || mtRoutes?.fallback ? h("p", { className: "cait-mt-hint" }, mtRoutes?.message || t("modal.settings.noRoutes")) : null,
-        form.mt.provider === "mock" ? h(
-          "p",
-          { className: "cait-mt-hint", style: { marginTop: 0, marginBottom: 9 } },
-          t("modal.settings.mockHint")
         ) : h(
           "div",
-          { className: "cait-settings-sub" },
+          null,
           h(
             "label",
             { className: "cait-field" },
-            h("span", null, t("modal.settings.model")),
-            models.length ? h(
+            h("span", null, t("modal.settings.provider")),
+            h(
               "select",
               {
                 className: "cait-input",
-                value: form.mt.model,
-                onChange: (event) => setMt({ model: event.target.value })
+                value: form.mt.provider,
+                onChange: (event) => selectProvider(event.target.value)
               },
-              models.map(
-                (model) => h(
+              h("option", { value: "mock" }, t("mt.mock")),
+              routes.map(
+                (item) => h(
                   "option",
-                  { key: model.id, value: model.id },
-                  `${model.name} (${model.id})`
+                  { key: item.id, value: item.id, disabled: item.hasModels === false },
+                  routeLabel(item)
                 )
-              )
-            ) : h("input", {
-              className: "cait-input",
-              value: form.mt.model,
-              readOnly: true,
-              placeholder: t("modal.settings.noModels")
-            })
+              ),
+              routeMissing ? h("option", { value: form.mt.provider }, t("modal.settings.routeMissing")) : null
+            )
+          ),
+          h(
+            "p",
+            { className: "cait-mt-hint", style: { marginTop: 0 } },
+            withBrand(t, t("modal.settings.routeHint"))
+          ),
+          routes.length === 0 || mtRoutes?.fallback ? h("p", { className: "cait-mt-hint" }, mtRoutes?.message || t("modal.settings.noRoutes")) : null,
+          form.mt.provider === "mock" ? h(
+            "p",
+            { className: "cait-mt-hint", style: { marginTop: 0, marginBottom: 9 } },
+            t("modal.settings.mockHint")
+          ) : h(
+            "div",
+            { className: "cait-settings-sub" },
+            h(
+              "label",
+              { className: "cait-field" },
+              h("span", null, t("modal.settings.model")),
+              models.length ? h(
+                "select",
+                {
+                  className: "cait-input",
+                  value: form.mt.model,
+                  onChange: (event) => setMt({ model: event.target.value })
+                },
+                models.map(
+                  (model) => h(
+                    "option",
+                    { key: model.id, value: model.id },
+                    `${model.name} (${model.id})`
+                  )
+                )
+              ) : h("input", {
+                className: "cait-input",
+                value: form.mt.model,
+                readOnly: true,
+                placeholder: t("modal.settings.noModels")
+              })
+            )
           )
         )
       ),
@@ -12002,6 +12111,19 @@ ${value}` : value;
       )
     ),
     diffGroups ? h(PresetDiffPanel, { t, groups: diffGroups, onClose: () => setDiffKey("") }) : null
+  );
+}
+function ImportDuplicateModal({ t, name, busy, onClose, onConfirm }) {
+  return h(
+    Modal,
+    { title: t("modal.confirm.title"), onClose: busy ? void 0 : onClose },
+    h("p", { className: "cait-hint" }, t("modal.import.duplicate", { name: name || "" })),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn", disabled: Boolean(busy), onClick: onClose }, t("panel.cancel")),
+      h("button", { type: "button", className: "cait-btn cait-btn-primary", disabled: Boolean(busy), onClick: onConfirm }, t("modal.import.stillImport"))
+    )
   );
 }
 function RenameDocModal({ t, doc, busy, onClose, onSave }) {
@@ -15837,6 +15959,14 @@ function useWorkbenchController({ i18n, translate }) {
       void refreshState();
     }
   };
+  const askImportDuplicate = (name) => new Promise((resolve) => setModal({ type: "importDuplicate", name, resolve }));
+  const importWithDuplicateConfirm = async (payload, fallbackName) => {
+    const first = await rpc("importFile", payload);
+    if (!first?.reused) return first;
+    const again = await askImportDuplicate(first.document?.name || fallbackName);
+    if (!again) return first;
+    return await rpc("importFile", { ...payload, force: true });
+  };
   const createFromForm = async (form) => {
     if (form.demo) {
       await loadDemo();
@@ -15862,14 +15992,17 @@ function useWorkbenchController({ i18n, translate }) {
             setImportProgress({ done: index2, total: batch.length, name: entry2.name });
             try {
               const payload = await filePayload(entry2);
-              const imported = await rpc("importFile", {
-                ...payload,
-                name: entry2.name,
-                fileName: entry2.name,
-                sourceLang: form.sourceLang,
-                targetLang: form.targetLang,
-                projectId: targetProject || void 0
-              });
+              const imported = await importWithDuplicateConfirm(
+                {
+                  ...payload,
+                  name: entry2.name,
+                  fileName: entry2.name,
+                  sourceLang: form.sourceLang,
+                  targetLang: form.targetLang,
+                  projectId: targetProject || void 0
+                },
+                entry2.name
+              );
               if (imported.state) adoptState(imported.state);
               if (imported.document?.id) createdIds.push(imported.document.id);
               done.push(imported.document?.name || entry2.name);
@@ -15913,16 +16046,19 @@ function useWorkbenchController({ i18n, translate }) {
       let result;
       if (form.mode === "file" && form.file) {
         const payload = await filePayload(form.file);
-        result = await rpc("importFile", {
-          ...payload,
-          name: form.name.trim() || form.file.name,
-          fileName: form.file.name,
-          sourceLang: form.sourceLang,
-          targetLang: form.targetLang,
-          csvSourceColumn: form.csvSourceColumn,
-          csvTargetColumn: form.csvTargetColumn,
-          projectId: targetProject || void 0
-        });
+        result = await importWithDuplicateConfirm(
+          {
+            ...payload,
+            name: form.name.trim() || form.file.name,
+            fileName: form.file.name,
+            sourceLang: form.sourceLang,
+            targetLang: form.targetLang,
+            csvSourceColumn: form.csvSourceColumn,
+            csvTargetColumn: form.csvTargetColumn,
+            projectId: targetProject || void 0
+          },
+          form.name.trim() || form.file.name
+        );
       } else {
         result = await rpc("createDocument", {
           name: form.name,
@@ -16368,6 +16504,10 @@ function useWorkbenchController({ i18n, translate }) {
       notify(t("projects.renameDocDone"));
       if (result?.document) applyDocumentSummary(result.document);
       await refreshState();
+      const renamedProject = result?.document?.projectId;
+      if (renamedProject && renamedProject !== "project_inbox") {
+        await loadProjectDetail(renamedProject, { stale: true });
+      }
     } catch (error) {
       setModal({ ...target, busy: false, error: describeError(error, t) });
       report(error);
@@ -19548,6 +19688,21 @@ function Workbench({ i18n, translate }) {
       onClose: () => setModal(null),
       onDelete: deleteClosedDocument,
       onClear: clearClosedDocuments
+    }) : null,
+    modal?.type === "importDuplicate" ? h(ImportDuplicateModal, {
+      t,
+      name: modal.name,
+      busy,
+      onClose: () => {
+        const resolve = modal.resolve;
+        setModal(null);
+        resolve?.(false);
+      },
+      onConfirm: () => {
+        const resolve = modal.resolve;
+        setModal(null);
+        resolve?.(true);
+      }
     }) : null,
     modal?.type === "confirm" ? h(ConfirmModal, {
       t,

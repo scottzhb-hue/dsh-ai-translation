@@ -25,6 +25,7 @@ import {
   ResourceModal,
   AnalysisModal,
   RenameDocModal,
+  ImportDuplicateModal,
   PrefillConfirmModal,
 } from './dialogs.js'
 import { DeliveryModal, BatchModal, QuoteModal } from './workflow.js'
@@ -1010,6 +1011,23 @@ function Workbench({ i18n, translate }) {
           onClose: () => setModal(null),
           onDelete: deleteClosedDocument,
           onClear: clearClosedDocuments,
+        })
+      : null,
+    modal?.type === 'importDuplicate'
+      ? h(ImportDuplicateModal, {
+          t,
+          name: modal.name,
+          busy,
+          onClose: () => {
+            const resolve = modal.resolve
+            setModal(null)
+            resolve?.(false)
+          },
+          onConfirm: () => {
+            const resolve = modal.resolve
+            setModal(null)
+            resolve?.(true)
+          },
         })
       : null,
     modal?.type === 'confirm'

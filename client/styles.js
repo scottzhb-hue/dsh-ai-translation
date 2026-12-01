@@ -22,6 +22,11 @@ const CSS = `
 .cait-doctab.active{background:var(--dsw-alias-bg-base);box-shadow:0 0 0 1px var(--dsw-alias-border-l1) inset}
 .cait-doctab-main{display:flex;align-items:center;gap:6px;min-width:0;height:26px;padding:0 3px 0 8px;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer}
 .cait-doctab.active .cait-doctab-main{color:var(--dsw-alias-label-primary)}
+.cait-doctab.is-current .cait-doctab-name{max-width:220px}
+.cait-doctabs-more{position:relative;display:flex;align-items:center;margin-left:2px}
+.cait-doctabs-morebtn{display:flex;align-items:center;gap:4px;height:24px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:11px;cursor:pointer;white-space:nowrap}
+.cait-doctabs-morebtn:hover,.cait-doctabs-morebtn.open{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
+.cait-doctabs-menu{left:auto;right:0;width:262px}
 .cait-doctab-name{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cait-doctab-progress{font-size:10px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
 .cait-doctab-close{display:flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:3px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--dsw-alias-label-secondary);opacity:.65;cursor:pointer}
@@ -665,14 +670,14 @@ const CSS = `
 .cait-proj-rowactions{flex-wrap:wrap;row-gap:4px}
 .cait-proj-table{width:100%;table-layout:fixed;border-collapse:collapse}
 .cait-table.cait-proj-table th{font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;text-align:left;padding:8px 10px;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}
-.cait-table.cait-proj-table td{overflow:hidden;text-overflow:ellipsis;text-align:left;border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}
+.cait-table.cait-proj-table td{text-align:left;border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}
 .cait-table.cait-proj-table th+th,.cait-table.cait-proj-table td+td{border-left:1px solid var(--dsw-alias-border-l1)}
 .cait-table.cait-proj-table th:last-child,.cait-table.cait-proj-table td:last-child{border-right:none}
 .cait-confirm{display:inline-flex;gap:6px;align-items:center}
 .cait-btn.is-danger{color:var(--dsw-alias-label-error,#d9534f);border-color:var(--dsw-alias-label-error,#d9534f)}
 .cait-btn.is-danger:hover{background:color-mix(in srgb,var(--dsw-alias-label-error,#d9534f) 14%,transparent);border-color:var(--dsw-alias-label-error,#d9534f)}
 .cait-proj-title{font-size:17px;font-weight:650;line-height:1.3}
-.cait-proj-docname{font-size:13px;font-weight:600}
+.cait-proj-docname{font-size:13px;font-weight:600;white-space:normal;word-break:break-word;text-align:left;max-width:100%}
 .cait-proj-progress{display:flex;align-items:center;gap:8px;justify-content:center}
 .cait-proj-progress .cait-proj-bar{width:90px}
 .cait-proj-percent{min-width:32px;font-size:11px;color:var(--dsw-alias-label-secondary)}

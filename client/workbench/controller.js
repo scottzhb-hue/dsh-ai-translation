@@ -819,6 +819,18 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
+  // 1.2.40：同名同内容才算重复；命中时问一次，选「仍然导入」就带 force 再导一遍。
+  const askImportDuplicate = (name) =>
+    new Promise((resolve) => setModal({ type: 'importDuplicate', name, resolve }))
+
+  const importWithDuplicateConfirm = async (payload, fallbackName) => {
+    const first = await rpc('importFile', payload)
+    if (!first?.reused) return first
+    const again = await askImportDuplicate(first.document?.name || fallbackName)
+    if (!again) return first
+    return await rpc('importFile', { ...payload, force: true })
+  }
+
   const createFromForm = async (form) => {
     if (form.demo) {
       await loadDemo()
@@ -846,14 +858,17 @@ export function useWorkbenchController({ i18n, translate }) {
             setImportProgress({ done: index, total: batch.length, name: entry.name })
             try {
               const payload = await filePayload(entry)
-              const imported = await rpc('importFile', {
-                ...payload,
-                name: entry.name,
-                fileName: entry.name,
-                sourceLang: form.sourceLang,
-                targetLang: form.targetLang,
-                projectId: targetProject || undefined,
-              })
+              const imported = await importWithDuplicateConfirm(
+                {
+                  ...payload,
+                  name: entry.name,
+                  fileName: entry.name,
+                  sourceLang: form.sourceLang,
+                  targetLang: form.targetLang,
+                  projectId: targetProject || undefined,
+                },
+                entry.name,
+              )
               if (imported.state) adoptState(imported.state)
               if (imported.document?.id) createdIds.push(imported.document.id)
               done.push(imported.document?.name || entry.name)
@@ -900,16 +915,19 @@ export function useWorkbenchController({ i18n, translate }) {
       let result
       if (form.mode === 'file' && form.file) {
         const payload = await filePayload(form.file)
-        result = await rpc('importFile', {
-          ...payload,
-          name: form.name.trim() || form.file.name,
-          fileName: form.file.name,
-          sourceLang: form.sourceLang,
-          targetLang: form.targetLang,
-          csvSourceColumn: form.csvSourceColumn,
-          csvTargetColumn: form.csvTargetColumn,
-          projectId: targetProject || undefined,
-        })
+        result = await importWithDuplicateConfirm(
+          {
+            ...payload,
+            name: form.name.trim() || form.file.name,
+            fileName: form.file.name,
+            sourceLang: form.sourceLang,
+            targetLang: form.targetLang,
+            csvSourceColumn: form.csvSourceColumn,
+            csvTargetColumn: form.csvTargetColumn,
+            projectId: targetProject || undefined,
+          },
+          form.name.trim() || form.file.name,
+        )
       } else {
         result = await rpc('createDocument', {
           name: form.name,
@@ -1408,6 +1426,11 @@ export function useWorkbenchController({ i18n, translate }) {
       notify(t('projects.renameDocDone'))
       if (result?.document) applyDocumentSummary(result.document)
       await refreshState()
+      // 项目详情页的表格行来自 projectDetail 快照，改名后要重新拉一次才会回显。
+      const renamedProject = result?.document?.projectId
+      if (renamedProject && renamedProject !== 'project_inbox') {
+        await loadProjectDetail(renamedProject, { stale: true })
+      }
     } catch (error) {
       setModal({ ...target, busy: false, error: describeError(error, t) })
       report(error)

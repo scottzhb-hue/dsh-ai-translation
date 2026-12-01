@@ -426,8 +426,10 @@ function SettingsModal({
                 hasKey: Boolean(mtLocal?.hasKey) && !form.mtLocal.clearKey,
               }),
                     )
-          : null,
-        h(
+          : h(
+              'div',
+              null,
+              h(
           'label',
           { className: 'cait-field' },
           h('span', null, t('modal.settings.provider')),
@@ -496,6 +498,7 @@ function SettingsModal({
                     }),
               ),
             ),
+          ),
       ),
       h(
         'div',
@@ -1660,6 +1663,20 @@ h(
   )
 }
 
+function ImportDuplicateModal({ t, name, busy, onClose, onConfirm }) {
+  return h(
+    Modal,
+    { title: t('modal.confirm.title'), onClose: busy ? undefined : onClose },
+    h('p', { className: 'cait-hint' }, t('modal.import.duplicate', { name: name || '' })),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn', disabled: Boolean(busy), onClick: onClose }, t('panel.cancel')),
+      h('button', { type: 'button', className: 'cait-btn cait-btn-primary', disabled: Boolean(busy), onClick: onConfirm }, t('modal.import.stillImport')),
+    ),
+  )
+}
+
 function RenameDocModal({ t, doc, busy, onClose, onSave }) {
   const [name, setName] = useState(doc?.name || '')
   const [error, setError] = useState('')
@@ -2460,6 +2477,7 @@ function AnalysisModal({ t, analysis, busy, onClose }) {
 }
 
 export {
+  ImportDuplicateModal,
   MemoryBackfillModal,
   PrefillConfirmModal,
   RenameDocModal,

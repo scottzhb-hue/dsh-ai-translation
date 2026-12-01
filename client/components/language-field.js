@@ -62,10 +62,24 @@ function languageNames() {
   return displayNames
 }
 
+// 中文变体按国内习惯命名，其余语言继续用系统名库。
+const ZH_VARIANT_NAMES = {
+  'zh-cn': '简体中文',
+  'zh-hans': '简体中文',
+  'zh-sg': '简体中文',
+  'zh-tw': '繁體中文（台灣）',
+  'zh-hk': '繁體中文（香港）',
+  'zh-hant': '繁體中文',
+}
+
 /**「英语（美国）」这样的可读名；没有 Intl 数据时退回代码。 */
 export function languageLabel(code, t) {
   const value = String(code || '')
   if (!value) return ''
+  if (uiLocale().toLowerCase().startsWith('zh')) {
+    const fixed = ZH_VARIANT_NAMES[value.toLowerCase()]
+    if (fixed) return fixed
+  }
   const api = languageNames()
   if (api) {
     try {
