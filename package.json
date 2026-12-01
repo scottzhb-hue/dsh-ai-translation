@@ -1,6 +1,6 @@
 {
   "name": "@scottzhb-hue/dsh-ai-translation",
-  "version": "1.2.33",
+  "version": "1.2.35",
   "license": "Apache-2.0",
   "author": {
     "name": "scottzhb-hue",
@@ -19,7 +19,7 @@
   "bugs": {
     "url": "https://github.com/scottzhb-hue/dsh-ai-translation/issues"
   },
-  "description": "AI-assisted translation workbench for DeepSeek Harness — a fork of CAIT with local enhancements (segment merge/split, AI chat, term capture, draft recovery, route robustness, usage stats).",
+  "description": "AI-assisted translation workbench for DeepSeek Harness 鈥?a fork of CAIT with local enhancements (segment merge/split, AI chat, term capture, draft recovery, route robustness, usage stats).",
   "type": "module",
   "keywords": [
     "dsh-plugin",

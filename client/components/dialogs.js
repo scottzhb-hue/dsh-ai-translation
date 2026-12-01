@@ -1,4 +1,4 @@
-import { h, useState, useEffect, useRef } from '../react.js'
+import { h, Fragment, useState, useEffect, useRef } from '../react.js'
 import { withBrand } from './brand.js'
 import { LANGUAGES, DEFAULT_FUZZY_THRESHOLD, fuzzyPercent } from '../helpers.js'
 import { UI_LANGS } from '../locales.js'
@@ -984,6 +984,118 @@ function LibraryIoModal({
   )
 }
 
+/** 把预设文本切成可比较的句子：按换行、中英文句读与「句点+空格」切分，去掉空句。 */
+function splitPresetText(text) {
+  return String(text || '')
+    .split(/[\r\n]+|[。；;！？!?]+|\.\s+/g)
+    .map((part) => part.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+}
+
+/** 对比现有预设与文件预设，返回「只在现有」「只在文件」两类句子；same 表示去空白后一致。 */
+function diffPresetText(before, after) {
+  const plain = (value) => String(value || '').replace(/\s+/g, ' ').trim()
+  const left = splitPresetText(before)
+  const right = splitPresetText(after)
+  const lower = (list) => new Set(list.map((item) => item.toLowerCase()))
+  const rightSet = lower(right)
+  const leftSet = lower(left)
+  return {
+    same: plain(before) === plain(after),
+    onlyBefore: left.filter((item) => !rightSet.has(item.toLowerCase())),
+    onlyAfter: right.filter((item) => !leftSet.has(item.toLowerCase())),
+  }
+}
+
+/** 差异弹窗：只做展示，不写回表单；单字段时并排显示两份全文，全部字段时只列差异。 */
+function PresetDiffPanel({ t, groups, onClose }) {
+  const single = groups.length === 1
+  const title = single
+    ? `${t('preset.diffTitle')} · ${t(`brief.${groups[0].key}`)}`
+    : t('preset.diffAllTitle')
+  const body = groups.map((group) => {
+    const diff = diffPresetText(group.before, group.after)
+    const list = [
+      ...diff.onlyBefore.map((text, index) =>
+        h(
+          'div',
+          { className: 'cait-preset-diff-item is-before', key: `before-${index}` },
+          h('span', { className: 'cait-preset-diff-tag' }, t('preset.diffOnlyExisting')),
+          h('span', { className: 'cait-preset-diff-text' }, text),
+        ),
+      ),
+      ...diff.onlyAfter.map((text, index) =>
+        h(
+          'div',
+          { className: 'cait-preset-diff-item is-after', key: `after-${index}` },
+          h('span', { className: 'cait-preset-diff-tag' }, t('preset.diffOnlyIncoming')),
+          h('span', { className: 'cait-preset-diff-text' }, text),
+        ),
+      ),
+    ]
+    return h(
+      'div',
+      { className: 'cait-preset-diff-group', key: group.key },
+      h('div', { className: 'cait-preset-diff-group-title' }, t(`brief.${group.key}`)),
+      group.full
+        ? h(
+            'div',
+            { className: 'cait-preset-diff-grid' },
+            h(
+              'div',
+              { className: 'cait-preset-diff-pane-wrap' },
+              h('div', { className: 'cait-preset-diff-pane-title' }, t('preset.diffExisting')),
+              h('div', { className: 'cait-preset-diff-pane' }, group.before || t('preset.fieldEmpty')),
+            ),
+            h(
+              'div',
+              { className: 'cait-preset-diff-pane-wrap' },
+              h('div', { className: 'cait-preset-diff-pane-title' }, t('preset.diffIncoming')),
+              h('div', { className: 'cait-preset-diff-pane' }, group.after || t('preset.fieldEmpty')),
+            ),
+          )
+        : null,
+      diff.same
+        ? h('span', { className: 'cait-preset-diff-same' }, t('preset.diffSame'))
+        : h('div', { className: 'cait-preset-diff-list' }, list),
+    )
+  })
+  return h(
+    'div',
+    {
+      className: 'cait-overlay is-nested',
+      onMouseDown: (event) => {
+        if (event.target === event.currentTarget) onClose()
+      },
+    },
+    h(
+      'div',
+      {
+        className: 'cait-modal cait-modal-wide cait-preset-diff-modal',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': title,
+      },
+      h(
+        'div',
+        { className: 'cait-modal-head' },
+        h('h3', null, title),
+        h(
+          'button',
+          { className: 'cait-iconbtn', onClick: onClose, 'aria-label': t('preset.diffClose') },
+          h(Icon, { name: 'close', size: 14 }),
+        ),
+      ),
+      h('div', { className: 'cait-modal-body' }, body),
+      h(
+        'div',
+        { className: 'cait-modal-actions' },
+        h('button', { type: 'button', className: 'cait-btn', onClick: onClose }, t('preset.diffClose')),
+      ),
+    ),
+  )
+}
+
 function PresetModal({
   t,
   busy,
@@ -1017,8 +1129,9 @@ function PresetModal({
   const [imported, setImported] = useState(null)
   const [importError, setImportError] = useState('')
   const [learnHelp, setLearnHelp] = useState(false)
-  const [learnOpen, setLearnOpen] = useState(true)
-  const [fieldsOpen, setFieldsOpen] = useState(true)
+  // 每次打开都从折叠开始，先让用户看清整体结构，再按需展开；弹窗内记住本次的点开状态。
+  const [learnOpen, setLearnOpen] = useState(false)
+  const [fieldsOpen, setFieldsOpen] = useState(false)
   const [fieldOpen, setFieldOpen] = useState({})
   const [clearStep, setClearStep] = useState(0)
   const learned = learn?.fields || null
@@ -1065,7 +1178,31 @@ function PresetModal({
     setForm((prev) => ({ ...prev, [key]: mode === 'keep' ? before : merged }))
   }
 
-  const conflictRows = sourceKeys.filter((key) => String(initial[key] || '').trim())
+  const conflictRows = sourceKeys.filter((key) => {
+    const before = String(initial[key] || '').trim()
+    if (!before) return false
+    // 两边内容一模一样时不必让用户选，跳过可以少一行干扰。
+    return !diffPresetText(before, sourceFields?.[key]).same
+  })
+
+  // 差异面板：'' 关闭；'all' 全部冲突字段；其他值是单字段。
+  const [diffKey, setDiffKey] = useState('')
+  const diffGroups = !diffKey
+    ? null
+    : diffKey === 'all'
+      ? conflictRows.map((key) => ({
+          key,
+          before: String(initial[key] || ''),
+          after: String(sourceFields?.[key] || ''),
+        }))
+      : [
+          {
+            key: diffKey,
+            before: String(initial[diffKey] || ''),
+            after: String(sourceFields?.[diffKey] || ''),
+            full: true,
+          },
+        ]
 
 
   const MAX_PER_SIDE = 3
@@ -1165,27 +1302,22 @@ function PresetModal({
     })
   }
 
-  const fieldInput = (key, placeholder, rows) =>
-    rows
-      ? h('textarea', {
-          className: 'cait-textarea',
-          rows,
-          value: form[key],
-          placeholder: t(placeholder),
-          onChange: (event) => setForm({ ...form, [key]: event.target.value }),
-        })
-      : h('input', {
-          className: 'cait-input',
-          value: form[key],
-          placeholder: t(placeholder),
-          onChange: (event) => setForm({ ...form, [key]: event.target.value }),
-        })
+  // 六个字段一律用多行文本框：长内容可以换行、滚动，不再被单行输入框裁掉。
+  const fieldInput = (key, placeholder, rows = 2) =>
+    h('textarea', {
+      className: 'cait-textarea',
+      rows,
+      value: form[key],
+      placeholder: t(placeholder),
+      onChange: (event) => setForm({ ...form, [key]: event.target.value }),
+    })
 
   const field = (key, label, placeholder, rows) =>
     h('label', { className: 'cait-field' }, h('span', null, t(label)), fieldInput(key, placeholder, rows))
 
   const fieldCard = (key, label, placeholder, rows) => {
-    const open = fieldOpen[key] !== false
+    // 默认折叠：只有用户主动点开过的卡片才展开，其余只显示摘要。
+    const open = fieldOpen[key] === true
     const raw = String(form[key] || '').replace(/\s+/g, ' ').trim()
     const summary = !raw ? t('preset.fieldEmpty') : raw.length > 30 ? `${raw.slice(0, 30)}…` : raw
     return h(
@@ -1228,6 +1360,9 @@ function PresetModal({
   }
 
   return h(
+    Fragment,
+    null,
+    h(
     Modal,
     {
       title: t('preset.title'),
@@ -1383,7 +1518,20 @@ function PresetModal({
       ? h(
           'div',
           { className: 'cait-preset-conflicts' },
-          h('p', { className: 'cait-mt-hint' }, t('preset.conflictHint')),
+          h(
+            'div',
+            { className: 'cait-preset-conflict-head' },
+            h('p', { className: 'cait-mt-hint' }, t('preset.conflictHint')),
+            h(
+              'button',
+              {
+                type: 'button',
+                className: 'cait-btn cait-btn-ghost cait-preset-diff-all',
+                onClick: () => setDiffKey('all'),
+              },
+              t('preset.diffAll'),
+            ),
+          ),
           conflictRows.map((key) =>
             h(
               'div',
@@ -1399,6 +1547,15 @@ function PresetModal({
                   },
                   t(`preset.conflict.${mode}`),
                 ),
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'cait-chipbtn cait-preset-diff-btn',
+                  onClick: () => setDiffKey(key),
+                },
+                t('preset.diff'),
               ),
             ),
           ),
@@ -1419,9 +1576,9 @@ h(
         h(
       'div',
       { className: 'cait-briefform', style: fieldsOpen ? undefined : { display: 'none' } },
-      fieldCard('domain', 'brief.domain', 'brief.placeholder.domain'),
-      fieldCard('audience', 'brief.audience', 'brief.placeholder.audience'),
-      fieldCard('tone', 'brief.tone', 'brief.placeholder.tone'),
+      fieldCard('domain', 'brief.domain', 'brief.placeholder.domain', 2),
+      fieldCard('audience', 'brief.audience', 'brief.placeholder.audience', 2),
+      fieldCard('tone', 'brief.tone', 'brief.placeholder.tone', 2),
       fieldCard('notes', 'brief.notes', 'brief.placeholder.notes', 3),
       fieldCard('doNotTranslate', 'brief.doNotTranslate', 'brief.placeholder.doNotTranslate', 3),
       fieldCard('styleSample', 'brief.styleSample', 'brief.placeholder.styleSample', 4),
@@ -1498,6 +1655,8 @@ h(
         t(scope === 'project' ? 'preset.saveProject' : 'preset.saveDoc'),
       ),
     ),
+    ),
+    diffGroups ? h(PresetDiffPanel, { t, groups: diffGroups, onClose: () => setDiffKey('') }) : null,
   )
 }
 
@@ -2309,6 +2468,9 @@ export {
   ConfirmModal,
   BriefModal,
   PresetModal,
+  PresetDiffPanel,
+  diffPresetText,
+  splitPresetText,
   PresetConflictModal,
   LibraryIoModal,
   AiChatModal,

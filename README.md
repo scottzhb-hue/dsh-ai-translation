@@ -80,7 +80,14 @@ manual reload.
 
 The CAT capabilities listed below — translation memory, glossary, library workspace, alignment, the workbench, preprocessing and AI translation — are inherited from upstream CAIT 1.1.8. This fork adds the project layer, the delivery and business workflow, the AI workspace and a reworked UI. The upstream project's documentation and full release history live at <https://github.com/JoviLecca/dsh-CAIT>.
 
-### This fork's three most recent releases
+### This fork's recent releases
+
+#### Added in 1.2.35 — a readable preset dialog (includes 1.2.34)
+
+- The preset dialog now opens fully folded: the learning block, the field block and all six field cards start collapsed, each card showing only its name plus a one-line summary.
+- Subject / Audience / Tone are scrolling multi-line boxes instead of single-line inputs, so long text is no longer clipped on the right.
+- The conflict choices now read **Keep existing / Use file / Merge both**, and the hint spells out what each one does. Every row has a **Diff** button and the header has **Compare all**: sentence-level "only in current" / "only in file" lists plus a two-column full-text view. Fields that are identical on both sides are no longer listed.
+- The preset file template (DOCX / XLSX) uses the interface labels Subject / Audience / Tone / Notes / Do-not-translate / Style sample, English kept; older labels still import.
 
 #### Added in 1.2.33
 

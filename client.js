@@ -42,7 +42,7 @@ module.exports = __toCommonJS(index_exports);
 
 // client/react.js
 var React = __toESM(require("react"), 1);
-var { useState, useEffect, useMemo, useRef } = React;
+var { useState, useEffect, useMemo, useRef, Fragment } = React;
 var h = React.createElement;
 
 // client/helpers.js
@@ -2170,7 +2170,7 @@ var JA = {
 Object.assign(ZH, {
   "preset.help": "帮助",
   "preset.helpTitle": "怎么用参考文件归纳预设",
-  "preset.helpWhat": "从你已有的译稿里学「领域、读者、语气、补充说明、不译项、风格样例」，只回填下面的表单，不会自动保存。",
+  "preset.helpWhat": "从你已有的译稿里学「学科背景、目标读者、译文风格、翻译细则、不译说明、风格样例」，只回填下面的表单，不会自动保存。",
   "preset.helpModes": "三种模式：双文档要原文与译文各一组并按列表一一对应；双语对照是一份两列的 DOCX/XLSX；仅译文只看译文，学的是文风与用词。",
   "preset.helpRepeat": "重复归纳默认「只补空缺」，不会覆盖你手改过的字段；也可以选「全部替换」。",
   "preset.helpPriority": "优先级：手工编辑 > 预设文件导入 > 参考文件归纳。",
@@ -2183,7 +2183,7 @@ Object.assign(ZH, {
   "panel.concordanceHint": "在已挂载的翻译记忆库中检索源文或译文；点击结果写入当前句段的译文。",
   "panel.noConcordance": "没有检索结果。",
   "panel.searchConcordance": "检索",
-  "panel.briefHint": "给译者和 AI 助理的领域、读者、语气与术语约束。",
+  "panel.briefHint": "给译者和 AI 助理的学科背景、目标读者、译文风格与术语约束。",
   "panel.termForbidden": "禁用",
   "panel.termPreferred": "必用",
   "brief.title": "文档翻译预设",
@@ -2229,10 +2229,20 @@ Object.assign(ZH, {
   "preset.learnTitle": "参考文档归纳",
   "preset.learnSummary": "双文档：原文与译文分开上传；双语对照：一表两列的 DOCX/XLSX；仅译文：借鉴目的语参考文档的文风",
   "preset.pickFile": "选择文件",
-  "preset.conflictHint": "这些字段与现有内容冲突，选择保留、替换或合并：",
-  "preset.conflict.keep": "保留",
-  "preset.conflict.replace": "替换",
-  "preset.conflict.merge": "合并",
+  "preset.conflictHint": "这些字段你已经有内容。「保留现有」不动现有内容、忽略文件这一项；「采用文件」用文件内容覆盖；「两者合并」现有在前、文件内容接上。",
+  "preset.conflict.keep": "保留现有",
+  "preset.conflict.replace": "采用文件",
+  "preset.conflict.merge": "两者合并",
+  "preset.diff": "差异",
+  "preset.diffTitle": "与现有预设的差异",
+  "preset.diffAll": "查看全部差异",
+  "preset.diffAllTitle": "全部字段差异",
+  "preset.diffExisting": "现有预设",
+  "preset.diffIncoming": "文件中的预设",
+  "preset.diffOnlyExisting": "只在现有",
+  "preset.diffOnlyIncoming": "只在文件",
+  "preset.diffSame": "两处内容一致",
+  "preset.diffClose": "关闭",
   "preset.loading": "正在加载翻译预设…",
   "preset.meta": "最后修改：{source} · {time}",
   "preset.source.manual": "手动编辑",
@@ -2428,10 +2438,20 @@ Object.assign(EN, {
   "preset.learnTitle": "参考文档归纳",
   "preset.learnSummary": "Two files: upload source and target separately; Bilingual: a DOCX/XLSX with two columns; Target only: borrow the style of a target-language reference",
   "preset.pickFile": "Choose file",
-  "preset.conflictHint": "These fields differ from the current preset — keep, replace or merge:",
-  "preset.conflict.keep": "Keep",
-  "preset.conflict.replace": "Replace",
-  "preset.conflict.merge": "Merge",
+  "preset.conflictHint": "These fields already have text. Keep existing leaves it untouched and ignores the file; Use file overwrites with the imported text; Merge both keeps yours first and appends the file text.",
+  "preset.conflict.keep": "Keep existing",
+  "preset.conflict.replace": "Use file",
+  "preset.conflict.merge": "Merge both",
+  "preset.diff": "Diff",
+  "preset.diffTitle": "Differences from the current preset",
+  "preset.diffAll": "Compare all",
+  "preset.diffAllTitle": "All field differences",
+  "preset.diffExisting": "Current preset",
+  "preset.diffIncoming": "From the file",
+  "preset.diffOnlyExisting": "Only in current",
+  "preset.diffOnlyIncoming": "Only in file",
+  "preset.diffSame": "Identical",
+  "preset.diffClose": "Close",
   "preset.loading": "Loading the translation preset…",
   "preset.meta": "Last edited: {source} · {time}",
   "preset.source.manual": "manual edit",
@@ -2627,10 +2647,20 @@ Object.assign(JA, {
   "preset.learnTitle": "参考文档归纳",
   "preset.learnSummary": "二文書：原文と訳文を別々にアップロード。バイリンガル：2列の DOCX/XLSX。訳文のみ：目的語の参考文書から文体を学ぶ",
   "preset.pickFile": "ファイルを選択",
-  "preset.conflictHint": "既存の内容と異なる項目です。保持・置換・統合を選んでください：",
-  "preset.conflict.keep": "保持",
-  "preset.conflict.replace": "置換",
-  "preset.conflict.merge": "統合",
+  "preset.conflictHint": "既に内容がある項目です。「既存を保持」は今の内容を残してファイル側を無視し、「ファイルを使用」はファイル内容で上書き、「両方を統合」は既存の後ろにファイル内容を足します。",
+  "preset.conflict.keep": "既存を保持",
+  "preset.conflict.replace": "ファイルを使用",
+  "preset.conflict.merge": "両方を統合",
+  "preset.diff": "差分",
+  "preset.diffTitle": "既存プリセットとの差分",
+  "preset.diffAll": "すべての差分",
+  "preset.diffAllTitle": "全項目の差分",
+  "preset.diffExisting": "既存プリセット",
+  "preset.diffIncoming": "ファイルの内容",
+  "preset.diffOnlyExisting": "既存のみ",
+  "preset.diffOnlyIncoming": "ファイルのみ",
+  "preset.diffSame": "内容は同じです",
+  "preset.diffClose": "閉じる",
   "preset.loading": "翻訳プリセットを読み込み中…",
   "preset.meta": "最終更新：{source} · {time}",
   "preset.source.manual": "手動編集",
@@ -4805,6 +4835,26 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-field-title{white-space:nowrap}
 .cait-field-summary{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary)}
 .cait-field-body{padding:0 10px 10px}
+.cait-field-body .cait-textarea{min-height:64px;max-height:180px;overflow:auto;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.65;resize:vertical}
+.cait-preset-conflict-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:2px}
+.cait-preset-conflict-head .cait-mt-hint{flex:1 1 auto;margin:0}
+.cait-preset-diff-all{flex:none;padding:3px 9px;font-size:11px}
+.cait-preset-diff-btn{color:var(--dsw-alias-brand-primary);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 42%,var(--dsw-alias-border-l2))}
+.cait-overlay.is-nested{z-index:60}
+.cait-preset-diff-modal .cait-modal-body{display:flex;flex-direction:column;gap:12px}
+.cait-preset-diff-group{display:flex;flex-direction:column;gap:6px}
+.cait-preset-diff-group-title{font-size:12px;font-weight:700;color:var(--dsw-alias-label-primary)}
+.cait-preset-diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cait-preset-diff-pane-wrap{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cait-preset-diff-pane-title{font-size:11px;font-weight:600;color:var(--dsw-alias-label-tertiary)}
+.cait-preset-diff-pane{max-height:150px;overflow:auto;white-space:pre-wrap;word-break:break-word;padding:8px 10px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-bg-layer-2);font-size:12px;line-height:1.65}
+.cait-preset-diff-list{display:flex;flex-direction:column;gap:4px;max-height:210px;overflow:auto}
+.cait-preset-diff-item{display:flex;align-items:flex-start;gap:8px;padding:5px 8px;border-radius:7px;font-size:11.5px;line-height:1.6}
+.cait-preset-diff-item.is-before{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,transparent)}
+.cait-preset-diff-item.is-after{background:color-mix(in srgb,var(--dsw-alias-state-success-primary) 12%,transparent)}
+.cait-preset-diff-tag{flex:none;font-size:10.5px;font-weight:700;color:var(--dsw-alias-label-tertiary)}
+.cait-preset-diff-text{min-width:0;word-break:break-word}
+.cait-preset-diff-same{font-size:12px;color:var(--dsw-alias-label-tertiary)}
 .cait-preset-clear { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .cait-preset-clear .cait-clear-warn { color: var(--dsw-alias-state-error-primary); font-size: 11.5px; }
 
@@ -11269,6 +11319,103 @@ function LibraryIoModal({
     )
   );
 }
+function splitPresetText(text) {
+  return String(text || "").split(/[\r\n]+|[。；;！？!?]+|\.\s+/g).map((part) => part.replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+function diffPresetText(before, after) {
+  const plain = (value) => String(value || "").replace(/\s+/g, " ").trim();
+  const left = splitPresetText(before);
+  const right = splitPresetText(after);
+  const lower = (list) => new Set(list.map((item) => item.toLowerCase()));
+  const rightSet = lower(right);
+  const leftSet = lower(left);
+  return {
+    same: plain(before) === plain(after),
+    onlyBefore: left.filter((item) => !rightSet.has(item.toLowerCase())),
+    onlyAfter: right.filter((item) => !leftSet.has(item.toLowerCase()))
+  };
+}
+function PresetDiffPanel({ t, groups, onClose }) {
+  const single = groups.length === 1;
+  const title = single ? `${t("preset.diffTitle")} · ${t(`brief.${groups[0].key}`)}` : t("preset.diffAllTitle");
+  const body = groups.map((group) => {
+    const diff = diffPresetText(group.before, group.after);
+    const list = [
+      ...diff.onlyBefore.map(
+        (text, index) => h(
+          "div",
+          { className: "cait-preset-diff-item is-before", key: `before-${index}` },
+          h("span", { className: "cait-preset-diff-tag" }, t("preset.diffOnlyExisting")),
+          h("span", { className: "cait-preset-diff-text" }, text)
+        )
+      ),
+      ...diff.onlyAfter.map(
+        (text, index) => h(
+          "div",
+          { className: "cait-preset-diff-item is-after", key: `after-${index}` },
+          h("span", { className: "cait-preset-diff-tag" }, t("preset.diffOnlyIncoming")),
+          h("span", { className: "cait-preset-diff-text" }, text)
+        )
+      )
+    ];
+    return h(
+      "div",
+      { className: "cait-preset-diff-group", key: group.key },
+      h("div", { className: "cait-preset-diff-group-title" }, t(`brief.${group.key}`)),
+      group.full ? h(
+        "div",
+        { className: "cait-preset-diff-grid" },
+        h(
+          "div",
+          { className: "cait-preset-diff-pane-wrap" },
+          h("div", { className: "cait-preset-diff-pane-title" }, t("preset.diffExisting")),
+          h("div", { className: "cait-preset-diff-pane" }, group.before || t("preset.fieldEmpty"))
+        ),
+        h(
+          "div",
+          { className: "cait-preset-diff-pane-wrap" },
+          h("div", { className: "cait-preset-diff-pane-title" }, t("preset.diffIncoming")),
+          h("div", { className: "cait-preset-diff-pane" }, group.after || t("preset.fieldEmpty"))
+        )
+      ) : null,
+      diff.same ? h("span", { className: "cait-preset-diff-same" }, t("preset.diffSame")) : h("div", { className: "cait-preset-diff-list" }, list)
+    );
+  });
+  return h(
+    "div",
+    {
+      className: "cait-overlay is-nested",
+      onMouseDown: (event) => {
+        if (event.target === event.currentTarget) onClose();
+      }
+    },
+    h(
+      "div",
+      {
+        className: "cait-modal cait-modal-wide cait-preset-diff-modal",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": title
+      },
+      h(
+        "div",
+        { className: "cait-modal-head" },
+        h("h3", null, title),
+        h(
+          "button",
+          { className: "cait-iconbtn", onClick: onClose, "aria-label": t("preset.diffClose") },
+          h(Icon, { name: "close", size: 14 })
+        )
+      ),
+      h("div", { className: "cait-modal-body" }, body),
+      h(
+        "div",
+        { className: "cait-modal-actions" },
+        h("button", { type: "button", className: "cait-btn", onClick: onClose }, t("preset.diffClose"))
+      )
+    )
+  );
+}
 function PresetModal({
   t,
   busy,
@@ -11302,8 +11449,8 @@ function PresetModal({
   const [imported, setImported] = useState(null);
   const [importError, setImportError] = useState("");
   const [learnHelp, setLearnHelp] = useState(false);
-  const [learnOpen, setLearnOpen] = useState(true);
-  const [fieldsOpen, setFieldsOpen] = useState(true);
+  const [learnOpen, setLearnOpen] = useState(false);
+  const [fieldsOpen, setFieldsOpen] = useState(false);
   const [fieldOpen, setFieldOpen] = useState({});
   const [clearStep, setClearStep] = useState(0);
   const learned = learn?.fields || null;
@@ -11348,7 +11495,24 @@ ${value}` : value;
     setChoices((prev) => ({ ...prev, [key]: mode }));
     setForm((prev) => ({ ...prev, [key]: mode === "keep" ? before : merged }));
   };
-  const conflictRows = sourceKeys.filter((key) => String(initial[key] || "").trim());
+  const conflictRows = sourceKeys.filter((key) => {
+    const before = String(initial[key] || "").trim();
+    if (!before) return false;
+    return !diffPresetText(before, sourceFields?.[key]).same;
+  });
+  const [diffKey, setDiffKey] = useState("");
+  const diffGroups = !diffKey ? null : diffKey === "all" ? conflictRows.map((key) => ({
+    key,
+    before: String(initial[key] || ""),
+    after: String(sourceFields?.[key] || "")
+  })) : [
+    {
+      key: diffKey,
+      before: String(initial[diffKey] || ""),
+      after: String(sourceFields?.[diffKey] || ""),
+      full: true
+    }
+  ];
   const MAX_PER_SIDE = 3;
   const canLearn = learnMode === "pair" ? picked.source.length > 0 && picked.target.length > 0 : picked.single.length > 0;
   const addFiles = (slot, list) => {
@@ -11429,21 +11593,16 @@ ${value}` : value;
       setImported(result);
     });
   };
-  const fieldInput = (key, placeholder, rows) => rows ? h("textarea", {
+  const fieldInput = (key, placeholder, rows = 2) => h("textarea", {
     className: "cait-textarea",
     rows,
-    value: form[key],
-    placeholder: t(placeholder),
-    onChange: (event) => setForm({ ...form, [key]: event.target.value })
-  }) : h("input", {
-    className: "cait-input",
     value: form[key],
     placeholder: t(placeholder),
     onChange: (event) => setForm({ ...form, [key]: event.target.value })
   });
   const field = (key, label, placeholder, rows) => h("label", { className: "cait-field" }, h("span", null, t(label)), fieldInput(key, placeholder, rows));
   const fieldCard = (key, label, placeholder, rows) => {
-    const open = fieldOpen[key] !== false;
+    const open = fieldOpen[key] === true;
     const raw = String(form[key] || "").replace(/\s+/g, " ").trim();
     const summary = !raw ? t("preset.fieldEmpty") : raw.length > 30 ? `${raw.slice(0, 30)}…` : raw;
     return h(
@@ -11483,252 +11642,279 @@ ${value}` : value;
     );
   }
   return h(
-    Modal,
-    {
-      title: t("preset.title"),
-      onClose,
-      wide: true
-    },
-    h("span", { className: "cait-preset-scope" }, t(scope === "project" ? "preset.projectTitle" : "preset.docTitle")),
-    h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, t(scope === "project" ? "preset.projectHint" : "preset.docHint")),
-    stamp ? h("span", { className: "cait-preset-meta" }, t("preset.meta", { source: stampSource, time: stamp })) : null,
+    Fragment,
+    null,
     h(
-      "div",
-      { className: `cait-preset-learn${learnOpen ? "" : " is-collapsed"}` },
+      Modal,
+      {
+        title: t("preset.title"),
+        onClose,
+        wide: true
+      },
+      h("span", { className: "cait-preset-scope" }, t(scope === "project" ? "preset.projectTitle" : "preset.docTitle")),
+      h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, t(scope === "project" ? "preset.projectHint" : "preset.docHint")),
+      stamp ? h("span", { className: "cait-preset-meta" }, t("preset.meta", { source: stampSource, time: stamp })) : null,
       h(
         "div",
-        { className: "cait-learn-title" },
-        h(Icon, { name: "sparkles", size: 12 }),
+        { className: `cait-preset-learn${learnOpen ? "" : " is-collapsed"}` },
         h(
-          "button",
-          {
-            type: "button",
-            className: "cait-learn-toggle",
-            onClick: () => setLearnOpen((open) => !open),
-            "aria-expanded": learnOpen
-          },
-          h("span", { className: `cait-caret${learnOpen ? " is-open" : ""}` }, "▸"),
-          t("preset.learnTitle")
-        ),
-        h(
-          "button",
-          {
-            className: "cait-btn cait-btn-ghost cait-learn-help-btn",
-            onClick: () => setLearnHelp((open) => !open),
-            title: t("preset.helpTitle")
-          },
-          h(Icon, { name: "book", size: 12 }),
-          t("preset.help")
-        )
-      ),
-      learnHelp ? h(
-        "div",
-        { className: "cait-learn-help" },
-        h("strong", null, t("preset.helpTitle")),
-        h("p", null, t("preset.helpWhat")),
-        h("p", null, t("preset.helpModes")),
-        h("p", null, t("preset.helpRepeat")),
-        h("p", null, t("preset.helpPriority")),
-        h("p", null, t("preset.helpQuota")),
-        h("p", null, t("preset.helpRecords")),
-        h(
-          "button",
-          { className: "cait-btn cait-btn-ghost", onClick: () => setLearnHelp(false) },
-          t("preset.helpClose")
-        )
-      ) : null,
-      h(
-        "div",
-        { className: "cait-learn-modes" },
-        [
-          ["pair", "preset.mode.pair"],
-          ["bilingual", "preset.mode.bilingual"],
-          ["target", "preset.mode.target"]
-        ].map(
-          ([id, key]) => h(
-            "button",
-            {
-              key: id,
-              className: `cait-chipbtn${learnMode === id ? " is-active" : ""}`,
-              onClick: () => setLearnMode(id),
-              disabled: Boolean(busy) || Boolean(learn?.busy)
-            },
-            t(key)
-          )
-        )
-      ),
-      h(
-        "div",
-        { className: "cait-learn-lists" },
-        learnMode === "pair" ? [fileList("source", "preset.side.source"), fileList("target", "preset.side.target")] : fileList("single", "preset.side.single")
-      ),
-      h(
-        "div",
-        { className: "cait-learn-actions" },
-        h(
-          "button",
-          {
-            className: "cait-btn cait-btn-primary cait-learn-go",
-            onClick: startLearn,
-            disabled: Boolean(busy) || Boolean(learn?.busy) || !canLearn
-          },
-          learn?.busy ? h(Spinner) : null,
-          learn?.busy ? t("preset.learning") : t("preset.startLearn")
-        )
-      ),
-      h(
-        "div",
-        { className: "cait-learn-merge" },
-        h("span", { className: "cait-learn-side-label" }, t("preset.merge.title")),
-        ["fill", "all", "confirm"].map(
-          (id) => h(
-            "button",
-            {
-              key: id,
-              className: `cait-chipbtn${mergeMode === id ? " is-active" : ""}`,
-              onClick: () => setMergeMode(id),
-              disabled: Boolean(busy) || Boolean(learn?.busy)
-            },
-            t(`preset.merge.${id}`)
-          )
-        )
-      ),
-      h("span", { className: "cait-mt-hint cait-learn-hint" }, t("preset.learnSummary")),
-      learn?.quota ? h(
-        "span",
-        { className: "cait-mt-hint" },
-        t("preset.quota", { files: learn.quota.files, maxFiles: learn.quota.maxFiles, chars: Math.round(learn.quota.chars / 1e3), maxChars: Math.round(learn.quota.maxChars / 1e4) })
-      ) : h("span", { className: "cait-mt-hint" }, t("preset.quotaHint")),
-      learn?.error ? h("span", { className: "cait-mt-error" }, learn.error) : null,
-      learn?.sources?.length ? h("span", { className: "cait-mt-hint" }, t("preset.learnedFrom", { names: learn.sources.join("、") })) : null,
-      learnSources.length ? h(
-        "span",
-        { className: "cait-mt-hint" },
-        t("preset.learnSourcesCount", { n: learnSources.length })
-      ) : null
-    ),
-    imported ? h(
-      "div",
-      { className: "cait-preset-imported" },
-      h(
-        "span",
-        { className: "cait-mt-hint" },
-        t("preset.importedFrom", { name: imported.sourceName || imported.fileName || "" })
-      ),
-      imported.warnings?.length ? h("span", { className: "cait-mt-hint is-warn" }, t("preset.importWarnings", { text: imported.warnings.join("；") })) : null
-    ) : null,
-    importError ? h("span", { className: "cait-mt-error" }, importError) : null,
-    conflictRows.length ? h(
-      "div",
-      { className: "cait-preset-conflicts" },
-      h("p", { className: "cait-mt-hint" }, t("preset.conflictHint")),
-      conflictRows.map(
-        (key) => h(
           "div",
-          { className: "cait-conflict-row", key },
-          h("span", { className: "cait-conflict-label" }, t(`brief.${key}`)),
-          ["keep", "replace", "merge"].map(
-            (mode) => h(
+          { className: "cait-learn-title" },
+          h(Icon, { name: "sparkles", size: 12 }),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cait-learn-toggle",
+              onClick: () => setLearnOpen((open) => !open),
+              "aria-expanded": learnOpen
+            },
+            h("span", { className: `cait-caret${learnOpen ? " is-open" : ""}` }, "▸"),
+            t("preset.learnTitle")
+          ),
+          h(
+            "button",
+            {
+              className: "cait-btn cait-btn-ghost cait-learn-help-btn",
+              onClick: () => setLearnHelp((open) => !open),
+              title: t("preset.helpTitle")
+            },
+            h(Icon, { name: "book", size: 12 }),
+            t("preset.help")
+          )
+        ),
+        learnHelp ? h(
+          "div",
+          { className: "cait-learn-help" },
+          h("strong", null, t("preset.helpTitle")),
+          h("p", null, t("preset.helpWhat")),
+          h("p", null, t("preset.helpModes")),
+          h("p", null, t("preset.helpRepeat")),
+          h("p", null, t("preset.helpPriority")),
+          h("p", null, t("preset.helpQuota")),
+          h("p", null, t("preset.helpRecords")),
+          h(
+            "button",
+            { className: "cait-btn cait-btn-ghost", onClick: () => setLearnHelp(false) },
+            t("preset.helpClose")
+          )
+        ) : null,
+        h(
+          "div",
+          { className: "cait-learn-modes" },
+          [
+            ["pair", "preset.mode.pair"],
+            ["bilingual", "preset.mode.bilingual"],
+            ["target", "preset.mode.target"]
+          ].map(
+            ([id, key]) => h(
               "button",
               {
-                className: `cait-chipbtn${(choices[key] || "keep") === mode ? " is-active" : ""}`,
-                key: mode,
-                onClick: () => applyChoice(key, mode)
+                key: id,
+                className: `cait-chipbtn${learnMode === id ? " is-active" : ""}`,
+                onClick: () => setLearnMode(id),
+                disabled: Boolean(busy) || Boolean(learn?.busy)
               },
-              t(`preset.conflict.${mode}`)
+              t(key)
+            )
+          )
+        ),
+        h(
+          "div",
+          { className: "cait-learn-lists" },
+          learnMode === "pair" ? [fileList("source", "preset.side.source"), fileList("target", "preset.side.target")] : fileList("single", "preset.side.single")
+        ),
+        h(
+          "div",
+          { className: "cait-learn-actions" },
+          h(
+            "button",
+            {
+              className: "cait-btn cait-btn-primary cait-learn-go",
+              onClick: startLearn,
+              disabled: Boolean(busy) || Boolean(learn?.busy) || !canLearn
+            },
+            learn?.busy ? h(Spinner) : null,
+            learn?.busy ? t("preset.learning") : t("preset.startLearn")
+          )
+        ),
+        h(
+          "div",
+          { className: "cait-learn-merge" },
+          h("span", { className: "cait-learn-side-label" }, t("preset.merge.title")),
+          ["fill", "all", "confirm"].map(
+            (id) => h(
+              "button",
+              {
+                key: id,
+                className: `cait-chipbtn${mergeMode === id ? " is-active" : ""}`,
+                onClick: () => setMergeMode(id),
+                disabled: Boolean(busy) || Boolean(learn?.busy)
+              },
+              t(`preset.merge.${id}`)
+            )
+          )
+        ),
+        h("span", { className: "cait-mt-hint cait-learn-hint" }, t("preset.learnSummary")),
+        learn?.quota ? h(
+          "span",
+          { className: "cait-mt-hint" },
+          t("preset.quota", { files: learn.quota.files, maxFiles: learn.quota.maxFiles, chars: Math.round(learn.quota.chars / 1e3), maxChars: Math.round(learn.quota.maxChars / 1e4) })
+        ) : h("span", { className: "cait-mt-hint" }, t("preset.quotaHint")),
+        learn?.error ? h("span", { className: "cait-mt-error" }, learn.error) : null,
+        learn?.sources?.length ? h("span", { className: "cait-mt-hint" }, t("preset.learnedFrom", { names: learn.sources.join("、") })) : null,
+        learnSources.length ? h(
+          "span",
+          { className: "cait-mt-hint" },
+          t("preset.learnSourcesCount", { n: learnSources.length })
+        ) : null
+      ),
+      imported ? h(
+        "div",
+        { className: "cait-preset-imported" },
+        h(
+          "span",
+          { className: "cait-mt-hint" },
+          t("preset.importedFrom", { name: imported.sourceName || imported.fileName || "" })
+        ),
+        imported.warnings?.length ? h("span", { className: "cait-mt-hint is-warn" }, t("preset.importWarnings", { text: imported.warnings.join("；") })) : null
+      ) : null,
+      importError ? h("span", { className: "cait-mt-error" }, importError) : null,
+      conflictRows.length ? h(
+        "div",
+        { className: "cait-preset-conflicts" },
+        h(
+          "div",
+          { className: "cait-preset-conflict-head" },
+          h("p", { className: "cait-mt-hint" }, t("preset.conflictHint")),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cait-btn cait-btn-ghost cait-preset-diff-all",
+              onClick: () => setDiffKey("all")
+            },
+            t("preset.diffAll")
+          )
+        ),
+        conflictRows.map(
+          (key) => h(
+            "div",
+            { className: "cait-conflict-row", key },
+            h("span", { className: "cait-conflict-label" }, t(`brief.${key}`)),
+            ["keep", "replace", "merge"].map(
+              (mode) => h(
+                "button",
+                {
+                  className: `cait-chipbtn${(choices[key] || "keep") === mode ? " is-active" : ""}`,
+                  key: mode,
+                  onClick: () => applyChoice(key, mode)
+                },
+                t(`preset.conflict.${mode}`)
+              )
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "cait-chipbtn cait-preset-diff-btn",
+                onClick: () => setDiffKey(key)
+              },
+              t("preset.diff")
             )
           )
         )
-      )
-    ) : null,
-    h(
-      "button",
-      {
-        type: "button",
-        className: "cait-preset-fold",
-        onClick: () => setFieldsOpen((open) => !open),
-        "aria-expanded": fieldsOpen
-      },
-      h("span", { className: `cait-caret${fieldsOpen ? " is-open" : ""}` }, "▸"),
-      h("span", { className: "cait-preset-fold-title" }, t("preset.fieldsTitle")),
-      h("span", { className: "cait-preset-fold-meta" }, t("preset.fieldsCount"))
-    ),
-    h(
-      "div",
-      { className: "cait-briefform", style: fieldsOpen ? void 0 : { display: "none" } },
-      fieldCard("domain", "brief.domain", "brief.placeholder.domain"),
-      fieldCard("audience", "brief.audience", "brief.placeholder.audience"),
-      fieldCard("tone", "brief.tone", "brief.placeholder.tone"),
-      fieldCard("notes", "brief.notes", "brief.placeholder.notes", 3),
-      fieldCard("doNotTranslate", "brief.doNotTranslate", "brief.placeholder.doNotTranslate", 3),
-      fieldCard("styleSample", "brief.styleSample", "brief.placeholder.styleSample", 4),
+      ) : null,
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-preset-fold",
+          onClick: () => setFieldsOpen((open) => !open),
+          "aria-expanded": fieldsOpen
+        },
+        h("span", { className: `cait-caret${fieldsOpen ? " is-open" : ""}` }, "▸"),
+        h("span", { className: "cait-preset-fold-title" }, t("preset.fieldsTitle")),
+        h("span", { className: "cait-preset-fold-meta" }, t("preset.fieldsCount"))
+      ),
       h(
         "div",
-        { className: "cait-preset-clear" },
-        clearStep === 0 ? h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: () => setClearStep(1), disabled: Boolean(busy) }, t("preset.clear")) : h("span", { className: "cait-clear-warn" }, t("preset.clearWarn")),
-        clearStep === 1 ? h(
-          "button",
-          {
-            type: "button",
-            className: "cait-btn cait-btn-danger",
-            onClick: () => {
-              setForm({ domain: "", audience: "", tone: "", notes: "", doNotTranslate: "", styleSample: "" });
-              setChoices({});
-              setClearStep(0);
-            }
-          },
-          t("preset.clearConfirm")
-        ) : null,
-        clearStep === 1 ? h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: () => setClearStep(0) }, t("panel.cancel")) : null
-      )
-    ),
-    h(
-      "div",
-      { className: "cait-modal-actions" },
-      h(
-        "div",
-        { className: "cait-preset-filegroup" },
+        { className: "cait-briefform", style: fieldsOpen ? void 0 : { display: "none" } },
+        fieldCard("domain", "brief.domain", "brief.placeholder.domain", 2),
+        fieldCard("audience", "brief.audience", "brief.placeholder.audience", 2),
+        fieldCard("tone", "brief.tone", "brief.placeholder.tone", 2),
+        fieldCard("notes", "brief.notes", "brief.placeholder.notes", 3),
+        fieldCard("doNotTranslate", "brief.doNotTranslate", "brief.placeholder.doNotTranslate", 3),
+        fieldCard("styleSample", "brief.styleSample", "brief.placeholder.styleSample", 4),
         h(
-          "label",
-          { className: "cait-btn cait-btn-ghost", title: t("preset.importHint") },
-          h(Icon, { name: "upload", size: 13 }),
-          t("preset.import"),
-          h("input", {
-            type: "file",
-            accept: ".docx,.xlsx",
-            style: { display: "none" },
-            disabled: Boolean(busy),
-            onChange: pickPresetFile
-          })
+          "div",
+          { className: "cait-preset-clear" },
+          clearStep === 0 ? h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: () => setClearStep(1), disabled: Boolean(busy) }, t("preset.clear")) : h("span", { className: "cait-clear-warn" }, t("preset.clearWarn")),
+          clearStep === 1 ? h(
+            "button",
+            {
+              type: "button",
+              className: "cait-btn cait-btn-danger",
+              onClick: () => {
+                setForm({ domain: "", audience: "", tone: "", notes: "", doNotTranslate: "", styleSample: "" });
+                setChoices({});
+                setClearStep(0);
+              }
+            },
+            t("preset.clearConfirm")
+          ) : null,
+          clearStep === 1 ? h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: () => setClearStep(0) }, t("panel.cancel")) : null
+        )
+      ),
+      h(
+        "div",
+        { className: "cait-modal-actions" },
+        h(
+          "div",
+          { className: "cait-preset-filegroup" },
+          h(
+            "label",
+            { className: "cait-btn cait-btn-ghost", title: t("preset.importHint") },
+            h(Icon, { name: "upload", size: 13 }),
+            t("preset.import"),
+            h("input", {
+              type: "file",
+              accept: ".docx,.xlsx",
+              style: { display: "none" },
+              disabled: Boolean(busy),
+              onChange: pickPresetFile
+            })
+          ),
+          h(
+            "button",
+            {
+              className: "cait-btn cait-btn-ghost",
+              onClick: () => onExportPreset?.(form),
+              disabled: Boolean(busy),
+              title: t("preset.exportHint")
+            },
+            h(Icon, { name: "download", size: 13 }),
+            t("preset.export")
+          )
+        ),
+        h(
+          "button",
+          { className: "cait-btn cait-btn-ghost", onClick: onClose, disabled: Boolean(busy) },
+          t("modal.confirm.cancel")
         ),
         h(
           "button",
           {
-            className: "cait-btn cait-btn-ghost",
-            onClick: () => onExportPreset?.(form),
-            disabled: Boolean(busy),
-            title: t("preset.exportHint")
+            className: "cait-btn cait-btn-primary",
+            onClick: () => onSave({ ...form, learnSources: learnSources.length ? learnSources : void 0 }),
+            disabled: Boolean(busy)
           },
-          h(Icon, { name: "download", size: 13 }),
-          t("preset.export")
+          busy ? h(Spinner) : null,
+          t(scope === "project" ? "preset.saveProject" : "preset.saveDoc")
         )
-      ),
-      h(
-        "button",
-        { className: "cait-btn cait-btn-ghost", onClick: onClose, disabled: Boolean(busy) },
-        t("modal.confirm.cancel")
-      ),
-      h(
-        "button",
-        {
-          className: "cait-btn cait-btn-primary",
-          onClick: () => onSave({ ...form, learnSources: learnSources.length ? learnSources : void 0 }),
-          disabled: Boolean(busy)
-        },
-        busy ? h(Spinner) : null,
-        t(scope === "project" ? "preset.saveProject" : "preset.saveDoc")
       )
-    )
+    ),
+    diffGroups ? h(PresetDiffPanel, { t, groups: diffGroups, onClose: () => setDiffKey("") }) : null
   );
 }
 function RenameDocModal({ t, doc, busy, onClose, onSave }) {
