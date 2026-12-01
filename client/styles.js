@@ -656,7 +656,11 @@ const CSS = `
 .cait-menu-dots{font-size:14px;line-height:1}
 .cait-btn.is-mini{height:22px;padding:0 7px;font-size:11px;gap:4px}
 .cait-table.cait-proj-table td{padding:7px 10px;font-size:12px}
-.cait-table.cait-proj-table{width:100%;table-layout:fixed;border-collapse:collapse}
+.cait-table.cait-proj-table th{white-space:nowrap}
+.cait-proj-table td{white-space:normal;word-break:break-word}
+.cait-proj-namecell{display:flex;align-items:center;gap:4px}
+.cait-proj-rowactions{flex-wrap:wrap;row-gap:4px}
+.cait-proj-table{width:100%;table-layout:fixed;border-collapse:collapse}
 .cait-table.cait-proj-table th{font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;text-align:left;padding:8px 10px;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}
 .cait-table.cait-proj-table td{overflow:hidden;text-overflow:ellipsis;text-align:left;border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}
 .cait-table.cait-proj-table th+th,.cait-table.cait-proj-table td+td{border-left:1px solid var(--dsw-alias-border-l1)}

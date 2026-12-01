@@ -8,6 +8,18 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；上游插件的版本更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.37] - 2026-12-01
+
+### Changed
+
+- 项目详情与「所有文档」表格：报告列并入操作列，行尾改为「排序 / 移动 / 报告 / 导出」。
+- 去掉每行「打开」按钮（文件名本身可点开），重命名铅笔移到文档名旁边。
+- 上移/下移收进「排序」菜单，表格不再被三个箭头按钮撑宽。
+- 单元格允许自动换行，操作列可折行，列宽按新内容重新分配。
+
+### Notes
+
+- 文案新增 projects.docReport、projects.sort（三语）。
 ## [1.2.36] - 2026-12-01
 
 ### Added

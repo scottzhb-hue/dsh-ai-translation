@@ -427,6 +427,7 @@ function ProjectDetail({
   onAddTime,
   onDeleteTime,
   onExport,
+  onExportDoc,
   onOpenDoc,
   onNewDoc,
   onImportDoc,
@@ -634,14 +635,13 @@ function ProjectDetail({
       h(
         'colgroup',
         null,
-        h('col', { style: { width: '22%' } }),
-        h('col', { style: { width: '10%' } }),
-        h('col', { style: { width: '14%' } }),
+        h('col', { style: { width: '24%' } }),
+        h('col', { style: { width: '8%' } }),
+        h('col', { style: { width: '12%' } }),
+        h('col', { style: { width: '6%' } }),
         h('col', { style: { width: '7%' } }),
-        h('col', { style: { width: '8%' } }),
-        h('col', { style: { width: '13%' } }),
-        h('col', { style: { width: '18%' } }),
-        h('col', { style: { width: '8%' } }),
+        h('col', { style: { width: '11%' } }),
+        h('col', { style: { width: '32%' } }),
       ),
       h(
         'thead',
@@ -656,7 +656,6 @@ function ProjectDetail({
           h('th', null, t('projects.colWords')),
           h('th', null, t('projects.colUpdated')),
           h('th', null, t('projects.colActions')),
-          h('th', null, t('projects.colReports')),
         ),
       ),
       h(
@@ -674,18 +673,34 @@ function ProjectDetail({
                 },
                 h(
                   'td',
-                  null,
+                  { className: 'cait-proj-namecell' },
                   h(
                     'button',
                     {
                       type: 'button',
                       className: 'cait-linkbtn cait-proj-docname',
+                      title: doc.name,
                       onClick: (event) => {
                         event.stopPropagation()
                         onOpenDoc(doc.id)
                       },
                     },
                     doc.name,
+                  ),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'cait-btn is-mini is-icon',
+                      title: t('projects.renameDoc'),
+                      'aria-label': t('projects.renameDoc'),
+                      disabled: Boolean(busy),
+                      onClick: (event) => {
+                        event.stopPropagation()
+                        onRenameDoc(doc)
+                      },
+                    },
+                    h(Icon, { name: 'pencil', size: 13 }),
                   ),
                 ),
                 h('td', null, statusChip(t, doc)),
@@ -710,53 +725,28 @@ function ProjectDetail({
                   h(
                     'div',
                     { className: 'cait-proj-rowactions', onClick: (event) => event.stopPropagation() },
-                    h(
-                      'button',
-                      {
-                        type: 'button',
-                        className: 'cait-btn is-mini',
-                        title: t('projects.openDoc'),
-                        onClick: () => onOpenDoc(doc.id),
-                      },
-                      h(Icon, { name: 'arrowRight', size: 12 }),
-                      h('span', null, t('projects.openDoc')),
-                    ),
-                    h(
-                      'button',
-                      {
-                        type: 'button',
-                        className: 'cait-btn is-mini is-icon',
-                        title: t('projects.renameDoc'),
-                        'aria-label': t('projects.renameDoc'),
-                        disabled: Boolean(busy),
-                        onClick: () => onRenameDoc(doc),
-                      },
-                      h(Icon, { name: 'pencil', size: 13 }),
-                    ),
-                    h(
-                      'button',
-                      {
-                        type: 'button',
-                        className: 'cait-btn is-mini is-icon',
-                        title: t('projects.moveUp'),
-                        'aria-label': t('projects.moveUp'),
-                        disabled: Boolean(busy) || rowIndex === 0,
-                        onClick: () => onReorderDoc(doc.id, 'up'),
-                      },
-                      h(Icon, { name: 'arrowUp', size: 13 }),
-                    ),
-                    h(
-                      'button',
-                      {
-                        type: 'button',
-                        className: 'cait-btn is-mini is-icon',
-                        title: t('projects.moveDown'),
-                        'aria-label': t('projects.moveDown'),
-                        disabled: Boolean(busy) || rowIndex === rows.length - 1,
-                        onClick: () => onReorderDoc(doc.id, 'down'),
-                      },
-                      h(Icon, { name: 'arrowDown', size: 13 }),
-                    ),
+                    h(Menu, {
+                      t,
+                      label: t('projects.sort'),
+                      icon: 'swap',
+                      disabled: Boolean(busy),
+                      items: [
+                        {
+                          key: 'up',
+                          label: t('projects.moveUp'),
+                          icon: 'arrowUp',
+                          disabled: Boolean(busy) || rowIndex === 0,
+                          onClick: () => onReorderDoc(doc.id, 'up'),
+                        },
+                        {
+                          key: 'down',
+                          label: t('projects.moveDown'),
+                          icon: 'arrowDown',
+                          disabled: Boolean(busy) || rowIndex === rows.length - 1,
+                          onClick: () => onReorderDoc(doc.id, 'down'),
+                        },
+                      ],
+                    }),
                     h(Menu, {
                       t,
                       label: t('projects.moveToProject'),
@@ -764,19 +754,29 @@ function ProjectDetail({
                       disabled: Boolean(busy),
                       items: moveMenuItems(t, projects, doc, onMoveDoc),
                     }),
-                  ),
-                ),
-                h(
-                  'td',
-                  null,
-                  h(
-                    'div',
-                    { className: 'cait-proj-rowactions', onClick: (event) => event.stopPropagation() },
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'cait-btn is-mini',
+                        title: t('projects.docReport'),
+                        disabled: Boolean(busy),
+                        onClick: () => onPickReport({ kind: 'doc', documentId: doc.id, name: doc.name }),
+                      },
+                      h(Icon, { name: 'file', size: 12 }),
+                      h('span', null, t('projects.docReport')),
+                    ),
                     h(Menu, {
                       t,
-                      label: t('projects.format'),
+                      label: t('projects.colExport'),
+                      icon: 'download',
                       disabled: Boolean(busy),
-                      items: reportItems(t, onPickReport, { kind: 'doc', documentId: doc.id, name: doc.name }),
+                      items: DOC_EXPORT_FORMATS.map(([format, key]) => ({
+                        key: format,
+                        label: t(key),
+                        icon: 'download',
+                        onClick: () => onExportDoc(doc.id, format),
+                      })),
                     }),
                   ),
                 ),
@@ -785,7 +785,7 @@ function ProjectDetail({
           : h(
               'tr',
               null,
-              h('td', { colSpan: 8 }, h('span', { className: 'cait-hint' }, t('projects.noDocs'))),
+              h('td', { colSpan: 7 }, h('span', { className: 'cait-hint' }, t('projects.noDocs'))),
             ),
       ),
     ),
@@ -1324,14 +1324,12 @@ function AllDocuments({
           null,
           h('col', { style: { width: '18%' } }),
           h('col', { style: { width: '10%' } }),
+          h('col', { style: { width: '8%' } }),
           h('col', { style: { width: '9%' } }),
-          h('col', { style: { width: '10%' } }),
           h('col', { style: { width: '6%' } }),
           h('col', { style: { width: '6%' } }),
           h('col', { style: { width: '11%' } }),
-          h('col', { style: { width: '13%' } }),
-          h('col', { style: { width: '8%' } }),
-          h('col', { style: { width: '9%' } }),
+          h('col', { style: { width: '32%' } }),
         ),
         h(
           'thead',
@@ -1347,8 +1345,7 @@ function AllDocuments({
             h('th', null, t('projects.colWords')),
             h('th', null, t('projects.colUpdated')),
             h('th', null, t('projects.colActions')),
-            h('th', null, t('projects.colExport')),
-            h('th', null, t('projects.colReports')),
+
           ),
         ),
         h(
@@ -1431,20 +1428,22 @@ function AllDocuments({
                         disabled: Boolean(busy),
                         items: moveMenuItems(t, projects, doc, onMove),
                       }),
-                    ),
-                  ),
-                  h(
-                    'td',
-                    null,
-                    h(
-                      'span',
-                      {
-                        className: 'cait-proj-rowactions',
-                        onClick: (event) => event.stopPropagation(),
-                      },
+                      h(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'cait-btn is-mini',
+                          title: t('projects.docReport'),
+                          disabled: Boolean(busy),
+                          onClick: () => onPickReport({ kind: 'doc', documentId: doc.id, name: doc.name }),
+                        },
+                        h(Icon, { name: 'file', size: 12 }),
+                        h('span', null, t('projects.docReport')),
+                      ),
                       h(Menu, {
                         t,
-                        label: t('projects.format'),
+                        label: t('projects.colExport'),
+                        icon: 'download',
                         disabled: Boolean(busy),
                         items: DOC_EXPORT_FORMATS.map(([format, key]) => ({
                           key: format,
@@ -1455,29 +1454,12 @@ function AllDocuments({
                       }),
                     ),
                   ),
-                  h(
-                    'td',
-                    null,
-                    h(
-                      'span',
-                      {
-                        className: 'cait-proj-rowactions',
-                        onClick: (event) => event.stopPropagation(),
-                      },
-                      h(Menu, {
-                        t,
-                        label: t('projects.format'),
-                        disabled: Boolean(busy),
-                        items: reportItems(t, onPickReport, { kind: 'doc', documentId: doc.id, name: doc.name }),
-                      }),
-                    ),
-                  ),
                 ),
               )
             : h(
                 'tr',
                 null,
-                h('td', { colSpan: 10 }, h('span', { className: 'cait-hint' }, t('projects.noMatch'))),
+                h('td', { colSpan: 8 }, h('span', { className: 'cait-hint' }, t('projects.noMatch'))),
               ),
         ),
       ),
@@ -1618,6 +1600,7 @@ function ProjectsPage({
             onAddTime,
             onDeleteTime,
             onExport,
+            onExportDoc,
             onOpenDoc,
             onRenameDoc,
             onNewDoc,
