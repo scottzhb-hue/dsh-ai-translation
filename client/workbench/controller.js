@@ -2459,6 +2459,43 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
+  /**
+   * 定稿（单篇）：先把客户/批次写回文档（留空即清空，报价回退到项目默认），
+   * 再按格式导出一份目标译文文件。只有「生成目标译文」这一件事，
+   * 不涉及双语对照包、评审意见等交付包内容。
+   */
+  /** 按文档子集报价：整项目报价之外的单篇/多篇口径。 */
+  const quoteDocumentsAction = async (documentIds) => {
+    const ids = (Array.isArray(documentIds) ? documentIds : []).filter(Boolean)
+    if (!ids.length) return null
+    return rpc('quoteDocuments', { documentIds: ids })
+  }
+
+  /** 把报价结果交给浏览器下载（内容已由前端拼好）。 */
+  const downloadQuoteText = (filename, content, mime) => {
+    downloadFile(filename, content, mime)
+  }
+
+  const finalizeDocument = async ({ documentId, format, client, batch }) => {
+    if (!documentId || !format) return
+    setBusy('finalize')
+    try {
+      await rpc('setDocumentBatch', {
+        documentId,
+        client: String(client ?? '').trim(),
+        batch: String(batch ?? '').trim(),
+      })
+      const result = await rpc('exportDocument', { documentId, format })
+      const content = result.encoding === 'base64' ? decodeBase64(result.content) : result.content
+      downloadFile(result.filename, content, result.mime)
+      notify(t('toast.exported'))
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
   const deleteProjectAction = async () => {
     const projectId = currentProjectId()
     if (!projectId) return
@@ -3865,6 +3902,9 @@ export function useWorkbenchController({ i18n, translate }) {
     downloadProjectReport,
     downloadDocumentReport,
     exportDocumentAs,
+    finalizeDocument,
+    quoteDocumentsAction,
+    downloadQuoteText,
     openProjectPicker,
     closeProjectPicker,
     pickProject,

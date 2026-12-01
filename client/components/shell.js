@@ -489,52 +489,6 @@ function Topbar({
             h('span', { className: 'cait-btn-label' }, t('replace.open')),
           )
         : null,
-      documentsView
-        ? h(
-            'button',
-            {
-              className: 'cait-btn',
-              onClick: onOpenDelivery,
-              disabled: Boolean(busy) || !doc || inboxDoc,
-              title: inboxDoc ? t('ai.inboxLocked') : t('deliver.open'),
-            },
-            h(Icon, { name: 'upload', size: 14 }),
-            h('span', { className: 'cait-btn-label' }, t('deliver.open')),
-          )
-        : null,
-      documentsView
-        ? h(MoreMenu, {
-            t,
-            disabled: inboxDoc,
-            title: inboxDoc ? t('ai.inboxLocked') : undefined,
-            items: [
-              {
-                key: 'batch',
-                icon: 'list',
-                label: t('batch.open'),
-                title: t('batch.open'),
-                disabled: Boolean(busy) || !doc || inboxDoc,
-                onSelect: onOpenBatch,
-              },
-              {
-                key: 'quote',
-                icon: 'coins',
-                label: t('quote.open'),
-                title: t('quote.open'),
-                disabled: Boolean(busy) || !doc || inboxDoc,
-                onSelect: onOpenQuote,
-              },
-              {
-                key: 'export',
-                icon: 'upload',
-                label: t('nav.export'),
-                title: t('nav.export'),
-                disabled: Boolean(busy) || !doc || inboxDoc,
-                onSelect: onExport,
-              },
-            ],
-          })
-        : null,
       canCreateHere
         ? h(
             'button',

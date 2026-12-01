@@ -8,6 +8,22 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；上游插件的版本更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.38] - 2026-12-01
+
+### Added
+
+- 项目设置新增「批次」字段，与「客户」一起作为报价、定稿、交付的默认归属。
+- 项目详情新增「报价」面板：默认整项目报价，也能按选中的文档逐篇报价并导出 CSV。
+- 文档行新增「定稿」：只导出该篇的目标译文，格式跟随原文，可选双语对照（docx / xlsx），客户与批次可临时覆盖。
+
+### Changed
+
+- 工具栏去掉「交付」与「更多」，交付包留在项目详情的「交付与工时」，批量 / 报价 / 导出改由项目详情与 CAT 助手承接。
+
+### Fixed
+
+- 报价的 minimum 只在合并合计时计算一次，按文档报价不会按篇数重复收最低价。
+
 ## [1.2.37] - 2026-12-01
 
 ### Changed

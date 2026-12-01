@@ -963,6 +963,10 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-field-title{white-space:nowrap}
 .cait-field-summary{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary)}
 .cait-field-body{padding:0 10px 10px}
+.cait-formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:10px 0}
+.cait-field-check{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.cait-field-check input{width:14px;height:14px;accent-color:var(--cait-primary,#5b8cff)}
+.cait-input-static{display:flex;align-items:center;height:30px;font-size:12px;opacity:.85}
 .cait-field-body .cait-textarea{min-height:64px;max-height:180px;overflow:auto;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.65;resize:vertical}
 .cait-preset-conflict-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:2px}
 .cait-preset-conflict-head .cait-mt-hint{flex:1 1 auto;margin:0}

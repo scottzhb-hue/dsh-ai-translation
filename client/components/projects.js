@@ -11,6 +11,30 @@ import { Spinner, Icon, Modal } from './base.js'
 import { LanguageField, SwapLanguages } from './language-field.js'
 
 // 「所有文档」草稿导出：客户/评审最常用的六种，完整格式仍在文档视图的导出对话框里。
+/**
+ * 定稿格式：导出器跟随原文，避免给字幕套 docx 模板。
+ * 双语对照只有 docx 与 xlsx 有导出器，其余格式的勾选项需要置灰。
+ */
+const FINALIZE_BY_FORMAT = {
+  docx: { target: 'docx', bilingual: 'bilingual-docx' },
+  xlsx: { target: 'xlsx', bilingual: 'bilingual-xlsx' },
+  pptx: { target: 'pptx' },
+  csv: { target: 'csv' },
+  srt: { target: 'srt' },
+  vtt: { target: 'vtt' },
+  po: { target: 'po' },
+  html: { target: 'html' },
+  md: { target: 'md' },
+  txt: { target: 'txt' },
+  json: { target: 'json-tree' },
+  xliff: { target: 'xliff' },
+  rtf: { target: 'docx' },
+}
+
+function finalizeFormats(format) {
+  const entry = FINALIZE_BY_FORMAT[String(format || '').toLowerCase()] ?? FINALIZE_BY_FORMAT.docx
+  return entry
+}
 const DOC_EXPORT_FORMATS = [
   ['docx', 'modal.export.docx'],
   ['bilingual-docx', 'modal.export.bilingualDocx'],
@@ -436,6 +460,8 @@ function ProjectDetail({
   onMoveDoc,
   onDocReport,
   onPickReport,
+  onFinalizeDoc,
+  onOpenQuote,
   onRefreshAnalysis,
   onEditPreset,
   onOpenAiConsole,
@@ -445,7 +471,7 @@ function ProjectDetail({
   const analysis = state?.analysis ?? null
   const stale = Boolean(state?.analysisStale)
   const projectId = project?.id ?? ''
-  const [fields, setFields] = useState({ name: '', client: '', dueAt: '', note: '' })
+  const [fields, setFields] = useState({ name: '', client: '', batch: '', dueAt: '', note: '' })
   const [brief, setBrief] = useState({})
   const [tmValue, setTmValue] = useState('')
   const [glossaryValue, setGlossaryValue] = useState('')
@@ -516,6 +542,7 @@ function ProjectDetail({
         settings: {
           name: next.fields.name,
           client: next.fields.client,
+          batch: next.fields.batch,
           dueAt: next.fields.dueAt,
           note: next.fields.note,
           tmIds: librarySelectIds(next.tmValue),
@@ -754,6 +781,18 @@ function ProjectDetail({
                       disabled: Boolean(busy),
                       items: moveMenuItems(t, projects, doc, onMoveDoc),
                     }),
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'cait-btn is-mini',
+                        title: t('projects.finalize'),
+                        disabled: Boolean(busy),
+                        onClick: () => onFinalizeDoc(doc, project),
+                      },
+                      h(Icon, { name: 'check', size: 12 }),
+                      h('span', null, t('projects.finalize')),
+                    ),
                     h(
                       'button',
                       {
@@ -1013,6 +1052,17 @@ function ProjectDetail({
         h(
           'label',
           { className: 'cait-field' },
+          h('span', null, t('projects.batch')),
+          h('input', {
+            className: 'cait-input',
+            value: fields.batch,
+            onChange: (event) => setField('batch', event.target.value),
+            placeholder: t('projects.batchHint'),
+          }),
+        ),
+        h(
+          'label',
+          { className: 'cait-field' },
           h('span', null, t('projects.dueAt')),
           h('input', {
             className: 'cait-input',
@@ -1147,6 +1197,25 @@ function ProjectDetail({
               return h('option', { key: id, value: id }, lib?.name ?? id)
             }),
           ),
+        ),
+      ),
+    ),
+    h(
+      Panel,
+      {
+        title: t('projects.quotePanel'),
+        open: sectionOpen('quote'),
+        onToggle: () => toggleSection('quote'),
+        hint: t('projects.quoteHint'),
+      },
+      h(
+        'div',
+        { className: 'cait-quote-summary' },
+        h('span', null, `${t('projects.quoteTotal')} ${quoteTotal ?? '—'} ${currency}`.trim()),
+        h(
+          'button',
+          { type: 'button', className: 'cait-btn', onClick: () => onOpenQuote(project) },
+          t('projects.quoteByDoc'),
         ),
       ),
     ),
@@ -1501,6 +1570,9 @@ function ProjectsPage({
   onReport,
   onDocReport,
   onExportDoc,
+  onFinalizeDoc,
+  onQuoteDocuments,
+  onDownloadQuote,
   onMoveDoc,
   onReorderDoc,
   onRefreshAnalysis,
@@ -1520,6 +1592,9 @@ function ProjectsPage({
   }
   // 「所有文档」的报告列直接给格式，项目页的入口先弹选择框。
   const pickReport = (pick) => (pick.format ? chooseReport(pick) : setReportPick(pick))
+  // 定稿：单篇、只生成目标译文；客户/批次默认取文档现值，可临时覆盖。
+  const [finalizePick, setFinalizePick] = useState(null)
+  const [quotePick, setQuotePick] = useState(null)
   return h(
     'div',
     { className: 'cait-projpage' },
@@ -1610,6 +1685,8 @@ function ProjectsPage({
             onMoveDoc,
             onDocReport,
             onPickReport: pickReport,
+            onFinalizeDoc: (doc, projectRef) => setFinalizePick({ doc, project: projectRef }),
+            onOpenQuote: (projectRef) => setQuotePick(projectRef),
             onRefreshAnalysis,
             onEditPreset,
             onOpenAiConsole,
@@ -1618,10 +1695,174 @@ function ProjectsPage({
     reportPick
       ? h(ReportPick, { t, busy, pick: reportPick, onPick: chooseReport, onClose: () => setReportPick(null) })
       : null,
+    quotePick
+      ? h(QuoteModal, {
+          t,
+          busy,
+          documents: (documents || []).filter((doc) => String(doc.projectId || doc.project || '') === String(quotePick.id)),
+          onClose: () => setQuotePick(null),
+          onQuote: onQuoteDocuments,
+          onDownload: onDownloadQuote,
+        })
+      : null,
+    finalizePick
+      ? h(FinalizeModal, {
+          t,
+          busy,
+          doc: finalizePick.doc,
+          project: finalizePick.project,
+          onClose: () => setFinalizePick(null),
+          onSubmit: (payload) => {
+            onFinalizeDoc({ documentId: finalizePick.doc.id, ...payload })
+            setFinalizePick(null)
+          },
+        })
+      : null,
   )
 }
 
 /** 报告格式选择：HTML 便于阅读/打印，CSV 便于核对数字。 */
+/**
+ * 定稿：单篇、只生成目标译文。格式跟随原文，双语对照只在有导出器的格式上可选；
+ * 客户/批次默认取文档现值，留空只影响这一篇（报价回退到项目默认）。
+ */
+/**
+ * 按文档报价：勾选若干篇，后端按同样的 TM 口径逐篇小计再合并（minimum 只算一次）。
+ * 导出在前端拼 CSV/TXT，避免再为报价单独造一个导出器。
+ */
+function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload }) {
+  const list = Array.isArray(documents) ? documents : []
+  const [picked, setPicked] = useState([])
+  const [result, setResult] = useState(null)
+  const toggle = (id) =>
+    setPicked((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
+  const calc = async () => {
+    if (!picked.length) return
+    const data = await onQuote(picked)
+    if (data) setResult(data)
+  }
+  const csv = () => {
+    if (!result) return
+    const rows = [['document', 'words', 'characters', 'subtotal']]
+    result.documents.forEach((row) =>
+      rows.push([row.title || row.documentId, row.totalWords, row.totalCharacters, row.subtotal]),
+    )
+    rows.push([
+      'total',
+      result.totalWords,
+      result.totalCharacters,
+      result.total,
+    ])
+    onDownload('quote-export.csv', rows.map((row) => row.join(',')).join('\n'), 'text/csv')
+  }
+  return h(
+    Modal,
+    { title: t('projects.quotePanel'), onClose, wide: true },
+    h('p', { className: 'cait-mt-hint' }, t('projects.quoteHint')),
+    h('p', { className: 'cait-mt-hint' }, t('projects.quoteSelect')),
+    h(
+      "div",
+      { className: 'cait-quote-pick' },
+      list.map((doc) =>
+        h('label', { key: doc.id, className: 'cait-quote-pickrow' },
+          h('input', { type: 'checkbox', checked: picked.includes(doc.id), onChange: () => toggle(doc.id) }),
+          h('span', { className: 'cait-quote-pickname' }, doc.name),
+          h('span', { className: 'cait-quote-pickwords' }, `${doc.totalWords ?? doc.words ?? ''}`),
+        ),
+      ),
+    ),
+    result
+      ? h(
+          "div",
+          { className: 'cait-quote-result' },
+          h('div', { className: 'cait-quote-head' }, t('projects.quoteResult')),
+          h(
+            "div",
+            { className: 'cait-quote-rows' },
+            result.documents.map((row) =>
+              h('div', { key: row.documentId, className: 'cait-quote-row' },
+                h('span', { className: 'cait-quote-rowname' }, row.title || row.documentId),
+                h('span', null, `${row.totalWords} ${row.totalCharacters}`),
+                h('span', { className: 'cait-quote-rowsub' }, `${row.subtotal} ${result.currency ?? ''}`),
+              ),
+            ),
+          ),
+          h('div', { className: 'cait-quote-total' }, `${t('projects.quoteTotal')} ${result.total} ${result.currency ?? ''}`),
+          h(
+            "div",
+            { className: 'cait-modal-actions' },
+            h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: csv }, `${t('nav.export')} CSV`),
+          ),
+        )
+      : null,
+    h(
+      "div",
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('panel.cancel')),
+      h(
+        "button",
+        { type: 'button', className: 'cait-btn cait-btn-primary', disabled: busy || !picked.length, onClick: calc },
+        t('projects.quoteCalc'),
+      ),
+    ),
+  )
+}
+
+function FinalizeModal({ t, busy, doc, project, onClose, onSubmit }) {
+  const format = String(doc?.format || 'docx').toLowerCase()
+  const entry = finalizeFormats(format)
+  const canBilingual = Boolean(entry.bilingual)
+  const [bilingual, setBilingual] = useState(false)
+  const [client, setClient] = useState(String(doc?.client ?? project?.client ?? ''))
+  const [batch, setBatch] = useState(String(doc?.batch ?? project?.batch ?? ''))
+  return h(
+    Modal,
+    {
+      title: `${t('projects.finalize')} · ${doc?.name ?? ''}`,
+      onClose,
+    },
+    h('p', { className: 'cait-mt-hint' }, t('projects.finalizeHint')),
+    h(
+      "div",
+      { className: 'cait-formgrid' },
+      h('label', { className: 'cait-field' }, h('span', null, t('projects.format')), h('div', { className: 'cait-input cait-input-static' }, entry.target)),
+      h('label', { className: 'cait-field' }, h('span', null, t('projects.client')), h('input', { className: 'cait-input', value: client, onChange: (event) => setClient(event.target.value) })),
+      h('label', { className: 'cait-field' }, h('span', null, t('projects.batch')), h('input', { className: 'cait-input', value: batch, onChange: (event) => setBatch(event.target.value) })),
+    ),
+    h(
+      'label',
+      { className: 'cait-field cait-field-check' },
+      h('input', {
+        type: 'checkbox',
+        checked: bilingual,
+        disabled: !canBilingual,
+        onChange: (event) => setBilingual(event.target.checked),
+      }),
+      h('span', null, canBilingual ? t('projects.finalizeBilingual') : t('projects.finalizeBilingualOff')),
+    ),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('panel.cancel')),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-btn cait-btn-primary',
+          disabled: Boolean(busy),
+          onClick: () =>
+            onSubmit({
+              format: bilingual && canBilingual ? entry.bilingual : entry.target,
+              client,
+              batch,
+            }),
+        },
+        t('projects.finalizeExport'),
+      ),
+    ),
+  )
+}
+
 function ReportPick({ t, busy, pick, onPick, onClose }) {
   if (!pick) return null
   const name = pick.name ?? ''

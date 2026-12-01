@@ -437,6 +437,13 @@ var ZH_PROJECTS = {
   "projects.analysisValue": "TM 覆盖 {matched}%，新句段 {fresh} 段",
   "projects.fieldName": "项目名称",
   "projects.client": "客户",
+  "projects.quotePanel": "报价",
+  "projects.quoteHint": "默认按整个项目报价；也可以只对选中的几篇文档单独报价。",
+  "projects.quoteByDoc": "按文档报价…",
+  "projects.quoteSelect": "选择要报价的文档",
+  "projects.quoteCalc": "计算",
+  "projects.quoteResult": "报价结果",
+  "projects.quoteTotal": "合计",
   "projects.dueAt": "截止日期",
   "projects.overdue": "已过截止日期 {dueAt}，仍有未确认句段。",
   "projects.overdueShort": "已超期",
@@ -471,6 +478,13 @@ var ZH_PROJECTS = {
   "projects.importDoc": "导入文件",
   "projects.noDocs": "这个项目还没有文档。导入文档时选它，或在下面把已有文档勾进来。",
   "projects.noMatch": "没有符合条件的文档。",
+  "projects.batch": "批次",
+  "projects.finalize": "定稿",
+  "projects.finalizeHint": "单篇定稿只生成目标译文文件，格式跟随原文；交付包、双语对照包仍在「交付与工时」里。",
+  "projects.finalizeBilingual": "同时导出双语对照",
+  "projects.finalizeBilingualOff": "该格式暂无双语对照",
+  "projects.finalizeExport": "导出定稿",
+  "projects.batchHint": "如同一个客户的第几批，可留空",
   "projects.moveUp": "上移",
   "projects.moveDown": "下移",
   "projects.moveToProject": "移动",
@@ -593,6 +607,13 @@ var EN_PROJECTS = {
   "projects.analysisValue": "TM coverage {matched}%, {fresh} new segments",
   "projects.fieldName": "Project name",
   "projects.client": "Client",
+  "projects.quotePanel": "Quote",
+  "projects.quoteHint": "Quotes the whole project by default; you can also quote only the selected documents.",
+  "projects.quoteByDoc": "Quote by document…",
+  "projects.quoteSelect": "Documents to quote",
+  "projects.quoteCalc": "Calculate",
+  "projects.quoteResult": "Quote result",
+  "projects.quoteTotal": "Total",
   "projects.dueAt": "Due date",
   "projects.overdue": "Past due {dueAt} with unconfirmed segments.",
   "projects.overdueShort": "overdue",
@@ -624,6 +645,13 @@ var EN_PROJECTS = {
   "projects.format": "Format",
   "projects.noDocs": "No documents yet. Pick this project when importing, or tick existing documents below.",
   "projects.noMatch": "No documents match.",
+  "projects.batch": "Batch",
+  "projects.finalize": "Finalize",
+  "projects.finalizeHint": "Finalizing one document only exports its target text, keeping the source format; delivery and bilingual packages stay under Delivery & time.",
+  "projects.finalizeBilingual": "Also export a bilingual copy",
+  "projects.finalizeBilingualOff": "No bilingual export for this format",
+  "projects.finalizeExport": "Export final",
+  "projects.batchHint": "e.g. the second batch for one client; may be empty",
   "projects.moveUp": "Move up",
   "projects.moveDown": "Move down",
   "projects.moveToProject": "Move",
@@ -746,6 +774,13 @@ var JA_PROJECTS = {
   "projects.analysisValue": "TM カバー {matched}%、新規 {fresh} セグメント",
   "projects.fieldName": "プロジェクト名",
   "projects.client": "クライアント",
+  "projects.quotePanel": "見積り",
+  "projects.quoteHint": "既定ではプロジェクト全体で見積ります。選択した文書だけの見積りもできます。",
+  "projects.quoteByDoc": "文書ごとに見積る…",
+  "projects.quoteSelect": "見積る文書を選択",
+  "projects.quoteCalc": "計算",
+  "projects.quoteResult": "見積り結果",
+  "projects.quoteTotal": "合計",
   "projects.dueAt": "納期",
   "projects.overdue": "納期 {dueAt} を過ぎていますが未確認のセグメントがあります。",
   "projects.overdueShort": "期限超過",
@@ -777,6 +812,13 @@ var JA_PROJECTS = {
   "projects.format": "形式",
   "projects.noDocs": "文書がありません。取り込み時にこのプロジェクトを選ぶか、下の一覧から追加してください。",
   "projects.noMatch": "条件に合う文書がありません。",
+  "projects.batch": "バッチ",
+  "projects.finalize": "確定",
+  "projects.finalizeHint": "1 文書の確定は訳文のみを書き出します。形式は原文に従います。納品パッケージと対訳版は「納品と作業時間」にあります。",
+  "projects.finalizeBilingual": "対訳版も書き出す",
+  "projects.finalizeBilingualOff": "この形式に対訳版はありません",
+  "projects.finalizeExport": "確定版を書き出す",
+  "projects.batchHint": "同一クライアントの何回目か。空欄可",
   "projects.moveUp": "上へ",
   "projects.moveDown": "下へ",
   "projects.moveToProject": "移動",
@@ -4863,6 +4905,10 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-field-title{white-space:nowrap}
 .cait-field-summary{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary)}
 .cait-field-body{padding:0 10px 10px}
+.cait-formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:10px 0}
+.cait-field-check{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.cait-field-check input{width:14px;height:14px;accent-color:var(--cait-primary,#5b8cff)}
+.cait-input-static{display:flex;align-items:center;height:30px;font-size:12px;opacity:.85}
 .cait-field-body .cait-textarea{min-height:64px;max-height:180px;overflow:auto;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.65;resize:vertical}
 .cait-preset-conflict-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:2px}
 .cait-preset-conflict-head .cait-mt-hint{flex:1 1 auto;margin:0}
@@ -6120,66 +6166,6 @@ function OpenDocsMenu({ t, documents, busy, onOpen, onClose }) {
     ) : null
   );
 }
-function MoreMenu({ t, items, disabled = false, title }) {
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef(null);
-  useEffect(() => {
-    if (!open) return void 0;
-    const onPointer = (event) => {
-      if (wrapRef.current && !wrapRef.current.contains(event.target)) setOpen(false);
-    };
-    const onKey = (event) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-  return h(
-    "div",
-    { className: "cait-more", ref: wrapRef },
-    h(
-      "button",
-      {
-        type: "button",
-        className: `cait-btn${open ? " active" : ""}`,
-        "aria-haspopup": "menu",
-        "aria-expanded": open,
-        disabled,
-        title: title || t("nav.more"),
-        onClick: () => setOpen((value) => !value)
-      },
-      h("span", { className: "cait-btn-label" }, t("nav.more")),
-      h("span", { className: "cait-more-caret" }, h(Icon, { name: "arrowRight", size: 12 }))
-    ),
-    open ? h(
-      "div",
-      { className: "cait-more-menu", role: "menu" },
-      items.map(
-        (item) => h(
-          "button",
-          {
-            key: item.key,
-            type: "button",
-            role: "menuitem",
-            className: "cait-more-item",
-            disabled: Boolean(item.disabled),
-            title: item.title,
-            onClick: () => {
-              setOpen(false);
-              item.onSelect();
-            }
-          },
-          h(Icon, { name: item.icon, size: 14 }),
-          h("span", null, item.label)
-        )
-      )
-    ) : null
-  );
-}
 function RecentDocsModal({ t, documents, busy, onClose, onDelete, onClear }) {
   return h(
     Modal,
@@ -6404,48 +6390,6 @@ function Topbar({
         h(Icon, { name: "search", size: 14 }),
         h("span", { className: "cait-btn-label" }, t("replace.open"))
       ) : null,
-      documentsView ? h(
-        "button",
-        {
-          className: "cait-btn",
-          onClick: onOpenDelivery,
-          disabled: Boolean(busy) || !doc || inboxDoc,
-          title: inboxDoc ? t("ai.inboxLocked") : t("deliver.open")
-        },
-        h(Icon, { name: "upload", size: 14 }),
-        h("span", { className: "cait-btn-label" }, t("deliver.open"))
-      ) : null,
-      documentsView ? h(MoreMenu, {
-        t,
-        disabled: inboxDoc,
-        title: inboxDoc ? t("ai.inboxLocked") : void 0,
-        items: [
-          {
-            key: "batch",
-            icon: "list",
-            label: t("batch.open"),
-            title: t("batch.open"),
-            disabled: Boolean(busy) || !doc || inboxDoc,
-            onSelect: onOpenBatch
-          },
-          {
-            key: "quote",
-            icon: "coins",
-            label: t("quote.open"),
-            title: t("quote.open"),
-            disabled: Boolean(busy) || !doc || inboxDoc,
-            onSelect: onOpenQuote
-          },
-          {
-            key: "export",
-            icon: "upload",
-            label: t("nav.export"),
-            title: t("nav.export"),
-            disabled: Boolean(busy) || !doc || inboxDoc,
-            onSelect: onExport
-          }
-        ]
-      }) : null,
       canCreateHere ? h(
         "button",
         { className: "cait-btn", onClick: onNew, disabled: Boolean(busy), title: t("nav.new") },
@@ -12777,6 +12721,25 @@ function AnalysisModal({ t, analysis, busy, onClose }) {
 }
 
 // client/components/projects.js
+var FINALIZE_BY_FORMAT = {
+  docx: { target: "docx", bilingual: "bilingual-docx" },
+  xlsx: { target: "xlsx", bilingual: "bilingual-xlsx" },
+  pptx: { target: "pptx" },
+  csv: { target: "csv" },
+  srt: { target: "srt" },
+  vtt: { target: "vtt" },
+  po: { target: "po" },
+  html: { target: "html" },
+  md: { target: "md" },
+  txt: { target: "txt" },
+  json: { target: "json-tree" },
+  xliff: { target: "xliff" },
+  rtf: { target: "docx" }
+};
+function finalizeFormats(format) {
+  const entry2 = FINALIZE_BY_FORMAT[String(format || "").toLowerCase()] ?? FINALIZE_BY_FORMAT.docx;
+  return entry2;
+}
 var DOC_EXPORT_FORMATS2 = [
   ["docx", "modal.export.docx"],
   ["bilingual-docx", "modal.export.bilingualDocx"],
@@ -13141,6 +13104,8 @@ function ProjectDetail({
   onMoveDoc,
   onDocReport,
   onPickReport,
+  onFinalizeDoc,
+  onOpenQuote,
   onRefreshAnalysis,
   onEditPreset,
   onOpenAiConsole,
@@ -13150,7 +13115,7 @@ function ProjectDetail({
   const analysis = state?.analysis ?? null;
   const stale = Boolean(state?.analysisStale);
   const projectId = project?.id ?? "";
-  const [fields, setFields] = useState({ name: "", client: "", dueAt: "", note: "" });
+  const [fields, setFields] = useState({ name: "", client: "", batch: "", dueAt: "", note: "" });
   const [brief, setBrief] = useState({});
   const [tmValue, setTmValue] = useState("");
   const [glossaryValue, setGlossaryValue] = useState("");
@@ -13211,6 +13176,7 @@ function ProjectDetail({
         settings: {
           name: next.fields.name,
           client: next.fields.client,
+          batch: next.fields.batch,
           dueAt: next.fields.dueAt,
           note: next.fields.note,
           tmIds: librarySelectIds(next.tmValue),
@@ -13433,6 +13399,18 @@ function ProjectDetail({
                   disabled: Boolean(busy),
                   items: moveMenuItems(t, projects, doc, onMoveDoc)
                 }),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "cait-btn is-mini",
+                    title: t("projects.finalize"),
+                    disabled: Boolean(busy),
+                    onClick: () => onFinalizeDoc(doc, project)
+                  },
+                  h(Icon, { name: "check", size: 12 }),
+                  h("span", null, t("projects.finalize"))
+                ),
                 h(
                   "button",
                   {
@@ -13669,6 +13647,17 @@ function ProjectDetail({
           h(
             "label",
             { className: "cait-field" },
+            h("span", null, t("projects.batch")),
+            h("input", {
+              className: "cait-input",
+              value: fields.batch,
+              onChange: (event) => setField("batch", event.target.value),
+              placeholder: t("projects.batchHint")
+            })
+          ),
+          h(
+            "label",
+            { className: "cait-field" },
             h("span", null, t("projects.dueAt")),
             h("input", {
               className: "cait-input",
@@ -13799,6 +13788,25 @@ function ProjectDetail({
                 return h("option", { key: id, value: id }, lib?.name ?? id);
               })
             )
+          )
+        )
+      ),
+      h(
+        Panel,
+        {
+          title: t("projects.quotePanel"),
+          open: sectionOpen("quote"),
+          onToggle: () => toggleSection("quote"),
+          hint: t("projects.quoteHint")
+        },
+        h(
+          "div",
+          { className: "cait-quote-summary" },
+          h("span", null, `${t("projects.quoteTotal")} ${quoteTotal ?? "—"} ${currency}`.trim()),
+          h(
+            "button",
+            { type: "button", className: "cait-btn", onClick: () => onOpenQuote(project) },
+            t("projects.quoteByDoc")
           )
         )
       ),
@@ -14144,6 +14152,9 @@ function ProjectsPage({
   onReport,
   onDocReport,
   onExportDoc,
+  onFinalizeDoc,
+  onQuoteDocuments,
+  onDownloadQuote,
   onMoveDoc,
   onReorderDoc,
   onRefreshAnalysis,
@@ -14161,6 +14172,8 @@ function ProjectsPage({
     else onDocReport(pick.documentId, chosen);
   };
   const pickReport = (pick) => pick.format ? chooseReport(pick) : setReportPick(pick);
+  const [finalizePick, setFinalizePick] = useState(null);
+  const [quotePick, setQuotePick] = useState(null);
   return h(
     "div",
     { className: "cait-projpage" },
@@ -14249,12 +14262,164 @@ function ProjectsPage({
         onMoveDoc,
         onDocReport,
         onPickReport: pickReport,
+        onFinalizeDoc: (doc, projectRef) => setFinalizePick({ doc, project: projectRef }),
+        onOpenQuote: (projectRef) => setQuotePick(projectRef),
         onRefreshAnalysis,
         onEditPreset,
         onOpenAiConsole
       })
     ),
-    reportPick ? h(ReportPick, { t, busy, pick: reportPick, onPick: chooseReport, onClose: () => setReportPick(null) }) : null
+    reportPick ? h(ReportPick, { t, busy, pick: reportPick, onPick: chooseReport, onClose: () => setReportPick(null) }) : null,
+    quotePick ? h(QuoteModal2, {
+      t,
+      busy,
+      documents: (documents || []).filter((doc) => String(doc.projectId || doc.project || "") === String(quotePick.id)),
+      onClose: () => setQuotePick(null),
+      onQuote: onQuoteDocuments,
+      onDownload: onDownloadQuote
+    }) : null,
+    finalizePick ? h(FinalizeModal, {
+      t,
+      busy,
+      doc: finalizePick.doc,
+      project: finalizePick.project,
+      onClose: () => setFinalizePick(null),
+      onSubmit: (payload) => {
+        onFinalizeDoc({ documentId: finalizePick.doc.id, ...payload });
+        setFinalizePick(null);
+      }
+    }) : null
+  );
+}
+function QuoteModal2({ t, busy, documents, onClose, onQuote, onDownload }) {
+  const list = Array.isArray(documents) ? documents : [];
+  const [picked, setPicked] = useState([]);
+  const [result, setResult] = useState(null);
+  const toggle = (id) => setPicked((prev) => prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]);
+  const calc = async () => {
+    if (!picked.length) return;
+    const data = await onQuote(picked);
+    if (data) setResult(data);
+  };
+  const csv = () => {
+    if (!result) return;
+    const rows = [["document", "words", "characters", "subtotal"]];
+    result.documents.forEach(
+      (row) => rows.push([row.title || row.documentId, row.totalWords, row.totalCharacters, row.subtotal])
+    );
+    rows.push([
+      "total",
+      result.totalWords,
+      result.totalCharacters,
+      result.total
+    ]);
+    onDownload("quote-export.csv", rows.map((row) => row.join(",")).join("\n"), "text/csv");
+  };
+  return h(
+    Modal,
+    { title: t("projects.quotePanel"), onClose, wide: true },
+    h("p", { className: "cait-mt-hint" }, t("projects.quoteHint")),
+    h("p", { className: "cait-mt-hint" }, t("projects.quoteSelect")),
+    h(
+      "div",
+      { className: "cait-quote-pick" },
+      list.map(
+        (doc) => h(
+          "label",
+          { key: doc.id, className: "cait-quote-pickrow" },
+          h("input", { type: "checkbox", checked: picked.includes(doc.id), onChange: () => toggle(doc.id) }),
+          h("span", { className: "cait-quote-pickname" }, doc.name),
+          h("span", { className: "cait-quote-pickwords" }, `${doc.totalWords ?? doc.words ?? ""}`)
+        )
+      )
+    ),
+    result ? h(
+      "div",
+      { className: "cait-quote-result" },
+      h("div", { className: "cait-quote-head" }, t("projects.quoteResult")),
+      h(
+        "div",
+        { className: "cait-quote-rows" },
+        result.documents.map(
+          (row) => h(
+            "div",
+            { key: row.documentId, className: "cait-quote-row" },
+            h("span", { className: "cait-quote-rowname" }, row.title || row.documentId),
+            h("span", null, `${row.totalWords} ${row.totalCharacters}`),
+            h("span", { className: "cait-quote-rowsub" }, `${row.subtotal} ${result.currency ?? ""}`)
+          )
+        )
+      ),
+      h("div", { className: "cait-quote-total" }, `${t("projects.quoteTotal")} ${result.total} ${result.currency ?? ""}`),
+      h(
+        "div",
+        { className: "cait-modal-actions" },
+        h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: csv }, `${t("nav.export")} CSV`)
+      )
+    ) : null,
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("panel.cancel")),
+      h(
+        "button",
+        { type: "button", className: "cait-btn cait-btn-primary", disabled: busy || !picked.length, onClick: calc },
+        t("projects.quoteCalc")
+      )
+    )
+  );
+}
+function FinalizeModal({ t, busy, doc, project, onClose, onSubmit }) {
+  const format = String(doc?.format || "docx").toLowerCase();
+  const entry2 = finalizeFormats(format);
+  const canBilingual = Boolean(entry2.bilingual);
+  const [bilingual, setBilingual] = useState(false);
+  const [client, setClient] = useState(String(doc?.client ?? project?.client ?? ""));
+  const [batch, setBatch] = useState(String(doc?.batch ?? project?.batch ?? ""));
+  return h(
+    Modal,
+    {
+      title: `${t("projects.finalize")} · ${doc?.name ?? ""}`,
+      onClose
+    },
+    h("p", { className: "cait-mt-hint" }, t("projects.finalizeHint")),
+    h(
+      "div",
+      { className: "cait-formgrid" },
+      h("label", { className: "cait-field" }, h("span", null, t("projects.format")), h("div", { className: "cait-input cait-input-static" }, entry2.target)),
+      h("label", { className: "cait-field" }, h("span", null, t("projects.client")), h("input", { className: "cait-input", value: client, onChange: (event) => setClient(event.target.value) })),
+      h("label", { className: "cait-field" }, h("span", null, t("projects.batch")), h("input", { className: "cait-input", value: batch, onChange: (event) => setBatch(event.target.value) }))
+    ),
+    h(
+      "label",
+      { className: "cait-field cait-field-check" },
+      h("input", {
+        type: "checkbox",
+        checked: bilingual,
+        disabled: !canBilingual,
+        onChange: (event) => setBilingual(event.target.checked)
+      }),
+      h("span", null, canBilingual ? t("projects.finalizeBilingual") : t("projects.finalizeBilingualOff"))
+    ),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("panel.cancel")),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn cait-btn-primary",
+          disabled: Boolean(busy),
+          onClick: () => onSubmit({
+            format: bilingual && canBilingual ? entry2.bilingual : entry2.target,
+            client,
+            batch
+          })
+        },
+        t("projects.finalizeExport")
+      )
+    )
   );
 }
 function ReportPick({ t, busy, pick, onPick, onClose }) {
@@ -17105,6 +17270,33 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
+  const quoteDocumentsAction = async (documentIds) => {
+    const ids = (Array.isArray(documentIds) ? documentIds : []).filter(Boolean);
+    if (!ids.length) return null;
+    return rpc("quoteDocuments", { documentIds: ids });
+  };
+  const downloadQuoteText = (filename, content, mime) => {
+    downloadFile(filename, content, mime);
+  };
+  const finalizeDocument = async ({ documentId, format, client, batch }) => {
+    if (!documentId || !format) return;
+    setBusy("finalize");
+    try {
+      await rpc("setDocumentBatch", {
+        documentId,
+        client: String(client ?? "").trim(),
+        batch: String(batch ?? "").trim()
+      });
+      const result = await rpc("exportDocument", { documentId, format });
+      const content = result.encoding === "base64" ? decodeBase64(result.content) : result.content;
+      downloadFile(result.filename, content, result.mime);
+      notify(t("toast.exported"));
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+    }
+  };
   const deleteProjectAction = async () => {
     const projectId = currentProjectId();
     if (!projectId) return;
@@ -18393,6 +18585,9 @@ function useWorkbenchController({ i18n, translate }) {
     downloadProjectReport,
     downloadDocumentReport,
     exportDocumentAs,
+    finalizeDocument,
+    quoteDocumentsAction,
+    downloadQuoteText,
     openProjectPicker,
     closeProjectPicker,
     pickProject,
@@ -18648,6 +18843,9 @@ function Workbench({ i18n, translate }) {
     downloadProjectReport,
     downloadDocumentReport,
     exportDocumentAs,
+    finalizeDocument,
+    quoteDocumentsAction,
+    downloadQuoteText,
     openProjectPicker,
     closeProjectPicker,
     pickProject,
@@ -18929,6 +19127,9 @@ function Workbench({ i18n, translate }) {
       onReport: downloadProjectReport,
       onDocReport: downloadDocumentReport,
       onExportDoc: exportDocumentAs,
+      onFinalizeDoc: finalizeDocument,
+      onQuoteDocuments: quoteDocumentsAction,
+      onDownloadQuote: downloadQuoteText,
       onMoveDoc: assignDocToProject,
       onReorderDoc: reorderDocument,
       onRefreshAnalysis: refreshProjectAnalysis,
