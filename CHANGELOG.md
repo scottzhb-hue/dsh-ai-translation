@@ -8,6 +8,20 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；上游插件的版本更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.30] - 2026-12-01
+
+### Changed
+- 「库」统一改名「资源库」，导航、按钮、说明与文档同步。
+- CAT 助手顶部的库策略改成一个「提醒」按钮：点开才展开三行说明（命中 / 写入 / 修改），不占版面。
+- 未分类文档的 AI 说明也加同样的「提醒」；说明末尾给出「移至」入口。
+
+### Added
+- 未分类文档标题行新增「移至」，与「导出」并排；AI 工作区的提醒里不再重复该入口。
+- AI 助理入口与弹窗标题改为醒目色（橙红），CAT 助手侧栏里重复的「AI 助理」标签移除。
+
+### Fixed
+- 未分类文档的说明改为实际情况：只能预翻译与 AI 助理，导出仍可用。
+
 ## [1.2.29] - 2026-12-01
 
 ### Added

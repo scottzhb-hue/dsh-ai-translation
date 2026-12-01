@@ -964,7 +964,7 @@ function ProjectDetail({
         title: t('projects.docs'),
         count: rows.length,
         actions: docActions,
-        hint: t('projects.docsHint'),
+        hint: inbox ? t('projects.inboxDocsHint') : t('projects.docsHint'),
       },
       docTable,
       addMore,

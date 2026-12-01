@@ -83,6 +83,13 @@ The CAT capabilities listed below — translation memory, glossary, library work
 ### This fork's three most recent releases
 
 
+#### Added in 1.2.30 — reminders, resources and fewer entries
+
+- The CAT sidebar and the uncategorised-document AI note now share one "Reminder" button that expands the library policy (hit: mounted libraries only; write: confirming never writes the memory; edit: importing or clearing affects every project that mounts them).
+- Uncategorised documents get a "Move" button in the title row, next to "Export"; the reminder no longer duplicates that entry.
+- "Libraries" is renamed "Resources" across the navigation, buttons and copy.
+- The duplicate "AI assistant" tab is removed from the CAT sidebar; the quick bar and the assistant dialog title now use the accent colour.
+
 #### Learn help and doc numbers in 1.2.29
 
 - A **Help** button next to “learn from reference files” explains the three modes, the default “fill gaps only” merge, the priority order, the quota and the learning history.
@@ -96,12 +103,6 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - Each run records which files were used (12 entries max); a project may accumulate 12 files and 200k characters.
 - Documents in “uncategorised” can pre-translate and chat too: pre-translation confirms model and pending segments first and only uses global settings; re-translation and review still need a project.
 
-#### Staging-area confirm in 1.2.27
-
-- Confirming an uncategorized document is now labelled "Confirm into draft"; the first click explains that only the status changes, and offers "Don't remind me again".
-- The language pair on the welcome page and in the new/import dialogs is now a readable dropdown (20 built-in tags including en-US, zh-TW, pt-BR and es-419) with a one-click swap; a custom code is still available under "Other".
-- Projects now carry a language pair chosen when the project is created and fixed afterwards; documents inside a project reuse it, and a document with a different pair is refused when you try to move it in.
-- Creating a project is now a dialog (name + pair); legacy codes such as `eng`, `zho` or `zh-hans` are normalised when a store is opened.
 ### Translation memory
 
 - Multiple TM libraries with id, name, mount state, and a default write library.

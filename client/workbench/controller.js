@@ -1217,6 +1217,13 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
+  /** 1.2.30: 未分类文档的「移至」按钮——只移动，不重放任何 AI 动作。 */
+  const openMoveGate = () => {
+    if (!doc) return
+    setPendingAi({ kind: 'move' })
+    setModal({ type: 'projectRequired', reason: 'move' })
+  }
+
   const openAiConsole = async (projectIdInput, force = false) => {
     const projectId = String(projectIdInput || doc?.projectId || '')
     if (!force && (!projectId || projectId === INBOX_PROJECT_ID)) {
@@ -1301,6 +1308,7 @@ export function useWorkbenchController({ i18n, translate }) {
     else if (pending.kind === 'chat') openAiChat(pending.args?.mode || 'chat')
     else if (pending.kind === 'console') await openAiConsole(projectId, true)
     else if (pending.kind === 'preTranslate') await runPreTranslate(true)
+    else if (pending.kind === 'move') return
   }
 
   const resolveAiGate = async ({ projectId, newName } = {}) => {
@@ -3787,6 +3795,7 @@ export function useWorkbenchController({ i18n, translate }) {
     openRenameDocument,
     saveRenameDocument,
     goBack,
+    openMoveGate,
     openPrefillConfirm,
     confirmPrefill,
     startPreTranslate,

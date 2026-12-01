@@ -1011,8 +1011,8 @@ var ZH = {
   "modal.new.demo": "加载演示文档",
   "panel.title": "CAT 助手",
   "panel.live": "实时",
-  "libraries.open": "管理挂载库",
-  "libraries.short": "库",
+  "libraries.open": "管理挂载的资源库",
+  "libraries.short": "资源库",
   "libraries.defaultTm": "默认写入",
   "libraries.defaultGlossary": "默认新增",
   "libraries.created": "库已创建并自动挂载",
@@ -1169,7 +1169,7 @@ var ZH = {
   "toast.exported": "文件已导出",
   "toast.copied": "已复制到剪贴板",
   "toast.mtReady": "译文建议已生成",
-  "nav.libraries": "库",
+  "nav.libraries": "资源库",
   "library.title": "翻译记忆与术语库",
   "library.tmTab": "翻译记忆",
   "library.glossaryTab": "术语库",
@@ -1444,8 +1444,8 @@ var EN = {
   "modal.new.demo": "Load demo document",
   "panel.title": "CAT assistant",
   "panel.live": "live",
-  "libraries.open": "Manage mounted libraries",
-  "libraries.short": "Libraries",
+  "libraries.open": "Manage mounted resources",
+  "libraries.short": "Resources",
   "libraries.defaultTm": "Default write",
   "libraries.defaultGlossary": "Default add",
   "libraries.created": "Library created and mounted",
@@ -1602,7 +1602,7 @@ var EN = {
   "toast.exported": "File exported",
   "toast.copied": "Copied to clipboard",
   "toast.mtReady": "Suggestion ready",
-  "nav.libraries": "Libraries",
+  "nav.libraries": "Resources",
   "library.title": "Translation memory and glossary",
   "library.tmTab": "Translation memory",
   "library.glossaryTab": "Glossary",
@@ -1877,8 +1877,8 @@ var JA = {
   "modal.new.demo": "デモ文書を読み込む",
   "panel.title": "CAT アシスタント",
   "panel.live": "ライブ",
-  "libraries.open": "マウント中のライブラリを管理",
-  "libraries.short": "ライブラリ",
+  "libraries.open": "マウント中のリソースを管理",
+  "libraries.short": "リソース",
   "libraries.defaultTm": "既定の書き込み先",
   "libraries.defaultGlossary": "既定の追加先",
   "libraries.created": "ライブラリを作成してマウントしました",
@@ -2035,7 +2035,7 @@ var JA = {
   "toast.exported": "ファイルをエクスポートしました",
   "toast.copied": "クリップボードにコピーしました",
   "toast.mtReady": "訳文候補を生成しました",
-  "nav.libraries": "ライブラリ",
+  "nav.libraries": "リソース",
   "library.title": "翻訳メモリと用語集",
   "library.tmTab": "翻訳メモリ",
   "library.glossaryTab": "用語集",
@@ -3317,15 +3317,9 @@ Object.assign(ZH, {
   "ai.saveDocPreset": "校阅本段并整理为文档预设",
   "ai.saveProjectPreset": "校阅本段并整理为项目预设"
 });
-Object.assign(JA, {
-  "ai.openAssistant": "AI アシスタントを開く"
-});
-Object.assign(EN, {
-  "ai.openAssistant": "Open the AI assistant"
-});
-Object.assign(ZH, {
-  "ai.openAssistant": "打开 AI 助理"
-});
+Object.assign(JA, {});
+Object.assign(EN, {});
+Object.assign(ZH, {});
 Object.assign(ZH, {
   "usage.purpose.chat": "AI 助理",
   "usage.purpose.review": "批量审校",
@@ -3467,15 +3461,9 @@ Object.assign(JA, {
   "editor.export": "エクスポート",
   "editor.exportHint": "この文書をエクスポート（DOCX、対訳、TMX など）"
 });
-Object.assign(ZH, {
-  "panel.inboxMountsHint": "未分类文档默认挂载全局记忆库与术语库"
-});
-Object.assign(EN, {
-  "panel.inboxMountsHint": "Uncategorized documents use the globally mounted memories and glossaries"
-});
-Object.assign(JA, {
-  "panel.inboxMountsHint": "未分類の文書はグローバルにマウントされた翻訳メモリと用語集を使用します"
-});
+Object.assign(ZH, {});
+Object.assign(EN, {});
+Object.assign(JA, {});
 Object.assign(ZH, {
   "preset.overwriteWarn": "将用 AI 的内容覆盖这些字段：{fields}。覆盖后无法撤销。",
   "preset.overwriteConfirm": "确认覆盖",
@@ -3640,6 +3628,33 @@ Object.assign(JA, {
   "ai.prefillScope": "これらの候補は文書と一緒に保存されます。プロジェクトへ移してもプロジェクト設定で作り直しません。必要なら移した後でもう一度「事前翻訳」を押してください。",
   "ai.prefillGo": "事前翻訳を開始",
   "editor.inboxAiNote": "AI 再翻訳と AI 校正にはプロジェクトのプリセットが必要です。文書をプロジェクトへ移すと使えます。"
+});
+Object.assign(ZH, {
+  "common.remind": "提醒",
+  "panel.inboxMountsTip": "未分类文档的库策略",
+  "panel.inboxMountsBody": "命中：只用已挂载的库做匹配与术语高亮，不读取任何项目的库绑定。\n写入：确认句段时不会写入记忆库（移入项目后才按项目规则入库）。\n修改：导入、清空、编辑会立即影响所有挂载这些库的项目，请谨慎操作。",
+  "editor.inboxAiTip": "当前只能使用「预翻译」和「AI 助理」。需要 AI 重译、AI 审校、项目预设与交付时，请点标题行的「移至」把文档放进项目。",
+  "editor.moveDoc": "移至",
+  "editor.moveDocHint": "把这篇文档移入项目，解锁完整的 AI 与交付能力",
+  "projects.inboxDocsHint": "每篇文档都可以单独预览与导出；交付包与项目报告需要在项目中使用。"
+});
+Object.assign(EN, {
+  "common.remind": "Reminder",
+  "panel.inboxMountsTip": "Library policy for uncategorised documents",
+  "panel.inboxMountsBody": "Hit: only mounted libraries are used for matching and term highlighting; no project binding is read.\nWrite: confirming a segment does not write to the memory (only after moving into a project).\nEdit: importing, clearing or editing affects every project that mounts these libraries.",
+  "editor.inboxAiTip": "Only Pre-translate and AI assistant are available here. To use AI re-translation, AI review, project presets and delivery, use Move in the title row to put the document into a project.",
+  "editor.moveDoc": "Move",
+  "editor.moveDocHint": "Move this document into a project to unlock full AI and delivery",
+  "projects.inboxDocsHint": "Each document can be previewed and exported on its own; delivery packages and project reports need a project."
+});
+Object.assign(JA, {
+  "common.remind": "リマインド",
+  "panel.inboxMountsTip": "未分類文書のライブラリ方針",
+  "panel.inboxMountsBody": "一致：マウント済みのライブラリのみで照合と用語ハイライトを行い、プロジェクトのバインドは読みません。\n書き込み：セグメント確定時にメモリへは書き込みません（プロジェクト移動後）。\n変更：インポート・クリア・編集は、これらのライブラリをマウントするすべてのプロジェクトに即時反映されます。",
+  "editor.inboxAiTip": "ここでは「事前翻訳」と「AI アシスタント」のみ利用できます。AI 再翻訳・AI レビュー・プロジェクトプリセット・納品には、タイトル行の「移動」で文書をプロジェクトへ移してください。",
+  "editor.moveDoc": "移動",
+  "editor.moveDocHint": "この文書をプロジェクトへ移動して AI と納品機能を有効にします",
+  "projects.inboxDocsHint": "各文書は単獨でプレビュー・エクスポートできます。納品パッケージとプロジェクトレポートにはプロジェクトが必要です。"
 });
 var UI_DICTS = {
   zh: { ...ZH, ...WORKFLOW_DICTS.zh, ...PROJECT_DICTS.zh },
@@ -4076,12 +4091,10 @@ var CSS = `
 .cait-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;white-space:nowrap;height:25px;padding:0 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:10.5px;font-weight:500;letter-spacing:.015em}
 .cait-tab:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)}
 .cait-tab.active{background:var(--dsw-alias-bg-layer-1);border-color:transparent;color:var(--dsw-alias-brand-primary);font-weight:650;box-shadow:inset 0 -1.5px 0 0 color-mix(in srgb,var(--dsw-alias-brand-primary) 70%,transparent)}
-.cait-tab-action{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-border-l1)}
 .cait-tab:disabled{opacity:.45;cursor:not-allowed}
 .cait-ai-bar-chip.is-disabled{opacity:.45}
 .cait-usage:disabled{opacity:.5;cursor:not-allowed}
 
-.cait-tab-action:hover{color:var(--dsw-alias-brand-primary);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 35%,var(--dsw-alias-border-l1))}
 .cait-tab .cait-count{color:inherit;opacity:.72}
 .cait-tab .cait-count-tm{color:var(--dsw-alias-state-business-primary,#4c8dff);opacity:.95}
 .cait-tab .cait-count-glossary{color:var(--dsw-alias-state-warn-primary,#d9a441);opacity:.95}
@@ -4661,6 +4674,46 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-ai-segctx-src{margin:0;font-size:12.5px;line-height:1.55;color:var(--dsw-alias-label-primary);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cait-ai-segctx-target{margin:0;font-size:11.5px;line-height:1.55;color:var(--dsw-alias-label-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cait-ai-segctx-label{margin-right:6px;color:var(--dsw-alias-label-tertiary)}
+
+.cait-tipwrap { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.cait-tipbtn {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px;
+  border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer;
+  color: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 88%, var(--dsw-alias-label-primary));
+  border: 1px solid color-mix(in oklab, var(--dsw-alias-state-warn-primary) 52%, transparent);
+  background: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 12%, transparent);
+}
+.cait-tipbtn:hover, .cait-tipbtn.is-open {
+  background: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 20%, transparent);
+  border-color: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 70%, transparent);
+}
+.cait-tipbody {
+  max-width: 300px; padding: 9px 11px; border-radius: 9px; font-size: 11.5px; line-height: 1.55;
+  color: var(--dsw-alias-label-primary);
+  border: 1px solid color-mix(in oklab, var(--dsw-alias-state-warn-primary) 34%, transparent);
+  background: var(--dsw-alias-bg-layer-2, #1e1e1e);
+  white-space: pre-line;
+}
+.cait-tipbody p { margin: 0; color: var(--dsw-alias-label-secondary); }
+.cait-ai-bar-chip {
+  color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 82%, white);
+  border-color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 50%, transparent);
+  background: color-mix(in oklab, var(--dsw-alias-state-error-primary) 14%, transparent);
+}
+.cait-ai-bar-open {
+  color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 82%, white);
+  border-color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 46%, transparent);
+}
+.cait-ai-bar-open:hover {
+  background: color-mix(in oklab, var(--dsw-alias-state-error-primary) 16%, transparent);
+  border-color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 66%, transparent);
+}
+.cait-modal.is-ai .cait-modal-head h3::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px;
+  border-radius: 50%; vertical-align: 1px;
+  background: var(--dsw-alias-state-error-primary);
+}
+
 `;
 var CSS_SCALED = scaleCssLengths(CSS, CAIT_UNIT_VAR);
 
@@ -4926,7 +4979,7 @@ function highlightSource(text, hits) {
     return h("mark", { key: `m${index}`, title: `${hit.term} → ${hit.target}` }, part);
   });
 }
-function Modal({ title, children, onClose, wide }) {
+function Modal({ title, children, onClose, wide, tone }) {
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === "Escape") onClose();
@@ -4945,7 +4998,7 @@ function Modal({ title, children, onClose, wide }) {
     h(
       "div",
       {
-        className: `cait-modal${wide ? " cait-modal-wide" : ""}`,
+        className: `cait-modal${wide ? " cait-modal-wide" : ""}${tone ? ` is-${tone}` : ""}`,
         role: "dialog",
         "aria-modal": "true",
         "aria-label": title
@@ -6528,6 +6581,7 @@ function EditorPane({
   onOpenResources,
   onOpenAnalysis,
   onExport,
+  onMoveDoc,
   onOpenNotes,
   noteCount,
   qaRisk,
@@ -6691,6 +6745,7 @@ function EditorPane({
       window.removeEventListener("keydown", onMenuKey);
     };
   }, [termMenu]);
+  const [inboxHelp, setInboxHelp] = useState(false);
   const inboxDoc = doc.projectId === "project_inbox";
   return h(
     "div",
@@ -6747,6 +6802,16 @@ function EditorPane({
           h(Icon, { name: "chart", size: 11 }),
           t("editor.analysis")
         ),
+        inboxDoc ? h(
+          "button",
+          {
+            className: "cait-linkbtn cait-movebtn",
+            onClick: () => onMoveDoc?.(doc),
+            title: t("editor.moveDocHint")
+          },
+          h(Icon, { name: "folder", size: 11 }),
+          t("editor.moveDoc")
+        ) : null,
         inboxDoc ? h(
           "span",
           { className: "cait-export-wrap" },
@@ -6927,7 +6992,19 @@ function EditorPane({
           "div",
           { className: "cait-inbox-ai-hint" },
           h(Icon, { name: "sparkles", size: 12 }),
-          h("span", null, t("editor.inboxAiNote"))
+          h("span", null, t("editor.inboxAiNote")),
+          h(
+            "button",
+            {
+              type: "button",
+              className: `cait-tipbtn${inboxHelp ? " is-open" : ""}`,
+              onClick: () => setInboxHelp((open) => !open),
+              "aria-expanded": inboxHelp
+            },
+            h(Icon, { name: "alert", size: 11 }),
+            h("span", null, t("common.remind"))
+          ),
+          inboxHelp ? h("div", { className: "cait-tipbody" }, h("p", null, t("editor.inboxAiTip"))) : null
         )
       ) : h(
         "section",
@@ -7478,7 +7555,6 @@ function CatPanel({
   onConcordance,
   onApplyConcordance,
   busy,
-  onOpenAiChat,
   inboxDoc = false
 }) {
   const tmxInput = useRef(null);
@@ -7491,6 +7567,7 @@ function CatPanel({
   const tmMatches = tmResults?.matches ?? current?.tmMatches ?? [];
   const hits = current?.glossaryHits ?? [];
   const [collapsed, setCollapsed] = useState(false);
+  const [mountsHelp, setMountsHelp] = useState(false);
   useEffect(() => {
     setCollapsed(false);
   }, [tab]);
@@ -7509,7 +7586,28 @@ function CatPanel({
       "div",
       { className: "cait-cat-head" },
       h("span", { className: "cait-cat-title" }, t("panel.title")),
-      inboxDoc ? h("p", { className: "cait-cat-hint" }, t("panel.inboxMountsHint")) : null,
+      inboxDoc ? h(
+        "div",
+        { className: "cait-cat-tipwrap" },
+        h(
+          "button",
+          {
+            type: "button",
+            className: `cait-tipbtn${mountsHelp ? " is-open" : ""}`,
+            onClick: () => setMountsHelp((open) => !open),
+            title: t("panel.inboxMountsTip"),
+            "aria-expanded": mountsHelp
+          },
+          h(Icon, { name: "alert", size: 11 }),
+          h("span", null, t("common.remind"))
+        ),
+        mountsHelp ? h(
+          "div",
+          { className: "cait-tipbody" },
+          h("strong", null, t("panel.inboxMountsTip")),
+          h("p", null, t("panel.inboxMountsBody"))
+        ) : null
+      ) : null,
       h(
         "div",
         { className: "cait-cat-head-actions" },
@@ -7546,18 +7644,6 @@ function CatPanel({
         h(Icon, { name: "book", size: 13 }),
         t("panel.glossary"),
         h("span", { className: "cait-count cait-count-glossary" }, data.glossary.length)
-      ),
-      // 入口放在标签行里而不是另起按钮：五个入口同一行、同一尺寸，点开的是
-      // AI 助理对话框，不切换面板内容。
-      h(
-        "button",
-        {
-          className: "cait-tab cait-tab-action",
-          onClick: () => onOpenAiChat?.(),
-          title: t("ai.openAssistant")
-        },
-        h(Icon, { name: "sparkles", size: 13 }),
-        t("ai.task.chat")
       ),
       h(
         "button",
@@ -10739,7 +10825,7 @@ function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, on
   const briefRows = brief ? Object.keys(brief).filter((key) => brief[key]).map((key) => `${key}: ${brief[key]}`) : [];
   return h(
     Modal,
-    { title: t("ai.title"), onClose, wide: true },
+    { title: t("ai.title"), onClose, wide: true, tone: "ai" },
     h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, doc ? hint : t("ai.noDocument")),
     segment ? h(
       "div",
@@ -13004,7 +13090,7 @@ function ProjectDetail({
         title: t("projects.docs"),
         count: rows.length,
         actions: docActions,
-        hint: t("projects.docsHint")
+        hint: inbox ? t("projects.inboxDocsHint") : t("projects.docsHint")
       },
       docTable,
       addMore
@@ -15407,6 +15493,11 @@ function useWorkbenchController({ i18n, translate }) {
       return null;
     }
   };
+  const openMoveGate = () => {
+    if (!doc) return;
+    setPendingAi({ kind: "move" });
+    setModal({ type: "projectRequired", reason: "move" });
+  };
   const openAiConsole = async (projectIdInput, force = false) => {
     const projectId = String(projectIdInput || doc?.projectId || "");
     if (!force && (!projectId || projectId === INBOX_PROJECT_ID)) {
@@ -15484,6 +15575,7 @@ function useWorkbenchController({ i18n, translate }) {
     else if (pending.kind === "chat") openAiChat(pending.args?.mode || "chat");
     else if (pending.kind === "console") await openAiConsole(projectId, true);
     else if (pending.kind === "preTranslate") await runPreTranslate(true);
+    else if (pending.kind === "move") return;
   };
   const resolveAiGate = async ({ projectId, newName } = {}) => {
     const pending = pendingAi;
@@ -17717,6 +17809,7 @@ function useWorkbenchController({ i18n, translate }) {
     openRenameDocument,
     saveRenameDocument,
     goBack,
+    openMoveGate,
     openPrefillConfirm,
     confirmPrefill,
     startPreTranslate,
@@ -17966,6 +18059,7 @@ function Workbench({ i18n, translate }) {
     requestOpenDocument,
     openHome,
     goBack,
+    openMoveGate,
     openRenameDocument,
     openPrefillConfirm,
     confirmPrefill,
@@ -18362,7 +18456,7 @@ function Workbench({ i18n, translate }) {
           h(
             "button",
             {
-              className: "cait-btn cait-btn-ghost",
+              className: "cait-btn cait-btn-ghost cait-ai-bar-open",
               onClick: () => openAiChat("chat"),
               title: inboxDoc ? t("ai.inboxLocked") : void 0
             },
@@ -18406,6 +18500,7 @@ function Workbench({ i18n, translate }) {
           onOpenResources: () => setModal({ type: "resources" }),
           onOpenAnalysis: openAnalysis,
           onExport: exportDocumentAs,
+          onMoveDoc: openMoveGate,
           onOpenNotes: openNotes,
           noteCount: segment?.notes?.length || 0,
           qaRisk,

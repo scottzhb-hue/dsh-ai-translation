@@ -53,7 +53,6 @@ function CatPanel({
   onConcordance,
   onApplyConcordance,
   busy,
-  onOpenAiChat,
   inboxDoc = false,
 }) {
   const tmxInput = useRef(null)
@@ -74,6 +73,7 @@ function CatPanel({
   // back. Any other tab switch (including programmatic jumps to 检查) always
   // lands on an open panel.
   const [collapsed, setCollapsed] = useState(false)
+  const [mountsHelp, setMountsHelp] = useState(false)
   useEffect(() => {
     setCollapsed(false)
   }, [tab])
@@ -93,7 +93,32 @@ function CatPanel({
       'div',
       { className: 'cait-cat-head' },
       h('span', { className: 'cait-cat-title' }, t('panel.title')),
-      inboxDoc ? h('p', { className: 'cait-cat-hint' }, t('panel.inboxMountsHint')) : null,
+      inboxDoc
+        ? h(
+            'div',
+            { className: 'cait-cat-tipwrap' },
+            h(
+              'button',
+              {
+                type: 'button',
+                className: `cait-tipbtn${mountsHelp ? ' is-open' : ''}`,
+                onClick: () => setMountsHelp((open) => !open),
+                title: t('panel.inboxMountsTip'),
+                'aria-expanded': mountsHelp,
+              },
+              h(Icon, { name: 'alert', size: 11 }),
+              h('span', null, t('common.remind')),
+            ),
+            mountsHelp
+              ? h(
+                  'div',
+                  { className: 'cait-tipbody' },
+                  h('strong', null, t('panel.inboxMountsTip')),
+                  h('p', null, t('panel.inboxMountsBody')),
+                )
+              : null,
+          )
+        : null,
       h(
         'div',
         { className: 'cait-cat-head-actions' },
@@ -131,18 +156,6 @@ function CatPanel({
         h(Icon, { name: 'book', size: 13 }),
         t('panel.glossary'),
         h('span', { className: 'cait-count cait-count-glossary' }, data.glossary.length),
-      ),
-      // 入口放在标签行里而不是另起按钮：五个入口同一行、同一尺寸，点开的是
-      // AI 助理对话框，不切换面板内容。
-      h(
-        'button',
-        {
-          className: 'cait-tab cait-tab-action',
-          onClick: () => onOpenAiChat?.(),
-          title: t('ai.openAssistant'),
-        },
-        h(Icon, { name: 'sparkles', size: 13 }),
-        t('ai.task.chat'),
       ),
       h(
         'button',

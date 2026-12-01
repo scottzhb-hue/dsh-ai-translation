@@ -148,8 +148,8 @@ const ZH = {
   'modal.new.demo': '加载演示文档',
   'panel.title': 'CAT 助手',
   'panel.live': '实时',
-  'libraries.open': '管理挂载库',
-  'libraries.short': '库',
+  'libraries.open': '管理挂载的资源库',
+  'libraries.short': '资源库',
   'libraries.defaultTm': '默认写入',
   'libraries.defaultGlossary': '默认新增',
   'libraries.created': '库已创建并自动挂载',
@@ -309,7 +309,7 @@ const ZH = {
   'toast.exported': '文件已导出',
   'toast.copied': '已复制到剪贴板',
   'toast.mtReady': '译文建议已生成',
-  'nav.libraries': '库',
+  'nav.libraries': '资源库',
   'library.title': '翻译记忆与术语库',
   'library.tmTab': '翻译记忆',
   'library.glossaryTab': '术语库',
@@ -598,8 +598,8 @@ const EN = {
   'modal.new.demo': 'Load demo document',
   'panel.title': 'CAT assistant',
   'panel.live': 'live',
-  'libraries.open': 'Manage mounted libraries',
-  'libraries.short': 'Libraries',
+  'libraries.open': 'Manage mounted resources',
+  'libraries.short': 'Resources',
   'libraries.defaultTm': 'Default write',
   'libraries.defaultGlossary': 'Default add',
   'libraries.created': 'Library created and mounted',
@@ -768,7 +768,7 @@ const EN = {
   'toast.exported': 'File exported',
   'toast.copied': 'Copied to clipboard',
   'toast.mtReady': 'Suggestion ready',
-  'nav.libraries': 'Libraries',
+  'nav.libraries': 'Resources',
   'library.title': 'Translation memory and glossary',
   'library.tmTab': 'Translation memory',
   'library.glossaryTab': 'Glossary',
@@ -1061,8 +1061,8 @@ const JA = {
   'modal.new.demo': 'デモ文書を読み込む',
   'panel.title': 'CAT アシスタント',
   'panel.live': 'ライブ',
-  'libraries.open': 'マウント中のライブラリを管理',
-  'libraries.short': 'ライブラリ',
+  'libraries.open': 'マウント中のリソースを管理',
+  'libraries.short': 'リソース',
   'libraries.defaultTm': '既定の書き込み先',
   'libraries.defaultGlossary': '既定の追加先',
   'libraries.created': 'ライブラリを作成してマウントしました',
@@ -1231,7 +1231,7 @@ const JA = {
   'toast.exported': 'ファイルをエクスポートしました',
   'toast.copied': 'クリップボードにコピーしました',
   'toast.mtReady': '訳文候補を生成しました',
-  'nav.libraries': 'ライブラリ',
+  'nav.libraries': 'リソース',
   'library.title': '翻訳メモリと用語集',
   'library.tmTab': '翻訳メモリ',
   'library.glossaryTab': '用語集',
@@ -2558,15 +2558,12 @@ Object.assign(ZH, {
 })
 
 Object.assign(JA, {
-  "ai.openAssistant": "AI アシスタントを開く",
 })
 
 Object.assign(EN, {
-  "ai.openAssistant": "Open the AI assistant",
 })
 
 Object.assign(ZH, {
-  "ai.openAssistant": "打开 AI 助理",
 })
 
 // 1.2.26: usage labels, back navigation, inbox staging and document rename.
@@ -2719,15 +2716,12 @@ Object.assign(JA, {
 })
 
 Object.assign(ZH, {
-  'panel.inboxMountsHint': '未分类文档默认挂载全局记忆库与术语库',
 })
 
 Object.assign(EN, {
-  'panel.inboxMountsHint': 'Uncategorized documents use the globally mounted memories and glossaries',
 })
 
 Object.assign(JA, {
-  'panel.inboxMountsHint': '未分類の文書はグローバルにマウントされた翻訳メモリと用語集を使用します',
 })
 
 Object.assign(ZH, {
@@ -2911,6 +2905,34 @@ Object.assign(JA, {
   'ai.prefillScope': 'これらの候補は文書と一緒に保存されます。プロジェクトへ移してもプロジェクト設定で作り直しません。必要なら移した後でもう一度「事前翻訳」を押してください。',
   'ai.prefillGo': '事前翻訳を開始',
   'editor.inboxAiNote': 'AI 再翻訳と AI 校正にはプロジェクトのプリセットが必要です。文書をプロジェクトへ移すと使えます。',
+})
+
+Object.assign(ZH, {
+  'common.remind': '提醒',
+  'panel.inboxMountsTip': '未分类文档的库策略',
+  'panel.inboxMountsBody': '命中：只用已挂载的库做匹配与术语高亮，不读取任何项目的库绑定。\n写入：确认句段时不会写入记忆库（移入项目后才按项目规则入库）。\n修改：导入、清空、编辑会立即影响所有挂载这些库的项目，请谨慎操作。',
+  'editor.inboxAiTip': '当前只能使用「预翻译」和「AI 助理」。需要 AI 重译、AI 审校、项目预设与交付时，请点标题行的「移至」把文档放进项目。',
+  'editor.moveDoc': '移至',
+  'editor.moveDocHint': '把这篇文档移入项目，解锁完整的 AI 与交付能力',
+  'projects.inboxDocsHint': '每篇文档都可以单独预览与导出；交付包与项目报告需要在项目中使用。',
+})
+Object.assign(EN, {
+  'common.remind': 'Reminder',
+  'panel.inboxMountsTip': 'Library policy for uncategorised documents',
+  'panel.inboxMountsBody': 'Hit: only mounted libraries are used for matching and term highlighting; no project binding is read.\nWrite: confirming a segment does not write to the memory (only after moving into a project).\nEdit: importing, clearing or editing affects every project that mounts these libraries.',
+  'editor.inboxAiTip': 'Only Pre-translate and AI assistant are available here. To use AI re-translation, AI review, project presets and delivery, use Move in the title row to put the document into a project.',
+  'editor.moveDoc': 'Move',
+  'editor.moveDocHint': 'Move this document into a project to unlock full AI and delivery',
+  'projects.inboxDocsHint': 'Each document can be previewed and exported on its own; delivery packages and project reports need a project.',
+})
+Object.assign(JA, {
+  'common.remind': 'リマインド',
+  'panel.inboxMountsTip': '未分類文書のライブラリ方針',
+  'panel.inboxMountsBody': '一致：マウント済みのライブラリのみで照合と用語ハイライトを行い、プロジェクトのバインドは読みません。\n書き込み：セグメント確定時にメモリへは書き込みません（プロジェクト移動後）。\n変更：インポート・クリア・編集は、これらのライブラリをマウントするすべてのプロジェクトに即時反映されます。',
+  'editor.inboxAiTip': 'ここでは「事前翻訳」と「AI アシスタント」のみ利用できます。AI 再翻訳・AI レビュー・プロジェクトプリセット・納品には、タイトル行の「移動」で文書をプロジェクトへ移してください。',
+  'editor.moveDoc': '移動',
+  'editor.moveDocHint': 'この文書をプロジェクトへ移動して AI と納品機能を有効にします',
+  'projects.inboxDocsHint': '各文書は単獨でプレビュー・エクスポートできます。納品パッケージとプロジェクトレポートにはプロジェクトが必要です。',
 })
 const UI_DICTS = {
   zh: { ...ZH, ...WORKFLOW_DICTS.zh, ...PROJECT_DICTS.zh },

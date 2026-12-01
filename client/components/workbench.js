@@ -223,6 +223,7 @@ function Workbench({ i18n, translate }) {
     requestOpenDocument,
     openHome,
     goBack,
+    openMoveGate,
     openRenameDocument,
     openPrefillConfirm,
     confirmPrefill,
@@ -648,7 +649,7 @@ function Workbench({ i18n, translate }) {
                   h(
                     'button',
                     {
-                      className: 'cait-btn cait-btn-ghost',
+                      className: 'cait-btn cait-btn-ghost cait-ai-bar-open',
                       onClick: () => openAiChat('chat'),
                       title: inboxDoc ? t('ai.inboxLocked') : undefined,
                     },
@@ -695,6 +696,7 @@ function Workbench({ i18n, translate }) {
                   onOpenResources: () => setModal({ type: 'resources' }),
                   onOpenAnalysis: openAnalysis,
                   onExport: exportDocumentAs,
+            onMoveDoc: openMoveGate,
                   onOpenNotes: openNotes,
                   noteCount: segment?.notes?.length || 0,
                   qaRisk,

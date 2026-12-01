@@ -652,7 +652,7 @@ function AiChatModal({ t, doc, ai, busy, mode, segment, index = 0, total = 0, on
     : []
   return h(
     Modal,
-    { title: t("ai.title"), onClose, wide: true },
+    { title: t("ai.title"), onClose, wide: true, tone: "ai" },
     h("p", { className: "cait-mt-hint", style: { marginTop: 0 } }, doc ? hint : t("ai.noDocument")),
     segment
       ? h(

@@ -160,7 +160,7 @@ function highlightSource(text, hits) {
     })
 }
 
-function Modal({ title, children, onClose, wide }) {
+function Modal({ title, children, onClose, wide, tone }) {
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === 'Escape') onClose()
@@ -180,7 +180,7 @@ function Modal({ title, children, onClose, wide }) {
     h(
       'div',
       {
-        className: `cait-modal${wide ? ' cait-modal-wide' : ''}`,
+        className: `cait-modal${wide ? ' cait-modal-wide' : ''}${tone ? ` is-${tone}` : ''}`,
         role: 'dialog',
         'aria-modal': 'true',
         'aria-label': title,

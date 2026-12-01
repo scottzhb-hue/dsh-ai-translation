@@ -287,12 +287,10 @@ const CSS = `
 .cait-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;white-space:nowrap;height:25px;padding:0 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font-size:10.5px;font-weight:500;letter-spacing:.015em}
 .cait-tab:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,transparent)}
 .cait-tab.active{background:var(--dsw-alias-bg-layer-1);border-color:transparent;color:var(--dsw-alias-brand-primary);font-weight:650;box-shadow:inset 0 -1.5px 0 0 color-mix(in srgb,var(--dsw-alias-brand-primary) 70%,transparent)}
-.cait-tab-action{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-border-l1)}
 .cait-tab:disabled{opacity:.45;cursor:not-allowed}
 .cait-ai-bar-chip.is-disabled{opacity:.45}
 .cait-usage:disabled{opacity:.5;cursor:not-allowed}
 
-.cait-tab-action:hover{color:var(--dsw-alias-brand-primary);border-color:color-mix(in srgb,var(--dsw-alias-brand-primary) 35%,var(--dsw-alias-border-l1))}
 .cait-tab .cait-count{color:inherit;opacity:.72}
 .cait-tab .cait-count-tm{color:var(--dsw-alias-state-business-primary,#4c8dff);opacity:.95}
 .cait-tab .cait-count-glossary{color:var(--dsw-alias-state-warn-primary,#d9a441);opacity:.95}
@@ -872,6 +870,46 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-ai-segctx-src{margin:0;font-size:12.5px;line-height:1.55;color:var(--dsw-alias-label-primary);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cait-ai-segctx-target{margin:0;font-size:11.5px;line-height:1.55;color:var(--dsw-alias-label-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cait-ai-segctx-label{margin-right:6px;color:var(--dsw-alias-label-tertiary)}
+
+.cait-tipwrap { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.cait-tipbtn {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px;
+  border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer;
+  color: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 88%, var(--dsw-alias-label-primary));
+  border: 1px solid color-mix(in oklab, var(--dsw-alias-state-warn-primary) 52%, transparent);
+  background: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 12%, transparent);
+}
+.cait-tipbtn:hover, .cait-tipbtn.is-open {
+  background: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 20%, transparent);
+  border-color: color-mix(in oklab, var(--dsw-alias-state-warn-primary) 70%, transparent);
+}
+.cait-tipbody {
+  max-width: 300px; padding: 9px 11px; border-radius: 9px; font-size: 11.5px; line-height: 1.55;
+  color: var(--dsw-alias-label-primary);
+  border: 1px solid color-mix(in oklab, var(--dsw-alias-state-warn-primary) 34%, transparent);
+  background: var(--dsw-alias-bg-layer-2, #1e1e1e);
+  white-space: pre-line;
+}
+.cait-tipbody p { margin: 0; color: var(--dsw-alias-label-secondary); }
+.cait-ai-bar-chip {
+  color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 82%, white);
+  border-color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 50%, transparent);
+  background: color-mix(in oklab, var(--dsw-alias-state-error-primary) 14%, transparent);
+}
+.cait-ai-bar-open {
+  color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 82%, white);
+  border-color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 46%, transparent);
+}
+.cait-ai-bar-open:hover {
+  background: color-mix(in oklab, var(--dsw-alias-state-error-primary) 16%, transparent);
+  border-color: color-mix(in oklab, var(--dsw-alias-state-error-primary) 66%, transparent);
+}
+.cait-modal.is-ai .cait-modal-head h3::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px;
+  border-radius: 50%; vertical-align: 1px;
+  background: var(--dsw-alias-state-error-primary);
+}
+
 `
 
 // Every fixed pixel length scales through --cait-u; see helpers.js.

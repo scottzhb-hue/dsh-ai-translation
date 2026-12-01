@@ -45,6 +45,7 @@ function EditorPane({
   onOpenResources,
   onOpenAnalysis,
   onExport,
+  onMoveDoc,
   onOpenNotes,
   noteCount,
   qaRisk,
@@ -234,6 +235,7 @@ function EditorPane({
     }
   }, [termMenu])
 
+  const [inboxHelp, setInboxHelp] = useState(false)
   const inboxDoc = doc.projectId === 'project_inbox'
 
   return h(
@@ -297,6 +299,18 @@ function EditorPane({
           h(Icon, { name: 'chart', size: 11 }),
           t('editor.analysis'),
         ),
+        inboxDoc
+          ? h(
+              'button',
+              {
+                className: 'cait-linkbtn cait-movebtn',
+                onClick: () => onMoveDoc?.(doc),
+                title: t('editor.moveDocHint'),
+              },
+              h(Icon, { name: 'folder', size: 11 }),
+              t('editor.moveDoc'),
+            )
+          : null,
         inboxDoc
           ? h(
               'span',
@@ -493,6 +507,20 @@ function EditorPane({
               { className: 'cait-inbox-ai-hint' },
               h(Icon, { name: 'sparkles', size: 12 }),
               h('span', null, t('editor.inboxAiNote')),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: `cait-tipbtn${inboxHelp ? ' is-open' : ''}`,
+                  onClick: () => setInboxHelp((open) => !open),
+                  'aria-expanded': inboxHelp,
+                },
+                h(Icon, { name: 'alert', size: 11 }),
+                h('span', null, t('common.remind')),
+              ),
+              inboxHelp
+                ? h('div', { className: 'cait-tipbody' }, h('p', null, t('editor.inboxAiTip')))
+                : null,
             ),
           )
         : h(
