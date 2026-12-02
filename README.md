@@ -98,6 +98,12 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **Preset fields are six stacked collapsible cards** (Subject / Audience / Tone / Notes / Do-not-translate / Style sample), each with a summary line, all inside the "Preset fields" fold.
 - Field and learning-section labels renamed; the staging note now lists supported vs unavailable actions.
 
+#### 1.2.45 — fix: show the language pair before moving documents into a project
+
+- Every row in the project picker now shows that project's language pair (e.g. `en → zh-CN`).
+- Projects whose language pair does not match the selected documents are disabled and labelled "different language pair", so the rejection shows up before submitting.
+- Projects without a language pair still accept any document.
+- The lock itself (fixed pairs after creation, imports inheriting the project pair, no mixed directions) already shipped; this release only adds the hint and regression tests.
 #### 1.2.44 — import preview list, per-file names and source-language detection
 
 - Choosing files now lists every file before importing: uncheck to skip, rename in place (the name keeps its extension by default). The single "document name" box no longer covers a whole batch.
