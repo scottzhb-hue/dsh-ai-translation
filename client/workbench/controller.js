@@ -836,6 +836,8 @@ export function useWorkbenchController({ i18n, translate }) {
     return await rpc('importFile', { ...payload, force: true })
   }
 
+  const previewImportFiles = (files) => rpc('previewImportFiles', { files })
+
   const createFromForm = async (form) => {
     if (form.demo) {
       await loadDemo()
@@ -860,19 +862,21 @@ export function useWorkbenchController({ i18n, translate }) {
               break
             }
             const entry = batch[index]
-            setImportProgress({ done: index, total: batch.length, name: entry.name })
+            const entryName = String(form.names?.[index] || entry.name)
+            const entryLang = String(form.languages?.[index] || '') || form.sourceLang
+            setImportProgress({ done: index, total: batch.length, name: entryName })
             try {
               const payload = await filePayload(entry)
               const imported = await importWithDuplicateConfirm(
                 {
                   ...payload,
-                  name: entry.name,
-                  fileName: entry.name,
-                  sourceLang: form.sourceLang,
+                  name: entryName,
+                  fileName: entryName,
+                  sourceLang: entryLang,
                   targetLang: form.targetLang,
                   projectId: targetProject || undefined,
                 },
-                entry.name,
+                entryName,
               )
               if (imported.state) adoptState(imported.state)
               if (imported.document?.id) createdIds.push(imported.document.id)
@@ -923,15 +927,15 @@ export function useWorkbenchController({ i18n, translate }) {
         result = await importWithDuplicateConfirm(
           {
             ...payload,
-            name: form.name.trim() || form.file.name,
-            fileName: form.file.name,
+            name: String(form.names?.[0] || form.name).trim() || form.file.name,
+            fileName: String(form.names?.[0] || form.file.name),
             sourceLang: form.sourceLang,
             targetLang: form.targetLang,
             csvSourceColumn: form.csvSourceColumn,
             csvTargetColumn: form.csvTargetColumn,
             projectId: targetProject || undefined,
           },
-          form.name.trim() || form.file.name,
+          String(form.names?.[0] || form.name).trim() || form.file.name,
         )
       } else {
         result = await rpc('createDocument', {
@@ -3856,6 +3860,7 @@ export function useWorkbenchController({ i18n, translate }) {
     openDocument,
     closeDocumentTab,
     createFromForm,
+    previewImportFiles,
     importProgress,
     cancelImport,
     loadDemo,

@@ -8,6 +8,16 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；上游插件的版本更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.44] - 2026-12-02
+
+### Added
+- 导入前清单：选好文件后逐行列出，可取消勾选跳过、就地改名（默认保留扩展名的原名），多篇时不再共用一个「文档名称」框。
+- 自动识别源语言（中/日/韩/俄等脚本 + 拉丁虚词投票），置信度偏低时标注「把握不大」，项目内导入且与项目源语言不一致时逐行提醒。
+- 新增 `previewImportFiles` 接口，仅供导入弹窗预览，不建文档。
+
+### Changed
+- 重复文档判定只看内容指纹，不再要求文件名相同；导入前清单里可直接改名，导入后不再出现"同一份原文两篇文档"。
+
 ## [1.2.43] - 2026-12-02
 
 ### Changed

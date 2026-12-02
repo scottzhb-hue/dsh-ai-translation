@@ -130,6 +130,8 @@ function DocumentSourceForm({
   progress = null,
   onCancelImport = null,
   languageLock = null,
+  languages = null,
+  onPreviewImport = null,
 }) {
   const [mode, setMode] = useState(fixedMode || defaultMode)
   const [name, setName] = useState('')
@@ -144,6 +146,10 @@ function DocumentSourceForm({
   )
   const [csvSourceColumn, setCsvSourceColumn] = useState('')
   const [csvTargetColumn, setCsvTargetColumn] = useState('')
+  // 1.2.44：文件模式不再只有「一个名字 + 一堆文件」。每个文件一行：勾选、
+  // 就地改后的名字、识别到的源语言，导入前把要发生的事全部摆出来。
+  const [entries, setEntries] = useState([])
+  const [previewing, setPreviewing] = useState(false)
 
   useEffect(() => {
     // 项目内新建文档：语言对由项目决定，创建后不可改。
@@ -161,7 +167,7 @@ function DocumentSourceForm({
     if (fixedMode) setMode(fixedMode)
   }, [fixedMode])
 
-  const pickFiles = (list) => {
+  const pickFiles = async (list) => {
     const { ok, skipped: rejected } = filterImportFiles(list)
     if (!ok.length) {
       setSkipped(rejected)
@@ -170,17 +176,58 @@ function DocumentSourceForm({
     setFiles(ok)
     setSkipped(rejected)
     setMode('file')
-    if (!name.trim()) setName(ok.length === 1 ? stripExtension(ok[0].name) : '')
+    // 默认名保留扩展名（第 7 条拍板）：用户要的是「原文件名」，不是去掉后缀的标题。
+    const next = ok.map((file) => ({ file, name: file.name, checked: true, detected: '', confidence: '' }))
+    setEntries(next)
+    if (ok.length === 1 && !name.trim()) setName(ok[0].name)
+    if (!onPreviewImport) return
+    setPreviewing(true)
+    try {
+      const textOf = (file) =>
+        /.(docx?|xlsx?|pptx?|epub|doc|xls|ppt)$/i.test(file.name)
+          ? ''
+          : new Promise((resolve) => {
+              const reader = new FileReader()
+              reader.onload = () => resolve(String(reader.result || ''))
+              reader.onerror = () => resolve('')
+              reader.readAsText(file)
+            })
+      const payload = await Promise.all(
+        ok.map(async (file) => ({ name: file.name, text: await textOf(file) })),
+      )
+      const preview = await onPreviewImport(payload)
+      const byName = new Map((preview || []).map((row) => [row.name, row]))
+      setEntries((current) =>
+        current.map((entry) => {
+          const row = byName.get(entry.file.name)
+          return row
+            ? { ...entry, detected: row.detectedLang || '', confidence: row.confidence || '' }
+            : entry
+        }),
+      )
+      const only = ok.length === 1 ? byName.get(ok[0].name) : null
+      if (only?.detectedLang && !languageLock?.sourceLang) setSourceLang(only.detectedLang)
+    } catch {
+      // 预览失败不影响导入：语言交给用户选。
+    } finally {
+      setPreviewing(false)
+    }
   }
 
+  const updateEntry = (index, patch) =>
+    setEntries((current) => current.map((entry, at) => (at === index ? { ...entry, ...patch } : entry)))
+
+  const picked = entries.filter((entry) => entry.checked)
   const submit = (event) => {
     event.preventDefault()
     onSubmit({
       mode,
-      name,
+      name: picked.length === 1 ? picked[0].name : name,
       text,
-      files,
-      file: files[0] || null,
+      files: picked.map((entry) => entry.file),
+      names: picked.map((entry) => entry.name.trim() || entry.file.name),
+      languages: picked.map((entry) => entry.detected || ''),
+      file: picked[0]?.file || null,
       sourceLang,
       targetLang,
       csvSourceColumn,
@@ -188,13 +235,13 @@ function DocumentSourceForm({
     })
   }
 
-  const canSubmit = mode === 'file' ? files.length > 0 : Boolean(text.trim())
-  const isCsv = mode === 'file' && files.length === 1 && /\.csv$/i.test(files[0]?.name || '')
+  const canSubmit = mode === 'file' ? picked.length > 0 : Boolean(text.trim())
+  const isCsv = mode === 'file' && picked.length === 1 && /\.csv$/i.test(picked[0]?.file?.name || '')
   // 主按钮跟着当前标签走：导入页不该再写「创建文档」。
   const actionLabel =
     mode === 'file'
-      ? files.length > 1
-        ? t('modal.import.submitMany', { count: files.length })
+      ? picked.length > 1
+        ? t('modal.import.submitMany', { count: picked.length })
         : t('modal.import.submit')
       : submitLabel
 
@@ -225,17 +272,22 @@ function DocumentSourceForm({
         t('empty.file'),
       ),
     ),
-    h(
-      'label',
-      { className: 'cait-field' },
-      h('span', null, t('modal.new.name')),
-      h('input', {
-        className: 'cait-input',
-        value: name,
-        onChange: (event) => setName(event.target.value),
-        placeholder: t('modal.new.namePlaceholder'),
-      }),
-    ),
+    mode === 'file' && entries.length > 1
+      ? h('p', { className: 'cait-modal-hint' }, t('modal.import.nameNote', { count: entries.length }))
+      : h(
+          'label',
+          { className: 'cait-field' },
+          h('span', null, t('modal.new.name')),
+          h('input', {
+            className: 'cait-input',
+            value: mode === 'file' && entries.length === 1 ? entries[0].name : name,
+            onChange: (event) =>
+              mode === 'file' && entries.length === 1
+                ? updateEntry(0, { name: event.target.value })
+                : setName(event.target.value),
+            placeholder: t('modal.new.namePlaceholder'),
+          }),
+        ),
     h(
       'div',
       { className: 'cait-grid2' },
@@ -307,13 +359,61 @@ function DocumentSourceForm({
           placeholder: t('empty.textPlaceholder'),
           rows: 6,
         })
-      : h(FileDropField, {
+      : h('div', null,
+          h(FileDropField, {
           t,
           files,
           skipped,
-          onPick: pickFiles,
-          disabled: Boolean(busy),
-        }),
+            onPick: pickFiles,
+            disabled: Boolean(busy),
+          }),
+          entries.length
+            ? h(
+                'div',
+                { className: 'cait-import-list' },
+                h(
+                  'p',
+                  { className: 'cait-modal-hint' },
+                  previewing
+                    ? t('modal.import.previewing')
+                    : t('modal.import.listHint', { count: entries.length }),
+                ),
+                entries.map((entry, index) =>
+                  h(
+                    'div',
+                    { className: 'cait-import-row' },
+                    h('input', {
+                      type: 'checkbox',
+                      checked: entry.checked,
+                      onChange: (event) => updateEntry(index, { checked: event.target.checked }),
+                    }),
+                    h('input', {
+                      className: 'cait-input cait-import-rename',
+                      value: entry.name,
+                      onChange: (event) => updateEntry(index, { name: event.target.value }),
+                    }),
+                    entry.detected
+                      ? h(
+                          'span',
+                          { className: 'cait-import-lang' },
+                          t('modal.import.langDetected', { lang: entry.detected }),
+                          entry.confidence === 'low'
+                            ? h('em', null, t('modal.import.confLow'))
+                            : null,
+                        )
+                      : null,
+                    languageLock?.sourceLang && entry.detected && entry.detected !== languageLock.sourceLang
+                      ? h(
+                          'span',
+                          { className: 'cait-import-warn' },
+                          t('modal.import.langMismatch', { lang: entry.detected }),
+                        )
+                      : null,
+                  ),
+                ),
+              )
+            : null,
+        ),
     busy === 'create' && progress
       ? h(ImportProgress, { t, progress, onCancel: onCancelImport })
       : null,
@@ -352,6 +452,8 @@ function DocModalShell({
   hint,
   progress,
   onCancelImport,
+  languages = null,
+  onPreviewImport = null,
 }) {
   return h(
     Modal,
@@ -374,6 +476,8 @@ function DocModalShell({
       fixedMode,
       progress,
       onCancelImport,
+      languages,
+      onPreviewImport,
     }),
     fixedMode === 'text'
       ? h(
@@ -400,6 +504,7 @@ function NewDocModal({
   busy,
   projectName = '',
   languageLock = null,
+  languages = null,
   onClose,
   onCreate,
 }) {
@@ -412,6 +517,7 @@ function NewDocModal({
     submitLabel: t('modal.new.create'),
     fixedMode: 'text',
     languageLock,
+    languages,
     onClose,
     onCreate,
   })
@@ -423,8 +529,10 @@ function ImportDocModal({
   busy,
   projectName = '',
   languageLock = null,
+  languages = null,
   progress = null,
   onCancelImport,
+  onPreviewImport = null,
   onClose,
   onCreate,
 }) {
@@ -441,6 +549,8 @@ function ImportDocModal({
     onCreate,
     progress,
     onCancelImport,
+    languages,
+    onPreviewImport,
   })
 }
 

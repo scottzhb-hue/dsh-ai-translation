@@ -130,6 +130,7 @@ function Workbench({ i18n, translate }) {
     openDocument,
     closeDocumentTab,
     createFromForm,
+    previewImportFiles,
     loadDemo,
     applyTm,
     applyTerm,
@@ -826,6 +827,7 @@ function Workbench({ i18n, translate }) {
           busy,
           projectName: newDocProjectName,
           languageLock: newDocLanguageLock,
+          onPreviewImport: previewImportFiles,
           onClose: () => setModal(null),
           onCreate: createFromForm,
         })
@@ -836,6 +838,7 @@ function Workbench({ i18n, translate }) {
             busy,
             projectName: newDocProjectName,
             languageLock: newDocLanguageLock,
+            onPreviewImport: previewImportFiles,
             progress: importProgress,
             onCancelImport: cancelImport,
             onClose: () => setModal(null),

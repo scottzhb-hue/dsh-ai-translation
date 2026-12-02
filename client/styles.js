@@ -487,6 +487,13 @@ const CSS = `
 .cait-import-bar i{display:block;height:100%;border-radius:999px;background:var(--dsw-alias-brand-primary);transition:width .18s ease}
 .cait-import-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:var(--dsw-alias-label-secondary)}
 .cait-linkbtn.is-danger{color:var(--dsw-alias-label-error,#d9534f)}
+.cait-import-list{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.cait-import-row{display:flex;align-items:center;gap:8px}
+.cait-import-row input[type=checkbox]{flex:none}
+.cait-import-rename{flex:1;min-width:0;height:30px;font-size:12px}
+.cait-import-lang{flex:none;font-size:11.5px;opacity:.8;white-space:nowrap}
+.cait-import-lang em{margin-left:4px;font-style:normal;opacity:.7}
+.cait-import-warn{flex:none;font-size:11.5px;color:#f0a04b;white-space:nowrap}
 .cait-modal-hint.is-warn{color:var(--dsw-alias-state-warn-label, #c58a2a)}
 .cait-export-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
 .cait-export-item{display:flex;align-items:flex-start;gap:8px;padding:9px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-1);text-align:left;color:var(--dsw-alias-label-primary)}

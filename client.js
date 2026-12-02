@@ -1100,6 +1100,12 @@ var ZH = {
   "projects.assignedMany": "已加入项目（{count} 篇）",
   "projects.pickMany": "把 {count} 篇文档放入：",
   "modal.import.skipped": "{count} 个文件已跳过：{names}",
+  "modal.import.nameNote": "已选择 {count} 个文件，名称在下方列表里逐个确认或修改。",
+  "modal.import.listHint": "已识别 {count} 个文件，取消勾选可跳过；名称与语言确认后再导入。",
+  "modal.import.previewing": "正在识别文档语言…",
+  "modal.import.langDetected": "识别为 {lang}",
+  "modal.import.langMismatch": "与项目源语言不一致（{lang}）",
+  "modal.import.confLow": "把握不大",
   "modal.import.progress": "正在导入 {done}/{total}…",
   "modal.new.joinProject": "加入当前项目：{name}",
   "modal.new.title": "新建文档",
@@ -1547,6 +1553,12 @@ var EN = {
   "projects.assignedMany": "Added to the project ({count} documents)",
   "projects.pickMany": "Put {count} documents into:",
   "modal.import.skipped": "{count} file(s) skipped: {names}",
+  "modal.import.nameNote": "{count} files selected. Confirm or edit each name in the list below.",
+  "modal.import.listHint": "{count} file(s) detected. Uncheck to skip; confirm names and languages before importing.",
+  "modal.import.previewing": "Detecting document languages…",
+  "modal.import.langDetected": "Detected {lang}",
+  "modal.import.langMismatch": "Differs from the project source language ({lang})",
+  "modal.import.confLow": "low confidence",
   "modal.import.progress": "Importing {done}/{total}…",
   "modal.new.joinProject": "Add to current project: {name}",
   "modal.new.title": "New document",
@@ -1994,6 +2006,12 @@ var JA = {
   "projects.assignedMany": "プロジェクトに追加しました（{count} 件）",
   "projects.pickMany": "{count} 件の文書の追加先：",
   "modal.import.skipped": "{count} 件をスキップしました：{names}",
+  "modal.import.nameNote": "{count} 件を選択しました。名前は下の一覧で確認・変更できます。",
+  "modal.import.listHint": "{count} 件を認識しました。チェックを外すとスキップします。名前と言語を確認してから取り込んでください。",
+  "modal.import.previewing": "文書の言語を判定中…",
+  "modal.import.langDetected": "{lang} と判定",
+  "modal.import.langMismatch": "プロジェクトの原文言語と異なります（{lang}）",
+  "modal.import.confLow": "確度低",
   "modal.import.progress": "取り込み中 {done}/{total}…",
   "modal.new.joinProject": "現在のプロジェクトに追加：{name}",
   "modal.new.title": "新規文書",
@@ -4510,6 +4528,13 @@ var CSS = `
 .cait-import-bar i{display:block;height:100%;border-radius:999px;background:var(--dsw-alias-brand-primary);transition:width .18s ease}
 .cait-import-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:var(--dsw-alias-label-secondary)}
 .cait-linkbtn.is-danger{color:var(--dsw-alias-label-error,#d9534f)}
+.cait-import-list{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.cait-import-row{display:flex;align-items:center;gap:8px}
+.cait-import-row input[type=checkbox]{flex:none}
+.cait-import-rename{flex:1;min-width:0;height:30px;font-size:12px}
+.cait-import-lang{flex:none;font-size:11.5px;opacity:.8;white-space:nowrap}
+.cait-import-lang em{margin-left:4px;font-style:normal;opacity:.7}
+.cait-import-warn{flex:none;font-size:11.5px;color:#f0a04b;white-space:nowrap}
 .cait-modal-hint.is-warn{color:var(--dsw-alias-state-warn-label, #c58a2a)}
 .cait-export-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
 .cait-export-item{display:flex;align-items:flex-start;gap:8px;padding:9px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-1);text-align:left;color:var(--dsw-alias-label-primary)}
@@ -5144,9 +5169,6 @@ function formatBytes(bytes) {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
-function stripExtension(name) {
-  return String(name || "").replace(/\.[^.]+$/, "");
-}
 function filePayload(file) {
   const extension = (file.name.match(/\.([a-z0-9]+)$/i)?.[1] || "").toLowerCase();
   if (extension === "docx" || extension === "xlsx" || extension === "pptx" || extension === "epub") {
@@ -5645,7 +5667,9 @@ function DocumentSourceForm({
   fixedMode = "",
   progress = null,
   onCancelImport = null,
-  languageLock = null
+  languageLock = null,
+  languages = null,
+  onPreviewImport = null
 }) {
   const [mode, setMode] = useState(fixedMode || defaultMode);
   const [name, setName] = useState("");
@@ -5660,6 +5684,8 @@ function DocumentSourceForm({
   );
   const [csvSourceColumn, setCsvSourceColumn] = useState("");
   const [csvTargetColumn, setCsvTargetColumn] = useState("");
+  const [entries, setEntries] = useState([]);
+  const [previewing, setPreviewing] = useState(false);
   useEffect(() => {
     if (languageLock?.sourceLang) {
       setSourceLang(languageLock.sourceLang);
@@ -5672,7 +5698,7 @@ function DocumentSourceForm({
   useEffect(() => {
     if (fixedMode) setMode(fixedMode);
   }, [fixedMode]);
-  const pickFiles = (list) => {
+  const pickFiles = async (list) => {
     const { ok, skipped: rejected } = filterImportFiles(list);
     if (!ok.length) {
       setSkipped(rejected);
@@ -5681,25 +5707,57 @@ function DocumentSourceForm({
     setFiles(ok);
     setSkipped(rejected);
     setMode("file");
-    if (!name.trim()) setName(ok.length === 1 ? stripExtension(ok[0].name) : "");
+    const next = ok.map((file) => ({ file, name: file.name, checked: true, detected: "", confidence: "" }));
+    setEntries(next);
+    if (ok.length === 1 && !name.trim()) setName(ok[0].name);
+    if (!onPreviewImport) return;
+    setPreviewing(true);
+    try {
+      const textOf = (file) => /.(docx?|xlsx?|pptx?|epub|doc|xls|ppt)$/i.test(file.name) ? "" : new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => resolve("");
+        reader.readAsText(file);
+      });
+      const payload = await Promise.all(
+        ok.map(async (file) => ({ name: file.name, text: await textOf(file) }))
+      );
+      const preview = await onPreviewImport(payload);
+      const byName = new Map((preview || []).map((row) => [row.name, row]));
+      setEntries(
+        (current) => current.map((entry2) => {
+          const row = byName.get(entry2.file.name);
+          return row ? { ...entry2, detected: row.detectedLang || "", confidence: row.confidence || "" } : entry2;
+        })
+      );
+      const only = ok.length === 1 ? byName.get(ok[0].name) : null;
+      if (only?.detectedLang && !languageLock?.sourceLang) setSourceLang(only.detectedLang);
+    } catch {
+    } finally {
+      setPreviewing(false);
+    }
   };
+  const updateEntry = (index, patch) => setEntries((current) => current.map((entry2, at) => at === index ? { ...entry2, ...patch } : entry2));
+  const picked = entries.filter((entry2) => entry2.checked);
   const submit = (event) => {
     event.preventDefault();
     onSubmit({
       mode,
-      name,
+      name: picked.length === 1 ? picked[0].name : name,
       text,
-      files,
-      file: files[0] || null,
+      files: picked.map((entry2) => entry2.file),
+      names: picked.map((entry2) => entry2.name.trim() || entry2.file.name),
+      languages: picked.map((entry2) => entry2.detected || ""),
+      file: picked[0]?.file || null,
       sourceLang,
       targetLang,
       csvSourceColumn,
       csvTargetColumn
     });
   };
-  const canSubmit = mode === "file" ? files.length > 0 : Boolean(text.trim());
-  const isCsv = mode === "file" && files.length === 1 && /\.csv$/i.test(files[0]?.name || "");
-  const actionLabel = mode === "file" ? files.length > 1 ? t("modal.import.submitMany", { count: files.length }) : t("modal.import.submit") : submitLabel;
+  const canSubmit = mode === "file" ? picked.length > 0 : Boolean(text.trim());
+  const isCsv = mode === "file" && picked.length === 1 && /\.csv$/i.test(picked[0]?.file?.name || "");
+  const actionLabel = mode === "file" ? picked.length > 1 ? t("modal.import.submitMany", { count: picked.length }) : t("modal.import.submit") : submitLabel;
   return h(
     "form",
     { className: "cait-docform", onSubmit: submit },
@@ -5725,14 +5783,14 @@ function DocumentSourceForm({
         t("empty.file")
       )
     ),
-    h(
+    mode === "file" && entries.length > 1 ? h("p", { className: "cait-modal-hint" }, t("modal.import.nameNote", { count: entries.length })) : h(
       "label",
       { className: "cait-field" },
       h("span", null, t("modal.new.name")),
       h("input", {
         className: "cait-input",
-        value: name,
-        onChange: (event) => setName(event.target.value),
+        value: mode === "file" && entries.length === 1 ? entries[0].name : name,
+        onChange: (event) => mode === "file" && entries.length === 1 ? updateEntry(0, { name: event.target.value }) : setName(event.target.value),
         placeholder: t("modal.new.namePlaceholder")
       })
     ),
@@ -5803,13 +5861,53 @@ function DocumentSourceForm({
       onChange: (event) => setText(event.target.value),
       placeholder: t("empty.textPlaceholder"),
       rows: 6
-    }) : h(FileDropField, {
-      t,
-      files,
-      skipped,
-      onPick: pickFiles,
-      disabled: Boolean(busy)
-    }),
+    }) : h(
+      "div",
+      null,
+      h(FileDropField, {
+        t,
+        files,
+        skipped,
+        onPick: pickFiles,
+        disabled: Boolean(busy)
+      }),
+      entries.length ? h(
+        "div",
+        { className: "cait-import-list" },
+        h(
+          "p",
+          { className: "cait-modal-hint" },
+          previewing ? t("modal.import.previewing") : t("modal.import.listHint", { count: entries.length })
+        ),
+        entries.map(
+          (entry2, index) => h(
+            "div",
+            { className: "cait-import-row" },
+            h("input", {
+              type: "checkbox",
+              checked: entry2.checked,
+              onChange: (event) => updateEntry(index, { checked: event.target.checked })
+            }),
+            h("input", {
+              className: "cait-input cait-import-rename",
+              value: entry2.name,
+              onChange: (event) => updateEntry(index, { name: event.target.value })
+            }),
+            entry2.detected ? h(
+              "span",
+              { className: "cait-import-lang" },
+              t("modal.import.langDetected", { lang: entry2.detected }),
+              entry2.confidence === "low" ? h("em", null, t("modal.import.confLow")) : null
+            ) : null,
+            languageLock?.sourceLang && entry2.detected && entry2.detected !== languageLock.sourceLang ? h(
+              "span",
+              { className: "cait-import-warn" },
+              t("modal.import.langMismatch", { lang: entry2.detected })
+            ) : null
+          )
+        )
+      ) : null
+    ),
     busy === "create" && progress ? h(ImportProgress, { t, progress, onCancel: onCancelImport }) : null,
     h(
       "div",
@@ -5840,7 +5938,9 @@ function DocModalShell({
   onCreate,
   hint,
   progress,
-  onCancelImport
+  onCancelImport,
+  languages = null,
+  onPreviewImport = null
 }) {
   return h(
     Modal,
@@ -5860,7 +5960,9 @@ function DocModalShell({
       onSubmit: onCreate,
       fixedMode,
       progress,
-      onCancelImport
+      onCancelImport,
+      languages,
+      onPreviewImport
     }),
     fixedMode === "text" ? h(
       "div",
@@ -5884,6 +5986,7 @@ function NewDocModal({
   busy,
   projectName = "",
   languageLock = null,
+  languages = null,
   onClose,
   onCreate
 }) {
@@ -5896,6 +5999,7 @@ function NewDocModal({
     submitLabel: t("modal.new.create"),
     fixedMode: "text",
     languageLock,
+    languages,
     onClose,
     onCreate
   });
@@ -5906,8 +6010,10 @@ function ImportDocModal({
   busy,
   projectName = "",
   languageLock = null,
+  languages = null,
   progress = null,
   onCancelImport,
+  onPreviewImport = null,
   onClose,
   onCreate
 }) {
@@ -5923,7 +6029,9 @@ function ImportDocModal({
     onClose,
     onCreate,
     progress,
-    onCancelImport
+    onCancelImport,
+    languages,
+    onPreviewImport
   });
 }
 
@@ -16341,6 +16449,7 @@ function useWorkbenchController({ i18n, translate }) {
     if (!again) return first;
     return await rpc("importFile", { ...payload, force: true });
   };
+  const previewImportFiles = (files) => rpc("previewImportFiles", { files });
   const createFromForm = async (form) => {
     if (form.demo) {
       await loadDemo();
@@ -16363,19 +16472,21 @@ function useWorkbenchController({ i18n, translate }) {
               break;
             }
             const entry2 = batch[index2];
-            setImportProgress({ done: index2, total: batch.length, name: entry2.name });
+            const entryName = String(form.names?.[index2] || entry2.name);
+            const entryLang = String(form.languages?.[index2] || "") || form.sourceLang;
+            setImportProgress({ done: index2, total: batch.length, name: entryName });
             try {
               const payload = await filePayload(entry2);
               const imported = await importWithDuplicateConfirm(
                 {
                   ...payload,
-                  name: entry2.name,
-                  fileName: entry2.name,
-                  sourceLang: form.sourceLang,
+                  name: entryName,
+                  fileName: entryName,
+                  sourceLang: entryLang,
                   targetLang: form.targetLang,
                   projectId: targetProject || void 0
                 },
-                entry2.name
+                entryName
               );
               if (imported.state) adoptState(imported.state);
               if (imported.document?.id) createdIds.push(imported.document.id);
@@ -16423,15 +16534,15 @@ function useWorkbenchController({ i18n, translate }) {
         result = await importWithDuplicateConfirm(
           {
             ...payload,
-            name: form.name.trim() || form.file.name,
-            fileName: form.file.name,
+            name: String(form.names?.[0] || form.name).trim() || form.file.name,
+            fileName: String(form.names?.[0] || form.file.name),
             sourceLang: form.sourceLang,
             targetLang: form.targetLang,
             csvSourceColumn: form.csvSourceColumn,
             csvTargetColumn: form.csvTargetColumn,
             projectId: targetProject || void 0
           },
-          form.name.trim() || form.file.name
+          String(form.names?.[0] || form.name).trim() || form.file.name
         );
       } else {
         result = await rpc("createDocument", {
@@ -19039,6 +19150,7 @@ function useWorkbenchController({ i18n, translate }) {
     openDocument,
     closeDocumentTab,
     createFromForm,
+    previewImportFiles,
     importProgress,
     cancelImport,
     loadDemo,
@@ -19300,6 +19412,7 @@ function Workbench({ i18n, translate }) {
     openDocument,
     closeDocumentTab,
     createFromForm,
+    previewImportFiles,
     loadDemo,
     applyTm,
     applyTerm,
@@ -19959,6 +20072,7 @@ function Workbench({ i18n, translate }) {
       busy,
       projectName: newDocProjectName,
       languageLock: newDocLanguageLock,
+      onPreviewImport: previewImportFiles,
       onClose: () => setModal(null),
       onCreate: createFromForm
     }) : modal?.type === "import" ? h(ImportDocModal, {
@@ -19967,6 +20081,7 @@ function Workbench({ i18n, translate }) {
       busy,
       projectName: newDocProjectName,
       languageLock: newDocLanguageLock,
+      onPreviewImport: previewImportFiles,
       progress: importProgress,
       onCancelImport: cancelImport,
       onClose: () => setModal(null),
