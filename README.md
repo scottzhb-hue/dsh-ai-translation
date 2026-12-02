@@ -98,6 +98,19 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **Preset fields are six stacked collapsible cards** (Subject / Audience / Tone / Notes / Do-not-translate / Style sample), each with a summary line, all inside the "Preset fields" fold.
 - Field and learning-section labels renamed; the staging note now lists supported vs unavailable actions.
 
+#### 1.2.41 — finalize bundle, whole-project quotes, document delete, MHTML import
+
+- Finalize: client / batch now fall back to the project settings; ticking the bilingual export packs the target file and the bilingual file into one zip.
+- Quotes: new "quote whole project" action; the CSV is named after the project or the first document plus "等 N 篇"; words and characters are shown separately.
+- Delete: the row action in a project offers "move to Inbox" or "delete permanently"; the all-documents page only offers permanent delete.
+- MHTML (.mhtml / .mht) import: the visible web text only.
+
+#### 1.2.40 — language names, single tab strip, instant rename and import fixes
+
+- Chinese variants now read 简体中文 / 繁體中文（台灣）/ 繁體中文（香港）.
+- The tab strip shows only the current document; the rest move into a "N more" menu.
+- Renames show up immediately; duplicate imports are only blocked when the name AND the content match (and the default is still to import); HTML import keeps visible text only; Inbox gets the three entry points back; long document names wrap; the local-endpoint settings page hides the redundant routing block.
+
 #### 1.2.39 — pretranslate, replace and batch moved into the CAT assistant
 
 - The CAT assistant on the right of the editor now starts with three entries: Pre-translate, Find & replace (marked ↗, it still opens the original dialog) and Batch. They keep the same busy and inbox restrictions as the old toolbar buttons.
