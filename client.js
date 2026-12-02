@@ -242,6 +242,10 @@ var ZH_WORKFLOW = {
   "quote.currency": "币种",
   "quote.rate": "单价",
   "quote.minimum": "最低收费",
+  "quote.unit": "计量单位",
+  "quote.unitWords": "每千词",
+  "quote.unitChars": "每千字符",
+  "quote.unitPerWord": "每词",
   "quote.bucket": "档位",
   "quote.segments": "句段",
   "quote.words": "字数",
@@ -311,6 +315,10 @@ var EN_WORKFLOW = {
   "quote.currency": "Currency",
   "quote.rate": "Rate",
   "quote.minimum": "Minimum",
+  "quote.unit": "Unit",
+  "quote.unitWords": "Per 1k words",
+  "quote.unitChars": "Per 1k chars",
+  "quote.unitPerWord": "Per word",
   "quote.bucket": "Band",
   "quote.segments": "Segments",
   "quote.words": "Words",
@@ -380,6 +388,10 @@ var JA_WORKFLOW = {
   "quote.currency": "通貨",
   "quote.rate": "単価",
   "quote.minimum": "最低料金",
+  "quote.unit": "計量単位",
+  "quote.unitWords": "1千語あたり",
+  "quote.unitChars": "1千文字あたり",
+  "quote.unitPerWord": "1語あたり",
   "quote.bucket": "帯",
   "quote.segments": "セグメント",
   "quote.words": "語数",
@@ -488,6 +500,8 @@ var ZH_PROJECTS = {
   "projects.quoteWords": "字数",
   "projects.quoteChars": "字符",
   "projects.quoteWhole": "整项目报价",
+  "projects.quoteSettings": "报价设置",
+  "projects.quoteSettingsHint": "单价按计量单位计算，再乘每个匹配档位的系数；「最低收费」在合计低于它时生效。",
   "projects.finalize": "定稿",
   "projects.finalizeHint": "单篇定稿只生成目标译文文件，格式跟随原文；交付包、双语对照包仍在「交付与工时」里。",
   "projects.finalizeBilingual": "同时导出双语对照",
@@ -664,6 +678,8 @@ var EN_PROJECTS = {
   "projects.quoteWords": "words",
   "projects.quoteChars": "chars",
   "projects.quoteWhole": "Quote whole project",
+  "projects.quoteSettings": "Quote settings",
+  "projects.quoteSettingsHint": "The rate applies per unit, multiplied by each match band factor; the minimum wins when the total falls below it.",
   "projects.finalize": "Finalize",
   "projects.finalizeHint": "Finalizing one document only exports its target text, keeping the source format; delivery and bilingual packages stay under Delivery & time.",
   "projects.finalizeBilingual": "Also export a bilingual copy",
@@ -840,6 +856,8 @@ var JA_PROJECTS = {
   "projects.quoteWords": "語数",
   "projects.quoteChars": "文字数",
   "projects.quoteWhole": "プロジェクト全体を見積",
+  "projects.quoteSettings": "見積設定",
+  "projects.quoteSettingsHint": "単価は計量単位あたりで、マッチ帯の係数を掛けます。合計が最低料金を下回る場合は最低料金になります。",
   "projects.finalize": "確定",
   "projects.finalizeHint": "1 文書の確定は訳文のみを書き出します。形式は原文に従います。納品パッケージと対訳版は「納品と作業時間」にあります。",
   "projects.finalizeBilingual": "対訳版も書き出す",
@@ -1037,6 +1055,15 @@ var ZH = {
   "pretranslate.title": "用翻译记忆与 AI 翻译先整篇翻一遍，之后逐句审校",
   "pretranslate.running": "预翻译中",
   "pretranslate.cancel": "停止预翻译",
+  "pretranslate.begin": "开始预翻译",
+  "pretranslate.total": "总句段",
+  "pretranslate.confirmed": "已确认",
+  "pretranslate.translated": "已预译",
+  "pretranslate.pending": "待译",
+  "pretranslate.stopped": "本次已翻 {filled} 段，剩余 {left} 段；已翻的译文已经保存。",
+  "pretranslate.failedLine": "其中 {count} 段没能生成建议，可以重试。",
+  "pretranslate.continue": "继续预翻译",
+  "pretranslate.inboxHint": "未分类文档第一次运行会先确认上下文范围。",
   "toast.preDone": "预翻译完成，填充 {count} 段",
   "toast.preCancelled": "已停止预翻译",
   "toast.preFailed": "预翻译结束，{count} 段失败",
@@ -1475,6 +1502,15 @@ var EN = {
   "pretranslate.title": "Draft the whole document from translation memory and AI translation, then review segment by segment",
   "pretranslate.running": "Pre-translating",
   "pretranslate.cancel": "Stop pre-translation",
+  "pretranslate.begin": "Start pre-translation",
+  "pretranslate.total": "Segments",
+  "pretranslate.confirmed": "Confirmed",
+  "pretranslate.translated": "Pre-translated",
+  "pretranslate.pending": "Pending",
+  "pretranslate.stopped": "Stopped after {filled} segments; {left} left. Filled segments are already saved.",
+  "pretranslate.failedLine": "{count} segments could not be filled; you can retry.",
+  "pretranslate.continue": "Continue",
+  "pretranslate.inboxHint": "The first run on an unfiled document asks to confirm the context range.",
   "toast.preDone": "Pre-translation finished, {count} segment(s) filled",
   "toast.preCancelled": "Pre-translation stopped",
   "toast.preFailed": "Pre-translation finished, {count} segment(s) failed",
@@ -1913,6 +1949,15 @@ var JA = {
   "pretranslate.title": "TM と AI 翻訳で文書全体を下訳し、あとから文ごとに確認します",
   "pretranslate.running": "事前翻訳中",
   "pretranslate.cancel": "事前翻訳を停止",
+  "pretranslate.begin": "事前翻訳を開始",
+  "pretranslate.total": "総文数",
+  "pretranslate.confirmed": "確定済み",
+  "pretranslate.translated": "下訳済み",
+  "pretranslate.pending": "未翻訳",
+  "pretranslate.stopped": "今回 {filled} 文を翻訳し、残り {left} 文です。翻訳済みの内容は保存されています。",
+  "pretranslate.failedLine": "{count} 文は候補を生成できませんでした。再試行できます。",
+  "pretranslate.continue": "事前翻訳を続ける",
+  "pretranslate.inboxHint": "未分類の文書では、初回にコンテキスト範囲の確認が出ます。",
   "toast.preDone": "事前翻訳が完了しました（{count} 文を反映）",
   "toast.preCancelled": "事前翻訳を停止しました",
   "toast.preFailed": "事前翻訳が終了しました（{count} 文が失敗）",
@@ -3994,6 +4039,7 @@ var CSS = `
 .cait-brand-text strong{font-size:13px;font-weight:700;letter-spacing:.04em}
 .cait-brand-text span{font-size:10px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
 .cait-docbar{display:flex;align-items:center;gap:8px;min-width:0;padding-left:12px;border-left:1px solid var(--dsw-alias-border-l1);flex:1 1 auto}
+.cait-doctabs-wrap{position:relative;display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto}
 .cait-doctabs{display:flex;align-items:center;gap:3px;min-width:0;max-width:min(56vw,680px);overflow-x:auto;padding:2px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;scrollbar-width:thin}
 .cait-doctab{display:flex;align-items:center;min-width:0;border-radius:6px}
 .cait-doctab:hover{background:var(--dsw-alias-bg-layer-2)}
@@ -4046,7 +4092,15 @@ var CSS = `
 .cait-more-item:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent)}
 .cait-more-item:disabled{opacity:.42;cursor:not-allowed}
 .cait-doc-select-wrap span{white-space:nowrap}
-.cait-pre-status{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 3px 0 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cait-pre-pane{display:flex;flex-direction:column;gap:10px;padding:2px 0}
+.cait-pre-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cait-pre-stat{padding:7px 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-1)}
+.cait-pre-stat-label{display:block;color:var(--dsw-alias-label-secondary);font-size:10.5px}
+.cait-pre-stat-value{display:block;margin-top:2px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.cait-pre-bar{height:6px;border-radius:99px;background:var(--dsw-alias-bg-layer-2);overflow:hidden}
+.cait-pre-bar span{display:block;height:100%;border-radius:99px;background:var(--dsw-alias-brand-primary);transition:width .2s}
+.cait-pre-line{color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.6}
+.cait-pre-actions{display:flex;flex-wrap:wrap;gap:6px}
 .cait-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:31px;padding:0 11px;border:1px solid var(--dsw-alias-border-l1);border-radius:7px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-size:12px;font-weight:500;white-space:nowrap;transition:background .12s,border-color .12s,transform .06s}
 .cait-btn:hover:not(:disabled){background:color-mix(in srgb,var(--dsw-alias-label-primary) 5%,var(--dsw-alias-bg-layer-1));border-color:var(--dsw-alias-border-l2)}
 .cait-btn:active:not(:disabled){transform:translateY(.5px)}
@@ -4643,7 +4697,6 @@ var CSS = `
 .cait-btn.is-mini{height:22px;padding:0 7px;font-size:11px;gap:4px}
 .cait-table.cait-proj-table td{padding:7px 10px;font-size:12px}
 .cait-table.cait-proj-table th{white-space:nowrap}
-.cait-proj-table td{white-space:normal;word-break:break-word}
 .cait-proj-namecell{display:flex;align-items:center;gap:4px}
 .cait-proj-rowactions{flex-wrap:wrap;row-gap:4px}
 .cait-proj-table{width:100%;table-layout:fixed;border-collapse:collapse}
@@ -4652,8 +4705,8 @@ var CSS = `
 .cait-table.cait-proj-table th+th,.cait-table.cait-proj-table td+td{border-left:1px solid var(--dsw-alias-border-l1)}
 .cait-table.cait-proj-table th:last-child,.cait-table.cait-proj-table td:last-child{border-right:none}
 .cait-confirm{display:inline-flex;gap:6px;align-items:center}
-.cait-btn.is-danger{color:var(--dsw-alias-label-error,#d9534f);border-color:var(--dsw-alias-label-error,#d9534f)}
-.cait-btn.is-danger:hover{background:color-mix(in srgb,var(--dsw-alias-label-error,#d9534f) 14%,transparent);border-color:var(--dsw-alias-label-error,#d9534f)}
+.cait-btn.is-danger{color:var(--dsw-alias-label-error,#d9534f);border-color:color-mix(in srgb,var(--dsw-alias-label-error,#d9534f) 55%,transparent);background:color-mix(in srgb,var(--dsw-alias-label-error,#d9534f) 10%,transparent)}
+.cait-btn.is-danger:hover{background:color-mix(in srgb,var(--dsw-alias-label-error,#d9534f) 20%,transparent);border-color:var(--dsw-alias-label-error,#d9534f)}
 .cait-proj-title{font-size:17px;font-weight:650;line-height:1.3}
 .cait-proj-docname{font-size:13px;font-weight:600;white-space:normal;word-break:break-word;text-align:left;max-width:100%}
 .cait-proj-progress{display:flex;align-items:center;gap:8px;justify-content:center}
@@ -4683,6 +4736,9 @@ var CSS = `
 .cait-table th{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-1)}
 .cait-table tbody tr:last-child td{border-bottom:0}
 .cait-table tr.is-current td{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 4%,transparent)}
+/* 表头保持不换行，正文单元格允许换行；必须写在 .cait-table td 之后才不被覆盖（1.2.42）。 */
+.cait-table.cait-proj-table td{white-space:normal;word-break:break-word;text-align:left}
+.cait-proj-table .cait-linkbtn{white-space:normal;text-align:left;word-break:break-word}
 .cait-checks{display:flex;flex-wrap:wrap;gap:6px 14px}
 .cait-check{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--dsw-alias-label-primary)}
 .cait-proj-alldocs{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -4953,6 +5009,20 @@ button.cait-brand.active .cait-brand-text strong{color:var(--dsw-alias-state-bus
 .cait-field-check{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
 .cait-field-check input{width:14px;height:14px;accent-color:var(--cait-primary,#5b8cff)}
 .cait-input-static{display:flex;align-items:center;height:30px;font-size:12px;opacity:.85}
+.cait-quote-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.cait-quote-summary > span:first-child{margin-right:auto;font-weight:600}
+.cait-quote-pick{display:grid;gap:4px;max-height:220px;overflow:auto;margin:6px 0 10px}
+.cait-quote-pickrow{display:flex;align-items:center;gap:8px;font-size:12px}
+.cait-quote-pickname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cait-quote-pickwords{flex:0 0 auto;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}
+.cait-quote-result{margin-top:10px}
+.cait-quote-head{margin-bottom:4px;font-size:11px;color:var(--dsw-alias-label-tertiary)}
+.cait-quote-rows{display:grid;gap:2px}
+.cait-quote-row{display:grid;grid-template-columns:minmax(0,1fr) auto 118px;gap:10px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--dsw-alias-border-l1);font-size:12px}
+.cait-quote-rowname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cait-quote-rowcount{white-space:nowrap;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}
+.cait-quote-rowsub{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.cait-quote-total{display:flex;justify-content:flex-end;margin-top:8px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .cait-field-body .cait-textarea{min-height:64px;max-height:180px;overflow:auto;padding:8px 10px;border-radius:8px;font-size:12px;line-height:1.65;resize:vertical}
 .cait-preset-conflict-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:2px}
 .cait-preset-conflict-head .cait-mt-hint{flex:1 1 auto;margin:0}
@@ -6140,8 +6210,25 @@ function DocTabs({ t, documents, activeId, busy, onOpen, onClose, onNew }) {
   );
   return h(
     "div",
-    { className: "cait-doctabs", role: "tablist", "aria-label": t("tabs.title") },
-    active ? renderTab(active, others.length ? " is-current" : "") : null,
+    { className: "cait-doctabs-wrap" },
+    h(
+      "div",
+      { className: "cait-doctabs", role: "tablist", "aria-label": t("tabs.title") },
+      active ? renderTab(active, others.length ? " is-current" : "") : null,
+      onNew ? h(
+        "button",
+        {
+          type: "button",
+          className: "cait-doctab-new",
+          title: t("tabs.new"),
+          "aria-label": t("tabs.new"),
+          disabled: Boolean(busy),
+          onClick: onNew
+        },
+        h(Icon, { name: "plus", size: 13 }),
+        h("span", null, t("tabs.new"))
+      ) : null
+    ),
     others.length ? h(
       "div",
       { className: "cait-doctabs-more", ref: wrapRef },
@@ -6202,19 +6289,6 @@ function DocTabs({ t, documents, activeId, busy, onOpen, onClose, onNew }) {
           )
         )
       ) : null
-    ) : null,
-    onNew ? h(
-      "button",
-      {
-        type: "button",
-        className: "cait-doctab-new",
-        title: t("tabs.new"),
-        "aria-label": t("tabs.new"),
-        disabled: Boolean(busy),
-        onClick: onNew
-      },
-      h(Icon, { name: "plus", size: 13 }),
-      h("span", null, t("tabs.new"))
     ) : null
   );
 }
@@ -6376,12 +6450,9 @@ function Topbar({
   onOpenAiConsole,
   onOpenDoc,
   onCloseDoc,
-  pre,
-  onPreTranslate,
   onOpenDelivery,
   onOpenBatch,
   onOpenQuote,
-  onCancelPreTranslate,
   onReplace,
   inboxDoc,
   view,
@@ -6487,23 +6558,6 @@ function Topbar({
         h("span", { className: "cait-btn-label" }, t("ai.consoleShort"))
       ) : null,
       h(UsageBadge, { t, usage, onOpen: onUsage, disabled: !usage }),
-      documentsView && pre && pre.running ? h(
-        "span",
-        { className: "cait-pre-status", title: t("pretranslate.running") },
-        h(Spinner),
-        h("span", null, `${t("pretranslate.running")} ${pre.done}/${pre.total}`),
-        h(
-          "button",
-          {
-            type: "button",
-            className: "cait-iconbtn",
-            title: t("pretranslate.cancel"),
-            "aria-label": t("pretranslate.cancel"),
-            onClick: onCancelPreTranslate
-          },
-          h(Icon, { name: "close", size: 13 })
-        )
-      ) : null,
       canCreateHere ? h(
         "button",
         { className: "cait-btn", onClick: onNew, disabled: Boolean(busy), title: t("nav.new") },
@@ -7877,6 +7931,67 @@ function TmMatchCard({ t, match, onApply, onEdit, onDelete, busy }) {
 }
 
 // client/components/panels.js
+function PreTranslatePane({ t, pre, progress, busy, inboxDoc, onStart, onCancel }) {
+  const running = Boolean(pre?.running);
+  const total = progress?.total || 0;
+  const confirmed = progress?.confirmed || 0;
+  const translated = progress?.translated || 0;
+  const pending = Math.max(0, total - confirmed - translated);
+  const done = pre?.done || 0;
+  const percent = total ? Math.min(100, Math.round(done / total * 100)) : 0;
+  const left = Math.max(0, total - done);
+  const stopped = !running && (pre?.cancelled || (pre?.filled || 0) > 0);
+  const stat = (label, value) => h(
+    "div",
+    { className: "cait-pre-stat" },
+    h("span", { className: "cait-pre-stat-label" }, label),
+    h("span", { className: "cait-pre-stat-value" }, value)
+  );
+  return h(
+    "div",
+    { className: "cait-pre-pane" },
+    h(
+      "div",
+      { className: "cait-pre-stats" },
+      stat(t("pretranslate.total"), total),
+      stat(t("pretranslate.confirmed"), confirmed),
+      stat(t("pretranslate.translated"), translated),
+      stat(t("pretranslate.pending"), pending)
+    ),
+    running ? h(
+      "div",
+      null,
+      h("div", { className: "cait-pre-bar" }, h("span", { style: { width: percent + "%" } })),
+      h("div", { className: "cait-pre-line" }, t("pretranslate.running") + " " + done + "/" + total)
+    ) : null,
+    stopped && !running ? h(
+      "div",
+      { className: "cait-pre-line" },
+      t("pretranslate.stopped", { filled: pre?.filled || 0, left })
+    ) : null,
+    !running && pre?.failed ? h("div", { className: "cait-pre-line" }, t("pretranslate.failedLine", { count: pre.failed })) : null,
+    inboxDoc ? h("div", { className: "cait-pre-line" }, t("pretranslate.inboxHint")) : null,
+    h(
+      "div",
+      { className: "cait-pre-actions" },
+      running ? h(
+        "button",
+        { type: "button", className: "cait-btn cait-btn-ghost", onClick: onCancel },
+        t("pretranslate.cancel")
+      ) : h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn cait-btn-primary",
+          disabled: Boolean(busy) || !pending,
+          onClick: onStart
+        },
+        h(Icon, { name: "sparkles", size: 13 }),
+        stopped ? t("pretranslate.continue") : t("pretranslate.begin")
+      )
+    )
+  );
+}
 function CatPanel({
   t,
   doc,
@@ -7929,7 +8044,9 @@ function CatPanel({
   onApplyConcordance,
   busy,
   inboxDoc = false,
-  onPreTranslate,
+  pre,
+  onStartPreTranslate,
+  onCancelPreTranslate,
   onOpenReplace,
   onOpenBatch
 }) {
@@ -8008,10 +8125,10 @@ function CatPanel({
         "button",
         {
           type: "button",
-          className: "cait-tab cait-tab-action",
+          className: `cait-tab cait-tab-action${tab === "pre" && !collapsed ? " active" : ""}`,
           title: t("pretranslate.title"),
           disabled: Boolean(busy),
-          onClick: () => onPreTranslate?.()
+          onClick: () => pickTab("pre")
         },
         h(Icon, { name: "sparkles", size: 13 }),
         t("pretranslate.start")
@@ -8078,7 +8195,15 @@ function CatPanel({
     collapsed ? null : h(
       "div",
       { className: "cait-tabbody" },
-      tab === "tm" ? h(
+      tab === "pre" ? h(PreTranslatePane, {
+        t,
+        pre,
+        progress: doc?.progress || {},
+        busy,
+        inboxDoc,
+        onStart: onStartPreTranslate,
+        onCancel: onCancelPreTranslate
+      }) : tab === "tm" ? h(
         "div",
         null,
         h(
@@ -13276,6 +13401,7 @@ function ProjectDetail({
   onPickReport,
   onFinalizeDoc,
   onOpenQuote,
+  onOpenQuoteSettings,
   onRefreshAnalysis,
   onEditPreset,
   onOpenAiConsole,
@@ -13500,21 +13626,6 @@ function ProjectDetail({
                   }
                 },
                 doc.name
-              ),
-              h(
-                "button",
-                {
-                  type: "button",
-                  className: "cait-btn is-mini is-icon",
-                  title: t("projects.renameDoc"),
-                  "aria-label": t("projects.renameDoc"),
-                  disabled: Boolean(busy),
-                  onClick: (event) => {
-                    event.stopPropagation();
-                    onRenameDoc(doc);
-                  }
-                },
-                h(Icon, { name: "pencil", size: 13 })
               )
             ),
             h("td", null, statusChip(t, doc)),
@@ -13611,6 +13722,18 @@ function ProjectDetail({
                   {
                     type: "button",
                     className: "cait-btn is-mini is-icon",
+                    title: t("projects.renameDoc"),
+                    "aria-label": t("projects.renameDoc"),
+                    disabled: Boolean(busy),
+                    onClick: () => onRenameDoc(doc)
+                  },
+                  h(Icon, { name: "pencil", size: 13 })
+                ),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "cait-btn is-mini is-icon is-danger",
                     title: t("projects.deleteDoc"),
                     "aria-label": t("projects.deleteDoc"),
                     disabled: Boolean(busy),
@@ -13995,6 +14118,11 @@ function ProjectDetail({
             "button",
             { type: "button", className: "cait-btn", onClick: () => onOpenQuote(project) },
             t("projects.quoteByDoc")
+          ),
+          h(
+            "button",
+            { type: "button", className: "cait-btn cait-btn-ghost", onClick: () => onOpenQuoteSettings() },
+            t("projects.quoteSettings")
           )
         )
       ),
@@ -14251,18 +14379,6 @@ function AllDocuments({
                     className: "cait-proj-rowactions",
                     onClick: (event) => event.stopPropagation()
                   },
-                  h(
-                    "button",
-                    {
-                      type: "button",
-                      className: "cait-btn is-mini is-icon",
-                      title: t("projects.renameDoc"),
-                      "aria-label": t("projects.renameDoc"),
-                      disabled: Boolean(busy),
-                      onClick: () => onRenameDoc(doc)
-                    },
-                    h(Icon, { name: "pencil", size: 13 })
-                  ),
                   h(Menu, {
                     t,
                     label: t("projects.moveToProject"),
@@ -14299,6 +14415,18 @@ function AllDocuments({
                     {
                       type: "button",
                       className: "cait-btn is-mini is-icon",
+                      title: t("projects.renameDoc"),
+                      "aria-label": t("projects.renameDoc"),
+                      disabled: Boolean(busy),
+                      onClick: () => onRenameDoc(doc)
+                    },
+                    h(Icon, { name: "pencil", size: 13 })
+                  ),
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "cait-btn is-mini is-icon is-danger",
                       title: t("projects.deleteDoc"),
                       "aria-label": t("projects.deleteDoc"),
                       disabled: Boolean(busy),
@@ -14356,6 +14484,7 @@ function ProjectsPage({
   onFinalizeDoc,
   onQuoteDocuments,
   onDownloadQuote,
+  onOpenQuoteSettings,
   onDeleteDocument,
   onMoveDoc,
   onReorderDoc,
@@ -14470,6 +14599,7 @@ function ProjectsPage({
         onFinalizeDoc: (doc, projectRef) => setFinalizePick({ doc, project: projectRef }),
         onDeleteDoc: (doc, projectRef) => setDeletePick({ doc, project: projectRef }),
         onOpenQuote: (projectRef, whole = false) => setQuotePick({ project: projectRef, whole }),
+        onOpenQuoteSettings,
         onRefreshAnalysis,
         onEditPreset,
         onOpenAiConsole
@@ -14527,20 +14657,23 @@ function QuoteModal2({ t, busy, documents, onClose, onQuote, onDownload, project
   const calc = () => calcWith(picked);
   const csv = () => {
     if (!result) return;
-    const rows = [["document", "words", "characters", "subtotal"]];
+    const quoted = (value) => {
+      const text = String(value ?? "");
+      return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    };
+    const rows = [[t("projects.colDocument"), t("projects.quoteWords"), t("projects.quoteChars"), t("projects.quoteTotal")]];
     result.documents.forEach(
       (row) => rows.push([row.title || row.documentId, row.totalWords, row.totalCharacters, row.subtotal])
     );
-    rows.push([
-      "total",
-      result.totalWords,
-      result.totalCharacters,
-      result.total
-    ]);
+    rows.push([t("projects.quoteTotal"), result.totalWords, result.totalCharacters, result.total]);
     const pickedNames = picked.map((id) => list.find((doc) => doc.id === id)?.name).filter(Boolean);
     const base = picked.length === list.length && projectName ? projectName : pickedNames.length > 1 ? `${pickedNames[0]}等${pickedNames.length}篇` : pickedNames[0] || projectName || "quote";
     const safe = String(base).replace(/[\\/:*?"<>|]/g, "_");
-    onDownload(`${safe}-报价单.csv`, rows.map((row) => row.join(",")).join("\n"), "text/csv");
+    onDownload(
+      `${safe}-报价单.csv`,
+      `\uFEFF${rows.map((row) => row.map(quoted).join(",")).join("\r\n")}`,
+      "text/csv"
+    );
   };
   return h(
     Modal,
@@ -14572,7 +14705,7 @@ function QuoteModal2({ t, busy, documents, onClose, onQuote, onDownload, project
             "div",
             { key: row.documentId, className: "cait-quote-row" },
             h("span", { className: "cait-quote-rowname" }, row.title || row.documentId),
-            h("span", null, `${t("projects.quoteWords")} ${row.totalWords} · ${t("projects.quoteChars")} ${row.totalCharacters}`),
+            h("span", { className: "cait-quote-rowcount" }, `${t("projects.quoteWords")} ${row.totalWords} · ${t("projects.quoteChars")} ${row.totalCharacters}`),
             h("span", { className: "cait-quote-rowsub" }, `${row.subtotal} ${result.currency ?? ""}`)
           )
         )
@@ -14606,6 +14739,123 @@ function QuoteModal2({ t, busy, documents, onClose, onQuote, onDownload, project
         "button",
         { type: "button", className: "cait-btn cait-btn-primary", disabled: busy || !picked.length, onClick: calc },
         t("projects.quoteCalc")
+      )
+    )
+  );
+}
+function QuoteSettingsModal({ t, busy, state, onClose, onSave }) {
+  const [currency, setCurrency] = useState(String(state?.currency ?? "CNY"));
+  const [unit, setUnit] = useState(String(state?.unit ?? "per1000words"));
+  const [rate, setRate] = useState(String(state?.rate ?? 0));
+  const [minimum, setMinimum] = useState(String(state?.minimum ?? 0));
+  const [discounts, setDiscounts] = useState(() => ({ ...state?.discounts ?? {} }));
+  useEffect(() => {
+    setCurrency(String(state?.currency ?? "CNY"));
+    setUnit(String(state?.unit ?? "per1000words"));
+    setRate(String(state?.rate ?? 0));
+    setMinimum(String(state?.minimum ?? 0));
+    setDiscounts({ ...state?.discounts ?? {} });
+  }, [state]);
+  const buckets = state?.buckets ?? {};
+  const unitOptions = [
+    ["per1000words", t("quote.unitWords")],
+    ["per1000chars", t("quote.unitChars")],
+    ["perword", t("quote.unitPerWord")]
+  ];
+  const setDiscount = (key, value) => setDiscounts((current) => ({ ...current, [key]: Number(value) || 0 }));
+  return h(
+    Modal,
+    { title: t("projects.quoteSettings"), onClose, wide: true },
+    h("p", { className: "cait-mt-hint" }, t("projects.quoteSettingsHint")),
+    h(
+      "div",
+      { className: "cait-formgrid" },
+      h(
+        "label",
+        { className: "cait-field" },
+        h("span", null, t("quote.currency")),
+        h("input", {
+          className: "cait-input",
+          value: currency,
+          onChange: (event) => setCurrency(event.target.value)
+        })
+      ),
+      h(
+        "label",
+        { className: "cait-field" },
+        h("span", null, t("quote.unit")),
+        h(
+          "select",
+          { className: "cait-input", value: unit, onChange: (event) => setUnit(event.target.value) },
+          unitOptions.map(([value, label]) => h("option", { key: value, value }, label))
+        )
+      ),
+      h(
+        "label",
+        { className: "cait-field" },
+        h("span", null, t("quote.rate")),
+        h("input", {
+          className: "cait-input",
+          type: "number",
+          min: "0",
+          step: "0.01",
+          value: rate,
+          onChange: (event) => setRate(event.target.value)
+        })
+      ),
+      h(
+        "label",
+        { className: "cait-field" },
+        h("span", null, t("quote.minimum")),
+        h("input", {
+          className: "cait-input",
+          type: "number",
+          min: "0",
+          step: "0.01",
+          value: minimum,
+          onChange: (event) => setMinimum(event.target.value)
+        })
+      )
+    ),
+    h(
+      "div",
+      { className: "cait-formgrid" },
+      Object.keys(buckets).map(
+        (key) => h(
+          "label",
+          { key, className: "cait-field" },
+          h("span", null, `${buckets[key]} · ${t("quote.discount")}`),
+          h("input", {
+            className: "cait-input",
+            type: "number",
+            min: "0",
+            max: "2",
+            step: "0.05",
+            value: String(discounts[key] ?? ""),
+            onChange: (event) => setDiscount(key, event.target.value)
+          })
+        )
+      )
+    ),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("panel.cancel")),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn cait-btn-primary",
+          disabled: Boolean(busy),
+          onClick: () => onSave({
+            currency: currency.trim() || "CNY",
+            unit,
+            rate: Number(rate) || 0,
+            minimum: Number(minimum) || 0,
+            discounts
+          })
+        },
+        t("quote.save")
       )
     )
   );
@@ -15452,7 +15702,7 @@ function useWorkbenchController({ i18n, translate }) {
     });
     setView("libraries");
   };
-  const [pre, setPre] = useState({ running: false, done: 0, total: 0, filled: 0, failed: 0 });
+  const [pre, setPre] = useState({ running: false, cancelled: false, done: 0, total: 0, filled: 0, failed: 0 });
   const [qa, setQa] = useState(null);
   const [review, setReview] = useState(null);
   const [reviewBusy, setReviewBusy] = useState(false);
@@ -15619,6 +15869,7 @@ function useWorkbenchController({ i18n, translate }) {
     }
   };
   const preCancelRef = useRef(false);
+  const preConfirmedRef = useRef("");
   const reviewCancelRef = useRef(false);
   const reviewRunRef = useRef(0);
   const refreshUsage = async () => {
@@ -15649,6 +15900,7 @@ function useWorkbenchController({ i18n, translate }) {
     setModal({ type: "prefillConfirm", documentId: active.id, pending, route });
   };
   const confirmPrefill = async () => {
+    preConfirmedRef.current = data?.activeDocument?.id || "";
     setModal(null);
     await runPreTranslate(true);
   };
@@ -15673,7 +15925,7 @@ function useWorkbenchController({ i18n, translate }) {
   const runPreTranslate = async (force = false) => {
     const active = data?.activeDocument;
     if (!active || pre.running) return;
-    if (!force && inboxDocument(active)) {
+    if (!force && inboxDocument(active) && preConfirmedRef.current !== active.id) {
       await openPrefillConfirm();
       return;
     }
@@ -15681,6 +15933,7 @@ function useWorkbenchController({ i18n, translate }) {
     const initial = active.progress || { confirmed: 0, translated: 0, total: 0 };
     setPre({
       running: true,
+      cancelled: false,
       done: initial.confirmed + initial.translated,
       total: initial.total,
       filled: 0,
@@ -15716,7 +15969,7 @@ function useWorkbenchController({ i18n, translate }) {
     } catch (error) {
       report(error);
     } finally {
-      setPre((current) => ({ ...current, running: false }));
+      setPre((current) => ({ ...current, running: false, cancelled: preCancelRef.current }));
     }
   };
   const cancelPreTranslate = () => {
@@ -16902,6 +17155,27 @@ function useWorkbenchController({ i18n, translate }) {
       const quote = await rpc("quoteDocument", { documentId: doc.id });
       setQuoteData({ ...quote, client: doc.client || "", batch: doc.batch || "" });
       notify(t("quote.saved"));
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+    }
+  };
+  const openQuoteSettings = async () => {
+    setModal({ type: "quoteSettings" });
+    try {
+      setQuoteConfig(await rpc("quoteState"));
+    } catch (error) {
+      report(error);
+    }
+  };
+  const saveQuoteSettings = async (patch) => {
+    setBusy("quote");
+    try {
+      setQuoteConfig(await rpc("setQuote", patch));
+      notify(t("quote.saved"));
+      const projectId = projectsState?.project?.id;
+      if (projectId) await loadProjectDetail(projectId, { stale: true });
     } catch (error) {
       report(error);
     } finally {
@@ -18836,6 +19110,8 @@ function useWorkbenchController({ i18n, translate }) {
     runBatchOp,
     openQuote,
     saveQuote,
+    openQuoteSettings,
+    saveQuoteSettings,
     exportQuoteFile,
     saveDocLabels,
     testLocalMt,
@@ -19094,6 +19370,8 @@ function Workbench({ i18n, translate }) {
     runBatchOp,
     openQuote,
     saveQuote,
+    openQuoteSettings,
+    saveQuoteSettings,
     exportQuoteFile,
     saveDocLabels,
     testLocalMt,
@@ -19374,8 +19652,6 @@ function Workbench({ i18n, translate }) {
       onOpenDoc: requestOpenDocument,
       onCloseDoc: closeDocumentTab,
       pre,
-      onPreTranslate: () => startPreTranslate(),
-      onCancelPreTranslate: cancelPreTranslate,
       onOpenDelivery: openDelivery,
       onOpenBatch: openBatch,
       onOpenQuote: openQuote,
@@ -19439,6 +19715,7 @@ function Workbench({ i18n, translate }) {
       onDeleteDocument: deleteDocumentAction,
       onQuoteDocuments: quoteDocumentsAction,
       onDownloadQuote: downloadQuoteText,
+      onOpenQuoteSettings: openQuoteSettings,
       onMoveDoc: assignDocToProject,
       onReorderDoc: reorderDocument,
       onRefreshAnalysis: refreshProjectAnalysis,
@@ -19604,7 +19881,9 @@ function Workbench({ i18n, translate }) {
           tab,
           setTab,
           onOpenAiChat: () => openAiChat("chat"),
-          onPreTranslate: () => startPreTranslate(),
+          pre,
+          onStartPreTranslate: startPreTranslate,
+          onCancelPreTranslate: cancelPreTranslate,
           onOpenReplace: openReplace,
           onOpenBatch: openBatch,
           tmQuery,
@@ -19784,6 +20063,13 @@ function Workbench({ i18n, translate }) {
       onRefresh: openQuote,
       onExport: exportQuoteFile,
       onLabels: saveDocLabels,
+      onClose: () => setModal(null)
+    }) : null,
+    modal?.type === "quoteSettings" ? h(QuoteSettingsModal, {
+      t,
+      busy: Boolean(busy),
+      state: quoteConfig,
+      onSave: saveQuoteSettings,
       onClose: () => setModal(null)
     }) : null,
     modal?.type === "analysis" ? h(AnalysisModal, {

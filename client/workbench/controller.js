@@ -79,7 +79,7 @@ export function useWorkbenchController({ i18n, translate }) {
     })
     setView('libraries')
   }
-  const [pre, setPre] = useState({ running: false, done: 0, total: 0, filled: 0, failed: 0 })
+  const [pre, setPre] = useState({ running: false, cancelled: false, done: 0, total: 0, filled: 0, failed: 0 })
   const [qa, setQa] = useState(null)
   const [review, setReview] = useState(null)
   const [reviewBusy, setReviewBusy] = useState(false)
@@ -293,6 +293,8 @@ export function useWorkbenchController({ i18n, translate }) {
   }
 
   const preCancelRef = useRef(false)
+  // 未分类文档只需确认一次上下文，之后「继续」不再重复弹窗
+  const preConfirmedRef = useRef('')
   const reviewCancelRef = useRef(false)
   const reviewRunRef = useRef(0)
 
@@ -336,6 +338,7 @@ export function useWorkbenchController({ i18n, translate }) {
   }
 
   const confirmPrefill = async () => {
+    preConfirmedRef.current = data?.activeDocument?.id || ''
     setModal(null)
     await runPreTranslate(true)
   }
@@ -369,7 +372,7 @@ export function useWorkbenchController({ i18n, translate }) {
   const runPreTranslate = async (force = false) => {
     const active = data?.activeDocument
     if (!active || pre.running) return
-    if (!force && inboxDocument(active)) {
+    if (!force && inboxDocument(active) && preConfirmedRef.current !== active.id) {
       await openPrefillConfirm()
       return
     }
@@ -377,6 +380,7 @@ export function useWorkbenchController({ i18n, translate }) {
     const initial = active.progress || { confirmed: 0, translated: 0, total: 0 }
     setPre({
       running: true,
+      cancelled: false,
       done: initial.confirmed + initial.translated,
       total: initial.total,
       filled: 0,
@@ -412,7 +416,8 @@ export function useWorkbenchController({ i18n, translate }) {
     } catch (error) {
       report(error)
     } finally {
-      setPre((current) => ({ ...current, running: false }))
+      // 取消后保留已翻的数量，面板据此显示「本次已翻 X 段，剩余 Y 段」
+      setPre((current) => ({ ...current, running: false, cancelled: preCancelRef.current }))
     }
   }
 
@@ -1726,6 +1731,31 @@ export function useWorkbenchController({ i18n, translate }) {
       const quote = await rpc('quoteDocument', { documentId: doc.id })
       setQuoteData({ ...quote, client: doc.client || '', batch: doc.batch || '' })
       notify(t('quote.saved'))
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  // 报价参数（币种/单位/单价/最低收费/档位系数）在项目视图也要能改：
+  // 1.2.38 删掉「更多 → 报价」之后这个入口就没有了，这里补一个项目级入口。
+  const openQuoteSettings = async () => {
+    setModal({ type: 'quoteSettings' })
+    try {
+      setQuoteConfig(await rpc('quoteState'))
+    } catch (error) {
+      report(error)
+    }
+  }
+
+  const saveQuoteSettings = async (patch) => {
+    setBusy('quote')
+    try {
+      setQuoteConfig(await rpc('setQuote', patch))
+      notify(t('quote.saved'))
+      const projectId = projectsState?.project?.id
+      if (projectId) await loadProjectDetail(projectId, { stale: true })
     } catch (error) {
       report(error)
     } finally {
@@ -3897,6 +3927,8 @@ export function useWorkbenchController({ i18n, translate }) {
     runBatchOp,
     openQuote,
     saveQuote,
+    openQuoteSettings,
+    saveQuoteSettings,
     exportQuoteFile,
     saveDocLabels,
     testLocalMt,

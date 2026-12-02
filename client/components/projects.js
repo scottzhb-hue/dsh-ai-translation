@@ -462,6 +462,7 @@ function ProjectDetail({
   onPickReport,
   onFinalizeDoc,
   onOpenQuote,
+  onOpenQuoteSettings,
   onRefreshAnalysis,
   onEditPreset,
   onOpenAiConsole,
@@ -715,21 +716,6 @@ function ProjectDetail({
                     },
                     doc.name,
                   ),
-                  h(
-                    'button',
-                    {
-                      type: 'button',
-                      className: 'cait-btn is-mini is-icon',
-                      title: t('projects.renameDoc'),
-                      'aria-label': t('projects.renameDoc'),
-                      disabled: Boolean(busy),
-                      onClick: (event) => {
-                        event.stopPropagation()
-                        onRenameDoc(doc)
-                      },
-                    },
-                    h(Icon, { name: 'pencil', size: 13 }),
-                  ),
                 ),
                 h('td', null, statusChip(t, doc)),
                 h(
@@ -823,6 +809,18 @@ function ProjectDetail({
                       {
                         type: 'button',
                         className: 'cait-btn is-mini is-icon',
+                        title: t('projects.renameDoc'),
+                        'aria-label': t('projects.renameDoc'),
+                        disabled: Boolean(busy),
+                        onClick: () => onRenameDoc(doc),
+                      },
+                      h(Icon, { name: 'pencil', size: 13 }),
+                    ),
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'cait-btn is-mini is-icon is-danger',
                         title: t('projects.deleteDoc'),
                         'aria-label': t('projects.deleteDoc'),
                         disabled: Boolean(busy),
@@ -1235,6 +1233,11 @@ function ProjectDetail({
           { type: 'button', className: 'cait-btn', onClick: () => onOpenQuote(project) },
           t('projects.quoteByDoc'),
         ),
+        h(
+          'button',
+          { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: () => onOpenQuoteSettings() },
+          t('projects.quoteSettings'),
+        ),
       ),
     ),
     h(
@@ -1497,18 +1500,6 @@ function AllDocuments({
                         className: 'cait-proj-rowactions',
                         onClick: (event) => event.stopPropagation(),
                       },
-                      h(
-                        'button',
-                        {
-                          type: 'button',
-                          className: 'cait-btn is-mini is-icon',
-                          title: t('projects.renameDoc'),
-                          'aria-label': t('projects.renameDoc'),
-                          disabled: Boolean(busy),
-                          onClick: () => onRenameDoc(doc),
-                        },
-                        h(Icon, { name: 'pencil', size: 13 }),
-                      ),
                       h(Menu, {
                         t,
                         label: t('projects.moveToProject'),
@@ -1545,6 +1536,18 @@ function AllDocuments({
                         {
                           type: 'button',
                           className: 'cait-btn is-mini is-icon',
+                          title: t('projects.renameDoc'),
+                          'aria-label': t('projects.renameDoc'),
+                          disabled: Boolean(busy),
+                          onClick: () => onRenameDoc(doc),
+                        },
+                        h(Icon, { name: 'pencil', size: 13 }),
+                      ),
+                      h(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'cait-btn is-mini is-icon is-danger',
                           title: t('projects.deleteDoc'),
                           'aria-label': t('projects.deleteDoc'),
                           disabled: Boolean(busy),
@@ -1604,6 +1607,7 @@ function ProjectsPage({
   onFinalizeDoc,
   onQuoteDocuments,
   onDownloadQuote,
+  onOpenQuoteSettings,
   onDeleteDocument,
   onMoveDoc,
   onReorderDoc,
@@ -1723,6 +1727,7 @@ function ProjectsPage({
             onFinalizeDoc: (doc, projectRef) => setFinalizePick({ doc, project: projectRef }),
             onDeleteDoc: (doc, projectRef) => setDeletePick({ doc, project: projectRef }),
             onOpenQuote: (projectRef, whole = false) => setQuotePick({ project: projectRef, whole }),
+            onOpenQuoteSettings,
             onRefreshAnalysis,
             onEditPreset,
             onOpenAiConsole,
@@ -1800,16 +1805,16 @@ function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload, projectN
   const calc = () => calcWith(picked)
   const csv = () => {
     if (!result) return
-    const rows = [['document', 'words', 'characters', 'subtotal']]
+    // 1.2.42：表头改成中文并带 BOM，Excel 直接双击打开不会乱码；末行用「合计」。
+    const quoted = (value) => {
+      const text = String(value ?? '')
+      return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+    }
+    const rows = [[t('projects.colDocument'), t('projects.quoteWords'), t('projects.quoteChars'), t('projects.quoteTotal')]]
     result.documents.forEach((row) =>
       rows.push([row.title || row.documentId, row.totalWords, row.totalCharacters, row.subtotal]),
     )
-    rows.push([
-      'total',
-      result.totalWords,
-      result.totalCharacters,
-      result.total,
-    ])
+    rows.push([t('projects.quoteTotal'), result.totalWords, result.totalCharacters, result.total])
     const pickedNames = picked
       .map((id) => list.find((doc) => doc.id === id)?.name)
       .filter(Boolean)
@@ -1820,7 +1825,11 @@ function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload, projectN
           ? `${pickedNames[0]}等${pickedNames.length}篇`
           : pickedNames[0] || projectName || 'quote'
     const safe = String(base).replace(/[\\/:*?"<>|]/g, '_')
-    onDownload(`${safe}-报价单.csv`, rows.map((row) => row.join(',')).join('\n'), 'text/csv')
+    onDownload(
+      `${safe}-报价单.csv`,
+      `\uFEFF${rows.map((row) => row.map(quoted).join(',')).join('\r\n')}`,
+      'text/csv',
+    )
   }
   return h(
     Modal,
@@ -1849,7 +1858,7 @@ function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload, projectN
             result.documents.map((row) =>
               h('div', { key: row.documentId, className: 'cait-quote-row' },
                 h('span', { className: 'cait-quote-rowname' }, row.title || row.documentId),
-                h('span', null, `${t('projects.quoteWords')} ${row.totalWords} · ${t('projects.quoteChars')} ${row.totalCharacters}`),
+                h('span', { className: 'cait-quote-rowcount' }, `${t('projects.quoteWords')} ${row.totalWords} · ${t('projects.quoteChars')} ${row.totalCharacters}`),
                 h('span', { className: 'cait-quote-rowsub' }, `${row.subtotal} ${result.currency ?? ''}`),
               ),
             ),
@@ -1884,6 +1893,130 @@ function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload, projectN
         "button",
         { type: 'button', className: 'cait-btn cait-btn-primary', disabled: busy || !picked.length, onClick: calc },
         t('projects.quoteCalc'),
+      ),
+    ),
+  )
+}
+
+/**
+ * 报价参数：币种、计量单位、单价、最低收费与各匹配档位系数。
+ * 1.2.38 把「更多 → 报价」删掉之后，项目视图里就没有任何地方能改单价了，这里补一个入口。
+ */
+function QuoteSettingsModal({ t, busy, state, onClose, onSave }) {
+  const [currency, setCurrency] = useState(String(state?.currency ?? 'CNY'))
+  const [unit, setUnit] = useState(String(state?.unit ?? 'per1000words'))
+  const [rate, setRate] = useState(String(state?.rate ?? 0))
+  const [minimum, setMinimum] = useState(String(state?.minimum ?? 0))
+  const [discounts, setDiscounts] = useState(() => ({ ...(state?.discounts ?? {}) }))
+  useEffect(() => {
+    setCurrency(String(state?.currency ?? 'CNY'))
+    setUnit(String(state?.unit ?? 'per1000words'))
+    setRate(String(state?.rate ?? 0))
+    setMinimum(String(state?.minimum ?? 0))
+    setDiscounts({ ...(state?.discounts ?? {}) })
+  }, [state])
+  const buckets = state?.buckets ?? {}
+  const unitOptions = [
+    ['per1000words', t('quote.unitWords')],
+    ['per1000chars', t('quote.unitChars')],
+    ['perword', t('quote.unitPerWord')],
+  ]
+  const setDiscount = (key, value) =>
+    setDiscounts((current) => ({ ...current, [key]: Number(value) || 0 }))
+  return h(
+    Modal,
+    { title: t('projects.quoteSettings'), onClose, wide: true },
+    h('p', { className: 'cait-mt-hint' }, t('projects.quoteSettingsHint')),
+    h(
+      'div',
+      { className: 'cait-formgrid' },
+      h(
+        'label',
+        { className: 'cait-field' },
+        h('span', null, t('quote.currency')),
+        h('input', {
+          className: 'cait-input',
+          value: currency,
+          onChange: (event) => setCurrency(event.target.value),
+        }),
+      ),
+      h(
+        'label',
+        { className: 'cait-field' },
+        h('span', null, t('quote.unit')),
+        h(
+          'select',
+          { className: 'cait-input', value: unit, onChange: (event) => setUnit(event.target.value) },
+          unitOptions.map(([value, label]) => h('option', { key: value, value }, label)),
+        ),
+      ),
+      h(
+        'label',
+        { className: 'cait-field' },
+        h('span', null, t('quote.rate')),
+        h('input', {
+          className: 'cait-input',
+          type: 'number',
+          min: '0',
+          step: '0.01',
+          value: rate,
+          onChange: (event) => setRate(event.target.value),
+        }),
+      ),
+      h(
+        'label',
+        { className: 'cait-field' },
+        h('span', null, t('quote.minimum')),
+        h('input', {
+          className: 'cait-input',
+          type: 'number',
+          min: '0',
+          step: '0.01',
+          value: minimum,
+          onChange: (event) => setMinimum(event.target.value),
+        }),
+      ),
+    ),
+    h(
+      'div',
+      { className: 'cait-formgrid' },
+      Object.keys(buckets).map((key) =>
+        h(
+          'label',
+          { key, className: 'cait-field' },
+          h('span', null, `${buckets[key]} · ${t('quote.discount')}`),
+          h('input', {
+            className: 'cait-input',
+            type: 'number',
+            min: '0',
+            max: '2',
+            step: '0.05',
+            value: String(discounts[key] ?? ''),
+            onChange: (event) => setDiscount(key, event.target.value),
+          }),
+        ),
+      ),
+    ),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('panel.cancel')),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-btn cait-btn-primary',
+          disabled: Boolean(busy),
+          onClick: () =>
+            onSave({
+              currency: currency.trim() || 'CNY',
+              unit,
+              rate: Number(rate) || 0,
+              minimum: Number(minimum) || 0,
+              discounts,
+            }),
+        },
+        t('quote.save'),
       ),
     ),
   )
@@ -2139,4 +2272,4 @@ function ProjectUnsaved({ t, onChoose }) {
   )
 }
 
-export { ProjectsPage, ProjectPicker, ProjectUnsaved }
+export { ProjectsPage, ProjectPicker, ProjectUnsaved, QuoteSettingsModal }

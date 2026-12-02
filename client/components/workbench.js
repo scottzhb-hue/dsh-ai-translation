@@ -29,7 +29,7 @@ import {
   PrefillConfirmModal,
 } from './dialogs.js'
 import { DeliveryModal, BatchModal, QuoteModal } from './workflow.js'
-import { ProjectsPage, ProjectPicker, ProjectUnsaved } from './projects.js'
+import { ProjectsPage, ProjectPicker, ProjectUnsaved, QuoteSettingsModal } from './projects.js'
 import { AiConsoleModal, ProjectRequiredModal } from './ai-console.js'
 import { useWorkbenchController } from '../workbench/controller.js'
 import { UsageModal } from './usage.js'
@@ -200,6 +200,8 @@ function Workbench({ i18n, translate }) {
     runBatchOp,
     openQuote,
     saveQuote,
+    openQuoteSettings,
+    saveQuoteSettings,
     exportQuoteFile,
     saveDocLabels,
     testLocalMt,
@@ -497,8 +499,6 @@ function Workbench({ i18n, translate }) {
       onOpenDoc: requestOpenDocument,
       onCloseDoc: closeDocumentTab,
       pre,
-      onPreTranslate: () => startPreTranslate(),
-      onCancelPreTranslate: cancelPreTranslate,
       onOpenDelivery: openDelivery,
       onOpenBatch: openBatch,
       onOpenQuote: openQuote,
@@ -565,6 +565,7 @@ function Workbench({ i18n, translate }) {
           onDeleteDocument: deleteDocumentAction,
           onQuoteDocuments: quoteDocumentsAction,
           onDownloadQuote: downloadQuoteText,
+          onOpenQuoteSettings: openQuoteSettings,
           onMoveDoc: assignDocToProject,
           onReorderDoc: reorderDocument,
           onRefreshAnalysis: refreshProjectAnalysis,
@@ -744,7 +745,9 @@ function Workbench({ i18n, translate }) {
                   tab,
                   setTab,
                   onOpenAiChat: () => openAiChat('chat'),
-                  onPreTranslate: () => startPreTranslate(),
+                  pre,
+                  onStartPreTranslate: startPreTranslate,
+                  onCancelPreTranslate: cancelPreTranslate,
                   onOpenReplace: openReplace,
                   onOpenBatch: openBatch,
                   tmQuery,
@@ -947,6 +950,15 @@ function Workbench({ i18n, translate }) {
               onRefresh: openQuote,
               onExport: exportQuoteFile,
               onLabels: saveDocLabels,
+              onClose: () => setModal(null),
+            })
+          : null,
+        modal?.type === 'quoteSettings'
+          ? h(QuoteSettingsModal, {
+              t,
+              busy: Boolean(busy),
+              state: quoteConfig,
+              onSave: saveQuoteSettings,
               onClose: () => setModal(null),
             })
           : null,

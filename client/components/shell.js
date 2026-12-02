@@ -95,12 +95,31 @@ function DocTabs({ t, documents, activeId, busy, onOpen, onClose, onNew }) {
         h(Icon, { name: 'close', size: 11 }),
       ),
     )
+  // 标签条自己是一个横向滚动容器，下拉浮层必须放在它外面，
+  // 否则 position:absolute 的菜单会被 overflow-x:auto 裁掉（1.2.42 修复）。
   return h(
     'div',
-    { className: 'cait-doctabs', role: 'tablist', 'aria-label': t('tabs.title') },
-    active
-      ? renderTab(active, others.length ? ' is-current' : '')
-      : null,
+    { className: 'cait-doctabs-wrap' },
+    h(
+      'div',
+      { className: 'cait-doctabs', role: 'tablist', 'aria-label': t('tabs.title') },
+      active ? renderTab(active, others.length ? ' is-current' : '') : null,
+      onNew
+        ? h(
+            'button',
+            {
+              type: 'button',
+              className: 'cait-doctab-new',
+              title: t('tabs.new'),
+              'aria-label': t('tabs.new'),
+              disabled: Boolean(busy),
+              onClick: onNew,
+            },
+            h(Icon, { name: 'plus', size: 13 }),
+            h('span', null, t('tabs.new')),
+          )
+        : null,
+    ),
     others.length
       ? h(
           'div',
@@ -164,21 +183,6 @@ function DocTabs({ t, documents, activeId, busy, onOpen, onClose, onNew }) {
                 ),
               )
             : null,
-        )
-      : null,
-    onNew
-      ? h(
-          'button',
-          {
-            type: 'button',
-            className: 'cait-doctab-new',
-            title: t('tabs.new'),
-            'aria-label': t('tabs.new'),
-            disabled: Boolean(busy),
-            onClick: onNew,
-          },
-          h(Icon, { name: 'plus', size: 13 }),
-          h('span', null, t('tabs.new')),
         )
       : null,
   )
@@ -413,12 +417,9 @@ function Topbar({
   onOpenAiConsole,
   onOpenDoc,
   onCloseDoc,
-  pre,
-  onPreTranslate,
   onOpenDelivery,
   onOpenBatch,
   onOpenQuote,
-  onCancelPreTranslate,
   onReplace,
   inboxDoc,
   view,
@@ -531,25 +532,6 @@ function Topbar({
           )
         : null,
       h(UsageBadge, { t, usage, onOpen: onUsage, disabled: !usage }),
-      documentsView && pre && pre.running
-        ? h(
-            'span',
-            { className: 'cait-pre-status', title: t('pretranslate.running') },
-            h(Spinner),
-            h('span', null, `${t('pretranslate.running')} ${pre.done}/${pre.total}`),
-            h(
-              'button',
-              {
-                type: 'button',
-                className: 'cait-iconbtn',
-                title: t('pretranslate.cancel'),
-                'aria-label': t('pretranslate.cancel'),
-                onClick: onCancelPreTranslate,
-              },
-              h(Icon, { name: 'close', size: 13 }),
-            ),
-          )
-        : null,
       canCreateHere
         ? h(
             'button',

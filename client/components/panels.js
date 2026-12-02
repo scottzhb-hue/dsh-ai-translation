@@ -2,6 +2,80 @@ import { h, useEffect, useRef, useState } from '../react.js'
 import { Icon } from './base.js'
 import { TmMatchCard } from './editor.js'
 
+// 1.2.43: 预翻译改成 CAT 面板里的功能页。客户端逐块调用 preTranslate，
+// 每块落盘，所以取消天然保留已翻部分；这里只负责把进度与结果展示出来。
+function PreTranslatePane({ t, pre, progress, busy, inboxDoc, onStart, onCancel }) {
+  const running = Boolean(pre?.running)
+  const total = progress?.total || 0
+  const confirmed = progress?.confirmed || 0
+  const translated = progress?.translated || 0
+  const pending = Math.max(0, total - confirmed - translated)
+  const done = pre?.done || 0
+  const percent = total ? Math.min(100, Math.round((done / total) * 100)) : 0
+  const left = Math.max(0, total - done)
+  const stopped = !running && (pre?.cancelled || (pre?.filled || 0) > 0)
+  const stat = (label, value) => h(
+    'div',
+    { className: 'cait-pre-stat' },
+    h('span', { className: 'cait-pre-stat-label' }, label),
+    h('span', { className: 'cait-pre-stat-value' }, value),
+  )
+  return h(
+    'div',
+    { className: 'cait-pre-pane' },
+    h(
+      'div',
+      { className: 'cait-pre-stats' },
+      stat(t('pretranslate.total'), total),
+      stat(t('pretranslate.confirmed'), confirmed),
+      stat(t('pretranslate.translated'), translated),
+      stat(t('pretranslate.pending'), pending),
+    ),
+    running
+      ? h(
+          'div',
+          null,
+          h('div', { className: 'cait-pre-bar' }, h('span', { style: { width: percent + '%' } })),
+          h('div', { className: 'cait-pre-line' }, t('pretranslate.running') + ' ' + done + '/' + total),
+        )
+      : null,
+    stopped && !running
+      ? h(
+          'div',
+          { className: 'cait-pre-line' },
+          t('pretranslate.stopped', { filled: pre?.filled || 0, left }),
+        )
+      : null,
+    !running && pre?.failed
+      ? h('div', { className: 'cait-pre-line' }, t('pretranslate.failedLine', { count: pre.failed }))
+      : null,
+    inboxDoc
+      ? h('div', { className: 'cait-pre-line' }, t('pretranslate.inboxHint'))
+      : null,
+    h(
+      'div',
+      { className: 'cait-pre-actions' },
+      running
+        ? h(
+            'button',
+            { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onCancel },
+            t('pretranslate.cancel'),
+          )
+        : h(
+            'button',
+            {
+              type: 'button',
+              className: 'cait-btn cait-btn-primary',
+              disabled: Boolean(busy) || !pending,
+              onClick: onStart,
+            },
+            h(Icon, { name: 'sparkles', size: 13 }),
+            stopped ? t('pretranslate.continue') : t('pretranslate.begin'),
+          ),
+    ),
+  )
+}
+
 function CatPanel({
   t,
   doc,
@@ -54,7 +128,9 @@ function CatPanel({
   onApplyConcordance,
   busy,
   inboxDoc = false,
-  onPreTranslate,
+  pre,
+  onStartPreTranslate,
+  onCancelPreTranslate,
   onOpenReplace,
   onOpenBatch,
 }) {
@@ -147,10 +223,10 @@ function CatPanel({
         'button',
         {
           type: 'button',
-          className: 'cait-tab cait-tab-action',
+          className: `cait-tab cait-tab-action${tab === 'pre' && !collapsed ? ' active' : ''}`,
           title: t('pretranslate.title'),
           disabled: Boolean(busy),
-          onClick: () => onPreTranslate?.(),
+          onClick: () => pickTab('pre'),
         },
         h(Icon, { name: 'sparkles', size: 13 }),
         t('pretranslate.start'),
@@ -219,7 +295,17 @@ function CatPanel({
       : h(
       'div',
       { className: 'cait-tabbody' },
-      tab === 'tm'
+      tab === 'pre'
+        ? h(PreTranslatePane, {
+            t,
+            pre,
+            progress: doc?.progress || {},
+            busy,
+            inboxDoc,
+            onStart: onStartPreTranslate,
+            onCancel: onCancelPreTranslate,
+          })
+        : tab === 'tm'
         ? h(
             'div',
             null,
