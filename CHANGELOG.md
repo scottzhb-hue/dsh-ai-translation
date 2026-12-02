@@ -8,6 +8,13 @@ All notable changes to this fork of CAIT are documented here. The project follow
 > （作者 Jovi Lecca，Apache-2.0）；上游插件的版本更新记录不在本仓库维护，
 > 请访问上游仓库：<https://github.com/JoviLecca/dsh-CAIT>。
 
+## [1.2.45] - 2026-12-02
+
+### Changed
+- 移到项目时提前标出语言对不同、会被拒绝的项目，并在行内显示该项目语言对，不必先提交再读错误提示。
+
+### Notes
+- 服务端的语言对锁死（创建后不可改、项目内导入强制沿用项目语言、混合方向禁止进同一项目）在 1.2.44 之前已生效，本轮只补界面提示与回归测试。
 ## [1.2.44] - 2026-12-02
 
 ### Added

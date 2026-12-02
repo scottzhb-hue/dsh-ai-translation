@@ -1099,6 +1099,7 @@ var ZH = {
   "toast.importCancelled": "已取消导入：成功 {done} 篇，剩余 {rest} 篇未导入",
   "projects.assignedMany": "已加入项目（{count} 篇）",
   "projects.pickMany": "把 {count} 篇文档放入：",
+  "projects.langMismatchPick": "语言对不同，不能加入",
   "modal.import.skipped": "{count} 个文件已跳过：{names}",
   "modal.import.nameNote": "已选择 {count} 个文件，名称在下方列表里逐个确认或修改。",
   "modal.import.listHint": "已识别 {count} 个文件，取消勾选可跳过；名称与语言确认后再导入。",
@@ -1552,6 +1553,7 @@ var EN = {
   "toast.importCancelled": "Import cancelled: {done} added, {rest} skipped",
   "projects.assignedMany": "Added to the project ({count} documents)",
   "projects.pickMany": "Put {count} documents into:",
+  "projects.langMismatchPick": "different language pair",
   "modal.import.skipped": "{count} file(s) skipped: {names}",
   "modal.import.nameNote": "{count} files selected. Confirm or edit each name in the list below.",
   "modal.import.listHint": "{count} file(s) detected. Uncheck to skip; confirm names and languages before importing.",
@@ -2005,6 +2007,7 @@ var JA = {
   "toast.importCancelled": "取り込みを中止しました：{done} 件を追加、残り {rest} 件",
   "projects.assignedMany": "プロジェクトに追加しました（{count} 件）",
   "projects.pickMany": "{count} 件の文書の追加先：",
+  "projects.langMismatchPick": "言語ペアが違うため追加できません",
   "modal.import.skipped": "{count} 件をスキップしました：{names}",
   "modal.import.nameNote": "{count} 件を選択しました。名前は下の一覧で確認・変更できます。",
   "modal.import.listHint": "{count} 件を認識しました。チェックを外すとスキップします。名前と言語を確認してから取り込んでください。",
@@ -4773,6 +4776,9 @@ var CSS = `
 .cait-report-pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .cait-proj-addmore{margin:4px 0 0}
 .cait-proj-addmore summary{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:13px;font-weight:500;color:var(--dsw-alias-label-primary)}
+.cait-check.is-disabled{opacity:.55}
+.cait-pick-pair{font-style:normal;font-size:11.5px;opacity:.75}
+.cait-pick-pair.is-warn{color:#f0a04b;opacity:1}
 .cait-proj-picklist{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto;margin:8px 0}
 .cait-section-title{margin:8px 0 2px;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--dsw-alias-label-secondary)}
 .cait-check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:180px;overflow:auto}
@@ -15095,6 +15101,8 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
   if (!pick) return null;
   const projects = pick.projects ?? [];
   const many = documentIds.length > 1;
+  const wanted = Array.isArray(pick.languages) ? pick.languages.filter(Boolean) : [];
+  const allows = (project) => !wanted.length || !project.sourceLang || !project.targetLang || wanted.every((pair) => pair === project.sourceLang + ">" + project.targetLang);
   return h(
     Modal,
     { title: t("projects.assignTitle"), onClose },
@@ -15127,14 +15135,21 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
           { key: project.id },
           h(
             "label",
-            { className: "cait-check" },
+            { className: allows(project) ? "cait-check" : "cait-check is-disabled" },
             h("input", {
               type: "radio",
               name: "project-pick",
               checked: projectId === project.id,
+              disabled: !allows(project),
               onChange: () => setProjectId(project.id)
             }),
-            h("span", null, `${project.name} · ${project.documents} ${t("projects.docsUnit")}`)
+            h(
+              "span",
+              null,
+              project.name + " · " + project.documents + " " + t("projects.docsUnit"),
+              project.sourceLang && project.targetLang ? h("em", { className: "cait-pick-pair" }, " · " + project.sourceLang + " → " + project.targetLang) : null,
+              allows(project) ? null : h("em", { className: "cait-pick-pair is-warn" }, " · " + t("projects.langMismatchPick"))
+            )
           )
         )
       )
@@ -18013,9 +18028,17 @@ function useWorkbenchController({ i18n, translate }) {
   const openProjectPicker = async ({ documentId, documentIds, name, afterBrief = false }) => {
     try {
       const list = await rpc("projectsList");
+      const languageIds = [...documentIds || [], ...documentId ? [documentId] : []];
+      const docById = new Map((data?.documents || []).map((item) => [item.id, item]));
+      const languages = [
+        ...new Set(
+          languageIds.map((id) => docById.get(id)).filter(Boolean).map((item) => item.sourceLang + ">" + item.targetLang)
+        )
+      ];
       setProjectPick({
         documentId,
         documentIds: documentIds || [],
+        languages,
         name,
         afterBrief,
         projects: list.projects,

@@ -732,6 +732,9 @@ const CSS = `
 .cait-report-pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .cait-proj-addmore{margin:4px 0 0}
 .cait-proj-addmore summary{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:13px;font-weight:500;color:var(--dsw-alias-label-primary)}
+.cait-check.is-disabled{opacity:.55}
+.cait-pick-pair{font-style:normal;font-size:11.5px;opacity:.75}
+.cait-pick-pair.is-warn{color:#f0a04b;opacity:1}
 .cait-proj-picklist{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto;margin:8px 0}
 .cait-section-title{margin:8px 0 2px;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--dsw-alias-label-secondary)}
 .cait-check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:180px;overflow:auto}

@@ -2159,6 +2159,14 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
   if (!pick) return null
   const projects = pick.projects ?? []
   const many = documentIds.length > 1
+  // 1.2.45：语言对在项目创建时锁死，把不同方向的文档加进去会被服务端拒绝。
+  // 这里提前把「进不去」的项目标灰，用户不用先撞一次错误提示。
+  const wanted = Array.isArray(pick.languages) ? pick.languages.filter(Boolean) : []
+  const allows = (project) =>
+    !wanted.length ||
+    !project.sourceLang ||
+    !project.targetLang ||
+    wanted.every((pair) => pair === project.sourceLang + '>' + project.targetLang)
   return h(
     Modal,
     { title: t('projects.assignTitle'), onClose },
@@ -2193,14 +2201,25 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
             { key: project.id },
             h(
               'label',
-              { className: 'cait-check' },
+              { className: allows(project) ? 'cait-check' : 'cait-check is-disabled' },
               h('input', {
                 type: 'radio',
                 name: 'project-pick',
                 checked: projectId === project.id,
+                disabled: !allows(project),
                 onChange: () => setProjectId(project.id),
               }),
-              h('span', null, `${project.name} · ${project.documents} ${t('projects.docsUnit')}`),
+              h(
+                'span',
+                null,
+                project.name + ' · ' + project.documents + ' ' + t('projects.docsUnit'),
+                project.sourceLang && project.targetLang
+                  ? h('em', { className: 'cait-pick-pair' }, ' · ' + project.sourceLang + ' → ' + project.targetLang)
+                  : null,
+                allows(project)
+                  ? null
+                  : h('em', { className: 'cait-pick-pair is-warn' }, ' · ' + t('projects.langMismatchPick')),
+              ),
             ),
           ),
         ),

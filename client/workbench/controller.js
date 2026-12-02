@@ -2611,9 +2611,20 @@ export function useWorkbenchController({ i18n, translate }) {
   const openProjectPicker = async ({ documentId, documentIds, name, afterBrief = false }) => {
     try {
       const list = await rpc('projectsList')
+      const languageIds = [...(documentIds || []), ...(documentId ? [documentId] : [])]
+      const docById = new Map((data?.documents || []).map((item) => [item.id, item]))
+      const languages = [
+        ...new Set(
+          languageIds
+            .map((id) => docById.get(id))
+            .filter(Boolean)
+            .map((item) => item.sourceLang + '>' + item.targetLang),
+        ),
+      ]
       setProjectPick({
         documentId,
         documentIds: documentIds || [],
+        languages,
         name,
         afterBrief,
         projects: list.projects,
