@@ -98,6 +98,12 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **Preset fields are six stacked collapsible cards** (Subject / Audience / Tone / Notes / Do-not-translate / Style sample), each with a summary line, all inside the "Preset fields" fold.
 - Field and learning-section labels renamed; the staging note now lists supported vs unavailable actions.
 
+#### 1.2.44 — import preview list, per-file names and source-language detection
+
+- Choosing files now lists every file before importing: uncheck to skip, rename in place (the name keeps its extension by default). The single "document name" box no longer covers a whole batch.
+- The source language is detected from the script (CJK/Russian/Arabic…) and Latin stopword voting, and proposed; low-confidence guesses are marked. Inside a project, a mismatch with the project's source language is flagged per file.
+- Duplicate detection compares content fingerprints only, so renaming a file does not create a second copy of the same source.
+
 #### 1.2.43 — the pre-translation panel and main-content import (includes 1.2.42)
 
 - Pre-translation moved inside the CAT assistant: opening the "Pre-translate" tab expands a pane with four counters (segments / confirmed / pre-translated / pending), a progress bar and stop. Stopping keeps the pane open and reports how many segments were filled and how many are left, with a "Continue" button; filled segments are already saved.
