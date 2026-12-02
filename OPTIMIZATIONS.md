@@ -1,6 +1,6 @@
 # dsh-ai-translation 本地优化清单
 
-> 发布名：`@scottzhb-hue/dsh-ai-translation@1.2.41`
+> 发布名：`@scottzhb-hue/dsh-ai-translation@1.2.43`
 > 上游：CAIT `dsh-cait@1.1.8`（作者 Jovi Lecca，Apache-2.0）→ 本分支 <https://github.com/scottzhb-hue/dsh-ai-translation>
 > 基线：DSH Desktop `0.2.2-rc.5`，profile `desktop`，数据目录 `%USERPROFILE%\.dsh\cait\`
 > 最后更新：2026-12-01
@@ -9,7 +9,7 @@
 
 ### 术语约定
 
-本文的表格、文件地图与维护须知以**当前版本（1.2.41）的界面用词**为准：翻译记忆库（早期章节称「记忆库」）、AI 翻译（早期称「机器翻译」「MT」）、本地端点（早期称「本地 MT」）、图像识别路由（早期称「识图包装」）、AI 助理（早期称「AI 助手」「agent」）、已译待确认（早期称「已翻译」）。
+本文的表格、文件地图与维护须知以**当前版本（1.2.43）的界面用词**为准：翻译记忆库（早期章节称「记忆库」）、AI 翻译（早期称「机器翻译」「MT」）、本地端点（早期称「本地 MT」）、图像识别路由（早期称「识图包装」）、AI 助理（早期称「AI 助手」「agent」）、已译待确认（早期称「已翻译」）。
 
 第一至八章按时间记录当时的做法，保留原文用词；涉及现名的条目用「现「…」」或「原「…」」标注，不追溯改写历史结论。
 
@@ -873,6 +873,8 @@
 | 1.2.39 | 预翻译 / 查找替换 / 批量移入 CAT 助手 | 51 |
 | 1.2.40 | 语言名、单标签条、改名回显、导入判重与 HTML 文本 | 52 |
 | 1.2.41 | 定稿同梱 zip、整项目报价、文档删除、MHTML 导入 | 53 |
+| 1.2.42 | 下拉浮层、行尾按钮、报价设置、HTML/MHTML 只取正文 | 54 |
+| 1.2.43 | 预翻译改成 CAT 面板功能页 | 55 |
 
 
 更早的版本（1.0.1–1.1.1）见 `CHANGELOG.md`。
@@ -945,3 +947,15 @@
 - 做法：`file-ops.js` 新增 `exportBundle({documentId, formats})`（`createZip` 打包，`api.js` 转 base64），定稿改走它；`FinalizeModal` 用 `||` 而不是 `??` 回退项目值；`QuoteModal` 增加整项目、文件名规则与「字数 / 字符」分列；新增 `DocDeleteModal` 与 `deleteDocumentAction`（`deleteDocument` 或 `assignDocumentProject` 到未分类）；`formats.js` 新增 `parseMhtml`（MIME 分段 + base64/quoted-printable 解码后交给 `parseHtml`）并注册进 `STRUCTURED_FORMATS`。
 - 边界：MHTML 内嵌图片（cid:）不处理；删除不可恢复，只有项目内可选移到未分类；报价文件名里的非法字符替换为下划线。
 
+### 54 1.2.42：正文提取与表格行整理
+
+- 问题：HTML 导入把整页导航切成句段；「其余 N 个」下拉点了没反应；「所有文档」长标题不换行；报价入口在 1.2.38 删掉「更多」后是断的；报价单 CSV 在 Excel 里乱码。
+- 做法：`lib/html.js` 新增 `pickMainContent`，按 `#Content` / `.Artical_Content` / `article` / `main` 认正文，并用「≥300 字，或虽短但占整页一半以上」的双阈值避免把小侧栏当正文；`parseHtmlBlocks(input, { main })` 支持过滤噪声块；`parseMhtml` 逐段比较内嵌 HTML 取最长正文。`shell.js` 把下拉浮层移出横向滚动容器；`styles.js` 统一放开表格换行；`projects.js` 行尾统一六个动作并新增 `QuoteSettingsModal`；CSV 改中文表头 + BOM。
+- 边界：行内格式（加粗、链接）仍不保留；正文识别失败时回退整页并给 `html.mainFallback` 警告；报价设置是全局配置，不随项目走。
+
+
+### 55 1.2.43：预翻译改 CAT 面板功能页
+
+- 问题：预翻译一直是独立弹窗，1.2.39 把入口搬进 CAT 助手后，点标签仍是弹窗；顶栏还留着一条进度条。
+- 做法：`panels.js` 的「预翻译」标签改为真实标签页，新增 `PreTranslatePane`（四个计数器、进度条、停止 / 继续）；`controller.js` 的 `pre` 状态增加 `cancelled`，停止后保留本次已翻数量；未分类文档确认过一次后记在 `preConfirmedRef`，继续时不再重复弹窗；`shell.js` 删除顶栏进度条。
+- 边界：服务端 `preTranslate` 未变（仍是客户端逐块驱动、每块落盘）；面板不持久化展开状态；停止后「继续」从文档开头重新扫描，服务端自动跳过已有译文。

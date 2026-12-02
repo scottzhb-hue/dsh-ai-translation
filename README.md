@@ -98,6 +98,13 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **Preset fields are six stacked collapsible cards** (Subject / Audience / Tone / Notes / Do-not-translate / Style sample), each with a summary line, all inside the "Preset fields" fold.
 - Field and learning-section labels renamed; the staging note now lists supported vs unavailable actions.
 
+#### 1.2.43 — the pre-translation panel and main-content import (includes 1.2.42)
+
+- Pre-translation moved inside the CAT assistant: opening the "Pre-translate" tab expands a pane with four counters (segments / confirmed / pre-translated / pending), a progress bar and stop. Stopping keeps the pane open and reports how many segments were filled and how many are left, with a "Continue" button; filled segments are already saved.
+- HTML and MHTML import now keeps only the main article: navigation, footers and related lists are dropped, a short main container is still accepted when it covers more than half the page (typical for MHTML inner frames), and falling back to the whole page adds a "main area not recognised" notice.
+- Quote settings came back to the project page (currency, unit, rate, minimum, five discount buckets); exported quote CSV uses Chinese headers with a BOM.
+- Row actions on both document tables are now "order / move / finalize / report / export / rename / delete", with a visible danger style for delete; long titles wrap instead of pushing the next column.
+
 #### 1.2.41 — finalize bundle, whole-project quotes, document delete, MHTML import
 
 - Finalize: client / batch now fall back to the project settings; ticking the bilingual export packs the target file and the bilingual file into one zip.
