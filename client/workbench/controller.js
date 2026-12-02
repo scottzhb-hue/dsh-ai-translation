@@ -2499,7 +2499,7 @@ export function useWorkbenchController({ i18n, translate }) {
     downloadFile(filename, content, mime)
   }
 
-  const finalizeDocument = async ({ documentId, format, client, batch }) => {
+  const finalizeDocument = async ({ documentId, format, bilingualFormat, client, batch }) => {
     if (!documentId || !format) return
     setBusy('finalize')
     try {
@@ -2508,10 +2508,37 @@ export function useWorkbenchController({ i18n, translate }) {
         client: String(client ?? '').trim(),
         batch: String(batch ?? '').trim(),
       })
-      const result = await rpc('exportDocument', { documentId, format })
+      // 勾了「同时导出双语对照」就一次导两份、打成一个 zip，只弹一次保存框。
+      const formats = bilingualFormat ? [format, bilingualFormat] : [format]
+      const result = await rpc('exportBundle', { documentId, formats })
       const content = result.encoding === 'base64' ? decodeBase64(result.content) : result.content
       downloadFile(result.filename, content, result.mime)
       notify(t('toast.exported'))
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  /** 删除文档：彻底删除，或先从项目里移到未分类（后者可在项目详情页选）。 */
+  const deleteDocumentAction = async (document, mode = 'permanent') => {
+    const documentId = document?.id || document?.documentId || document
+    if (!documentId) return
+    setBusy('doc-delete')
+    try {
+      if (mode === 'inbox') {
+        await rpc('assignDocumentProject', { documentId, projectId: 'project_inbox' })
+        notify(t('projects.movedToInbox'))
+      } else {
+        await rpc('deleteDocument', { documentId })
+        notify(t('projects.docDeleted'))
+      }
+      await refreshState()
+      const projectId = document?.projectId
+      if (projectId && projectId !== 'project_inbox') {
+        await loadProjectDetail(projectId, { stale: true })
+      }
     } catch (error) {
       report(error)
     } finally {
@@ -3926,6 +3953,7 @@ export function useWorkbenchController({ i18n, translate }) {
     downloadDocumentReport,
     exportDocumentAs,
     finalizeDocument,
+    deleteDocumentAction,
     quoteDocumentsAction,
     downloadQuoteText,
     openProjectPicker,

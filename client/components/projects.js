@@ -466,6 +466,7 @@ function ProjectDetail({
   onEditPreset,
   onOpenAiConsole,
   onRenameDoc,
+  onDeleteDoc,
 }) {
   const project = state?.project ?? null
   const analysis = state?.analysis ?? null
@@ -817,6 +818,18 @@ function ProjectDetail({
                         onClick: () => onExportDoc(doc.id, format),
                       })),
                     }),
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'cait-btn is-mini is-icon',
+                        title: t('projects.deleteDoc'),
+                        'aria-label': t('projects.deleteDoc'),
+                        disabled: Boolean(busy),
+                        onClick: () => onDeleteDoc(doc, project),
+                      },
+                      h(Icon, { name: 'trash', size: 13 }),
+                    ),
                   ),
                 ),
               ),
@@ -1214,6 +1227,11 @@ function ProjectDetail({
         h('span', null, `${t('projects.quoteTotal')} ${quoteTotal ?? '—'} ${currency}`.trim()),
         h(
           'button',
+          { type: 'button', className: 'cait-btn', onClick: () => onOpenQuote(project, true) },
+          t('projects.quoteWhole'),
+        ),
+        h(
+          'button',
           { type: 'button', className: 'cait-btn', onClick: () => onOpenQuote(project) },
           t('projects.quoteByDoc'),
         ),
@@ -1342,6 +1360,7 @@ function AllDocuments({
   onMove,
   onOpenProject,
   onRenameDoc,
+  onDeleteDoc,
 }) {
   const [filter, setFilter] = useState('')
   const [query, setQuery] = useState('')
@@ -1521,6 +1540,18 @@ function AllDocuments({
                           onClick: () => onExportDoc(doc.id, format),
                         })),
                       }),
+                      h(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'cait-btn is-mini is-icon',
+                          title: t('projects.deleteDoc'),
+                          'aria-label': t('projects.deleteDoc'),
+                          disabled: Boolean(busy),
+                          onClick: () => onDeleteDoc(doc, null),
+                        },
+                        h(Icon, { name: 'trash', size: 13 }),
+                      ),
                     ),
                   ),
                 ),
@@ -1573,12 +1604,14 @@ function ProjectsPage({
   onFinalizeDoc,
   onQuoteDocuments,
   onDownloadQuote,
+  onDeleteDocument,
   onMoveDoc,
   onReorderDoc,
   onRefreshAnalysis,
   onEditPreset,
   onOpenAiConsole,
   onRenameDoc,
+  onDeleteDoc,
 }) {
   const list = state?.list?.projects ?? projects ?? []
   const documentsCount = (documents ?? []).length
@@ -1595,6 +1628,7 @@ function ProjectsPage({
   // 定稿：单篇、只生成目标译文；客户/批次默认取文档现值，可临时覆盖。
   const [finalizePick, setFinalizePick] = useState(null)
   const [quotePick, setQuotePick] = useState(null)
+  const [deletePick, setDeletePick] = useState(null)
   return h(
     'div',
     { className: 'cait-projpage' },
@@ -1640,6 +1674,7 @@ function ProjectsPage({
           onOpenProject: onSelect,
           onMove: onMoveDoc,
           onRenameDoc,
+          onDeleteDoc: (doc) => setDeletePick({ doc, project: null }),
         })
       : h(
           'div',
@@ -1686,7 +1721,8 @@ function ProjectsPage({
             onDocReport,
             onPickReport: pickReport,
             onFinalizeDoc: (doc, projectRef) => setFinalizePick({ doc, project: projectRef }),
-            onOpenQuote: (projectRef) => setQuotePick(projectRef),
+            onDeleteDoc: (doc, projectRef) => setDeletePick({ doc, project: projectRef }),
+            onOpenQuote: (projectRef, whole = false) => setQuotePick({ project: projectRef, whole }),
             onRefreshAnalysis,
             onEditPreset,
             onOpenAiConsole,
@@ -1699,10 +1735,28 @@ function ProjectsPage({
       ? h(QuoteModal, {
           t,
           busy,
-          documents: (documents || []).filter((doc) => String(doc.projectId || doc.project || '') === String(quotePick.id)),
+          whole: Boolean(quotePick.whole),
+          projectName: quotePick.project?.name ?? '',
+          documents: (documents || []).filter(
+            (doc) =>
+              String(doc.projectId || doc.project || '') === String(quotePick.project?.id ?? ''),
+          ),
           onClose: () => setQuotePick(null),
           onQuote: onQuoteDocuments,
           onDownload: onDownloadQuote,
+        })
+      : null,
+    deletePick
+      ? h(DocDeleteModal, {
+          t,
+          busy,
+          doc: deletePick.doc,
+          project: deletePick.project,
+          onClose: () => setDeletePick(null),
+          onChoose: (mode) => {
+            onDeleteDocument(deletePick.doc, mode)
+            setDeletePick(null)
+          },
         })
       : null,
     finalizePick
@@ -1730,17 +1784,20 @@ function ProjectsPage({
  * 按文档报价：勾选若干篇，后端按同样的 TM 口径逐篇小计再合并（minimum 只算一次）。
  * 导出在前端拼 CSV/TXT，避免再为报价单独造一个导出器。
  */
-function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload }) {
+function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload, projectName = '', whole = false }) {
   const list = Array.isArray(documents) ? documents : []
-  const [picked, setPicked] = useState([])
+  const [picked, setPicked] = useState(() =>
+    whole ? list.map((doc) => doc.id).filter(Boolean) : [],
+  )
   const [result, setResult] = useState(null)
   const toggle = (id) =>
     setPicked((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
-  const calc = async () => {
-    if (!picked.length) return
-    const data = await onQuote(picked)
+  const calcWith = async (ids) => {
+    if (!ids.length) return
+    const data = await onQuote(ids)
     if (data) setResult(data)
   }
+  const calc = () => calcWith(picked)
   const csv = () => {
     if (!result) return
     const rows = [['document', 'words', 'characters', 'subtotal']]
@@ -1753,7 +1810,17 @@ function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload }) {
       result.totalCharacters,
       result.total,
     ])
-    onDownload('quote-export.csv', rows.map((row) => row.join(',')).join('\n'), 'text/csv')
+    const pickedNames = picked
+      .map((id) => list.find((doc) => doc.id === id)?.name)
+      .filter(Boolean)
+    const base =
+      picked.length === list.length && projectName
+        ? projectName
+        : pickedNames.length > 1
+          ? `${pickedNames[0]}等${pickedNames.length}篇`
+          : pickedNames[0] || projectName || 'quote'
+    const safe = String(base).replace(/[\\/:*?"<>|]/g, '_')
+    onDownload(`${safe}-报价单.csv`, rows.map((row) => row.join(',')).join('\n'), 'text/csv')
   }
   return h(
     Modal,
@@ -1782,7 +1849,7 @@ function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload }) {
             result.documents.map((row) =>
               h('div', { key: row.documentId, className: 'cait-quote-row' },
                 h('span', { className: 'cait-quote-rowname' }, row.title || row.documentId),
-                h('span', null, `${row.totalWords} ${row.totalCharacters}`),
+                h('span', null, `${t('projects.quoteWords')} ${row.totalWords} · ${t('projects.quoteChars')} ${row.totalCharacters}`),
                 h('span', { className: 'cait-quote-rowsub' }, `${row.subtotal} ${result.currency ?? ''}`),
               ),
             ),
@@ -1801,6 +1868,20 @@ function QuoteModal({ t, busy, documents, onClose, onQuote, onDownload }) {
       h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('panel.cancel')),
       h(
         "button",
+        {
+          type: 'button',
+          className: 'cait-btn cait-btn-ghost',
+          disabled: busy || !list.length,
+          onClick: () => {
+            const ids = list.map((doc) => doc.id).filter(Boolean)
+            setPicked(ids)
+            calcWith(ids)
+          },
+        },
+        t('projects.quoteWhole'),
+      ),
+      h(
+        "button",
         { type: 'button', className: 'cait-btn cait-btn-primary', disabled: busy || !picked.length, onClick: calc },
         t('projects.quoteCalc'),
       ),
@@ -1813,8 +1894,8 @@ function FinalizeModal({ t, busy, doc, project, onClose, onSubmit }) {
   const entry = finalizeFormats(format)
   const canBilingual = Boolean(entry.bilingual)
   const [bilingual, setBilingual] = useState(false)
-  const [client, setClient] = useState(String(doc?.client ?? project?.client ?? ''))
-  const [batch, setBatch] = useState(String(doc?.batch ?? project?.batch ?? ''))
+  const [client, setClient] = useState(String(doc?.client || project?.client || ''))
+  const [batch, setBatch] = useState(String(doc?.batch || project?.batch || ''))
   return h(
     Modal,
     {
@@ -1852,12 +1933,39 @@ function FinalizeModal({ t, busy, doc, project, onClose, onSubmit }) {
           disabled: Boolean(busy),
           onClick: () =>
             onSubmit({
-              format: bilingual && canBilingual ? entry.bilingual : entry.target,
+              format: entry.target,
+              bilingualFormat: bilingual && canBilingual ? entry.bilingual : '',
               client,
               batch,
             }),
         },
         t('projects.finalizeExport'),
+      ),
+    ),
+  )
+}
+
+/** 删除文档：项目里可以「移到未分类」或「彻底删除」，所有文档页只给彻底删除。 */
+function DocDeleteModal({ t, busy, doc, project, onClose, onChoose }) {
+  return h(
+    Modal,
+    { title: `${t('projects.deleteDoc')} · ${doc?.name ?? ''}`, onClose },
+    h('p', { className: 'cait-mt-hint' }, t('projects.deleteDocHint')),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('panel.cancel')),
+      project
+        ? h(
+            'button',
+            { type: 'button', className: 'cait-btn', disabled: Boolean(busy), onClick: () => onChoose('inbox') },
+            t('projects.moveToInbox'),
+          )
+        : null,
+      h(
+        'button',
+        { type: 'button', className: 'cait-btn cait-btn-danger', disabled: Boolean(busy), onClick: () => onChoose('permanent') },
+        t('projects.deletePermanent'),
       ),
     ),
   )

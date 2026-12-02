@@ -479,6 +479,15 @@ var ZH_PROJECTS = {
   "projects.noDocs": "这个项目还没有文档。导入文档时选它，或在下面把已有文档勾进来。",
   "projects.noMatch": "没有符合条件的文档。",
   "projects.batch": "批次",
+  "projects.deleteDoc": "删除文档",
+  "projects.deleteDocHint": "彻底删除不可恢复；项目里的文档也可以先移到未分类，之后再做决定。",
+  "projects.deletePermanent": "彻底删除",
+  "projects.moveToInbox": "移到未分类",
+  "projects.docDeleted": "文档已删除",
+  "projects.movedToInbox": "已移到未分类",
+  "projects.quoteWords": "字数",
+  "projects.quoteChars": "字符",
+  "projects.quoteWhole": "整项目报价",
   "projects.finalize": "定稿",
   "projects.finalizeHint": "单篇定稿只生成目标译文文件，格式跟随原文；交付包、双语对照包仍在「交付与工时」里。",
   "projects.finalizeBilingual": "同时导出双语对照",
@@ -646,6 +655,15 @@ var EN_PROJECTS = {
   "projects.noDocs": "No documents yet. Pick this project when importing, or tick existing documents below.",
   "projects.noMatch": "No documents match.",
   "projects.batch": "Batch",
+  "projects.deleteDoc": "Delete document",
+  "projects.deleteDocHint": "Deleting is permanent. Inside a project you can also move the document to Inbox first.",
+  "projects.deletePermanent": "Delete permanently",
+  "projects.moveToInbox": "Move to Inbox",
+  "projects.docDeleted": "Document deleted",
+  "projects.movedToInbox": "Moved to Inbox",
+  "projects.quoteWords": "words",
+  "projects.quoteChars": "chars",
+  "projects.quoteWhole": "Quote whole project",
   "projects.finalize": "Finalize",
   "projects.finalizeHint": "Finalizing one document only exports its target text, keeping the source format; delivery and bilingual packages stay under Delivery & time.",
   "projects.finalizeBilingual": "Also export a bilingual copy",
@@ -813,6 +831,15 @@ var JA_PROJECTS = {
   "projects.noDocs": "文書がありません。取り込み時にこのプロジェクトを選ぶか、下の一覧から追加してください。",
   "projects.noMatch": "条件に合う文書がありません。",
   "projects.batch": "バッチ",
+  "projects.deleteDoc": "文書を削除",
+  "projects.deleteDocHint": "完全に削除すると元に戻せません。プロジェクト内なら未分類へ移すこともできます。",
+  "projects.deletePermanent": "完全に削除",
+  "projects.moveToInbox": "未分類へ移す",
+  "projects.docDeleted": "文書を削除しました",
+  "projects.movedToInbox": "未分類へ移しました",
+  "projects.quoteWords": "語数",
+  "projects.quoteChars": "文字数",
+  "projects.quoteWhole": "プロジェクト全体を見積",
   "projects.finalize": "確定",
   "projects.finalizeHint": "1 文書の確定は訳文のみを書き出します。形式は原文に従います。納品パッケージと対訳版は「納品と作業時間」にあります。",
   "projects.finalizeBilingual": "対訳版も書き出す",
@@ -1026,7 +1053,7 @@ var ZH = {
   "empty.demo": "加载演示文档",
   "empty.demoHint": "没有素材？",
   "empty.drop": "拖入文件，或点击选择",
-  "empty.formats": "支持 TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT（旧版 Office 需本机安装 Office）",
+  "empty.formats": "支持 TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · MHTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT（旧版 Office 需本机安装 Office）",
   "empty.features.tm": "翻译记忆",
   "empty.features.tmDesc": "精确 + 模糊匹配",
   "empty.features.glossary": "术语库",
@@ -1055,7 +1082,7 @@ var ZH = {
   "modal.new.targetLang": "目标语言",
   "modal.new.create": "创建文档",
   "modal.new.importing": "正在导入…",
-  "modal.new.dropHint": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT",
+  "modal.new.dropHint": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · MHTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT",
   "modal.new.csvSource": "CSV 源文列",
   "modal.new.csvTarget": "CSV 译文列",
   "modal.new.csvColumnPlaceholder": "列名或列号，例如 Source / 2",
@@ -1464,7 +1491,7 @@ var EN = {
   "empty.demo": "Load demo document",
   "empty.demoHint": "No material?",
   "empty.drop": "Drop a file, or click to choose",
-  "empty.formats": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT",
+  "empty.formats": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · MHTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT",
   "empty.features.tm": "Translation memory",
   "empty.features.tmDesc": "Exact + fuzzy matching",
   "empty.features.glossary": "Glossary",
@@ -1493,7 +1520,7 @@ var EN = {
   "modal.new.targetLang": "Target language",
   "modal.new.create": "Create document",
   "modal.new.importing": "Importing…",
-  "modal.new.dropHint": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT",
+  "modal.new.dropHint": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · MHTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT",
   "modal.new.csvSource": "CSV source column",
   "modal.new.csvTarget": "CSV target column",
   "modal.new.csvColumnPlaceholder": "Column name or number, e.g. Source / 2",
@@ -1902,7 +1929,7 @@ var JA = {
   "empty.demo": "デモ文書を読み込む",
   "empty.demoHint": "素材がありませんか？",
   "empty.drop": "ファイルをドロップ、またはクリックして選択",
-  "empty.formats": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT に対応（旧形式は Office が必要）",
+  "empty.formats": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · MHTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT に対応（旧形式は Office が必要）",
   "empty.features.tm": "翻訳メモリ",
   "empty.features.tmDesc": "完全一致＋あいまい一致",
   "empty.features.glossary": "用語集",
@@ -1931,7 +1958,7 @@ var JA = {
   "modal.new.targetLang": "訳文言語",
   "modal.new.create": "文書を作成",
   "modal.new.importing": "インポート中…",
-  "modal.new.dropHint": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT",
+  "modal.new.dropHint": "TXT · Markdown · DOCX · EPUB · TMX · CSV · SRT · VTT · PO · XLIFF · HTML · MHTML · JSON · RTF · XLSX · PPTX · DOC · XLS · PPT",
   "modal.new.csvSource": "CSV 原文列",
   "modal.new.csvTarget": "CSV 訳文列",
   "modal.new.csvColumnPlaceholder": "列名または列番号（例：Source / 2）",
@@ -5480,7 +5507,7 @@ function FileDropField({ t, files, skipped = [], onPick, disabled = false }) {
         ref: inputRef,
         type: "file",
         multiple: true,
-        accept: ".txt,.md,.markdown,.tmx,.docx,.epub,.csv,.srt,.vtt,.po,.pot,.xliff,.xlf,.sdlxliff,.html,.htm,.json,.rtf,.xlsx,.pptx,.doc,.xls,.ppt,.strings,.stringsdict,.resx,.arb,.yaml,.yml,.properties",
+        accept: ".txt,.md,.markdown,.tmx,.docx,.epub,.csv,.srt,.vtt,.po,.pot,.xliff,.xlf,.sdlxliff,.html,.htm,.mhtml,.mht,.json,.rtf,.xlsx,.pptx,.doc,.xls,.ppt,.strings,.stringsdict,.resx,.arb,.yaml,.yml,.properties",
         hidden: true,
         disabled,
         onChange: (event) => {
@@ -9020,7 +9047,7 @@ function AlignPage({ t, data, notify, report, onConfirm }) {
     h("input", {
       ref,
       type: "file",
-      accept: ".txt,.md,.docx,.epub,.html,.htm,.xlsx,.pptx,.doc,.xls,.ppt,.csv,.srt,.vtt,.po,.json,.rtf,.xliff",
+      accept: ".txt,.md,.docx,.epub,.html,.htm,.mhtml,.mht,.xlsx,.pptx,.doc,.xls,.ppt,.csv,.srt,.vtt,.po,.json,.rtf,.xliff",
       style: { display: "none" },
       onChange: (event) => {
         const chosen = event.target.files && event.target.files[0];
@@ -13252,7 +13279,8 @@ function ProjectDetail({
   onRefreshAnalysis,
   onEditPreset,
   onOpenAiConsole,
-  onRenameDoc
+  onRenameDoc,
+  onDeleteDoc
 }) {
   const project = state?.project ?? null;
   const analysis = state?.analysis ?? null;
@@ -13577,7 +13605,19 @@ function ProjectDetail({
                     icon: "download",
                     onClick: () => onExportDoc(doc.id, format)
                   }))
-                })
+                }),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "cait-btn is-mini is-icon",
+                    title: t("projects.deleteDoc"),
+                    "aria-label": t("projects.deleteDoc"),
+                    disabled: Boolean(busy),
+                    onClick: () => onDeleteDoc(doc, project)
+                  },
+                  h(Icon, { name: "trash", size: 13 })
+                )
               )
             )
           )
@@ -13948,6 +13988,11 @@ function ProjectDetail({
           h("span", null, `${t("projects.quoteTotal")} ${quoteTotal ?? "—"} ${currency}`.trim()),
           h(
             "button",
+            { type: "button", className: "cait-btn", onClick: () => onOpenQuote(project, true) },
+            t("projects.quoteWhole")
+          ),
+          h(
+            "button",
             { type: "button", className: "cait-btn", onClick: () => onOpenQuote(project) },
             t("projects.quoteByDoc")
           )
@@ -14071,7 +14116,8 @@ function AllDocuments({
   onExportDoc,
   onMove,
   onOpenProject,
-  onRenameDoc
+  onRenameDoc,
+  onDeleteDoc
 }) {
   const [filter, setFilter] = useState("");
   const [query, setQuery] = useState("");
@@ -14247,7 +14293,19 @@ function AllDocuments({
                       icon: "download",
                       onClick: () => onExportDoc(doc.id, format)
                     }))
-                  })
+                  }),
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "cait-btn is-mini is-icon",
+                      title: t("projects.deleteDoc"),
+                      "aria-label": t("projects.deleteDoc"),
+                      disabled: Boolean(busy),
+                      onClick: () => onDeleteDoc(doc, null)
+                    },
+                    h(Icon, { name: "trash", size: 13 })
+                  )
                 )
               )
             )
@@ -14298,12 +14356,14 @@ function ProjectsPage({
   onFinalizeDoc,
   onQuoteDocuments,
   onDownloadQuote,
+  onDeleteDocument,
   onMoveDoc,
   onReorderDoc,
   onRefreshAnalysis,
   onEditPreset,
   onOpenAiConsole,
-  onRenameDoc
+  onRenameDoc,
+  onDeleteDoc
 }) {
   const list = state?.list?.projects ?? projects ?? [];
   const documentsCount = (documents ?? []).length;
@@ -14317,6 +14377,7 @@ function ProjectsPage({
   const pickReport = (pick) => pick.format ? chooseReport(pick) : setReportPick(pick);
   const [finalizePick, setFinalizePick] = useState(null);
   const [quotePick, setQuotePick] = useState(null);
+  const [deletePick, setDeletePick] = useState(null);
   return h(
     "div",
     { className: "cait-projpage" },
@@ -14360,7 +14421,8 @@ function ProjectsPage({
       onExportDoc,
       onOpenProject: onSelect,
       onMove: onMoveDoc,
-      onRenameDoc
+      onRenameDoc,
+      onDeleteDoc: (doc) => setDeletePick({ doc, project: null })
     }) : h(
       "div",
       { className: "cait-proj-body" },
@@ -14406,7 +14468,8 @@ function ProjectsPage({
         onDocReport,
         onPickReport: pickReport,
         onFinalizeDoc: (doc, projectRef) => setFinalizePick({ doc, project: projectRef }),
-        onOpenQuote: (projectRef) => setQuotePick(projectRef),
+        onDeleteDoc: (doc, projectRef) => setDeletePick({ doc, project: projectRef }),
+        onOpenQuote: (projectRef, whole = false) => setQuotePick({ project: projectRef, whole }),
         onRefreshAnalysis,
         onEditPreset,
         onOpenAiConsole
@@ -14416,10 +14479,25 @@ function ProjectsPage({
     quotePick ? h(QuoteModal2, {
       t,
       busy,
-      documents: (documents || []).filter((doc) => String(doc.projectId || doc.project || "") === String(quotePick.id)),
+      whole: Boolean(quotePick.whole),
+      projectName: quotePick.project?.name ?? "",
+      documents: (documents || []).filter(
+        (doc) => String(doc.projectId || doc.project || "") === String(quotePick.project?.id ?? "")
+      ),
       onClose: () => setQuotePick(null),
       onQuote: onQuoteDocuments,
       onDownload: onDownloadQuote
+    }) : null,
+    deletePick ? h(DocDeleteModal, {
+      t,
+      busy,
+      doc: deletePick.doc,
+      project: deletePick.project,
+      onClose: () => setDeletePick(null),
+      onChoose: (mode) => {
+        onDeleteDocument(deletePick.doc, mode);
+        setDeletePick(null);
+      }
     }) : null,
     finalizePick ? h(FinalizeModal, {
       t,
@@ -14434,16 +14512,19 @@ function ProjectsPage({
     }) : null
   );
 }
-function QuoteModal2({ t, busy, documents, onClose, onQuote, onDownload }) {
+function QuoteModal2({ t, busy, documents, onClose, onQuote, onDownload, projectName = "", whole = false }) {
   const list = Array.isArray(documents) ? documents : [];
-  const [picked, setPicked] = useState([]);
+  const [picked, setPicked] = useState(
+    () => whole ? list.map((doc) => doc.id).filter(Boolean) : []
+  );
   const [result, setResult] = useState(null);
   const toggle = (id) => setPicked((prev) => prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]);
-  const calc = async () => {
-    if (!picked.length) return;
-    const data = await onQuote(picked);
+  const calcWith = async (ids) => {
+    if (!ids.length) return;
+    const data = await onQuote(ids);
     if (data) setResult(data);
   };
+  const calc = () => calcWith(picked);
   const csv = () => {
     if (!result) return;
     const rows = [["document", "words", "characters", "subtotal"]];
@@ -14456,7 +14537,10 @@ function QuoteModal2({ t, busy, documents, onClose, onQuote, onDownload }) {
       result.totalCharacters,
       result.total
     ]);
-    onDownload("quote-export.csv", rows.map((row) => row.join(",")).join("\n"), "text/csv");
+    const pickedNames = picked.map((id) => list.find((doc) => doc.id === id)?.name).filter(Boolean);
+    const base = picked.length === list.length && projectName ? projectName : pickedNames.length > 1 ? `${pickedNames[0]}等${pickedNames.length}篇` : pickedNames[0] || projectName || "quote";
+    const safe = String(base).replace(/[\\/:*?"<>|]/g, "_");
+    onDownload(`${safe}-报价单.csv`, rows.map((row) => row.join(",")).join("\n"), "text/csv");
   };
   return h(
     Modal,
@@ -14488,7 +14572,7 @@ function QuoteModal2({ t, busy, documents, onClose, onQuote, onDownload }) {
             "div",
             { key: row.documentId, className: "cait-quote-row" },
             h("span", { className: "cait-quote-rowname" }, row.title || row.documentId),
-            h("span", null, `${row.totalWords} ${row.totalCharacters}`),
+            h("span", null, `${t("projects.quoteWords")} ${row.totalWords} · ${t("projects.quoteChars")} ${row.totalCharacters}`),
             h("span", { className: "cait-quote-rowsub" }, `${row.subtotal} ${result.currency ?? ""}`)
           )
         )
@@ -14506,6 +14590,20 @@ function QuoteModal2({ t, busy, documents, onClose, onQuote, onDownload }) {
       h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("panel.cancel")),
       h(
         "button",
+        {
+          type: "button",
+          className: "cait-btn cait-btn-ghost",
+          disabled: busy || !list.length,
+          onClick: () => {
+            const ids = list.map((doc) => doc.id).filter(Boolean);
+            setPicked(ids);
+            calcWith(ids);
+          }
+        },
+        t("projects.quoteWhole")
+      ),
+      h(
+        "button",
         { type: "button", className: "cait-btn cait-btn-primary", disabled: busy || !picked.length, onClick: calc },
         t("projects.quoteCalc")
       )
@@ -14517,8 +14615,8 @@ function FinalizeModal({ t, busy, doc, project, onClose, onSubmit }) {
   const entry2 = finalizeFormats(format);
   const canBilingual = Boolean(entry2.bilingual);
   const [bilingual, setBilingual] = useState(false);
-  const [client, setClient] = useState(String(doc?.client ?? project?.client ?? ""));
-  const [batch, setBatch] = useState(String(doc?.batch ?? project?.batch ?? ""));
+  const [client, setClient] = useState(String(doc?.client || project?.client || ""));
+  const [batch, setBatch] = useState(String(doc?.batch || project?.batch || ""));
   return h(
     Modal,
     {
@@ -14555,12 +14653,35 @@ function FinalizeModal({ t, busy, doc, project, onClose, onSubmit }) {
           className: "cait-btn cait-btn-primary",
           disabled: Boolean(busy),
           onClick: () => onSubmit({
-            format: bilingual && canBilingual ? entry2.bilingual : entry2.target,
+            format: entry2.target,
+            bilingualFormat: bilingual && canBilingual ? entry2.bilingual : "",
             client,
             batch
           })
         },
         t("projects.finalizeExport")
+      )
+    )
+  );
+}
+function DocDeleteModal({ t, busy, doc, project, onClose, onChoose }) {
+  return h(
+    Modal,
+    { title: `${t("projects.deleteDoc")} · ${doc?.name ?? ""}`, onClose },
+    h("p", { className: "cait-mt-hint" }, t("projects.deleteDocHint")),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("panel.cancel")),
+      project ? h(
+        "button",
+        { type: "button", className: "cait-btn", disabled: Boolean(busy), onClick: () => onChoose("inbox") },
+        t("projects.moveToInbox")
+      ) : null,
+      h(
+        "button",
+        { type: "button", className: "cait-btn cait-btn-danger", disabled: Boolean(busy), onClick: () => onChoose("permanent") },
+        t("projects.deletePermanent")
       )
     )
   );
@@ -17439,7 +17560,7 @@ function useWorkbenchController({ i18n, translate }) {
   const downloadQuoteText = (filename, content, mime) => {
     downloadFile(filename, content, mime);
   };
-  const finalizeDocument = async ({ documentId, format, client, batch }) => {
+  const finalizeDocument = async ({ documentId, format, bilingualFormat, client, batch }) => {
     if (!documentId || !format) return;
     setBusy("finalize");
     try {
@@ -17448,10 +17569,34 @@ function useWorkbenchController({ i18n, translate }) {
         client: String(client ?? "").trim(),
         batch: String(batch ?? "").trim()
       });
-      const result = await rpc("exportDocument", { documentId, format });
+      const formats = bilingualFormat ? [format, bilingualFormat] : [format];
+      const result = await rpc("exportBundle", { documentId, formats });
       const content = result.encoding === "base64" ? decodeBase64(result.content) : result.content;
       downloadFile(result.filename, content, result.mime);
       notify(t("toast.exported"));
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+    }
+  };
+  const deleteDocumentAction = async (document2, mode = "permanent") => {
+    const documentId = document2?.id || document2?.documentId || document2;
+    if (!documentId) return;
+    setBusy("doc-delete");
+    try {
+      if (mode === "inbox") {
+        await rpc("assignDocumentProject", { documentId, projectId: "project_inbox" });
+        notify(t("projects.movedToInbox"));
+      } else {
+        await rpc("deleteDocument", { documentId });
+        notify(t("projects.docDeleted"));
+      }
+      await refreshState();
+      const projectId = document2?.projectId;
+      if (projectId && projectId !== "project_inbox") {
+        await loadProjectDetail(projectId, { stale: true });
+      }
     } catch (error) {
       report(error);
     } finally {
@@ -18747,6 +18892,7 @@ function useWorkbenchController({ i18n, translate }) {
     downloadDocumentReport,
     exportDocumentAs,
     finalizeDocument,
+    deleteDocumentAction,
     quoteDocumentsAction,
     downloadQuoteText,
     openProjectPicker,
@@ -19005,6 +19151,7 @@ function Workbench({ i18n, translate }) {
     downloadDocumentReport,
     exportDocumentAs,
     finalizeDocument,
+    deleteDocumentAction,
     quoteDocumentsAction,
     downloadQuoteText,
     openProjectPicker,
@@ -19289,6 +19436,7 @@ function Workbench({ i18n, translate }) {
       onDocReport: downloadDocumentReport,
       onExportDoc: exportDocumentAs,
       onFinalizeDoc: finalizeDocument,
+      onDeleteDocument: deleteDocumentAction,
       onQuoteDocuments: quoteDocumentsAction,
       onDownloadQuote: downloadQuoteText,
       onMoveDoc: assignDocToProject,
