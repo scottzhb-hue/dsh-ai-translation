@@ -1022,10 +1022,10 @@ export function useWorkbenchController({ i18n, translate }) {
       }
       importNotice(result, t('toast.imported'))
       if (targetProject) {
-        // Already filed: refresh that project in the background and go translate.
+        // 1.2.53 拍板：导入完停在项目页，只刷新详情与列表，不要直接把用户带进编辑器。
         setModal(null)
-        void loadProjectDetail(targetProject, { stale: true }).catch(report)
-        setView('documents')
+        await loadProjectDetail(targetProject, { stale: true }).catch(report)
+        await refreshProjectList().catch(report)
         return
       }
       // Every new document is filed into a project before translation starts,

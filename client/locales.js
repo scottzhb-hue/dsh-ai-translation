@@ -109,7 +109,7 @@ const ZH = {
   'pretranslate.stopped': '本次已翻 {filled} 段，剩余 {left} 段；已翻的译文已经保存。',
   'pretranslate.failedLine': '其中 {count} 段没能生成建议，可以重试。',
   'pretranslate.continue': '继续预翻译',
-  'pretranslate.inboxHint': '未分类文档第一次运行会先确认上下文范围。',
+  'pretranslate.inboxHint': '中转站文档第一次运行会先确认上下文范围。',
   'toast.preDone': '预翻译完成，填充 {count} 段',
   'toast.preCancelled': '已停止预翻译',
   'toast.preFailed': '预翻译结束，{count} 段失败',
@@ -1079,7 +1079,7 @@ const JA = {
   'pretranslate.stopped': '今回 {filled} 文を翻訳し、残り {left} 文です。翻訳済みの内容は保存されています。',
   'pretranslate.failedLine': '{count} 文は候補を生成できませんでした。再試行できます。',
   'pretranslate.continue': '事前翻訳を続ける',
-  'pretranslate.inboxHint': '未分類の文書では、初回にコンテキスト範囲の確認が出ます。',
+  'pretranslate.inboxHint': '中継所の文書では、初回にコンテキスト範囲の確認が出ます。',
   'toast.preDone': '事前翻訳が完了しました（{count} 文を反映）',
   'toast.preCancelled': '事前翻訳を停止しました',
   'toast.preFailed': '事前翻訳が終了しました（{count} 文が失敗）',
@@ -2467,7 +2467,7 @@ Object.assign(ZH, {
   "ai.panelFollow": "全部跟随全局默认。",
   "ai.scopeProject": "本项目（{name}）",
   "ai.scopeGlobal": "全局默认",
-  "ai.noProject": "未分类",
+  "ai.noProject": "中转站",
   "ai.banner": "AI 控制台只影响本项目内的文档，优先级高于全局设置（项目 > 全局）。未改动的项自动跟随全局。不同项目的 AI 控制台需要单独设置。",
   "ai.globalBanner": "全局默认会被所有未覆盖它的项目继承；改动会立即影响这些项目。",
   "ai.sectionRoutes": "模型路由",
@@ -2504,8 +2504,8 @@ Object.assign(ZH, {
   "ai.previewChars": "{count} 字符",
   "ai.consoleSaved": "本项目 AI 设置已保存",
   "ai.globalSaved": "全局 AI 默认已保存",
-  "ai.gateTitle": "先把这篇文档移出「未分类」",
-  "ai.gateBody": "「未分类」是导入时的暂存区，不是项目。AI 设置按项目保存，请先把它放到一个项目里再继续。",
+  "ai.gateTitle": "先把这篇文档移出「中转站」",
+  "ai.gateBody": "「中转站」是导入时的暂存区，不是项目。AI 设置按项目保存，请先把它放到一个项目里再继续。",
   "ai.gateCreate": "或者新建一个项目并移动",
   "ai.gateNewName": "新项目名称",
   "ai.gateContinue": "移动并继续",
@@ -2573,7 +2573,7 @@ Object.assign(JA, {
   "ai.panelFollow": "すべてグローバル既定に従っています。",
   "ai.scopeProject": "このプロジェクト（{name}）",
   "ai.scopeGlobal": "グローバル既定",
-  "ai.noProject": "未分類",
+  "ai.noProject": "中継所",
   "ai.banner": "AI コンソールはこのプロジェクト内の文書だけに作用し、グローバル設定より優先されます（プロジェクト > グローバル）。未変更の項目はグローバル既定に従います。プロジェクトごとに個別設定が必要です。",
   "ai.globalBanner": "グローバル既定は上書きしていないすべてのプロジェクトに継承されます。変更は即座に反映されます。",
   "ai.sectionRoutes": "モデルルート",
@@ -2610,8 +2610,8 @@ Object.assign(JA, {
   "ai.previewChars": "{count} 文字",
   "ai.consoleSaved": "このプロジェクトの AI 設定を保存しました",
   "ai.globalSaved": "グローバル AI 既定を保存しました",
-  "ai.gateTitle": "先にこの文書を「未分類」から移してください",
-  "ai.gateBody": "「未分類」は取り込み時の一時置き場で、プロジェクトではありません。AI 設定はプロジェクト単位で保存されるため、先にプロジェクトへ入れてください。",
+  "ai.gateTitle": "先にこの文書を「中継所」から移してください",
+  "ai.gateBody": "「中継所」は取り込み時の一時置き場で、プロジェクトではありません。AI 設定はプロジェクト単位で保存されるため、先にプロジェクトへ入れてください。",
   "ai.gateCreate": "または新規プロジェクトを作成して移動",
   "ai.gateNewName": "新しいプロジェクト名",
   "ai.gateContinue": "移動して続行",
@@ -2891,8 +2891,8 @@ Object.assign(JA, {
 
 Object.assign(ZH, {
   'editor.confirmDraft': '确认并写入草稿',
-  'editor.inboxNoTmTitle': '未分类文档不写入翻译记忆库',
-  'editor.inboxNoTmBody': '未分类是暂存区：这里的「确认」只把句段标记为已确认，译文不会进入记忆库。草稿（译文与确认状态）会随文档一起转移；移到项目后再确认，就会写入该项目的记忆库。在暂存区已经确认过的句段不会自动补写，需要重新确认一次。',
+  'editor.inboxNoTmTitle': '中转站文档不写入翻译记忆库',
+  'editor.inboxNoTmBody': '中转站是暂存区：这里的「确认」只把句段标记为已确认，译文不会进入记忆库。草稿（译文与确认状态）会随文档一起转移；移到项目后再确认，就会写入该项目的记忆库。在暂存区已经确认过的句段不会自动补写，需要重新确认一次。',
   'editor.inboxNoTmDontAsk': '不再提醒',
 })
 
@@ -2905,8 +2905,8 @@ Object.assign(EN, {
 
 Object.assign(JA, {
   'editor.confirmDraft': '確認して草稿へ',
-  'editor.inboxNoTmTitle': '未分類の文書は翻訳メモリに書き込まれません',
-  'editor.inboxNoTmBody': '未分類は一時置き場です：ここでの「確認」はセグメントを確認済みにするだけで、訳文は翻訳メモリに書き込まれません。草稿（訳文と確認状態）は文書と一緒に移動します。プロジェクトへ移動した後に確認すると、そのプロジェクトの翻訳メモリへ書き込まれます。一時置き場で確認済みのセグメントは自動では補われません。もう一度確認すると書き込まれます。',
+  'editor.inboxNoTmTitle': '中継所の文書は翻訳メモリに書き込まれません',
+  'editor.inboxNoTmBody': '中継所は一時置き場です：ここでの「確認」はセグメントを確認済みにするだけで、訳文は翻訳メモリに書き込まれません。草稿（訳文と確認状態）は文書と一緒に移動します。プロジェクトへ移動した後に確認すると、そのプロジェクトの翻訳メモリへ書き込まれます。一時置き場で確認済みのセグメントは自動では補われません。もう一度確認すると書き込まれます。',
   'editor.inboxNoTmDontAsk': '今後は表示しない',
 })
 
@@ -3002,7 +3002,7 @@ Object.assign(JA, {
 Object.assign(ZH, {
   'toast.preNothing': '没有需要预翻译的句段。',
   'ai.prefillTitle': '开始预翻译？',
-  'ai.prefillBody': '未分类文档使用全局 AI 设置（不继承任何项目）。预翻译会为每个待译句段生成一条建议，可以随时取消，建议不会写进译文。',
+  'ai.prefillBody': '中转站文档使用全局 AI 设置（不继承任何项目）。预翻译会为每个待译句段生成一条建议，可以随时取消，建议不会写进译文。',
   'ai.prefillRoute': '模型',
   'ai.prefillFollows': '跟随全局设置',
   'ai.prefillCount': '待译句段',
@@ -3013,7 +3013,7 @@ Object.assign(ZH, {
 Object.assign(EN, {
   'toast.preNothing': 'No segments need pre-translation.',
   'ai.prefillTitle': 'Start pre-translating?',
-  'ai.prefillBody': 'Inbox documents use the global AI settings and inherit no project. Pre-translation writes one suggestion per pending segment; you can cancel at any time and nothing is written into the translation.',
+  'ai.prefillBody': 'Transit documents use the global AI settings and inherit no project. Pre-translation writes one suggestion per pending segment; you can cancel at any time and nothing is written into the translation.',
   'ai.prefillRoute': 'Model',
   'ai.prefillFollows': 'Follows the global settings',
   'ai.prefillCount': 'Segments to translate',
@@ -3024,7 +3024,7 @@ Object.assign(EN, {
 Object.assign(JA, {
   'toast.preNothing': '事前翻訳が必要なセグメントはありません。',
   'ai.prefillTitle': '事前翻訳を始めますか？',
-  'ai.prefillBody': '「未分類」の文書はグローバルな AI 設定を使い、どのプロジェクトの設定も継承しません。事前翻訳は未翻訳のセグメントごとに候補を 1 つ作り、いつでも中止できます。候補が訳文に書き込まれることはありません。',
+  'ai.prefillBody': '「中継所」の文書はグローバルな AI 設定を使い、どのプロジェクトの設定も継承しません。事前翻訳は未翻訳のセグメントごとに候補を 1 つ作り、いつでも中止できます。候補が訳文に書き込まれることはありません。',
   'ai.prefillRoute': 'モデル',
   'ai.prefillFollows': 'グローバル設定に従う',
   'ai.prefillCount': '翻訳するセグメント',
@@ -3035,7 +3035,7 @@ Object.assign(JA, {
 
 Object.assign(ZH, {
   'common.remind': '提醒',
-  'panel.inboxMountsTip': '未分类文档的库策略',
+  'panel.inboxMountsTip': '中转站文档的库策略',
   'panel.inboxMountsBody': '命中：只用已挂载的库做匹配与术语高亮，不读取任何项目的库绑定。\n写入：确认句段时不会写入记忆库（移入项目后才按项目规则入库）。\n修改：导入、清空、编辑会立即影响所有挂载这些库的项目，请谨慎操作。',
   'editor.inboxAiTip': '当前只能使用「预翻译」和「AI 助理」。需要 AI 重译、AI 审校、项目预设与交付时，请点标题行的「移至」把文档放进项目。',
   'editor.moveDoc': '移至',
@@ -3051,7 +3051,7 @@ Object.assign(EN, {
 })
 Object.assign(JA, {
   'common.remind': 'リマインド',
-  'panel.inboxMountsTip': '未分類文書のライブラリ方針',
+  'panel.inboxMountsTip': '中継所文書のライブラリ方針',
   'panel.inboxMountsBody': '一致：マウント済みのライブラリのみで照合と用語ハイライトを行い、プロジェクトのバインドは読みません。\n書き込み：セグメント確定時にメモリへは書き込みません（プロジェクト移動後）。\n変更：インポート・クリア・編集は、これらのライブラリをマウントするすべてのプロジェクトに即時反映されます。',
   'editor.inboxAiTip': 'ここでは「事前翻訳」と「AI アシスタント」のみ利用できます。AI 再翻訳・AI レビュー・プロジェクトプリセット・納品には、タイトル行の「移動」で文書をプロジェクトへ移してください。',
   'editor.moveDoc': '移動',
@@ -3119,9 +3119,9 @@ Object.assign(ZH, { 'preset.title': '翻译预设' })
 Object.assign(EN, { 'preset.title': 'Translation preset' })
 Object.assign(JA, { 'preset.title': '翻訳プリセット' })
 
-Object.assign(ZH, { 'projects.inboxTitle': '未分类 · 暂存区', 'projects.inboxIntro': '未定项目归属的文档暂存在这里；移入常规项目后即可使用完整功能。', 'projects.inboxCan': '当前仅支持的功能：打开、改名、改语言对、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告', 'projects.inboxCannot': '当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库' })
-Object.assign(EN, { 'projects.inboxTitle': 'Uncategorized · staging', 'projects.inboxIntro': 'Documents without a project live here; move one into a project to unlock everything.', 'projects.inboxCan': 'Currently supported: open, rename, change language pair, move, manual translation, AI pre-translation, AI assistant, export, single-document report', 'projects.inboxCannot': 'Not supported yet: AI re-translation, AI review, delivery pack, project preset, project library binding, writing to memory' })
-Object.assign(JA, { 'projects.inboxTitle': '未分類 · 一時置き場', 'projects.inboxIntro': 'プロジェクト未定の文書はここに置かれます。通常のプロジェクトへ移すと全機能を使えます。', 'projects.inboxCan': '現在使える機能：開く、名前の変更、言語ペアの変更、移動、手動翻訳、AI 事前翻訳、AI アシスタント、エクスポート、文書単位のレポート', 'projects.inboxCannot': 'まだ使えない機能：AI 再翻訳、AI 校閲、納品パッケージ、プロジェクトプリセット、プロジェクトライブラリ連携、メモリへの書き込み' })
+Object.assign(ZH, { 'projects.inboxTitle': '中转站 · 暂存区', 'projects.inboxIntro': '未定项目归属的文档暂存在这里；移入常规项目后即可使用完整功能。', 'projects.inboxCan': '当前仅支持的功能：打开、改名、改语言对、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告', 'projects.inboxCannot': '当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库' })
+Object.assign(EN, { 'projects.inboxTitle': 'Transit', 'projects.inboxIntro': 'Documents without a project live here; move one into a project to unlock everything.', 'projects.inboxCan': 'Currently supported: open, rename, change language pair, move, manual translation, AI pre-translation, AI assistant, export, single-document report', 'projects.inboxCannot': 'Not supported yet: AI re-translation, AI review, delivery pack, project preset, project library binding, writing to memory' })
+Object.assign(JA, { 'projects.inboxTitle': '中継所 · 一時置き場', 'projects.inboxIntro': 'プロジェクト未定の文書はここに置かれます。通常のプロジェクトへ移すと全機能を使えます。', 'projects.inboxCan': '現在使える機能：開く、名前の変更、言語ペアの変更、移動、手動翻訳、AI 事前翻訳、AI アシスタント、エクスポート、文書単位のレポート', 'projects.inboxCannot': 'まだ使えない機能：AI 再翻訳、AI 校閲、納品パッケージ、プロジェクトプリセット、プロジェクトライブラリ連携、メモリへの書き込み' })
 
 Object.assign(ZH, { 'preset.fieldEmpty': '未填写' })
 Object.assign(EN, { 'preset.fieldEmpty': 'Not set' })
@@ -3315,10 +3315,10 @@ Object.assign(ZH, {
   'lang.general': '通用',
   'editor.changeLang': '修改语言对',
   'modal.languagePairTitle': '修改语言对',
-  'modal.languagePairHint': '未分类文档可以改语言对；项目内的文档由项目决定，不能单独修改。',
+  'modal.languagePairHint': '中转站文档可以改语言对；项目内的文档由项目决定，不能单独修改。',
   'modal.languagePairSave': '保存',
   'modal.languageMismatchDetail': '文档「{document}」是 {source} → {target}，与目标项目的语言对不一致。请移到语言对相同的项目，或新建一个对应语言对的项目。',
-  'projects.languageLocked': '项目内的文档语言对由项目决定，请先把文档移回未分类再改。',
+  'projects.languageLocked': '项目内的文档语言对由项目决定，请先把文档移回中转站再改。',
   'projects.languageChanged': '语言对已更新。',
 })
 Object.assign(EN, {
@@ -3335,9 +3335,9 @@ Object.assign(JA, {
   'lang.general': '汎用',
   'editor.changeLang': '言語ペアを変更',
   'modal.languagePairTitle': '言語ペアを変更',
-  'modal.languagePairHint': '未分類の文書は言語ペアを変更できます。プロジェクト内の文書はプロジェクトの設定に従います。',
+  'modal.languagePairHint': '中継所の文書は言語ペアを変更できます。プロジェクト内の文書はプロジェクトの設定に従います。',
   'modal.languagePairSave': '保存',
   'modal.languageMismatchDetail': '文書「{document}」は {source} → {target} で、移動先プロジェクトの言語ペアと一致しません。同じ言語ペアのプロジェクトへ移すか、新しく作成してください。',
-  'projects.languageLocked': 'プロジェクト内の文書の言語ペアはプロジェクトで決まります。先に未分類へ戻してください。',
+  'projects.languageLocked': 'プロジェクト内の文書の言語ペアはプロジェクトで決まります。先に中継所へ戻してください。',
   'projects.languageChanged': '言語ペアを更新しました。',
 })

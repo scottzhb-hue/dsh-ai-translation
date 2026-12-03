@@ -659,6 +659,7 @@ function ProjectDetail({
       ]
     : null
 
+  const nameCounts = duplicatedNames(rows)
   const docQueryText = docQuery.trim().toLowerCase()
   const docRows = rows
     .map((doc, orderIndex) => ({ doc, orderIndex }))
@@ -750,6 +751,15 @@ function ProjectDetail({
                     },
                     stripDocExtension(doc.name),
                   ),
+                  formatTagOf(doc)
+                    ? h('span', { className: 'cait-format-tag', title: doc.name }, formatTagOf(doc))
+                    : null,
+                  (nameCounts.get(String(doc.name || '').trim()) || 0) > 1
+                    ? h('span', {
+                        className: 'cait-name-dot',
+                        title: t('projects.duplicateName'),
+                      })
+                    : null,
                 ),
                 h('td', null, statusChip(t, doc)),
                 h(
@@ -1387,6 +1397,26 @@ function ProjectDetail({
 
 
 /** 1.2.47：表格里显示文档名时去掉末尾扩展名（悬停仍看全名）。 */
+// 1.2.53 拍板：名称后面挂一个淡色格式小标签，同名文档另加一个小圆点。
+function formatTagOf(doc) {
+  const format = String(doc?.format || '')
+    .trim()
+    .toLowerCase()
+  if (!format) return ''
+  if (format === 'json-tree') return 'JSON'
+  return format.toUpperCase()
+}
+
+function duplicatedNames(items) {
+  const counts = new Map()
+  for (const item of items || []) {
+    const name = String(item?.name || '').trim()
+    if (!name) continue
+    counts.set(name, (counts.get(name) || 0) + 1)
+  }
+  return counts
+}
+
 function stripDocExtension(name) {
   return String(name || '').replace(
     /\.(docx|xlsx|pptx|doc|xls|ppt|epub|html|htm|mhtml|json|xml|txt|md|csv|tmx|srt|vtt|po|rtf|xliff|xlf)$/i,
@@ -1410,6 +1440,7 @@ function AllDocuments({
 }) {
   const [filter, setFilter] = useState('')
   const [query, setQuery] = useState('')
+  const nameCounts = duplicatedNames(documents ?? [])
   const rows = (documents ?? []).filter((doc) => {
     const code = doc.status?.code ?? ''
     if (filter && code !== filter) return false
@@ -1500,20 +1531,29 @@ function AllDocuments({
                   h('td', { className: 'cait-proj-seq' }, orderIndex + 1),
                   h(
                     'td',
-                    null,
+                    { className: 'cait-proj-namecell' },
                     h(
                       'button',
                       {
                         type: 'button',
-                        className: 'cait-linkbtn',
+                        className: 'cait-linkbtn cait-proj-docname',
                         title: doc.name,
                         onClick: (event) => {
                           event.stopPropagation()
                           onOpenDoc(doc.id)
                         },
                       },
-                      doc.name,
+                      stripDocExtension(doc.name),
                     ),
+                    formatTagOf(doc)
+                      ? h('span', { className: 'cait-format-tag', title: doc.name }, formatTagOf(doc))
+                      : null,
+                    (nameCounts.get(String(doc.name || '').trim()) || 0) > 1
+                      ? h('span', {
+                          className: 'cait-name-dot',
+                          title: t('projects.duplicateName'),
+                        })
+                      : null,
                   ),
                   h(
                     'td',
