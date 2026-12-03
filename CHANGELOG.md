@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.48] - 2026-12-03
+
+### Fixed
+
+- 项目语言对在重启后丢失：`restoreProject()` 的白名单漏了 `sourceLang` / `targetLang`，导致载入后项目显示「— → —」、语言对锁与移入提示失效。现在会还原；旧 store 缺字段时按项目内第一篇文档补回。
+- 项目详情文档表的单元格没有垂直居中：`td` 被写成 `display:block`，`vertical-align` 因此失效。
+
 ## [1.2.47] - 2026-12-03
 
 ### Added

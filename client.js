@@ -4764,7 +4764,7 @@ var CSS = `
 .cait-btn.is-mini{height:22px;padding:0 7px;font-size:11px;gap:4px}
 .cait-table.cait-proj-table td{padding:7px 10px;font-size:12px}
 .cait-table.cait-proj-table th{white-space:nowrap}
-.cait-proj-namecell{display:block;vertical-align:middle}
+.cait-proj-namecell{vertical-align:middle;max-width:100%}
 .cait-table.cait-proj-table td{vertical-align:middle}
 .cait-proj-seq{width:34px;text-align:right;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}
 .cait-proj-search{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 2px}
@@ -14539,12 +14539,13 @@ function AllDocuments({
           "colgroup",
           null,
           h("col", { style: { width: "4%" } }),
-          h("col", { style: { width: "16%" } }),
+          h("col", { style: { width: "18%" } }),
           h("col", { style: { width: "9%" } }),
           h("col", { style: { width: "8%" } }),
+          h("col", { style: { width: "7%" } }),
           h("col", { style: { width: "6%" } }),
           h("col", { style: { width: "6%" } }),
-          h("col", { style: { width: "11%" } }),
+          h("col", { style: { width: "10%" } }),
           h("col", { style: { width: "32%" } })
         ),
         h(
