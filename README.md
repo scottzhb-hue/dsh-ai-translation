@@ -82,6 +82,13 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's recent releases
 
+#### 1.2.53 — Transit rename, format tags and library-wide dedupe
+
+- The staging pseudo-project is now called Transit (中文「中转站」/ 日本語「中継所」); the default name migrates, custom names stay.
+- Document lists show a small format tag, plus a dot when two rows share a name.
+- Duplicate detection spans the whole library and compares source text plus target language family.
+- Importing inside a project now stays on the project page instead of jumping into the editor.
+
 #### 1.2.52 — staging deletes and list refreshes
 
 - Moving a document from a project into the staging area no longer reports "the delete did not take effect": a move now verifies that the ownership changed, and only a permanent delete verifies that the document is gone.
