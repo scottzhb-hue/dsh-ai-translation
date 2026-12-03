@@ -98,6 +98,11 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **Preset fields are six stacked collapsible cards** (Subject / Audience / Tone / Notes / Do-not-translate / Style sample), each with a summary line, all inside the "Preset fields" fold.
 - Field and learning-section labels renamed; the staging note now lists supported vs unavailable actions.
 
+#### 1.2.48 — fix: project language pair is restored on load, table alignment
+
+- Project language pair no longer disappears after a restart: it is kept when projects are loaded, and old projects recover it from their first document.
+- Project detail: the document name cell is vertically centred again, so rows line up when a long name wraps.
+- All-documents table: the missing index-column width was added (the updated-at column no longer stretches) and the word count is computed instead of always showing 0.
 #### 1.2.47 — feature: same-language segments, table index and search, import preview
 
 - Mixed-language documents: segments whose source already equals the target language are tagged "same as target", with a one-click "Do not translate (copy source)" action; the batch panel gains a matching filter and action; confirming such segments no longer writes them into translation memory.
