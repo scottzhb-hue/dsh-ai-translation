@@ -98,6 +98,21 @@ The CAT capabilities listed below — translation memory, glossary, library work
 - **Preset fields are six stacked collapsible cards** (Subject / Audience / Tone / Notes / Do-not-translate / Style sample), each with a summary line, all inside the "Preset fields" fold.
 - Field and learning-section labels renamed; the staging note now lists supported vs unavailable actions.
 
+#### 1.2.47 — feature: same-language segments, table index and search, import preview
+
+- Mixed-language documents: segments whose source already equals the target language are tagged "same as target", with a one-click "Do not translate (copy source)" action; the batch panel gains a matching filter and action; confirming such segments no longer writes them into translation memory.
+- Both document tables: the project tab gains an index column and search by document name; the all-documents tab gains an index column. Cell wrapping, row-action order and the delete button style are unified.
+- HTML / MHTML imports: the document name comes from the page title and the title is kept as the first body segment.
+- Files dropped on the home page open the import dialog first (per-file list, inline rename, language detection).
+- The project picker disables projects whose language pair does not match.
+
+#### 1.2.46 — fix: language gate, project batch, legacy formats, stale document ids
+
+- Moving a single document into a project now enforces the language pair; the pair is read-only in in-project import and new-document dialogs.
+- The project batch field survives saving and is shown in the project header.
+- .doc / .xls / .ppt imports no longer fail with "file is empty".
+- Batch import keeps only the first tab open; a failed assignment no longer switches views; stale document ids report "that document no longer exists".
+
 #### 1.2.45 — fix: show the language pair before moving documents into a project
 
 - Every row in the project picker now shows that project's language pair (e.g. `en → zh-CN`).
