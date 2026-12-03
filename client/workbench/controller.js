@@ -2670,26 +2670,37 @@ export function useWorkbenchController({ i18n, translate }) {
     try {
       if (mode === 'inbox') {
         await rpc('assignDocumentProject', { documentId, projectId: 'project_inbox' })
-        notify(t('projects.movedToInbox'))
       } else {
         await rpc('deleteDocument', { documentId })
-        notify(t('projects.docDeleted'))
       }
-      // 删除之后自己核对一遍：还在就明确告诉用户，而不是继续装作成功（1.2.46）。
+      // 动作之后自己核对一遍：没生效就明确告诉用户，而不是继续装作成功（1.2.46）。
+      // 但「移到未分类」核对的是归属，不是「文档还在不在」——它当然还在（1.2.52）。
       const next = await rpc('bootstrap')
       adoptState(next)
-      const stillThere =
-        (next.documents || []).some((item) => item.id === documentId) ||
-        next.activeDocument?.id === documentId
-      if (stillThere) {
-        notify(t('projects.docDeleteFailed'), 'error')
-        return
+      if (mode === 'inbox') {
+        const moved = (next.documents || []).find((item) => item.id === documentId)
+        const landed = (moved?.projectId || 'project_inbox') === 'project_inbox'
+        if (!landed) {
+          notify(t('projects.moveToInboxFailed'), 'error')
+          return
+        }
+        notify(t('projects.movedToInbox'))
+      } else {
+        const stillThere =
+          (next.documents || []).some((item) => item.id === documentId) ||
+          next.activeDocument?.id === documentId
+        if (stillThere) {
+          notify(t('projects.docDeleteFailed'), 'error')
+          return
+        }
+        notify(t('projects.docDeleted'))
       }
-      // 详情页的行对象没有 projectId，由调用方把当前项目 id 传进来（1.2.51）。
+      // 列表与详情各自刷新：篇数是 projectsList 算的，详情是 projectDetail 拉的（1.2.52）。
+      await refreshProjectList().catch(report)
+      // 详情页的行对象没有 projectId，由调用方把当前项目 id 传进来（1.2.51）；
+      // 未分类也算一种「项目」，要一起刷新（1.2.52）。
       const projectId = document?.projectId || projectIdHint
-      if (projectId && projectId !== 'project_inbox') {
-        await loadProjectDetail(projectId, { stale: true })
-      }
+      if (projectId) await loadProjectDetail(projectId, { stale: true })
     } catch (error) {
       report(error)
     } finally {

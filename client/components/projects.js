@@ -2135,7 +2135,8 @@ function DocDeleteModal({ t, busy, doc, project, onClose, onChoose }) {
       'div',
       { className: 'cait-modal-actions' },
       h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('panel.cancel')),
-      project
+      // 未分类是伪项目，对它说「移到未分类」没有意义（1.2.52）。
+      project && !project.inbox
         ? h(
             'button',
             { type: 'button', className: 'cait-btn', disabled: Boolean(busy), onClick: () => onChoose('inbox') },

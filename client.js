@@ -508,6 +508,7 @@ var ZH_PROJECTS = {
   "projects.docDeleted": "文档已删除",
   "projects.docDeleteFailed": "删除没有生效，请刷新页面后重试。",
   "projects.movedToInbox": "已移到未分类",
+  "projects.moveToInboxFailed": "没有移到未分类，请刷新页面后重试。",
   "projects.quoteWords": "字数",
   "projects.quoteChars": "字符",
   "projects.quoteWhole": "整项目报价",
@@ -691,6 +692,7 @@ var EN_PROJECTS = {
   "projects.docDeleted": "Document deleted",
   "projects.docDeleteFailed": "The document is still there; refresh the page and try again.",
   "projects.movedToInbox": "Moved to Inbox",
+  "projects.moveToInboxFailed": "The document was not moved to the inbox; refresh the page and try again.",
   "projects.quoteWords": "words",
   "projects.quoteChars": "chars",
   "projects.quoteWhole": "Quote whole project",
@@ -874,6 +876,7 @@ var JA_PROJECTS = {
   "projects.docDeleted": "文書を削除しました",
   "projects.docDeleteFailed": "削除できませんでした。再読み込みしてからやり直してください。",
   "projects.movedToInbox": "未分類へ移しました",
+  "projects.moveToInboxFailed": "未分類へ移動できませんでした。再読み込みしてからやり直してください。",
   "projects.quoteWords": "語数",
   "projects.quoteChars": "文字数",
   "projects.quoteWhole": "プロジェクト全体を見積",
@@ -15300,7 +15303,8 @@ function DocDeleteModal({ t, busy, doc, project, onClose, onChoose }) {
       "div",
       { className: "cait-modal-actions" },
       h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("panel.cancel")),
-      project ? h(
+      // 未分类是伪项目，对它说「移到未分类」没有意义（1.2.52）。
+      project && !project.inbox ? h(
         "button",
         { type: "button", className: "cait-btn", disabled: Boolean(busy), onClick: () => onChoose("inbox") },
         t("projects.moveToInbox")
@@ -18331,22 +18335,30 @@ function useWorkbenchController({ i18n, translate }) {
     try {
       if (mode === "inbox") {
         await rpc("assignDocumentProject", { documentId, projectId: "project_inbox" });
-        notify(t("projects.movedToInbox"));
       } else {
         await rpc("deleteDocument", { documentId });
-        notify(t("projects.docDeleted"));
       }
       const next = await rpc("bootstrap");
       adoptState(next);
-      const stillThere = (next.documents || []).some((item) => item.id === documentId) || next.activeDocument?.id === documentId;
-      if (stillThere) {
-        notify(t("projects.docDeleteFailed"), "error");
-        return;
+      if (mode === "inbox") {
+        const moved = (next.documents || []).find((item) => item.id === documentId);
+        const landed = (moved?.projectId || "project_inbox") === "project_inbox";
+        if (!landed) {
+          notify(t("projects.moveToInboxFailed"), "error");
+          return;
+        }
+        notify(t("projects.movedToInbox"));
+      } else {
+        const stillThere = (next.documents || []).some((item) => item.id === documentId) || next.activeDocument?.id === documentId;
+        if (stillThere) {
+          notify(t("projects.docDeleteFailed"), "error");
+          return;
+        }
+        notify(t("projects.docDeleted"));
       }
+      await refreshProjectList().catch(report);
       const projectId = document2?.projectId || projectIdHint;
-      if (projectId && projectId !== "project_inbox") {
-        await loadProjectDetail(projectId, { stale: true });
-      }
+      if (projectId) await loadProjectDetail(projectId, { stale: true });
     } catch (error) {
       report(error);
     } finally {
