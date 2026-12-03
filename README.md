@@ -82,6 +82,14 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's recent releases
 
+#### 1.2.51 — language pairs by language family, editable staging pairs
+
+- Language pairs are compared by language family now: `en`, `en-GB` and `en-US` accept each other, while `zh-CN` and `zh-TW` stay apart and the direction still has to match.
+- A document in the staging area can change its language pair from the language chip in the editor header; documents inside a project still follow the project.
+- The language list offers the base codes again, prefixed with "General" (`General English · en`), so you can switch back from `en-US` to `en`.
+- A blocked move now opens a confirmation dialog naming the document, both language pairs and the target project; the row action, the project checkboxes and the AI gate all use it.
+- The language pair picked on the home screen is pre-filled into the import dialog.
+- Fixes: the duplicate-import confirmation could be locked by the busy state; deleting a document from a project did not refresh the list; the English and Japanese staging notes were still Chinese.
 #### Added in 1.2.36 — an open-documents entry in every view
 
 - The top bar now shows an **Open N** button in every non-document view (projects, libraries, alignment, home), in the same slot the document tabs occupy while editing. Click it to list the open documents with their progress, click a row to jump back to that document, or press × to close one without leaving the current page. The button is hidden when nothing is open.
