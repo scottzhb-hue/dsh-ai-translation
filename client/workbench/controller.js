@@ -245,6 +245,14 @@ export function useWorkbenchController({ i18n, translate }) {
   const notify = (message, kind = 'success', action = null) =>
     setToast({ message, kind, id: Date.now(), action })
   const report = (error) => notify(describeError(error, t), 'error')
+  // 1.2.51：语言对不一致必须原位弹窗，其它错误仍走 toast。
+  const reportOrPrompt = (error) => {
+    if (error?.code === 'PROJECT_LANGUAGE_MISMATCH') {
+      setModal({ type: 'languageMismatch', vars: error.vars || null })
+      return
+    }
+    report(error)
+  }
   const importNotice = (result, fallback) => {
     const warning = result?.warnings?.[0]
     if (warning) {
@@ -1473,7 +1481,7 @@ export function useWorkbenchController({ i18n, translate }) {
         return
       }
     } catch (error) {
-      report(error)
+      reportOrPrompt(error)
     } finally {
       setBusy('')
     }
@@ -1482,6 +1490,32 @@ export function useWorkbenchController({ i18n, translate }) {
   // 退出：先请求宿主关窗；浏览器只在脚本打开的窗口里允许 window.close()，
   // 被拒时明确告诉用户用窗口按钮，而不是静默失败。
   /** 1.2.26: 文档改名（项目内文档表、「所有文档」都能打开）。 */
+  // 1.2.51：未分类文档改语言对。入口在编辑器头部的语言标签上。
+  const openLanguagePair = (target) => {
+    const current = target || doc
+    if (!current?.id) return
+    if (current.projectId && current.projectId !== 'project_inbox') {
+      notify(t('projects.languageLocked'), 'error')
+      return
+    }
+    setModal({ type: 'languagePair', documentId: current.id, doc: current })
+  }
+
+  const saveDocumentLanguages = async ({ documentId, sourceLang, targetLang }) => {
+    setBusy('language-pair')
+    try {
+      const result = await rpc('setDocumentLanguages', { documentId, sourceLang, targetLang })
+      if (result?.document) applyDocumentSummary(result.document)
+      setModal(null)
+      await refreshState()
+      notify(t('projects.languageChanged'))
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
   const openRenameDocument = (target) => {
     const id = target?.id || target?.documentId || doc?.id
     if (!id) return
@@ -2087,10 +2121,11 @@ export function useWorkbenchController({ i18n, translate }) {
 
   /** 项目详情里的「新建文档 / 导入文件」：预置当前项目，不再弹归属对话框。 */
   /** 1.2.47：欢迎页选好的文件先进导入弹窗（列清单、改名、识别语言），不再直接建文档。 */
-  const openImportFiles = (files) => {
+  // 首屏选的只是预填：弹窗里的选择优先（1.2.51）。
+  const openImportFiles = (files, languages = null) => {
     const list = Array.isArray(files) ? files.filter(Boolean) : []
     if (!list.length) return
-    setModal({ type: 'import', projectId: '', initialFiles: list })
+    setModal({ type: 'import', projectId: '', initialFiles: list, languages })
   }
 
   const newDocumentInProject = (projectId, mode = 'text') => {
@@ -2419,7 +2454,7 @@ export function useWorkbenchController({ i18n, translate }) {
       setProjectsState((current) => ({ ...(current ?? {}), list: result.projects }))
       await loadProjectDetail(projectId, { stale: true })
     } catch (error) {
-      report(error)
+      reportOrPrompt(error)
     } finally {
       setBusy('')
     }
@@ -2435,7 +2470,7 @@ export function useWorkbenchController({ i18n, translate }) {
       if (currentProjectId()) await loadProjectDetail(currentProjectId(), { stale: true })
       return true
     } catch (error) {
-      report(error)
+      reportOrPrompt(error)
       return false
     } finally {
       setBusy('')
@@ -2628,7 +2663,7 @@ export function useWorkbenchController({ i18n, translate }) {
   }
 
   /** 删除文档：彻底删除，或先从项目里移到未分类（后者可在项目详情页选）。 */
-  const deleteDocumentAction = async (document, mode = 'permanent') => {
+  const deleteDocumentAction = async (document, mode = 'permanent', projectIdHint = '') => {
     const documentId = document?.id || document?.documentId || document
     if (!documentId) return
     setBusy('doc-delete')
@@ -2650,7 +2685,8 @@ export function useWorkbenchController({ i18n, translate }) {
         notify(t('projects.docDeleteFailed'), 'error')
         return
       }
-      const projectId = document?.projectId
+      // 详情页的行对象没有 projectId，由调用方把当前项目 id 传进来（1.2.51）。
+      const projectId = document?.projectId || projectIdHint
       if (projectId && projectId !== 'project_inbox') {
         await loadProjectDetail(projectId, { stale: true })
       }
@@ -2763,7 +2799,7 @@ export function useWorkbenchController({ i18n, translate }) {
       }
       assigned = true
     } catch (error) {
-      report(error)
+      reportOrPrompt(error)
     } finally {
       setBusy('')
     }
@@ -3966,6 +4002,8 @@ export function useWorkbenchController({ i18n, translate }) {
     redoDraft,
     confirmSegment,
     copySourceToTarget,
+    openLanguagePair,
+    saveDocumentLanguages,
     rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,

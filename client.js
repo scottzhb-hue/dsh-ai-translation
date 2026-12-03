@@ -1283,6 +1283,8 @@ var ZH = {
   "modal.confirm.deleteTerm": "删除术语",
   "modal.confirm.deleteTm": "删除翻译记忆库条目",
   "modal.confirm.ok": "确认",
+  "modal.gotIt": "知道了",
+  "modal.languageMismatch": "该文档与目标项目的语言对不一致，无法移入。",
   "modal.confirm.cancel": "取消",
   "toast.confirmed": "句段已确认并写入翻译记忆库",
   "toast.created": "文档已创建",
@@ -1743,6 +1745,8 @@ var EN = {
   "modal.confirm.deleteTerm": "Delete term",
   "modal.confirm.deleteTm": "Delete TM entry",
   "modal.confirm.ok": "Confirm",
+  "modal.gotIt": "Got it",
+  "modal.languageMismatch": "The language pair of this document does not match the target project, so it cannot be moved in.",
   "modal.confirm.cancel": "Cancel",
   "toast.confirmed": "Segment confirmed and written to TM",
   "toast.created": "Document created",
@@ -2203,6 +2207,8 @@ var JA = {
   "modal.confirm.deleteTerm": "用語を削除",
   "modal.confirm.deleteTm": "TM エントリを削除",
   "modal.confirm.ok": "確認",
+  "modal.gotIt": "わかりました",
+  "modal.languageMismatch": "この文書の言語ペアは移動先プロジェクトと異なるため、移動できません。",
   "modal.confirm.cancel": "キャンセル",
   "toast.confirmed": "セグメントを確認して TM に保存しました",
   "toast.created": "文書を作成しました",
@@ -3182,6 +3188,8 @@ Object.assign(ZH, {
   "error.required": "缺少必要的信息。",
   "error.unsupported": "不支持该格式或类型。",
   "error.mismatch": "内容对不上，无法继续。",
+  "error.PROJECT_LANGUAGE_MISMATCH": "该文档与目标项目的语言对不一致，无法移入。",
+  "error.PROJECT_LANGUAGE_LOCKED": "项目「{project}」的语言对在创建时就固定了，不能修改。需要别的语言对请新建项目。",
   "error.NO_DOCUMENT": "尚未打开任何文档。",
   "error.NO_SEGMENTS": "当前文档还没有句段。",
   "error.NO_SUGGESTION": "没有可用的建议译文。",
@@ -3232,6 +3240,8 @@ Object.assign(EN, {
   "error.required": "Some required information is missing.",
   "error.unsupported": "That format or type is not supported.",
   "error.mismatch": "That content does not line up, so it cannot continue.",
+  "error.PROJECT_LANGUAGE_MISMATCH": "The language pair of this document does not match the target project, so it cannot be moved in.",
+  "error.PROJECT_LANGUAGE_LOCKED": 'The language pair of project "{project}" is fixed when it is created and cannot be changed. Create a new project if you need another pair.',
   "error.NO_DOCUMENT": "No document is open.",
   "error.NO_SEGMENTS": "This document has no segments yet.",
   "error.NO_SUGGESTION": "No suggested translation is available.",
@@ -3282,6 +3292,8 @@ Object.assign(JA, {
   "error.required": "必要な情報が不足しています。",
   "error.unsupported": "その形式には対応していません。",
   "error.mismatch": "内容が一致しないため続行できません。",
+  "error.PROJECT_LANGUAGE_MISMATCH": "この文書の言語ペアは移動先プロジェクトと異なるため、移動できません。",
+  "error.PROJECT_LANGUAGE_LOCKED": "プロジェクト「{project}」の言語ペアは作成時に固定され、変更できません。別のペアが必要なら新規プロジェクトを作成してください。",
   "error.NO_DOCUMENT": "文書が開かれていません。",
   "error.NO_SEGMENTS": "この文書にはまだセグメントがありません。",
   "error.NO_SUGGESTION": "利用できる提案訳がありません。",
@@ -3929,9 +3941,9 @@ Object.assign(JA, {
 Object.assign(ZH, { "preset.title": "翻译预设" });
 Object.assign(EN, { "preset.title": "Translation preset" });
 Object.assign(JA, { "preset.title": "翻訳プリセット" });
-Object.assign(ZH, { "projects.inboxTitle": "未分类 · 暂存区", "projects.inboxIntro": "未定项目归属的文档暂存在这里；移入常规项目后即可使用完整功能。", "projects.inboxCan": "当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告", "projects.inboxCannot": "当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库" });
-Object.assign(EN, { "projects.inboxTitle": "Uncategorized · staging", "projects.inboxIntro": "Documents without a project live here; move one into a project to unlock everything.", "projects.inboxCan": "当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告", "projects.inboxCannot": "当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库" });
-Object.assign(JA, { "projects.inboxTitle": "未分類 · 一時置き場", "projects.inboxIntro": "プロジェクト未定の文書はここに置かれます。通常のプロジェクトへ移すと全機能を使えます。", "projects.inboxCan": "当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告", "projects.inboxCannot": "当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库" });
+Object.assign(ZH, { "projects.inboxTitle": "未分类 · 暂存区", "projects.inboxIntro": "未定项目归属的文档暂存在这里；移入常规项目后即可使用完整功能。", "projects.inboxCan": "当前仅支持的功能：打开、改名、改语言对、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告", "projects.inboxCannot": "当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库" });
+Object.assign(EN, { "projects.inboxTitle": "Uncategorized · staging", "projects.inboxIntro": "Documents without a project live here; move one into a project to unlock everything.", "projects.inboxCan": "Currently supported: open, rename, change language pair, move, manual translation, AI pre-translation, AI assistant, export, single-document report", "projects.inboxCannot": "Not supported yet: AI re-translation, AI review, delivery pack, project preset, project library binding, writing to memory" });
+Object.assign(JA, { "projects.inboxTitle": "未分類 · 一時置き場", "projects.inboxIntro": "プロジェクト未定の文書はここに置かれます。通常のプロジェクトへ移すと全機能を使えます。", "projects.inboxCan": "現在使える機能：開く、名前の変更、言語ペアの変更、移動、手動翻訳、AI 事前翻訳、AI アシスタント、エクスポート、文書単位のレポート", "projects.inboxCannot": "まだ使えない機能：AI 再翻訳、AI 校閲、納品パッケージ、プロジェクトプリセット、プロジェクトライブラリ連携、メモリへの書き込み" });
 Object.assign(ZH, { "preset.fieldEmpty": "未填写" });
 Object.assign(EN, { "preset.fieldEmpty": "Not set" });
 Object.assign(JA, { "preset.fieldEmpty": "未入力" });
@@ -4080,6 +4092,36 @@ Object.assign(JA, {
   "qa.reviewClearMessage": "{count} 件の校閲記録を削除します。元に戻せません。",
   "qa.reviewCleared": "{count} 件の校閲記録を削除しました。",
   "qa.reviewExported": "{count} 件の校閲記録を書き出しました。"
+});
+Object.assign(ZH, {
+  "lang.general": "通用",
+  "editor.changeLang": "修改语言对",
+  "modal.languagePairTitle": "修改语言对",
+  "modal.languagePairHint": "未分类文档可以改语言对；项目内的文档由项目决定，不能单独修改。",
+  "modal.languagePairSave": "保存",
+  "modal.languageMismatchDetail": "文档「{document}」是 {source} → {target}，与目标项目的语言对不一致。请移到语言对相同的项目，或新建一个对应语言对的项目。",
+  "projects.languageLocked": "项目内的文档语言对由项目决定，请先把文档移回未分类再改。",
+  "projects.languageChanged": "语言对已更新。"
+});
+Object.assign(EN, {
+  "lang.general": "General",
+  "editor.changeLang": "Change language pair",
+  "modal.languagePairTitle": "Change language pair",
+  "modal.languagePairHint": "Documents in the staging area can change their language pair; inside a project the project decides it.",
+  "modal.languagePairSave": "Save",
+  "modal.languageMismatchDetail": 'Document "{document}" is {source} to {target}, which does not match the target project. Move it to a project with the same language pair, or create one.',
+  "projects.languageLocked": "The language pair is decided by the project. Move the document back to the staging area first.",
+  "projects.languageChanged": "Language pair updated."
+});
+Object.assign(JA, {
+  "lang.general": "汎用",
+  "editor.changeLang": "言語ペアを変更",
+  "modal.languagePairTitle": "言語ペアを変更",
+  "modal.languagePairHint": "未分類の文書は言語ペアを変更できます。プロジェクト内の文書はプロジェクトの設定に従います。",
+  "modal.languagePairSave": "保存",
+  "modal.languageMismatchDetail": "文書「{document}」は {source} → {target} で、移動先プロジェクトの言語ペアと一致しません。同じ言語ペアのプロジェクトへ移すか、新しく作成してください。",
+  "projects.languageLocked": "プロジェクト内の文書の言語ペアはプロジェクトで決まります。先に未分類へ戻してください。",
+  "projects.languageChanged": "言語ペアを更新しました。"
 });
 
 // client/styles.js
@@ -4333,6 +4375,9 @@ var CSS = `
 .cait-doc-meta .cait-linkbtn{color:var(--dsw-alias-label-secondary)}
 .cait-doc-pct{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary)}
 .cait-langchip{display:inline-flex;align-items:center;height:17px;padding:0 6px;border:1px solid var(--dsw-alias-border-l1);border-radius:5px;background:var(--dsw-alias-bg-layer-1);font-size:9.5px;font-weight:600;color:var(--dsw-alias-label-secondary)}
+.cait-langchip-btn{cursor:pointer;font-family:inherit}
+.cait-langchip-btn:hover{border-color:var(--dsw-alias-border-l2);color:var(--dsw-alias-label-primary)}
+.cait-langchip-btn:disabled{cursor:default;opacity:1}
 .cait-progress-box{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:112px;flex:0 0 auto}
 .cait-pct{font-size:17px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--dsw-alias-brand-primary)}
 .cait-progress{width:112px;height:4px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--dsw-alias-label-primary) 9%,transparent)}
@@ -5208,7 +5253,7 @@ async function rpc(method, params = {}) {
   }
   if (!response.ok || !payload?.ok) {
     const message = payload?.error?.message || `The AI Translation service returned HTTP ${response.status}`;
-    throw new RpcError(message, payload?.error?.code || "HTTP", { status: response.status });
+    throw new RpcError(message, payload?.error?.code || "HTTP", { status: response.status, ...payload?.error?.vars || {} });
   }
   return payload.data;
 }
@@ -5498,13 +5543,11 @@ var BUILTIN_LANGUAGE_CODES = [
 ];
 var CUSTOM = "__custom__";
 var BASE_WITH_VARIANTS = ["en", "fr", "pt", "es"];
-function visibleLanguageCodes(current) {
-  return BUILTIN_LANGUAGE_CODES.filter((code) => {
-    if (BASE_WITH_VARIANTS.includes(code) && code !== current) {
-      return !BUILTIN_LANGUAGE_CODES.some((other) => other.startsWith(code + "-"));
-    }
-    return true;
-  });
+function visibleLanguageCodes() {
+  return BUILTIN_LANGUAGE_CODES;
+}
+function isBaseCode(code) {
+  return BASE_WITH_VARIANTS.includes(code);
 }
 var displayNames = null;
 function uiLocale() {
@@ -5583,8 +5626,12 @@ function LanguageField({ t, value, onChange, disabled = false, id }) {
           onChange(next);
         }
       },
-      visibleLanguageCodes(value).map(
-        (code) => h("option", { key: code, value: code }, `${languageLabel(code, t)} · ${code}`)
+      visibleLanguageCodes().map(
+        (code) => h(
+          "option",
+          { key: code, value: code },
+          isBaseCode(code) ? `${t("lang.general")}${languageLabel(code, t)} · ${code}` : `${languageLabel(code, t)} · ${code}`
+        )
       ),
       custom && value && !isBuiltin(value) ? h("option", { key: "__current", value }, `${value} · ${t("lang.custom")}`) : null,
       h("option", { key: CUSTOM, value: CUSTOM }, t("lang.custom"))
@@ -5730,10 +5777,10 @@ function DocumentSourceForm({
   const [files, setFiles] = useState([]);
   const [skipped, setSkipped] = useState([]);
   const [sourceLang, setSourceLang] = useState(
-    languageLock?.sourceLang || settings.sourceLang || "en"
+    languageLock?.sourceLang || languages?.sourceLang || settings.sourceLang || "en"
   );
   const [targetLang, setTargetLang] = useState(
-    languageLock?.targetLang || settings.targetLang || "zh-CN"
+    languageLock?.targetLang || languages?.targetLang || settings.targetLang || "zh-CN"
   );
   const [csvSourceColumn, setCsvSourceColumn] = useState("");
   const [csvTargetColumn, setCsvTargetColumn] = useState("");
@@ -5745,9 +5792,11 @@ function DocumentSourceForm({
       setTargetLang(languageLock.targetLang);
       return;
     }
-    if (settings.sourceLang) setSourceLang(settings.sourceLang);
-    if (settings.targetLang) setTargetLang(settings.targetLang);
-  }, [settings.sourceLang, settings.targetLang, languageLock?.sourceLang, languageLock?.targetLang]);
+    if (languages?.sourceLang) setSourceLang(languages.sourceLang);
+    else if (settings.sourceLang) setSourceLang(settings.sourceLang);
+    if (languages?.targetLang) setTargetLang(languages.targetLang);
+    else if (settings.targetLang) setTargetLang(settings.targetLang);
+  }, [settings.sourceLang, settings.targetLang, languageLock?.sourceLang, languageLock?.targetLang, languages?.sourceLang, languages?.targetLang]);
   useEffect(() => {
     if (fixedMode) setMode(fixedMode);
   }, [fixedMode]);
@@ -7174,6 +7223,7 @@ function EditorPane({
   onApplyTerm,
   onDefineTerm,
   onOpenBrief,
+  onLanguagePair,
   onOpenProjectPreset,
   onOpenProjectDetail,
   onOpenResources,
@@ -7346,6 +7396,7 @@ function EditorPane({
   }, [termMenu]);
   const [inboxHelp, setInboxHelp] = useState(false);
   const inboxDoc = doc.projectId === "project_inbox";
+  const canEditLang = Boolean(onLanguagePair) && (!doc.projectId || inboxDoc);
   return h(
     "div",
     { className: "cait-editor-col" },
@@ -7356,9 +7407,29 @@ function EditorPane({
       h(
         "div",
         { className: "cait-doc-meta" },
-        h("span", { className: "cait-langchip" }, doc.sourceLang),
+        h(
+          "button",
+          {
+            type: "button",
+            className: canEditLang ? "cait-langchip cait-langchip-btn" : "cait-langchip",
+            disabled: !canEditLang,
+            title: canEditLang ? t("editor.changeLang") : "",
+            onClick: canEditLang ? () => onLanguagePair(doc) : void 0
+          },
+          doc.sourceLang
+        ),
         h(Icon, { name: "arrowRight", size: 11 }),
-        h("span", { className: "cait-langchip" }, doc.targetLang),
+        h(
+          "button",
+          {
+            type: "button",
+            className: canEditLang ? "cait-langchip cait-langchip-btn" : "cait-langchip",
+            disabled: !canEditLang,
+            title: canEditLang ? t("editor.changeLang") : "",
+            onClick: canEditLang ? () => onLanguagePair(doc) : void 0
+          },
+          doc.targetLang
+        ),
         h("span", { className: "cait-doc-pct" }, `${progress.percent}%`),
         inboxDoc ? null : h(
           "button",
@@ -8998,7 +9069,7 @@ function HomePage({
     if (!canCreate) return;
     if (mode === "file") {
       if (onImportFiles) {
-        onImportFiles(files);
+        onImportFiles(files, { sourceLang, targetLang });
         return;
       }
       onPasteCreate({
@@ -12490,6 +12561,65 @@ function ImportDuplicateModal({ t, name, busy, onClose, onConfirm }) {
     )
   );
 }
+function LanguagePairModal({ t, doc, busy, onClose, onSave }) {
+  const [sourceLang, setSourceLang] = useState(doc?.sourceLang || "");
+  const [targetLang, setTargetLang] = useState(doc?.targetLang || "");
+  return h(
+    Modal,
+    { title: t("modal.languagePairTitle"), onClose: busy ? void 0 : onClose },
+    h("p", { className: "cait-hint" }, t("modal.languagePairHint")),
+    h(
+      "div",
+      { className: "cait-formgrid" },
+      h(
+        "label",
+        { className: "cait-field" },
+        h("span", null, t("modal.new.sourceLang")),
+        h(LanguageField, { t, value: sourceLang, disabled: busy, onChange: setSourceLang })
+      ),
+      h(
+        "label",
+        { className: "cait-field" },
+        h("span", null, t("modal.new.targetLang")),
+        h(LanguageField, { t, value: targetLang, disabled: busy, onChange: setTargetLang })
+      )
+    ),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn", disabled: busy, onClick: onClose }, t("panel.cancel")),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn cait-btn-primary",
+          disabled: busy,
+          onClick: () => onSave({ sourceLang, targetLang })
+        },
+        t("modal.languagePairSave")
+      )
+    )
+  );
+}
+function LanguageMismatchModal({ t, vars = null, onClose }) {
+  const detail = vars ? t("modal.languageMismatchDetail", {
+    document: vars.document || "",
+    source: vars.source || "",
+    target: vars.target || "",
+    project: vars.project || ""
+  }) : "";
+  return h(
+    Modal,
+    { title: t("modal.confirm.title"), onClose },
+    h("p", { className: "cait-hint" }, t("modal.languageMismatch")),
+    detail ? h("p", { className: "cait-hint" }, detail) : null,
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn cait-btn-primary", onClick: onClose }, t("modal.gotIt"))
+    )
+  );
+}
 function RenameDocModal({ t, doc, busy, onClose, onSave }) {
   const [name, setName] = useState(doc?.name || "");
   const [error, setError] = useState("");
@@ -14872,7 +15002,7 @@ function ProjectsPage({
       project: deletePick.project,
       onClose: () => setDeletePick(null),
       onChoose: (mode) => {
-        onDeleteDocument(deletePick.doc, mode);
+        onDeleteDocument(deletePick.doc, mode, deletePick.project?.id || "");
         setDeletePick(null);
       }
     }) : null,
@@ -16089,6 +16219,13 @@ function useWorkbenchController({ i18n, translate }) {
   };
   const notify = (message, kind = "success", action = null) => setToast({ message, kind, id: Date.now(), action });
   const report = (error) => notify(describeError(error, t), "error");
+  const reportOrPrompt = (error) => {
+    if (error?.code === "PROJECT_LANGUAGE_MISMATCH") {
+      setModal({ type: "languageMismatch", vars: error.vars || null });
+      return;
+    }
+    report(error);
+  };
   const importNotice = (result, fallback) => {
     const warning = result?.warnings?.[0];
     if (warning) {
@@ -17161,6 +17298,29 @@ function useWorkbenchController({ i18n, translate }) {
         return;
       }
     } catch (error) {
+      reportOrPrompt(error);
+    } finally {
+      setBusy("");
+    }
+  };
+  const openLanguagePair = (target) => {
+    const current = target || doc;
+    if (!current?.id) return;
+    if (current.projectId && current.projectId !== "project_inbox") {
+      notify(t("projects.languageLocked"), "error");
+      return;
+    }
+    setModal({ type: "languagePair", documentId: current.id, doc: current });
+  };
+  const saveDocumentLanguages = async ({ documentId, sourceLang, targetLang }) => {
+    setBusy("language-pair");
+    try {
+      const result = await rpc("setDocumentLanguages", { documentId, sourceLang, targetLang });
+      if (result?.document) applyDocumentSummary(result.document);
+      setModal(null);
+      await refreshState();
+      notify(t("projects.languageChanged"));
+    } catch (error) {
       report(error);
     } finally {
       setBusy("");
@@ -17705,10 +17865,10 @@ function useWorkbenchController({ i18n, translate }) {
     setView("projects");
     void openProjects(projectId);
   };
-  const openImportFiles = (files) => {
+  const openImportFiles = (files, languages = null) => {
     const list = Array.isArray(files) ? files.filter(Boolean) : [];
     if (!list.length) return;
-    setModal({ type: "import", projectId: "", initialFiles: list });
+    setModal({ type: "import", projectId: "", initialFiles: list, languages });
   };
   const newDocumentInProject = (projectId, mode = "text") => {
     if (guardProjectNav({ kind: "new", mode, projectId: projectId || "" })) return;
@@ -17982,7 +18142,7 @@ function useWorkbenchController({ i18n, translate }) {
       setProjectsState((current) => ({ ...current ?? {}, list: result.projects }));
       await loadProjectDetail(projectId, { stale: true });
     } catch (error) {
-      report(error);
+      reportOrPrompt(error);
     } finally {
       setBusy("");
     }
@@ -17997,7 +18157,7 @@ function useWorkbenchController({ i18n, translate }) {
       if (currentProjectId()) await loadProjectDetail(currentProjectId(), { stale: true });
       return true;
     } catch (error) {
-      report(error);
+      reportOrPrompt(error);
       return false;
     } finally {
       setBusy("");
@@ -18164,7 +18324,7 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
-  const deleteDocumentAction = async (document2, mode = "permanent") => {
+  const deleteDocumentAction = async (document2, mode = "permanent", projectIdHint = "") => {
     const documentId = document2?.id || document2?.documentId || document2;
     if (!documentId) return;
     setBusy("doc-delete");
@@ -18183,7 +18343,7 @@ function useWorkbenchController({ i18n, translate }) {
         notify(t("projects.docDeleteFailed"), "error");
         return;
       }
-      const projectId = document2?.projectId;
+      const projectId = document2?.projectId || projectIdHint;
       if (projectId && projectId !== "project_inbox") {
         await loadProjectDetail(projectId, { stale: true });
       }
@@ -18278,7 +18438,7 @@ function useWorkbenchController({ i18n, translate }) {
       }
       assigned = true;
     } catch (error) {
-      report(error);
+      reportOrPrompt(error);
     } finally {
       setBusy("");
     }
@@ -19371,6 +19531,8 @@ function useWorkbenchController({ i18n, translate }) {
     redoDraft,
     confirmSegment,
     copySourceToTarget,
+    openLanguagePair,
+    saveDocumentLanguages,
     rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
@@ -19635,6 +19797,8 @@ function Workbench({ i18n, translate }) {
     redoDraft,
     confirmSegment,
     copySourceToTarget,
+    openLanguagePair,
+    saveDocumentLanguages,
     rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
@@ -20169,6 +20333,7 @@ function Workbench({ i18n, translate }) {
           onRedo: redoDraft,
           onConfirm: confirmSegment,
           onCopySource: copySourceToTarget,
+          onLanguagePair: openLanguagePair,
           onUnconfirm: unconfirmCurrent,
           onToggleLock: toggleLock,
           onMerge: mergeCurrent,
@@ -20315,6 +20480,7 @@ function Workbench({ i18n, translate }) {
       languageLock: newDocLanguageLock,
       onPreviewImport: previewImportFiles,
       initialFiles: modal?.initialFiles ?? null,
+      languages: modal?.languages ?? null,
       progress: importProgress,
       onCancelImport: cancelImport,
       onClose: () => setModal(null),
@@ -20471,10 +20637,12 @@ function Workbench({ i18n, translate }) {
       onDelete: deleteClosedDocument,
       onClear: clearClosedDocuments
     }) : null,
+    modal?.type === "languageMismatch" ? h(LanguageMismatchModal, { t, vars: modal.vars || null, onClose: () => setModal(null) }) : null,
     modal?.type === "importDuplicate" ? h(ImportDuplicateModal, {
       t,
       name: modal.name,
-      busy,
+      // 1.2.51：这里必须可点，否则导入 busy 会把确认框锁死。
+      busy: false,
       onClose: () => {
         const resolve = modal.resolve;
         setModal(null);
@@ -20485,6 +20653,13 @@ function Workbench({ i18n, translate }) {
         setModal(null);
         resolve?.(true);
       }
+    }) : null,
+    modal?.type === "languagePair" ? h(LanguagePairModal, {
+      t,
+      doc: modal.doc,
+      busy: Boolean(busy),
+      onClose: () => setModal(null),
+      onSave: (payload) => saveDocumentLanguages({ ...payload, documentId: modal.documentId })
     }) : null,
     modal?.type === "confirm" ? h(ConfirmModal, {
       t,

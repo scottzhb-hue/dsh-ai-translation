@@ -40,6 +40,7 @@ function EditorPane({
   onApplyTerm,
   onDefineTerm,
   onOpenBrief,
+  onLanguagePair,
   onOpenProjectPreset,
   onOpenProjectDetail,
   onOpenResources,
@@ -238,6 +239,8 @@ function EditorPane({
 
   const [inboxHelp, setInboxHelp] = useState(false)
   const inboxDoc = doc.projectId === 'project_inbox'
+  // 1.2.51：未分类文档可以改语言对（项目内由项目决定）。
+  const canEditLang = Boolean(onLanguagePair) && (!doc.projectId || inboxDoc)
 
   return h(
     'div',
@@ -249,9 +252,29 @@ function EditorPane({
       h(
         'div',
         { className: 'cait-doc-meta' },
-        h('span', { className: 'cait-langchip' }, doc.sourceLang),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: canEditLang ? 'cait-langchip cait-langchip-btn' : 'cait-langchip',
+            disabled: !canEditLang,
+            title: canEditLang ? t('editor.changeLang') : '',
+            onClick: canEditLang ? () => onLanguagePair(doc) : undefined,
+          },
+          doc.sourceLang,
+        ),
         h(Icon, { name: 'arrowRight', size: 11 }),
-        h('span', { className: 'cait-langchip' }, doc.targetLang),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: canEditLang ? 'cait-langchip cait-langchip-btn' : 'cait-langchip',
+            disabled: !canEditLang,
+            title: canEditLang ? t('editor.changeLang') : '',
+            onClick: canEditLang ? () => onLanguagePair(doc) : undefined,
+          },
+          doc.targetLang,
+        ),
         h('span', { className: 'cait-doc-pct' }, `${progress.percent}%`),
         inboxDoc
           ? null

@@ -26,6 +26,8 @@ import {
   AnalysisModal,
   RenameDocModal,
   ImportDuplicateModal,
+  LanguageMismatchModal,
+  LanguagePairModal,
   PrefillConfirmModal,
 } from './dialogs.js'
 import { DeliveryModal, BatchModal, QuoteModal } from './workflow.js'
@@ -125,6 +127,8 @@ function Workbench({ i18n, translate }) {
     redoDraft,
     confirmSegment,
     copySourceToTarget,
+  openLanguagePair,
+  saveDocumentLanguages,
     rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
@@ -691,6 +695,7 @@ function Workbench({ i18n, translate }) {
                   onRedo: redoDraft,
                   onConfirm: confirmSegment,
                   onCopySource: copySourceToTarget,
+                  onLanguagePair: openLanguagePair,
                   onUnconfirm: unconfirmCurrent,
                   onToggleLock: toggleLock,
                   onMerge: mergeCurrent,
@@ -844,6 +849,7 @@ function Workbench({ i18n, translate }) {
             languageLock: newDocLanguageLock,
             onPreviewImport: previewImportFiles,
             initialFiles: modal?.initialFiles ?? null,
+          languages: modal?.languages ?? null,
             progress: importProgress,
             onCancelImport: cancelImport,
             onClose: () => setModal(null),
@@ -1035,11 +1041,15 @@ function Workbench({ i18n, translate }) {
           onClear: clearClosedDocuments,
         })
       : null,
+        modal?.type === 'languageMismatch'
+          ? h(LanguageMismatchModal, { t, vars: modal.vars || null, onClose: () => setModal(null) })
+          : null,
     modal?.type === 'importDuplicate'
       ? h(ImportDuplicateModal, {
           t,
           name: modal.name,
-          busy,
+          // 1.2.51：这里必须可点，否则导入 busy 会把确认框锁死。
+          busy: false,
           onClose: () => {
             const resolve = modal.resolve
             setModal(null)
@@ -1050,6 +1060,16 @@ function Workbench({ i18n, translate }) {
             setModal(null)
             resolve?.(true)
           },
+        })
+      : null,
+    modal?.type === 'languagePair'
+      ? h(LanguagePairModal, {
+          t,
+          doc: modal.doc,
+          busy: Boolean(busy),
+          onClose: () => setModal(null),
+          onSave: (payload) =>
+            saveDocumentLanguages({ ...payload, documentId: modal.documentId }),
         })
       : null,
     modal?.type === 'confirm'

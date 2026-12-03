@@ -43,7 +43,8 @@ async function rpc(method, params = {}) {
 
   if (!response.ok || !payload?.ok) {
     const message = payload?.error?.message || `The AI Translation service returned HTTP ${response.status}`
-    throw new RpcError(message, payload?.error?.code || 'HTTP', { status: response.status })
+    // 服务端可以带 vars（例如语言对不一致时的文档名与项目名）；保留 status 供其它文案使用。
+throw new RpcError(message, payload?.error?.code || 'HTTP', { status: response.status, ...(payload?.error?.vars || {}) })
   }
   return payload.data
 }

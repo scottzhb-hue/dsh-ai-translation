@@ -1805,7 +1805,8 @@ function ProjectsPage({
           project: deletePick.project,
           onClose: () => setDeletePick(null),
           onChoose: (mode) => {
-            onDeleteDocument(deletePick.doc, mode)
+            // 行对象没有 projectId，把当前项目传下去，删除后才能重拉详情（1.2.51）。
+            onDeleteDocument(deletePick.doc, mode, deletePick.project?.id || '')
             setDeletePick(null)
           },
         })

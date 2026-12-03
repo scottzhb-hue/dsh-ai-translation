@@ -309,6 +309,8 @@ const ZH = {
   'modal.confirm.deleteTerm': '删除术语',
   'modal.confirm.deleteTm': '删除翻译记忆库条目',
   'modal.confirm.ok': '确认',
+  'modal.gotIt': '知道了',
+  'modal.languageMismatch': '该文档与目标项目的语言对不一致，无法移入。',
   'modal.confirm.cancel': '取消',
   'toast.confirmed': '句段已确认并写入翻译记忆库',
   'toast.created': '文档已创建',
@@ -794,6 +796,8 @@ const EN = {
   'modal.confirm.deleteTerm': 'Delete term',
   'modal.confirm.deleteTm': 'Delete TM entry',
   'modal.confirm.ok': 'Confirm',
+  'modal.gotIt': 'Got it',
+  'modal.languageMismatch': 'The language pair of this document does not match the target project, so it cannot be moved in.',
   'modal.confirm.cancel': 'Cancel',
   'toast.confirmed': 'Segment confirmed and written to TM',
   'toast.created': 'Document created',
@@ -1284,6 +1288,8 @@ const JA = {
   'modal.confirm.deleteTerm': '用語を削除',
   'modal.confirm.deleteTm': 'TM エントリを削除',
   'modal.confirm.ok': '確認',
+  'modal.gotIt': 'わかりました',
+  'modal.languageMismatch': 'この文書の言語ペアは移動先プロジェクトと異なるため、移動できません。',
   'modal.confirm.cancel': 'キャンセル',
   'toast.confirmed': 'セグメントを確認して TM に保存しました',
   'toast.created': '文書を作成しました',
@@ -2297,6 +2303,10 @@ Object.assign(ZH, {
   'error.required': '缺少必要的信息。',
   'error.unsupported': '不支持该格式或类型。',
   'error.mismatch': '内容对不上，无法继续。',
+  'error.PROJECT_LANGUAGE_MISMATCH':
+    '该文档与目标项目的语言对不一致，无法移入。',
+  'error.PROJECT_LANGUAGE_LOCKED':
+    '项目「{project}」的语言对在创建时就固定了，不能修改。需要别的语言对请新建项目。',
   'error.NO_DOCUMENT': '尚未打开任何文档。',
   'error.NO_SEGMENTS': '当前文档还没有句段。',
   'error.NO_SUGGESTION': '没有可用的建议译文。',
@@ -2347,6 +2357,10 @@ Object.assign(EN, {
   'error.required': 'Some required information is missing.',
   'error.unsupported': 'That format or type is not supported.',
   'error.mismatch': 'That content does not line up, so it cannot continue.',
+  'error.PROJECT_LANGUAGE_MISMATCH':
+    'The language pair of this document does not match the target project, so it cannot be moved in.',
+  'error.PROJECT_LANGUAGE_LOCKED':
+    'The language pair of project "{project}" is fixed when it is created and cannot be changed. Create a new project if you need another pair.',
   'error.NO_DOCUMENT': 'No document is open.',
   'error.NO_SEGMENTS': 'This document has no segments yet.',
   'error.NO_SUGGESTION': 'No suggested translation is available.',
@@ -2397,6 +2411,10 @@ Object.assign(JA, {
   'error.required': '必要な情報が不足しています。',
   'error.unsupported': 'その形式には対応していません。',
   'error.mismatch': '内容が一致しないため続行できません。',
+  'error.PROJECT_LANGUAGE_MISMATCH':
+    'この文書の言語ペアは移動先プロジェクトと異なるため、移動できません。',
+  'error.PROJECT_LANGUAGE_LOCKED':
+    'プロジェクト「{project}」の言語ペアは作成時に固定され、変更できません。別のペアが必要なら新規プロジェクトを作成してください。',
   'error.NO_DOCUMENT': '文書が開かれていません。',
   'error.NO_SEGMENTS': 'この文書にはまだセグメントがありません。',
   'error.NO_SUGGESTION': '利用できる提案訳がありません。',
@@ -3101,9 +3119,9 @@ Object.assign(ZH, { 'preset.title': '翻译预设' })
 Object.assign(EN, { 'preset.title': 'Translation preset' })
 Object.assign(JA, { 'preset.title': '翻訳プリセット' })
 
-Object.assign(ZH, { 'projects.inboxTitle': '未分类 · 暂存区', 'projects.inboxIntro': '未定项目归属的文档暂存在这里；移入常规项目后即可使用完整功能。', 'projects.inboxCan': '当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告', 'projects.inboxCannot': '当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库' })
-Object.assign(EN, { 'projects.inboxTitle': 'Uncategorized · staging', 'projects.inboxIntro': 'Documents without a project live here; move one into a project to unlock everything.', 'projects.inboxCan': '当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告', 'projects.inboxCannot': '当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库' })
-Object.assign(JA, { 'projects.inboxTitle': '未分類 · 一時置き場', 'projects.inboxIntro': 'プロジェクト未定の文書はここに置かれます。通常のプロジェクトへ移すと全機能を使えます。', 'projects.inboxCan': '当前已支持的功能：打开、改名、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告', 'projects.inboxCannot': '当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库' })
+Object.assign(ZH, { 'projects.inboxTitle': '未分类 · 暂存区', 'projects.inboxIntro': '未定项目归属的文档暂存在这里；移入常规项目后即可使用完整功能。', 'projects.inboxCan': '当前仅支持的功能：打开、改名、改语言对、移动、手动翻译、AI 预翻译、AI 助理、导出、单文档报告', 'projects.inboxCannot': '当前不支持的功能：AI 重译、AI 审校、交付包、项目预设、项目库绑定、写入记忆库' })
+Object.assign(EN, { 'projects.inboxTitle': 'Uncategorized · staging', 'projects.inboxIntro': 'Documents without a project live here; move one into a project to unlock everything.', 'projects.inboxCan': 'Currently supported: open, rename, change language pair, move, manual translation, AI pre-translation, AI assistant, export, single-document report', 'projects.inboxCannot': 'Not supported yet: AI re-translation, AI review, delivery pack, project preset, project library binding, writing to memory' })
+Object.assign(JA, { 'projects.inboxTitle': '未分類 · 一時置き場', 'projects.inboxIntro': 'プロジェクト未定の文書はここに置かれます。通常のプロジェクトへ移すと全機能を使えます。', 'projects.inboxCan': '現在使える機能：開く、名前の変更、言語ペアの変更、移動、手動翻訳、AI 事前翻訳、AI アシスタント、エクスポート、文書単位のレポート', 'projects.inboxCannot': 'まだ使えない機能：AI 再翻訳、AI 校閲、納品パッケージ、プロジェクトプリセット、プロジェクトライブラリ連携、メモリへの書き込み' })
 
 Object.assign(ZH, { 'preset.fieldEmpty': '未填写' })
 Object.assign(EN, { 'preset.fieldEmpty': 'Not set' })
@@ -3292,3 +3310,34 @@ export {
   resolveUiLang,
   makeTranslator,
 }
+
+Object.assign(ZH, {
+  'lang.general': '通用',
+  'editor.changeLang': '修改语言对',
+  'modal.languagePairTitle': '修改语言对',
+  'modal.languagePairHint': '未分类文档可以改语言对；项目内的文档由项目决定，不能单独修改。',
+  'modal.languagePairSave': '保存',
+  'modal.languageMismatchDetail': '文档「{document}」是 {source} → {target}，与目标项目的语言对不一致。请移到语言对相同的项目，或新建一个对应语言对的项目。',
+  'projects.languageLocked': '项目内的文档语言对由项目决定，请先把文档移回未分类再改。',
+  'projects.languageChanged': '语言对已更新。',
+})
+Object.assign(EN, {
+  'lang.general': 'General',
+  'editor.changeLang': 'Change language pair',
+  'modal.languagePairTitle': 'Change language pair',
+  'modal.languagePairHint': 'Documents in the staging area can change their language pair; inside a project the project decides it.',
+  'modal.languagePairSave': 'Save',
+  'modal.languageMismatchDetail': 'Document "{document}" is {source} to {target}, which does not match the target project. Move it to a project with the same language pair, or create one.',
+  'projects.languageLocked': 'The language pair is decided by the project. Move the document back to the staging area first.',
+  'projects.languageChanged': 'Language pair updated.',
+})
+Object.assign(JA, {
+  'lang.general': '汎用',
+  'editor.changeLang': '言語ペアを変更',
+  'modal.languagePairTitle': '言語ペアを変更',
+  'modal.languagePairHint': '未分類の文書は言語ペアを変更できます。プロジェクト内の文書はプロジェクトの設定に従います。',
+  'modal.languagePairSave': '保存',
+  'modal.languageMismatchDetail': '文書「{document}」は {source} → {target} で、移動先プロジェクトの言語ペアと一致しません。同じ言語ペアのプロジェクトへ移すか、新しく作成してください。',
+  'projects.languageLocked': 'プロジェクト内の文書の言語ペアはプロジェクトで決まります。先に未分類へ戻してください。',
+  'projects.languageChanged': '言語ペアを更新しました。',
+})

@@ -4,6 +4,7 @@ import { LANGUAGES, DEFAULT_FUZZY_THRESHOLD, fuzzyPercent } from '../helpers.js'
 import { UI_LANGS } from '../locales.js'
 import { Spinner, Icon, Modal } from './base.js'
 import { LocalMtFields } from './workflow.js'
+import { LanguageField } from './language-field.js'
 
 function ExportModal({ t, busy, onClose, onExport, onImportReview, qa }) {
   const issues = qa?.issueCount || 0
@@ -1677,6 +1678,74 @@ function ImportDuplicateModal({ t, name, busy, onClose, onConfirm }) {
   )
 }
 
+/**
+ * 1.2.51：未分类文档改语言对。项目内的文档不能单独改（语言对由项目决定），
+ * 入口也只会在未分类的编辑器里出现。
+ */
+function LanguagePairModal({ t, doc, busy, onClose, onSave }) {
+  const [sourceLang, setSourceLang] = useState(doc?.sourceLang || '')
+  const [targetLang, setTargetLang] = useState(doc?.targetLang || '')
+  return h(
+    Modal,
+    { title: t('modal.languagePairTitle'), onClose: busy ? undefined : onClose },
+    h('p', { className: 'cait-hint' }, t('modal.languagePairHint')),
+    h(
+      'div',
+      { className: 'cait-formgrid' },
+      h(
+        'label',
+        { className: 'cait-field' },
+        h('span', null, t('modal.new.sourceLang')),
+        h(LanguageField, { t, value: sourceLang, disabled: busy, onChange: setSourceLang }),
+      ),
+      h(
+        'label',
+        { className: 'cait-field' },
+        h('span', null, t('modal.new.targetLang')),
+        h(LanguageField, { t, value: targetLang, disabled: busy, onChange: setTargetLang }),
+      ),
+    ),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn', disabled: busy, onClick: onClose }, t('panel.cancel')),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-btn cait-btn-primary',
+          disabled: busy,
+          onClick: () => onSave({ sourceLang, targetLang }),
+        },
+        t('modal.languagePairSave'),
+      ),
+    ),
+  )
+}
+
+/** 语言对不一致：原位弹窗，必须点一下才消失（1.2.50，替代一闪而过的 toast）。 */
+function LanguageMismatchModal({ t, vars = null, onClose }) {
+  const detail = vars
+    ? t('modal.languageMismatchDetail', {
+        document: vars.document || '',
+        source: vars.source || '',
+        target: vars.target || '',
+        project: vars.project || '',
+      })
+    : ''
+  return h(
+    Modal,
+    { title: t('modal.confirm.title'), onClose },
+    h('p', { className: 'cait-hint' }, t('modal.languageMismatch')),
+    detail ? h('p', { className: 'cait-hint' }, detail) : null,
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn cait-btn-primary', onClick: onClose }, t('modal.gotIt')),
+    ),
+  )
+}
+
 function RenameDocModal({ t, doc, busy, onClose, onSave }) {
   const [name, setName] = useState(doc?.name || '')
   const [error, setError] = useState('')
@@ -2498,4 +2567,6 @@ export {
   CommandPalette,
   ResourceModal,
   AnalysisModal,
+  LanguageMismatchModal,
+  LanguagePairModal,
 }

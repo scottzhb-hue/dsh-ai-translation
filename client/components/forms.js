@@ -140,10 +140,10 @@ function DocumentSourceForm({
   const [files, setFiles] = useState([])
   const [skipped, setSkipped] = useState([])
   const [sourceLang, setSourceLang] = useState(
-    languageLock?.sourceLang || settings.sourceLang || 'en',
+    languageLock?.sourceLang || languages?.sourceLang || settings.sourceLang || 'en',
   )
   const [targetLang, setTargetLang] = useState(
-    languageLock?.targetLang || settings.targetLang || 'zh-CN',
+    languageLock?.targetLang || languages?.targetLang || settings.targetLang || 'zh-CN',
   )
   const [csvSourceColumn, setCsvSourceColumn] = useState('')
   const [csvTargetColumn, setCsvTargetColumn] = useState('')
@@ -159,9 +159,11 @@ function DocumentSourceForm({
       setTargetLang(languageLock.targetLang)
       return
     }
-    if (settings.sourceLang) setSourceLang(settings.sourceLang)
-    if (settings.targetLang) setTargetLang(settings.targetLang)
-  }, [settings.sourceLang, settings.targetLang, languageLock?.sourceLang, languageLock?.targetLang])
+    if (languages?.sourceLang) setSourceLang(languages.sourceLang)
+    else if (settings.sourceLang) setSourceLang(settings.sourceLang)
+    if (languages?.targetLang) setTargetLang(languages.targetLang)
+    else if (settings.targetLang) setTargetLang(settings.targetLang)
+  }, [settings.sourceLang, settings.targetLang, languageLock?.sourceLang, languageLock?.targetLang, languages?.sourceLang, languages?.targetLang])
 
   // 独立入口（新建 / 导入）没有标签页，模式由调用方固定。
   useEffect(() => {

@@ -85,7 +85,8 @@ export function HomePage({
       // 1.2.47：先打开导入弹窗（清单 / 逐篇改名 / 语言识别 / 项目归属），
       // 而不是在首屏直接建文档——首屏没有语言对和项目信息可核。
       if (onImportFiles) {
-        onImportFiles(files)
+        // 首屏的语言对只作预填，弹窗里的选择优先（1.2.51）。
+        onImportFiles(files, { sourceLang, targetLang })
         return
       }
       onPasteCreate({

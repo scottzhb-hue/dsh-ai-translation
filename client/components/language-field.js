@@ -33,14 +33,16 @@ export const BUILTIN_LANGUAGE_CODES = [
 const CUSTOM = '__custom__'
 const BASE_WITH_VARIANTS = ['en', 'fr', 'pt', 'es']
 
-/** 有地区变体时隐藏基础项（en 与 en-US/en-GB 并列容易误读），当前值仍显示。 */
-function visibleLanguageCodes(current) {
-  return BUILTIN_LANGUAGE_CODES.filter((code) => {
-    if (BASE_WITH_VARIANTS.includes(code) && code !== current) {
-      return !BUILTIN_LANGUAGE_CODES.some((other) => other.startsWith(code + '-'))
-    }
-    return true
-  })
+/**
+ * 1.2.51：基础码（en / fr / pt / es）不再从列表里隐藏——识别器返回的就是纯 `en`，
+ * 隐藏后用户永远选不回来。基础项用「通用英语 · en」这种写法与地区变体区分。
+ */
+export function visibleLanguageCodes() {
+  return BUILTIN_LANGUAGE_CODES
+}
+
+export function isBaseCode(code) {
+  return BASE_WITH_VARIANTS.includes(code)
 }
 let displayNames = null
 
@@ -137,8 +139,14 @@ export function LanguageField({ t, value, onChange, disabled = false, id }) {
           onChange(next)
         },
       },
-      visibleLanguageCodes(value).map((code) =>
-        h('option', { key: code, value: code }, `${languageLabel(code, t)} · ${code}`),
+      visibleLanguageCodes().map((code) =>
+        h(
+          'option',
+          { key: code, value: code },
+          isBaseCode(code)
+            ? `${t('lang.general')}${languageLabel(code, t)} · ${code}`
+            : `${languageLabel(code, t)} · ${code}`,
+        ),
       ),
       custom && value && !isBuiltin(value)
         ? h('option', { key: '__current', value: value }, `${value} · ${t('lang.custom')}`)
