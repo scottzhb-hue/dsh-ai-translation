@@ -1437,6 +1437,7 @@ function AllDocuments({
   onOpenProject,
   onRenameDoc,
   onDeleteDoc,
+  onCheckDuplicates,
 }) {
   const [filter, setFilter] = useState('')
   const [query, setQuery] = useState('')
@@ -1477,6 +1478,15 @@ function AllDocuments({
         value: query,
         onChange: (event) => setQuery(event.target.value),
       }),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-btn cait-btn-ghost',
+          onClick: onCheckDuplicates,
+        },
+        t('projects.checkDuplicates'),
+      ),
     ),
     h(
       'div',
@@ -1695,6 +1705,7 @@ function ProjectsPage({
   onDownloadQuote,
   onOpenQuoteSettings,
   onDeleteDocument,
+  onCheckDuplicates,
   onMoveDoc,
   onReorderDoc,
   onRefreshAnalysis,
@@ -1765,6 +1776,7 @@ function ProjectsPage({
           onMove: onMoveDoc,
           onRenameDoc,
           onDeleteDoc: (doc) => setDeletePick({ doc, project: null }),
+          onCheckDuplicates,
         })
       : h(
           'div',

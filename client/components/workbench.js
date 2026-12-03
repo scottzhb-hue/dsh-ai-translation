@@ -26,6 +26,7 @@ import {
   AnalysisModal,
   RenameDocModal,
   ImportDuplicateModal,
+  DuplicateGroupsModal,
   LanguageMismatchModal,
   LanguagePairModal,
   PrefillConfirmModal,
@@ -206,7 +207,8 @@ function Workbench({ i18n, translate }) {
     runBatchOp,
     openQuote,
     saveQuote,
-    openQuoteSettings,
+    openDuplicateCheck,
+  openQuoteSettings,
     saveQuoteSettings,
     exportQuoteFile,
     saveDocLabels,
@@ -572,6 +574,7 @@ function Workbench({ i18n, translate }) {
           onFinalizeDoc: finalizeDocument,
           onDeleteDocument: deleteDocumentAction,
           onQuoteDocuments: quoteDocumentsAction,
+          onCheckDuplicates: openDuplicateCheck,
           onDownloadQuote: downloadQuoteText,
           onOpenQuoteSettings: openQuoteSettings,
           onMoveDoc: assignDocToProject,
@@ -1044,10 +1047,18 @@ function Workbench({ i18n, translate }) {
         modal?.type === 'languageMismatch'
           ? h(LanguageMismatchModal, { t, vars: modal.vars || null, onClose: () => setModal(null) })
           : null,
+    modal?.type === 'duplicates'
+      ? h(DuplicateGroupsModal, {
+          t,
+          groups: modal.groups || [],
+          onClose: () => setModal(null),
+        })
+      : null,
     modal?.type === 'importDuplicate'
       ? h(ImportDuplicateModal, {
           t,
           name: modal.name,
+          projectName: modal.projectName || '',
           // 1.2.51：这里必须可点，否则导入 busy 会把确认框锁死。
           busy: false,
           onClose: () => {

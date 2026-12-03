@@ -141,6 +141,7 @@ const ZH = {
   'modal.import.pickedMany': '已选 {count} 个文件',
   'modal.import.limits': '可多选，最多 20 个文件、合计 800 万字符；单文件超过 28 MB 或超长时会跳过。导入按顺序进行。',
   'modal.import.duplicate': '已存在同名同内容的文档「{name}」。仍然导入一篇副本吗？',
+      'modal.import.duplicateDetail': '已存在的那篇在「{project}」里。副本与它各自独立，之后的译文不会合并。',
   'modal.import.stillImport': '仍然导入',
     'modal.import.importing': '正在导入 {done}/{total} · {name}',
     'modal.import.cancel': '取消导入',
@@ -619,6 +620,7 @@ const EN = {
   'modal.import.pickedMany': '{count} files selected',
   'modal.import.limits': 'Select several files: up to 20 files and 8M characters per batch. Files over 28 MB or too long are skipped. Imports run one at a time.',
   'modal.import.duplicate': 'A document named "{name}" with identical content already exists. Import a copy anyway?',
+      'modal.import.duplicateDetail': 'The existing copy is in "{project}". A new copy stays independent: its translations are never merged into it.',
   'modal.import.stillImport': 'Import anyway',
     'modal.import.importing': 'Importing {done}/{total} · {name}',
     'modal.import.cancel': 'Cancel import',
@@ -1111,6 +1113,7 @@ const JA = {
   'modal.import.pickedMany': '{count} 件を選択済み',
   'modal.import.limits': '複数選択可：1 回あたり最大 20 件・合計 800 万文字。28 MB を超えるファイルや長すぎるファイルはスキップされます。取り込みは順番に実行します。',
   'modal.import.duplicate': '同名・同一内容の文書「{name}」が既にあります。コピーとして取り込みますか？',
+      'modal.import.duplicateDetail': '既存の文書は「{project}」にあります。コピーは独立した文書になり、訳文が統合されることはありません。',
   'modal.import.stillImport': 'それでも取り込む',
     'modal.import.importing': '取り込み中 {done}/{total} · {name}',
     'modal.import.cancel': '取り込みを中止',
@@ -3312,7 +3315,6 @@ export {
 }
 
 Object.assign(ZH, {
-  'lang.general': '通用',
   'editor.changeLang': '修改语言对',
   'modal.languagePairTitle': '修改语言对',
   'modal.languagePairHint': '中转站文档可以改语言对；项目内的文档由项目决定，不能单独修改。',
@@ -3322,7 +3324,6 @@ Object.assign(ZH, {
   'projects.languageChanged': '语言对已更新。',
 })
 Object.assign(EN, {
-  'lang.general': 'General',
   'editor.changeLang': 'Change language pair',
   'modal.languagePairTitle': 'Change language pair',
   'modal.languagePairHint': 'Documents in the staging area can change their language pair; inside a project the project decides it.',
@@ -3332,7 +3333,6 @@ Object.assign(EN, {
   'projects.languageChanged': 'Language pair updated.',
 })
 Object.assign(JA, {
-  'lang.general': '汎用',
   'editor.changeLang': '言語ペアを変更',
   'modal.languagePairTitle': '言語ペアを変更',
   'modal.languagePairHint': '中継所の文書は言語ペアを変更できます。プロジェクト内の文書はプロジェクトの設定に従います。',

@@ -1664,11 +1664,53 @@ h(
   )
 }
 
-function ImportDuplicateModal({ t, name, busy, onClose, onConfirm }) {
+/**
+ * 1.2.54：只读查重结果。按「原文文本 + 目标语言」分组列出，供用户自己决定删哪篇，
+ * 不做自动合并。
+ */
+function DuplicateGroupsModal({ t, groups, onClose }) {
+  const list = Array.isArray(groups) ? groups : []
+  return h(
+    Modal,
+    { title: t('duplicateCheck.title'), onClose },
+    h('p', { className: 'cait-hint' }, t('duplicateCheck.hint')),
+    list.length
+      ? h(
+          'div',
+          { className: 'cait-dupes' },
+          ...list.map((group, index) =>
+            h(
+              'div',
+              { className: 'cait-dupes-group', key: 'group-' + index },
+              h('div', { className: 'cait-dupes-name' }, group.name || '—'),
+              ...group.documents.map((doc) =>
+                h(
+                  'div',
+                  { className: 'cait-dupes-row', key: doc.id },
+                  h('span', null, doc.name),
+                  h('span', { className: 'cait-hint' }, doc.projectName || t('projects.noProject')),
+                  h('span', { className: 'cait-hint' }, `${doc.sourceLang} → ${doc.targetLang}`),
+                ),
+              ),
+            ),
+          ),
+        )
+      : h('p', { className: 'cait-hint' }, t('duplicateCheck.empty')),
+    h('div', { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn', onClick: onClose }, t('duplicateCheck.close')),
+    ),
+  )
+}
+
+function ImportDuplicateModal({ t, name, projectName, busy, onClose, onConfirm }) {
   return h(
     Modal,
     { title: t('modal.confirm.title'), onClose: busy ? undefined : onClose },
     h('p', { className: 'cait-hint' }, t('modal.import.duplicate', { name: name || '' })),
+    h('p', { className: 'cait-hint' }, t('modal.import.duplicateDetail', {
+      name: name || '',
+      project: projectName || t('projects.noProject'),
+    })),
     h(
       'div',
       { className: 'cait-modal-actions' },
@@ -2547,6 +2589,7 @@ function AnalysisModal({ t, analysis, busy, onClose }) {
 
 export {
   ImportDuplicateModal,
+  DuplicateGroupsModal,
   MemoryBackfillModal,
   PrefillConfirmModal,
   RenameDocModal,

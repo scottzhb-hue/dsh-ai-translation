@@ -456,6 +456,12 @@ var ZH_PROJECTS = {
   "projects.fieldName": "项目名称",
   "projects.client": "客户",
   "projects.quotePanel": "报价",
+  "projects.noProject": "未归档项目",
+  "projects.checkDuplicates": "查重",
+  "duplicateCheck.title": "重复文档",
+  "duplicateCheck.hint": "下面这些文档原文相同、目标语言相同，会共用同一份译文思路。这里只做提示，不会自动合并。",
+  "duplicateCheck.empty": "没有发现重复文档。",
+  "duplicateCheck.close": "关闭",
   "projects.quoteHint": "默认按整个项目报价；也可以只对选中的几篇文档单独报价。",
   "projects.quoteByDoc": "按文档报价…",
   "projects.quoteSelect": "选择要报价的文档",
@@ -640,10 +646,16 @@ var EN_PROJECTS = {
   "projects.refreshAnalysis": "Refresh analysis",
   "projects.analysisStale": "Documents changed; analysis may be stale",
   "projects.analysisNone": "Computed when the project opens; press Refresh analysis to recompute.",
+  "projects.checkDuplicates": "Find duplicates",
+  "duplicateCheck.title": "Duplicate documents",
+  "duplicateCheck.hint": "These documents share the same source text and target language. Listing them is all this does — nothing is merged automatically.",
+  "duplicateCheck.empty": "No duplicates found.",
+  "duplicateCheck.close": "Close",
   "projects.analysisValue": "TM coverage {matched}%, {fresh} new segments",
   "projects.fieldName": "Project name",
   "projects.client": "Client",
   "projects.quotePanel": "Quote",
+  "projects.noProject": "No project",
   "projects.quoteHint": "Quotes the whole project by default; you can also quote only the selected documents.",
   "projects.quoteByDoc": "Quote by document…",
   "projects.quoteSelect": "Documents to quote",
@@ -820,6 +832,11 @@ var JA_PROJECTS = {
   "projects.minutes": "分",
   "projects.minutesUnit": "分",
   "projects.completed": "完了",
+  "projects.checkDuplicates": "重複を探す",
+  "duplicateCheck.title": "重複した文書",
+  "duplicateCheck.hint": "原文と目標言語が同じ文書です。ここでは一覧にするだけで、自動統合はしません。",
+  "duplicateCheck.empty": "重複した文書はありません。",
+  "duplicateCheck.close": "閉じる",
   "projects.quote": "見積",
   "projects.analysis": "マッチ分析",
   "projects.refreshAnalysis": "分析を更新",
@@ -829,6 +846,7 @@ var JA_PROJECTS = {
   "projects.fieldName": "プロジェクト名",
   "projects.client": "クライアント",
   "projects.quotePanel": "見積り",
+  "projects.noProject": "未分類（プロジェクトなし）",
   "projects.quoteHint": "既定ではプロジェクト全体で見積ります。選択した文書だけの見積りもできます。",
   "projects.quoteByDoc": "文書ごとに見積る…",
   "projects.quoteSelect": "見積る文書を選択",
@@ -1125,6 +1143,7 @@ var ZH = {
   "modal.import.pickedMany": "已选 {count} 个文件",
   "modal.import.limits": "可多选，最多 20 个文件、合计 800 万字符；单文件超过 28 MB 或超长时会跳过。导入按顺序进行。",
   "modal.import.duplicate": "已存在同名同内容的文档「{name}」。仍然导入一篇副本吗？",
+  "modal.import.duplicateDetail": "已存在的那篇在「{project}」里。副本与它各自独立，之后的译文不会合并。",
   "modal.import.stillImport": "仍然导入",
   "modal.import.importing": "正在导入 {done}/{total} · {name}",
   "modal.import.cancel": "取消导入",
@@ -1587,6 +1606,7 @@ var EN = {
   "modal.import.pickedMany": "{count} files selected",
   "modal.import.limits": "Select several files: up to 20 files and 8M characters per batch. Files over 28 MB or too long are skipped. Imports run one at a time.",
   "modal.import.duplicate": 'A document named "{name}" with identical content already exists. Import a copy anyway?',
+  "modal.import.duplicateDetail": 'The existing copy is in "{project}". A new copy stays independent: its translations are never merged into it.',
   "modal.import.stillImport": "Import anyway",
   "modal.import.importing": "Importing {done}/{total} · {name}",
   "modal.import.cancel": "Cancel import",
@@ -2049,6 +2069,7 @@ var JA = {
   "modal.import.pickedMany": "{count} 件を選択済み",
   "modal.import.limits": "複数選択可：1 回あたり最大 20 件・合計 800 万文字。28 MB を超えるファイルや長すぎるファイルはスキップされます。取り込みは順番に実行します。",
   "modal.import.duplicate": "同名・同一内容の文書「{name}」が既にあります。コピーとして取り込みますか？",
+  "modal.import.duplicateDetail": "既存の文書は「{project}」にあります。コピーは独立した文書になり、訳文が統合されることはありません。",
   "modal.import.stillImport": "それでも取り込む",
   "modal.import.importing": "取り込み中 {done}/{total} · {name}",
   "modal.import.cancel": "取り込みを中止",
@@ -4100,7 +4121,6 @@ Object.assign(JA, {
   "qa.reviewExported": "{count} 件の校閲記録を書き出しました。"
 });
 Object.assign(ZH, {
-  "lang.general": "通用",
   "editor.changeLang": "修改语言对",
   "modal.languagePairTitle": "修改语言对",
   "modal.languagePairHint": "中转站文档可以改语言对；项目内的文档由项目决定，不能单独修改。",
@@ -4110,7 +4130,6 @@ Object.assign(ZH, {
   "projects.languageChanged": "语言对已更新。"
 });
 Object.assign(EN, {
-  "lang.general": "General",
   "editor.changeLang": "Change language pair",
   "modal.languagePairTitle": "Change language pair",
   "modal.languagePairHint": "Documents in the staging area can change their language pair; inside a project the project decides it.",
@@ -4120,7 +4139,6 @@ Object.assign(EN, {
   "projects.languageChanged": "Language pair updated."
 });
 Object.assign(JA, {
-  "lang.general": "汎用",
   "editor.changeLang": "言語ペアを変更",
   "modal.languagePairTitle": "言語ペアを変更",
   "modal.languagePairHint": "中継所の文書は言語ペアを変更できます。プロジェクト内の文書はプロジェクトの設定に従います。",
@@ -4836,7 +4854,12 @@ var CSS = `
 .cait-proj-docname{font-size:13px;font-weight:600;white-space:normal;word-break:break-word;text-align:left;max-width:100%}
 .cait-format-tag{display:inline-flex;align-items:center;height:16px;margin-left:4px;padding:0 5px;border-radius:4px;border:1px solid var(--dsw-alias-border-l2);background:transparent;color:var(--dsw-alias-label-tertiary);font-size:9.5px;font-weight:600;letter-spacing:.02em;line-height:1;vertical-align:middle;white-space:nowrap}
 .cait-name-dot{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:#f0a04b;vertical-align:middle}
-.cait-proj-progress{display:flex;align-items:center;gap:8px;justify-content:center}
+
+.cait-dupes{display:flex;flex-direction:column;gap:12px;max-height:360px;overflow:auto;margin-top:8px}
+.cait-dupes-group{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:8px 10px}
+.cait-dupes-name{font-size:12.5px;font-weight:600;color:var(--dsw-alias-label-primary);margin-bottom:6px}
+.cait-dupes-row{display:flex;gap:10px;align-items:baseline;padding:3px 0;font-size:12px;color:var(--dsw-alias-label-secondary)}
+.cait-dupes-row span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cait-proj-progress{display:flex;align-items:center;gap:8px;justify-content:center}
 .cait-proj-progress .cait-proj-bar{width:90px}
 .cait-proj-percent{min-width:32px;font-size:11px;color:var(--dsw-alias-label-secondary)}
 .cait-proj-row{cursor:pointer}
@@ -5550,12 +5573,16 @@ var BUILTIN_LANGUAGE_CODES = [
   "it"
 ];
 var CUSTOM = "__custom__";
-var BASE_WITH_VARIANTS = ["en", "fr", "pt", "es"];
-function visibleLanguageCodes() {
-  return BUILTIN_LANGUAGE_CODES;
-}
-function isBaseCode(code) {
-  return BASE_WITH_VARIANTS.includes(code);
+var BASE_CODES_WITH_VARIANTS = new Set(
+  BUILTIN_LANGUAGE_CODES.filter(
+    (code) => BUILTIN_LANGUAGE_CODES.some((other) => other !== code && other.startsWith(code + "-"))
+  )
+);
+function visibleLanguageCodes(current = "") {
+  const value = String(current || "");
+  const list = BUILTIN_LANGUAGE_CODES.filter((code) => !BASE_CODES_WITH_VARIANTS.has(code));
+  if (value && BASE_CODES_WITH_VARIANTS.has(value) && !list.includes(value)) list.unshift(value);
+  return list;
 }
 var displayNames = null;
 function uiLocale() {
@@ -5634,11 +5661,11 @@ function LanguageField({ t, value, onChange, disabled = false, id }) {
           onChange(next);
         }
       },
-      visibleLanguageCodes().map(
+      visibleLanguageCodes(value).map(
         (code) => h(
           "option",
           { key: code, value: code },
-          isBaseCode(code) ? `${t("lang.general")}${languageLabel(code, t)} · ${code}` : `${languageLabel(code, t)} · ${code}`
+          `${languageLabel(code, t)} · ${code}`
         )
       ),
       custom && value && !isBuiltin(value) ? h("option", { key: "__current", value }, `${value} · ${t("lang.custom")}`) : null,
@@ -12556,11 +12583,48 @@ ${value}` : value;
     diffGroups ? h(PresetDiffPanel, { t, groups: diffGroups, onClose: () => setDiffKey("") }) : null
   );
 }
-function ImportDuplicateModal({ t, name, busy, onClose, onConfirm }) {
+function DuplicateGroupsModal({ t, groups, onClose }) {
+  const list = Array.isArray(groups) ? groups : [];
+  return h(
+    Modal,
+    { title: t("duplicateCheck.title"), onClose },
+    h("p", { className: "cait-hint" }, t("duplicateCheck.hint")),
+    list.length ? h(
+      "div",
+      { className: "cait-dupes" },
+      ...list.map(
+        (group, index) => h(
+          "div",
+          { className: "cait-dupes-group", key: "group-" + index },
+          h("div", { className: "cait-dupes-name" }, group.name || "—"),
+          ...group.documents.map(
+            (doc) => h(
+              "div",
+              { className: "cait-dupes-row", key: doc.id },
+              h("span", null, doc.name),
+              h("span", { className: "cait-hint" }, doc.projectName || t("projects.noProject")),
+              h("span", { className: "cait-hint" }, `${doc.sourceLang} → ${doc.targetLang}`)
+            )
+          )
+        )
+      )
+    ) : h("p", { className: "cait-hint" }, t("duplicateCheck.empty")),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn", onClick: onClose }, t("duplicateCheck.close"))
+    )
+  );
+}
+function ImportDuplicateModal({ t, name, projectName, busy, onClose, onConfirm }) {
   return h(
     Modal,
     { title: t("modal.confirm.title"), onClose: busy ? void 0 : onClose },
     h("p", { className: "cait-hint" }, t("modal.import.duplicate", { name: name || "" })),
+    h("p", { className: "cait-hint" }, t("modal.import.duplicateDetail", {
+      name: name || "",
+      project: projectName || t("projects.noProject")
+    })),
     h(
       "div",
       { className: "cait-modal-actions" },
@@ -14648,7 +14712,8 @@ function AllDocuments({
   onMove,
   onOpenProject,
   onRenameDoc,
-  onDeleteDoc
+  onDeleteDoc,
+  onCheckDuplicates
 }) {
   const [filter, setFilter] = useState("");
   const [query, setQuery] = useState("");
@@ -14687,7 +14752,16 @@ function AllDocuments({
         placeholder: t("projects.search"),
         value: query,
         onChange: (event) => setQuery(event.target.value)
-      })
+      }),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn cait-btn-ghost",
+          onClick: onCheckDuplicates
+        },
+        t("projects.checkDuplicates")
+      )
     ),
     h(
       "div",
@@ -14898,6 +14972,7 @@ function ProjectsPage({
   onDownloadQuote,
   onOpenQuoteSettings,
   onDeleteDocument,
+  onCheckDuplicates,
   onMoveDoc,
   onReorderDoc,
   onRefreshAnalysis,
@@ -14963,7 +15038,8 @@ function ProjectsPage({
       onOpenProject: onSelect,
       onMove: onMoveDoc,
       onRenameDoc,
-      onDeleteDoc: (doc) => setDeletePick({ doc, project: null })
+      onDeleteDoc: (doc) => setDeletePick({ doc, project: null }),
+      onCheckDuplicates
     }) : h(
       "div",
       { className: "cait-proj-body" },
@@ -16790,11 +16866,14 @@ function useWorkbenchController({ i18n, translate }) {
       void refreshState();
     }
   };
-  const askImportDuplicate = (name) => new Promise((resolve) => setModal({ type: "importDuplicate", name, resolve }));
+  const askImportDuplicate = (name, projectName = "") => new Promise((resolve) => setModal({ type: "importDuplicate", name, projectName, resolve }));
   const importWithDuplicateConfirm = async (payload, fallbackName) => {
     const first = await rpc("importFile", payload);
     if (!first?.reused) return first;
-    const again = await askImportDuplicate(first.document?.name || fallbackName);
+    const again = await askImportDuplicate(
+      first.document?.name || fallbackName,
+      first.document?.projectName || ""
+    );
     if (!again) return first;
     return await rpc("importFile", { ...payload, force: true });
   };
@@ -17660,6 +17739,14 @@ function useWorkbenchController({ i18n, translate }) {
       report(error);
     } finally {
       setBusy("");
+    }
+  };
+  const openDuplicateCheck = async () => {
+    try {
+      const result = await rpc("duplicateGroups");
+      setModal({ type: "duplicates", groups: result?.groups || [] });
+    } catch (error) {
+      report(error);
     }
   };
   const openQuoteSettings = async () => {
@@ -19655,6 +19742,7 @@ function useWorkbenchController({ i18n, translate }) {
     runBatchOp,
     openQuote,
     saveQuote,
+    openDuplicateCheck,
     openQuoteSettings,
     saveQuoteSettings,
     exportQuoteFile,
@@ -19920,6 +20008,7 @@ function Workbench({ i18n, translate }) {
     runBatchOp,
     openQuote,
     saveQuote,
+    openDuplicateCheck,
     openQuoteSettings,
     saveQuoteSettings,
     exportQuoteFile,
@@ -20266,6 +20355,7 @@ function Workbench({ i18n, translate }) {
       onFinalizeDoc: finalizeDocument,
       onDeleteDocument: deleteDocumentAction,
       onQuoteDocuments: quoteDocumentsAction,
+      onCheckDuplicates: openDuplicateCheck,
       onDownloadQuote: downloadQuoteText,
       onOpenQuoteSettings: openQuoteSettings,
       onMoveDoc: assignDocToProject,
@@ -20682,9 +20772,15 @@ function Workbench({ i18n, translate }) {
       onClear: clearClosedDocuments
     }) : null,
     modal?.type === "languageMismatch" ? h(LanguageMismatchModal, { t, vars: modal.vars || null, onClose: () => setModal(null) }) : null,
+    modal?.type === "duplicates" ? h(DuplicateGroupsModal, {
+      t,
+      groups: modal.groups || [],
+      onClose: () => setModal(null)
+    }) : null,
     modal?.type === "importDuplicate" ? h(ImportDuplicateModal, {
       t,
       name: modal.name,
+      projectName: modal.projectName || "",
       // 1.2.51：这里必须可点，否则导入 busy 会把确认框锁死。
       busy: false,
       onClose: () => {

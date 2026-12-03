@@ -705,7 +705,12 @@ const CSS = `
 .cait-proj-docname{font-size:13px;font-weight:600;white-space:normal;word-break:break-word;text-align:left;max-width:100%}
 .cait-format-tag{display:inline-flex;align-items:center;height:16px;margin-left:4px;padding:0 5px;border-radius:4px;border:1px solid var(--dsw-alias-border-l2);background:transparent;color:var(--dsw-alias-label-tertiary);font-size:9.5px;font-weight:600;letter-spacing:.02em;line-height:1;vertical-align:middle;white-space:nowrap}
 .cait-name-dot{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:#f0a04b;vertical-align:middle}
-.cait-proj-progress{display:flex;align-items:center;gap:8px;justify-content:center}
+
+.cait-dupes{display:flex;flex-direction:column;gap:12px;max-height:360px;overflow:auto;margin-top:8px}
+.cait-dupes-group{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:8px 10px}
+.cait-dupes-name{font-size:12.5px;font-weight:600;color:var(--dsw-alias-label-primary);margin-bottom:6px}
+.cait-dupes-row{display:flex;gap:10px;align-items:baseline;padding:3px 0;font-size:12px;color:var(--dsw-alias-label-secondary)}
+.cait-dupes-row span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cait-proj-progress{display:flex;align-items:center;gap:8px;justify-content:center}
 .cait-proj-progress .cait-proj-bar{width:90px}
 .cait-proj-percent{min-width:32px;font-size:11px;color:var(--dsw-alias-label-secondary)}
 .cait-proj-row{cursor:pointer}

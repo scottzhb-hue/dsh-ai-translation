@@ -874,13 +874,16 @@ export function useWorkbenchController({ i18n, translate }) {
   }
 
   // 1.2.40：同名同内容才算重复；命中时问一次，选「仍然导入」就带 force 再导一遍。
-  const askImportDuplicate = (name) =>
-    new Promise((resolve) => setModal({ type: 'importDuplicate', name, resolve }))
+  const askImportDuplicate = (name, projectName = '') =>
+    new Promise((resolve) => setModal({ type: 'importDuplicate', name, projectName, resolve }))
 
   const importWithDuplicateConfirm = async (payload, fallbackName) => {
     const first = await rpc('importFile', payload)
     if (!first?.reused) return first
-    const again = await askImportDuplicate(first.document?.name || fallbackName)
+    const again = await askImportDuplicate(
+      first.document?.name || fallbackName,
+      first.document?.projectName || '',
+    )
     if (!again) return first
     return await rpc('importFile', { ...payload, force: true })
   }
@@ -1843,6 +1846,16 @@ export function useWorkbenchController({ i18n, translate }) {
 
   // 报价参数（币种/单位/单价/最低收费/档位系数）在项目视图也要能改：
   // 1.2.38 删掉「更多 → 报价」之后这个入口就没有了，这里补一个项目级入口。
+  // 1.2.54：只读查重，列出「同原文 + 同目标语言」的文档组，不做自动合并。
+  const openDuplicateCheck = async () => {
+    try {
+      const result = await rpc('duplicateGroups')
+      setModal({ type: 'duplicates', groups: result?.groups || [] })
+    } catch (error) {
+      report(error)
+    }
+  }
+
   const openQuoteSettings = async () => {
     setModal({ type: 'quoteSettings' })
     try {
@@ -4093,6 +4106,7 @@ export function useWorkbenchController({ i18n, translate }) {
     runBatchOp,
     openQuote,
     saveQuote,
+    openDuplicateCheck,
     openQuoteSettings,
     saveQuoteSettings,
     exportQuoteFile,
