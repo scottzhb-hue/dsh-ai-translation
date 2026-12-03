@@ -82,6 +82,13 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's recent releases
 
+#### 1.2.54 — finer dedupe, cleaner language lists, duplicate check
+
+- **Sharper duplicate detection**: the same source text translated into British and American English can now coexist; an identical pair, or a pair that differs only in source-language variant (en / en-GB / en-US) with the same target, is still blocked by default and can be imported by force.
+- **No more "General" language entries**: English, French, Portuguese and Spanish list only regional variants; Japanese, Korean, German, Russian, Arabic and Italian keep their base codes; a base code stored in older data still shows up as the current value.
+- **Duplicate import dialog**: states which project holds the existing document and that the copy stays independent, with no translation merging.
+- **"All documents" gains a Find duplicates button**: lists groups that share the same source text and target language — it never merges them.
+
 #### 1.2.53 — Transit rename, format tags and library-wide dedupe
 
 - The staging pseudo-project is now called Transit (中文「中转站」/ 日本語「中継所」); the default name migrates, custom names stay.
