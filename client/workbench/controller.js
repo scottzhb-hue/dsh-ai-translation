@@ -728,6 +728,29 @@ export function useWorkbenchController({ i18n, translate }) {
     await doConfirmSegment()
   }
 
+  /**
+   * 1.2.47：把当前句段的原文复制成译文并标记完成，不写记忆库。
+   * 混排文档里「这段本来就是目标语」时用它，交付时原文不会丢。
+   */
+  const copySourceToTarget = async (targetIndex) => {
+    if (!doc?.id || busy) return false
+    setBusy('copySource')
+    try {
+      const result = await rpc('copySourceToTarget', {
+        documentId: doc.id,
+        indexes: [Number(targetIndex ?? index ?? doc.cursor)],
+      })
+      if (result?.document) await refreshState()
+      notify(t('editor.copySourceDone'))
+      return true
+    } catch (error) {
+      report(error)
+      return false
+    } finally {
+      setBusy('')
+    }
+  }
+
   const adoptSuggestion = async () => {
     if (!doc || busy || !segment?.suggestion) return
     if (dirtyRef.current) {
@@ -767,6 +790,24 @@ export function useWorkbenchController({ i18n, translate }) {
 
   const openDocument = async (documentId, { force = false } = {}) => {
     if (!documentId) return false
+    // 列表里的 id 可能已经失效（另一个窗口删了它、或导入失败留下的空壳）：
+    // 先刷新再给一句人话，别把服务端的「尚未打开任何文档」抛给用户（1.2.46）。
+    const known =
+      (data?.documents || []).some((item) => item.id === documentId) ||
+      data?.activeDocument?.id === documentId
+    if (!known) {
+      // 客户端缓存可能是旧的（刚导入/刚被另一个窗口改动）：先自己拉一次再判断，
+      // 真的不存在才提示，别把还能打开的文档挡在门外（1.2.46）。
+      const next = await rpc('bootstrap')
+      adoptState(next)
+      const stillKnown =
+        (next.documents || []).some((item) => item.id === documentId) ||
+        next.activeDocument?.id === documentId
+      if (!stillKnown) {
+        notify(t('toast.documentMissing'), 'error')
+        return false
+      }
+    }
     // Already active: the caller only needs to switch views.
     if (documentId === doc?.id) return true
     // A background refresh may still be in flight; an explicit click waits for
@@ -851,6 +892,7 @@ export function useWorkbenchController({ i18n, translate }) {
       const batch = form.mode === 'file' ? form.files || (form.file ? [form.file] : []) : []
       if (batch.length > 1) {
         const createdIds = []
+        const createdPairs = []
         const done = []
         const failed = []
         let cancelled = false
@@ -880,6 +922,9 @@ export function useWorkbenchController({ i18n, translate }) {
               )
               if (imported.state) adoptState(imported.state)
               if (imported.document?.id) createdIds.push(imported.document.id)
+              if (imported.document?.sourceLang && imported.document?.targetLang && !createdPairs.includes(`${imported.document.sourceLang}>${imported.document.targetLang}`)) {
+                createdPairs.push(`${imported.document.sourceLang}>${imported.document.targetLang}`)
+              }
               done.push(imported.document?.name || entry.name)
             } catch (error) {
               failed.push({ name: entry.name, reason: describeError(error, t) })
@@ -888,8 +933,22 @@ export function useWorkbenchController({ i18n, translate }) {
         } finally {
           setImportProgress(null)
         }
+        // 批量导入后只留第一篇的标签：其余文档仍在库里，但不占「已打开」位置（1.2.46）。
+        if (createdIds.length > 1) {
+          for (const extraId of createdIds.slice(1)) {
+            try {
+              await rpc('closeDocument', { documentId: extraId })
+            } catch {
+              // 关标签失败不影响导入结果，后面打开第一篇时仍会经过 openDocument。
+            }
+          }
+        }
         setModal(null)
-        if (targetProject) void loadProjectDetail(targetProject, { stale: true }).catch(report)
+        if (targetProject) {
+          void loadProjectDetail(targetProject, { stale: true }).catch(report)
+          // 左栏篇数是实时算的，但列表数据要重新拉一次才会更新（1.2.46）。
+          void refreshProjectList().catch(report)
+        }
         if (cancelled) {
           notify(
             t('toast.importCancelled', { done: done.length, rest: batch.length - done.length }),
@@ -915,6 +974,7 @@ export function useWorkbenchController({ i18n, translate }) {
         if (createdIds.length) {
           await openProjectPicker({
             documentIds: createdIds,
+            languages: createdPairs,
             name: createdIds.length > 1 ? '' : done[0],
             afterBrief: createdIds.length === 1,
           })
@@ -966,6 +1026,10 @@ export function useWorkbenchController({ i18n, translate }) {
         setModal(null)
         await openProjectPicker({
           documentId: result.document.id,
+          languages:
+            result.document.sourceLang && result.document.targetLang
+              ? [result.document.sourceLang + '>' + result.document.targetLang]
+              : null,
           name: result.document.name ?? '',
           afterBrief: true,
         })
@@ -1694,6 +1758,7 @@ export function useWorkbenchController({ i18n, translate }) {
     try {
       let result
       if (action === 'confirm') result = await rpc('batchConfirmSegments', { documentId, indexes, addToTm: true })
+      else if (action === 'copy') result = await rpc('batchCopySourceToTarget', { documentId, indexes })
       else if (action === 'clear') result = await rpc('batchClearTargets', { documentId, indexes })
       else result = await rpc('batchSetLocked', { documentId, indexes, locked: action === 'lock' })
       if (result?.state) replaceRemoteState(result.state)
@@ -2021,6 +2086,13 @@ export function useWorkbenchController({ i18n, translate }) {
   }
 
   /** 项目详情里的「新建文档 / 导入文件」：预置当前项目，不再弹归属对话框。 */
+  /** 1.2.47：欢迎页选好的文件先进导入弹窗（列清单、改名、识别语言），不再直接建文档。 */
+  const openImportFiles = (files) => {
+    const list = Array.isArray(files) ? files.filter(Boolean) : []
+    if (!list.length) return
+    setModal({ type: 'import', projectId: '', initialFiles: list })
+  }
+
   const newDocumentInProject = (projectId, mode = 'text') => {
     if (guardProjectNav({ kind: 'new', mode, projectId: projectId || '' })) return
     setModal({ type: mode === 'file' ? 'import' : 'new', projectId: projectId || '' })
@@ -2568,7 +2640,16 @@ export function useWorkbenchController({ i18n, translate }) {
         await rpc('deleteDocument', { documentId })
         notify(t('projects.docDeleted'))
       }
-      await refreshState()
+      // 删除之后自己核对一遍：还在就明确告诉用户，而不是继续装作成功（1.2.46）。
+      const next = await rpc('bootstrap')
+      adoptState(next)
+      const stillThere =
+        (next.documents || []).some((item) => item.id === documentId) ||
+        next.activeDocument?.id === documentId
+      if (stillThere) {
+        notify(t('projects.docDeleteFailed'), 'error')
+        return
+      }
       const projectId = document?.projectId
       if (projectId && projectId !== 'project_inbox') {
         await loadProjectDetail(projectId, { stale: true })
@@ -2608,23 +2689,27 @@ export function useWorkbenchController({ i18n, translate }) {
     setImportProgress((current) => (current ? { ...current, cancelling: true } : current))
   }
 
-  const openProjectPicker = async ({ documentId, documentIds, name, afterBrief = false }) => {
+  const openProjectPicker = async ({ documentId, documentIds, name, afterBrief = false, languages = null }) => {
     try {
       const list = await rpc('projectsList')
       const languageIds = [...(documentIds || []), ...(documentId ? [documentId] : [])]
       const docById = new Map((data?.documents || []).map((item) => [item.id, item]))
-      const languages = [
-        ...new Set(
-          languageIds
-            .map((id) => docById.get(id))
-            .filter(Boolean)
-            .map((item) => item.sourceLang + '>' + item.targetLang),
-        ),
-      ]
+      // 1.2.47：刚导入的文档可能还不在闭包里的 data.documents 中，所以允许调用方直接传语言对，
+      // 否则归属弹窗拿不到语言对、没法把不符的项目置灰（验收第 13 条）。
+      const pairs = languages?.length
+        ? languages
+        : [
+            ...new Set(
+              languageIds
+                .map((id) => docById.get(id))
+                .filter(Boolean)
+                .map((item) => item.sourceLang + '>' + item.targetLang),
+            ),
+          ]
       setProjectPick({
         documentId,
         documentIds: documentIds || [],
-        languages,
+        languages: pairs,
         name,
         afterBrief,
         projects: list.projects,
@@ -2641,6 +2726,7 @@ export function useWorkbenchController({ i18n, translate }) {
     if (!projectPick) return
     const pending = { ...projectPick }
     let targetId = ''
+    let assigned = false
     setBusy('projects')
     try {
       targetId = String(projectId ?? '')
@@ -2675,15 +2761,29 @@ export function useWorkbenchController({ i18n, translate }) {
         setProjectPick(null)
         notify(t('projects.assigned'))
       }
+      assigned = true
     } catch (error) {
       report(error)
     } finally {
       setBusy('')
     }
+    // 只有真正归属成功才切换界面：失败时留在原地，别把用户带进编辑器（1.2.46）。
+    if (!assigned) return
+    try {
+      await refreshProjectList()
+    } catch (error) {
+      report(error)
+    }
     const openId = pending.documentId || (pending.documentIds || [])[0]
     if (!openId) return
     if (view === 'projects' && targetId) await loadProjectDetail(targetId, { stale: true })
-    await openDocument(openId)
+    const opened = await openDocument(openId)
+    if (!opened) {
+      // 归属成功但打开失败（文档被删/状态过期）：回到项目页，别停在空编辑器。
+      setView('projects')
+      void openProjects(targetId || undefined).catch(report)
+      return
+    }
     setView('documents')
     if (pending.afterBrief) setModal({ type: 'ai', mode: 'brief' })
   }
@@ -3865,6 +3965,7 @@ export function useWorkbenchController({ i18n, translate }) {
     undoDraft,
     redoDraft,
     confirmSegment,
+    copySourceToTarget,
     rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
@@ -3980,6 +4081,7 @@ export function useWorkbenchController({ i18n, translate }) {
     startPreTranslate,
     openProjectFromHome,
     newDocumentInProject,
+    openImportFiles,
     reorderDocument,
     resumeLast,
     projectTab,

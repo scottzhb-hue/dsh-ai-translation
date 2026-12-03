@@ -491,6 +491,8 @@ function ProjectDetail({
   const [minutes, setMinutes] = useState('30')
   const [timeNote, setTimeNote] = useState('')
   const [confirmDelete, setConfirmDelete] = useState(false)
+  // 1.2.47：表格上方的文档名搜索（只匹配名字）。
+  const [docQuery, setDocQuery] = useState('')
   // 折叠状态必须在任何提前 return 之前声明：ProjectDetail 在没有项目时先渲染占位，
   // 如果 useState 放在 return 之后，第二次渲染的 hook 数量会变，React 直接抛 #310。
   const [openSections, setOpenSections] = useState(() => readSections())
@@ -505,6 +507,7 @@ function ProjectDetail({
         : {
             name: project.name ?? '',
             client: project.client ?? '',
+            batch: project.batch ?? '',
             dueAt: project.dueAt ?? '',
             note: project.note ?? '',
           },
@@ -616,6 +619,7 @@ function ProjectDetail({
   const meta = [
     [t('projects.languagePair'), `${project.sourceLang || '—'} → ${project.targetLang || '—'}`],
     [t('projects.client'), fields.client || '—'],
+    [t('projects.batch'), fields.batch || '—'],
     [t('projects.dueAt'), fields.dueAt || '—'],
     [t('projects.documents'), String(project.documents ?? 0)],
     [t('projects.segments'), String(project.segments ?? 0)],
@@ -655,22 +659,50 @@ function ProjectDetail({
       ]
     : null
 
+  const docQueryText = docQuery.trim().toLowerCase()
+  const docRows = rows
+    .map((doc, orderIndex) => ({ doc, orderIndex }))
+    .filter(({ doc }) => !docQueryText || String(doc.name || '').toLowerCase().includes(docQueryText))
+
+  const docToolbar = h(
+    'div',
+    { className: 'cait-proj-search' },
+    h(Icon, { name: 'search', size: 13 }),
+    h('input', {
+      className: 'cait-search-input',
+      placeholder: t('projects.searchDocs'),
+      value: docQuery,
+      onChange: (event) => setDocQuery(event.target.value),
+    }),
+    docQueryText
+      ? h('span', { className: 'cait-hint' }, t('projects.searchCount', { matched: docRows.length, total: rows.length }))
+      : null,
+    docQueryText
+      ? h('button', { type: 'button', className: 'cait-minibtn', onClick: () => setDocQuery('') }, t('projects.searchClear'))
+      : null,
+  )
+
   const docTable = h(
     'div',
-    { className: 'cait-proj-tablewrap' },
+    null,
+    docToolbar,
+    h(
+      'div',
+      { className: 'cait-proj-tablewrap' },
     h(
       'table',
       { className: 'cait-table cait-proj-table' },
       h(
         'colgroup',
         null,
-        h('col', { style: { width: '24%' } }),
-        h('col', { style: { width: '8%' } }),
-        h('col', { style: { width: '12%' } }),
-        h('col', { style: { width: '6%' } }),
+        h('col', { style: { width: '4%' } }),
+        h('col', { style: { width: '21%' } }),
         h('col', { style: { width: '7%' } }),
         h('col', { style: { width: '11%' } }),
-        h('col', { style: { width: '32%' } }),
+        h('col', { style: { width: '6%' } }),
+        h('col', { style: { width: '6%' } }),
+        h('col', { style: { width: '10%' } }),
+        h('col', { style: { width: '35%' } }),
       ),
       h(
         'thead',
@@ -678,6 +710,7 @@ function ProjectDetail({
         h(
           'tr',
           null,
+          h('th', { className: 'cait-proj-seq' }, '#'),
           h('th', null, t('projects.colDocument')),
           h('th', null, t('projects.colStatus')),
           h('th', null, t('projects.colProgress')),
@@ -690,8 +723,8 @@ function ProjectDetail({
       h(
         'tbody',
         null,
-        rows.length
-          ? rows.map((doc, rowIndex) =>
+        docRows.length
+          ? docRows.map(({ doc, orderIndex }) =>
               h(
                 'tr',
                 {
@@ -700,6 +733,7 @@ function ProjectDetail({
                   title: t('projects.openDoc'),
                   onClick: () => onOpenDoc(doc.id),
                 },
+                h('td', { className: 'cait-proj-seq' }, orderIndex + 1),
                 h(
                   'td',
                   { className: 'cait-proj-namecell' },
@@ -714,7 +748,7 @@ function ProjectDetail({
                         onOpenDoc(doc.id)
                       },
                     },
-                    doc.name,
+                    stripDocExtension(doc.name),
                   ),
                 ),
                 h('td', null, statusChip(t, doc)),
@@ -749,14 +783,14 @@ function ProjectDetail({
                           key: 'up',
                           label: t('projects.moveUp'),
                           icon: 'arrowUp',
-                          disabled: Boolean(busy) || rowIndex === 0,
+                          disabled: Boolean(busy) || orderIndex === 0,
                           onClick: () => onReorderDoc(doc.id, 'up'),
                         },
                         {
                           key: 'down',
                           label: t('projects.moveDown'),
                           icon: 'arrowDown',
-                          disabled: Boolean(busy) || rowIndex === rows.length - 1,
+                          disabled: Boolean(busy) || orderIndex === rows.length - 1,
                           onClick: () => onReorderDoc(doc.id, 'down'),
                         },
                       ],
@@ -835,10 +869,11 @@ function ProjectDetail({
           : h(
               'tr',
               null,
-              h('td', { colSpan: 7 }, h('span', { className: 'cait-hint' }, t('projects.noDocs'))),
+              h('td', { colSpan: 8 }, h('span', { className: 'cait-hint' }, docQueryText ? t('projects.searchEmpty') : t('projects.noDocs'))),
             ),
       ),
     ),
+  ),
   )
 
   const candidates = (documents ?? []).filter((item) => item.projectId !== projectId)
@@ -1351,6 +1386,14 @@ function ProjectDetail({
 }
 
 
+/** 1.2.47：表格里显示文档名时去掉末尾扩展名（悬停仍看全名）。 */
+function stripDocExtension(name) {
+  return String(name || '').replace(
+    /\.(docx|xlsx|pptx|doc|xls|ppt|epub|html|htm|mhtml|json|xml|txt|md|csv|tmx|srt|vtt|po|rtf|xliff|xlf)$/i,
+    '',
+  )
+}
+
 function AllDocuments({
   t,
   busy,
@@ -1413,10 +1456,10 @@ function AllDocuments({
         h(
           'colgroup',
           null,
-          h('col', { style: { width: '18%' } }),
-          h('col', { style: { width: '10%' } }),
-          h('col', { style: { width: '8%' } }),
+          h('col', { style: { width: '4%' } }),
+          h('col', { style: { width: '16%' } }),
           h('col', { style: { width: '9%' } }),
+          h('col', { style: { width: '8%' } }),
           h('col', { style: { width: '6%' } }),
           h('col', { style: { width: '6%' } }),
           h('col', { style: { width: '11%' } }),
@@ -1428,6 +1471,7 @@ function AllDocuments({
           h(
             'tr',
             null,
+            h('th', { className: 'cait-proj-seq' }, '#'),
             h('th', null, t('projects.colDocument')),
             h('th', null, t('projects.colProject')),
             h('th', null, t('projects.colStatus')),
@@ -1443,7 +1487,7 @@ function AllDocuments({
           'tbody',
           null,
           rows.length
-            ? rows.map((doc) =>
+            ? rows.map((doc, orderIndex) =>
                 h(
                   'tr',
                   {
@@ -1452,6 +1496,7 @@ function AllDocuments({
                     title: t('projects.openDoc'),
                     onClick: () => onOpenDoc(doc.id),
                   },
+                  h('td', { className: 'cait-proj-seq' }, orderIndex + 1),
                   h(
                     'td',
                     null,
@@ -1562,7 +1607,7 @@ function AllDocuments({
             : h(
                 'tr',
                 null,
-                h('td', { colSpan: 8 }, h('span', { className: 'cait-hint' }, t('projects.noMatch'))),
+                h('td', { colSpan: 9 }, h('span', { className: 'cait-hint' }, t('projects.noMatch'))),
               ),
         ),
       ),

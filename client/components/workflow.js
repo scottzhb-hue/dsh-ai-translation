@@ -110,7 +110,7 @@ function DeliveryModal({ t, busy, checks, onRun, onClose, onJump, labels, onLabe
 }
 
 function BatchModal({ t, busy, documentId, selection, advice, onSelect, onRun, onClose }) {
-  const filters = ['pending', 'unconfirmed', 'risk', 'duplicate', 'new', 'fuzzy', 'locked', 'notes']
+  const filters = ['pending', 'unconfirmed', 'risk', 'duplicate', 'new', 'fuzzy', 'locked', 'notes', 'sameAsTarget']
   return h(
     Modal,
     { title: t('batch.title'), onClose, wide: true },
@@ -171,6 +171,18 @@ function BatchModal({ t, busy, documentId, selection, advice, onSelect, onRun, o
         },
         t('batch.unlock'),
       ),
+      selection?.filter === 'sameAsTarget'
+        ? h(
+            'button',
+            {
+              type: 'button',
+              className: 'cait-btn',
+              disabled: Boolean(busy) || !selection?.indexes?.length,
+              onClick: () => onRun({ action: 'copy', documentId, indexes: selection.indexes }),
+            },
+            t('batch.copySource'),
+          )
+        : null,
       h(
         'button',
         {

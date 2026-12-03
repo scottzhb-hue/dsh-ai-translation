@@ -681,7 +681,14 @@ const CSS = `
 .cait-btn.is-mini{height:22px;padding:0 7px;font-size:11px;gap:4px}
 .cait-table.cait-proj-table td{padding:7px 10px;font-size:12px}
 .cait-table.cait-proj-table th{white-space:nowrap}
-.cait-proj-namecell{display:flex;align-items:center;gap:4px}
+.cait-proj-namecell{display:block;vertical-align:middle}
+.cait-table.cait-proj-table td{vertical-align:middle}
+.cait-proj-seq{width:34px;text-align:right;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}
+.cait-proj-search{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 2px}
+.cait-search-input{flex:1 1 auto;min-width:0;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--dsw-alias-line-strong);background:var(--dsw-alias-bg-layer-1);color:inherit;font-size:12px}
+.cait-same-lang{color:#f0a04b;border-color:rgba(240,160,75,.5);background:rgba(240,160,75,.12)}
+.cait-same-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border-radius:8px;background:rgba(240,160,75,.1);border:1px solid rgba(240,160,75,.35);font-size:12px;color:#f0c58b}
+.cait-same-hint .cait-minibtn{margin-left:auto}
 .cait-proj-rowactions{flex-wrap:wrap;row-gap:4px}
 .cait-proj-table{width:100%;table-layout:fixed;border-collapse:collapse}
 .cait-table.cait-proj-table th{font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;text-align:left;padding:8px 10px;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}

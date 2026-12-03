@@ -57,6 +57,7 @@ function EditorPane({
   onRevise,
   onAdoptRevise,
   onCopy,
+  onCopySource,
   segmentReview,
   onRunReviewSegment,
   onApplyReviewSegment,
@@ -443,6 +444,17 @@ function EditorPane({
             h(Icon, { name: 'copy', size: 12 }),
           ),
           h('span', { className: 'cait-langchip' }, doc.sourceLang),
+          detail?.sameAsTarget
+            ? h(
+                'span',
+                {
+                  className: 'cait-langchip cait-same-lang',
+                  title: t('editor.sameLangTip'),
+                },
+                h(Icon, { name: 'alert', size: 11 }),
+                t('editor.sameLangTag'),
+              )
+            : null,
         ),
         h(
           'div',
@@ -762,6 +774,24 @@ function EditorPane({
             `${charCount} ${t('editor.chars')}${dirty ? ` · ${t('editor.unsaved')}` : ''}`,
           ),
         ),
+        detail?.sameAsTarget
+          ? h(
+              'div',
+              { className: 'cait-same-hint' },
+              h(Icon, { name: 'alert', size: 12 }),
+              h('span', null, t('editor.sameLangHint')),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'cait-minibtn cait-same-hint-btn',
+                  disabled: Boolean(busy) || Boolean(segment.locked),
+                  onClick: () => onCopySource(index),
+                },
+                t('editor.copySource'),
+              ),
+            )
+          : null,
         h('textarea', {
           ref: textareaRef,
           className: 'cait-textarea',

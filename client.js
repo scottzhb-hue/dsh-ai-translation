@@ -229,11 +229,13 @@ var ZH_WORKFLOW = {
   "batch.filter.fuzzy": "模糊匹配",
   "batch.filter.locked": "已锁定",
   "batch.filter.notes": "有批注",
+  "batch.filter.sameAsTarget": "与目标语相同",
   "batch.selected": "已选中 {count} 段",
   "batch.confirm": "批量确认",
   "batch.lock": "锁定",
   "batch.unlock": "解锁",
   "batch.clear": "清空译文",
+  "batch.copySource": "不译（复制原文）",
   "batch.done": "已处理 {count} 段。",
   "batch.noDocument": "请先打开一个文档。",
   "quote.open": "报价",
@@ -302,11 +304,13 @@ var EN_WORKFLOW = {
   "batch.filter.fuzzy": "Fuzzy",
   "batch.filter.locked": "Locked",
   "batch.filter.notes": "Has notes",
+  "batch.filter.sameAsTarget": "Already in target language",
   "batch.selected": "{count} segments selected",
   "batch.confirm": "Confirm all",
   "batch.lock": "Lock",
   "batch.unlock": "Unlock",
   "batch.clear": "Clear translations",
+  "batch.copySource": "Copy source",
   "batch.done": "{count} segments processed.",
   "batch.noDocument": "Open a document first.",
   "quote.open": "Quote",
@@ -375,11 +379,13 @@ var JA_WORKFLOW = {
   "batch.filter.fuzzy": "ファジー",
   "batch.filter.locked": "ロック済み",
   "batch.filter.notes": "コメントあり",
+  "batch.filter.sameAsTarget": "目標言語と同じ",
   "batch.selected": "{count} 件選択中",
   "batch.confirm": "一括確定",
   "batch.lock": "ロック",
   "batch.unlock": "解除",
   "batch.clear": "訳文をクリア",
+  "batch.copySource": "原文をコピー",
   "batch.done": "{count} 件を処理しました。",
   "batch.noDocument": "先に文書を開いてください。",
   "quote.open": "見積",
@@ -490,12 +496,17 @@ var ZH_PROJECTS = {
   "projects.importDoc": "导入文件",
   "projects.noDocs": "这个项目还没有文档。导入文档时选它，或在下面把已有文档勾进来。",
   "projects.noMatch": "没有符合条件的文档。",
+  "projects.searchDocs": "按文档名搜索…",
+  "projects.searchCount": "匹配 {matched} / 共 {total} 篇",
+  "projects.searchClear": "清空",
+  "projects.searchEmpty": "没有匹配的文档。",
   "projects.batch": "批次",
   "projects.deleteDoc": "删除文档",
   "projects.deleteDocHint": "彻底删除不可恢复；项目里的文档也可以先移到未分类，之后再做决定。",
   "projects.deletePermanent": "彻底删除",
   "projects.moveToInbox": "移到未分类",
   "projects.docDeleted": "文档已删除",
+  "projects.docDeleteFailed": "删除没有生效，请刷新页面后重试。",
   "projects.movedToInbox": "已移到未分类",
   "projects.quoteWords": "字数",
   "projects.quoteChars": "字符",
@@ -668,12 +679,17 @@ var EN_PROJECTS = {
   "projects.format": "Format",
   "projects.noDocs": "No documents yet. Pick this project when importing, or tick existing documents below.",
   "projects.noMatch": "No documents match.",
+  "projects.searchDocs": "Search documents by name…",
+  "projects.searchCount": "{matched} of {total} documents",
+  "projects.searchClear": "Clear",
+  "projects.searchEmpty": "No matching documents.",
   "projects.batch": "Batch",
   "projects.deleteDoc": "Delete document",
   "projects.deleteDocHint": "Deleting is permanent. Inside a project you can also move the document to Inbox first.",
   "projects.deletePermanent": "Delete permanently",
   "projects.moveToInbox": "Move to Inbox",
   "projects.docDeleted": "Document deleted",
+  "projects.docDeleteFailed": "The document is still there; refresh the page and try again.",
   "projects.movedToInbox": "Moved to Inbox",
   "projects.quoteWords": "words",
   "projects.quoteChars": "chars",
@@ -846,12 +862,17 @@ var JA_PROJECTS = {
   "projects.format": "形式",
   "projects.noDocs": "文書がありません。取り込み時にこのプロジェクトを選ぶか、下の一覧から追加してください。",
   "projects.noMatch": "条件に合う文書がありません。",
+  "projects.searchDocs": "文書名で検索…",
+  "projects.searchCount": "{matched} / {total} 件",
+  "projects.searchClear": "クリア",
+  "projects.searchEmpty": "一致する文書がありません。",
   "projects.batch": "バッチ",
   "projects.deleteDoc": "文書を削除",
   "projects.deleteDocHint": "完全に削除すると元に戻せません。プロジェクト内なら未分類へ移すこともできます。",
   "projects.deletePermanent": "完全に削除",
   "projects.moveToInbox": "未分類へ移す",
   "projects.docDeleted": "文書を削除しました",
+  "projects.docDeleteFailed": "削除できませんでした。再読み込みしてからやり直してください。",
   "projects.movedToInbox": "未分類へ移しました",
   "projects.quoteWords": "語数",
   "projects.quoteChars": "文字数",
@@ -998,6 +1019,11 @@ var ZH = {
   "editor.source": "原文",
   "editor.target": "译文",
   "editor.targetPlaceholder": "在此输入译文…",
+  "editor.sameLangTip": "原文语种与目标语相同",
+  "editor.sameLangTag": "同目标语",
+  "editor.sameLangHint": "这段与目标语相同，可直接照抄原文。",
+  "editor.copySource": "不译（复制原文）",
+  "editor.copySourceDone": "已复制原文并标记完成，未写入记忆库。",
   "editor.confirm": "确认并写入翻译记忆库",
   "editor.update": "更新译文并入库",
   "editor.next": "下一句",
@@ -1261,6 +1287,7 @@ var ZH = {
   "toast.confirmed": "句段已确认并写入翻译记忆库",
   "toast.created": "文档已创建",
   "toast.docClosed": "文档已关闭，可在首页「继续工作」或项目页重新打开",
+  "toast.documentMissing": "这篇文档已不存在，列表已刷新。",
   "toast.docDeleted": "文档已删除",
   "toast.docsCleared": "已清理 {count} 个已关闭文档",
   "toast.docAlreadyOpen": "该文档已在工作台打开",
@@ -1452,6 +1479,11 @@ var EN = {
   "editor.source": "Source",
   "editor.target": "Target",
   "editor.targetPlaceholder": "Type the translation…",
+  "editor.sameLangTip": "The source text is already in the target language",
+  "editor.sameLangTag": "target language",
+  "editor.sameLangHint": "This segment is already in the target language; you can copy the source as it is.",
+  "editor.copySource": "Copy source (no translation)",
+  "editor.copySourceDone": "Copied the source and marked it done; nothing was added to translation memory.",
   "editor.confirm": "Confirm & add to translation memory",
   "editor.update": "Update & add to TM",
   "editor.next": "Next",
@@ -1715,6 +1747,7 @@ var EN = {
   "toast.confirmed": "Segment confirmed and written to TM",
   "toast.created": "Document created",
   "toast.docClosed": "Document closed; reopen it from Continue on the home page or from its project",
+  "toast.documentMissing": "That document no longer exists; the list was refreshed.",
   "toast.docDeleted": "Document deleted",
   "toast.docsCleared": "Cleared {count} closed documents",
   "toast.docAlreadyOpen": "This document is already open in the workbench",
@@ -1906,6 +1939,11 @@ var JA = {
   "editor.source": "原文",
   "editor.target": "訳文",
   "editor.targetPlaceholder": "ここに訳文を入力…",
+  "editor.sameLangTip": "原文が目標言語と同じです",
+  "editor.sameLangTag": "目標言語",
+  "editor.sameLangHint": "この段落は目標言語と同じです。原文をそのまま訳文にできます。",
+  "editor.copySource": "不訳（原文をコピー）",
+  "editor.copySourceDone": "原文をコピーして完了にしました。メモリには登録していません。",
   "editor.confirm": "確認して翻訳メモリに保存",
   "editor.update": "訳文を更新して TM に保存",
   "editor.next": "次のセグメント",
@@ -2169,6 +2207,7 @@ var JA = {
   "toast.confirmed": "セグメントを確認して TM に保存しました",
   "toast.created": "文書を作成しました",
   "toast.docClosed": "文書を閉じました。ホームの「続きから」またはプロジェクトから再度開けます",
+  "toast.documentMissing": "この文書は既に存在しません。一覧を更新しました。",
   "toast.docDeleted": "文書を削除しました",
   "toast.docsCleared": "閉じた {count} 件の文書を整理しました",
   "toast.docAlreadyOpen": "この文書はすでにワークベンチで開いています",
@@ -4725,7 +4764,14 @@ var CSS = `
 .cait-btn.is-mini{height:22px;padding:0 7px;font-size:11px;gap:4px}
 .cait-table.cait-proj-table td{padding:7px 10px;font-size:12px}
 .cait-table.cait-proj-table th{white-space:nowrap}
-.cait-proj-namecell{display:flex;align-items:center;gap:4px}
+.cait-proj-namecell{display:block;vertical-align:middle}
+.cait-table.cait-proj-table td{vertical-align:middle}
+.cait-proj-seq{width:34px;text-align:right;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}
+.cait-proj-search{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 2px}
+.cait-search-input{flex:1 1 auto;min-width:0;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--dsw-alias-line-strong);background:var(--dsw-alias-bg-layer-1);color:inherit;font-size:12px}
+.cait-same-lang{color:#f0a04b;border-color:rgba(240,160,75,.5);background:rgba(240,160,75,.12)}
+.cait-same-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border-radius:8px;background:rgba(240,160,75,.1);border:1px solid rgba(240,160,75,.35);font-size:12px;color:#f0c58b}
+.cait-same-hint .cait-minibtn{margin-left:auto}
 .cait-proj-rowactions{flex-wrap:wrap;row-gap:4px}
 .cait-proj-table{width:100%;table-layout:fixed;border-collapse:collapse}
 .cait-table.cait-proj-table th{font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:none;text-align:left;padding:8px 10px;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);border-bottom:1px solid var(--dsw-alias-border-l2,var(--dsw-alias-border-l1))}
@@ -5177,7 +5223,7 @@ function formatBytes(bytes) {
 }
 function filePayload(file) {
   const extension = (file.name.match(/\.([a-z0-9]+)$/i)?.[1] || "").toLowerCase();
-  if (extension === "docx" || extension === "xlsx" || extension === "pptx" || extension === "epub") {
+  if (extension === "docx" || extension === "xlsx" || extension === "pptx" || extension === "epub" || extension === "doc" || extension === "docm" || extension === "xls" || extension === "xlsm" || extension === "ppt") {
     return file.arrayBuffer().then((buffer) => {
       const bytes = new Uint8Array(buffer);
       let binary = "";
@@ -5675,7 +5721,8 @@ function DocumentSourceForm({
   onCancelImport = null,
   languageLock = null,
   languages = null,
-  onPreviewImport = null
+  onPreviewImport = null,
+  initialFiles = null
 }) {
   const [mode, setMode] = useState(fixedMode || defaultMode);
   const [name, setName] = useState("");
@@ -5704,6 +5751,10 @@ function DocumentSourceForm({
   useEffect(() => {
     if (fixedMode) setMode(fixedMode);
   }, [fixedMode]);
+  useEffect(() => {
+    if (!initialFiles?.length) return;
+    void pickFiles(initialFiles);
+  }, []);
   const pickFiles = async (list) => {
     const { ok, skipped: rejected } = filterImportFiles(list);
     if (!ok.length) {
@@ -5946,7 +5997,9 @@ function DocModalShell({
   progress,
   onCancelImport,
   languages = null,
-  onPreviewImport = null
+  languageLock = null,
+  onPreviewImport = null,
+  initialFiles = null
 }) {
   return h(
     Modal,
@@ -5968,7 +6021,9 @@ function DocModalShell({
       progress,
       onCancelImport,
       languages,
-      onPreviewImport
+      languageLock,
+      onPreviewImport,
+      initialFiles
     }),
     fixedMode === "text" ? h(
       "div",
@@ -6020,6 +6075,7 @@ function ImportDocModal({
   progress = null,
   onCancelImport,
   onPreviewImport = null,
+  initialFiles = null,
   onClose,
   onCreate
 }) {
@@ -6037,7 +6093,8 @@ function ImportDocModal({
     progress,
     onCancelImport,
     languages,
-    onPreviewImport
+    onPreviewImport,
+    initialFiles
   });
 }
 
@@ -7134,6 +7191,7 @@ function EditorPane({
   onRevise,
   onAdoptRevise,
   onCopy,
+  onCopySource,
   segmentReview,
   onRunReviewSegment,
   onApplyReviewSegment,
@@ -7476,7 +7534,16 @@ function EditorPane({
             },
             h(Icon, { name: "copy", size: 12 })
           ),
-          h("span", { className: "cait-langchip" }, doc.sourceLang)
+          h("span", { className: "cait-langchip" }, doc.sourceLang),
+          detail?.sameAsTarget ? h(
+            "span",
+            {
+              className: "cait-langchip cait-same-lang",
+              title: t("editor.sameLangTip")
+            },
+            h(Icon, { name: "alert", size: 11 }),
+            t("editor.sameLangTag")
+          ) : null
         ),
         h(
           "div",
@@ -7754,6 +7821,22 @@ function EditorPane({
             `${charCount} ${t("editor.chars")}${dirty ? ` · ${t("editor.unsaved")}` : ""}`
           )
         ),
+        detail?.sameAsTarget ? h(
+          "div",
+          { className: "cait-same-hint" },
+          h(Icon, { name: "alert", size: 12 }),
+          h("span", null, t("editor.sameLangHint")),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cait-minibtn cait-same-hint-btn",
+              disabled: Boolean(busy) || Boolean(segment.locked),
+              onClick: () => onCopySource(index)
+            },
+            t("editor.copySource")
+          )
+        ) : null,
         h("textarea", {
           ref: textareaRef,
           className: "cait-textarea",
@@ -8863,6 +8946,7 @@ function HomePage({
   busy,
   data,
   onPasteCreate,
+  onImportFiles = null,
   onDemo,
   onOpenProject,
   onOpenDoc,
@@ -8913,6 +8997,10 @@ function HomePage({
     event?.preventDefault?.();
     if (!canCreate) return;
     if (mode === "file") {
+      if (onImportFiles) {
+        onImportFiles(files);
+        return;
+      }
       onPasteCreate({
         mode: "file",
         files,
@@ -10599,7 +10687,7 @@ function DeliveryModal({ t, busy, checks, onRun, onClose, onJump, labels, onLabe
   );
 }
 function BatchModal({ t, busy, documentId, selection, advice, onSelect, onRun, onClose }) {
-  const filters = ["pending", "unconfirmed", "risk", "duplicate", "new", "fuzzy", "locked", "notes"];
+  const filters = ["pending", "unconfirmed", "risk", "duplicate", "new", "fuzzy", "locked", "notes", "sameAsTarget"];
   return h(
     Modal,
     { title: t("batch.title"), onClose, wide: true },
@@ -10660,6 +10748,16 @@ function BatchModal({ t, busy, documentId, selection, advice, onSelect, onRun, o
         },
         t("batch.unlock")
       ),
+      selection?.filter === "sameAsTarget" ? h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn",
+          disabled: Boolean(busy) || !selection?.indexes?.length,
+          onClick: () => onRun({ action: "copy", documentId, indexes: selection.indexes })
+        },
+        t("batch.copySource")
+      ) : null,
       h(
         "button",
         {
@@ -13544,6 +13642,7 @@ function ProjectDetail({
   const [minutes, setMinutes] = useState("30");
   const [timeNote, setTimeNote] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [docQuery, setDocQuery] = useState("");
   const [openSections, setOpenSections] = useState(() => readSections());
   useEffect(() => {
     if (!project || !projectId) return;
@@ -13552,6 +13651,7 @@ function ProjectDetail({
       restored ? { ...restored.fields } : {
         name: project.name ?? "",
         client: project.client ?? "",
+        batch: project.batch ?? "",
         dueAt: project.dueAt ?? "",
         note: project.note ?? ""
       }
@@ -13646,6 +13746,7 @@ function ProjectDetail({
   const meta = [
     [t("projects.languagePair"), `${project.sourceLang || "—"} → ${project.targetLang || "—"}`],
     [t("projects.client"), fields.client || "—"],
+    [t("projects.batch"), fields.batch || "—"],
     [t("projects.dueAt"), fields.dueAt || "—"],
     [t("projects.documents"), String(project.documents ?? 0)],
     [t("projects.segments"), String(project.segments ?? 0)],
@@ -13681,187 +13782,210 @@ function ProjectDetail({
       h("span", null, t("projects.importDoc"))
     )
   ] : null;
+  const docQueryText = docQuery.trim().toLowerCase();
+  const docRows = rows.map((doc, orderIndex) => ({ doc, orderIndex })).filter(({ doc }) => !docQueryText || String(doc.name || "").toLowerCase().includes(docQueryText));
+  const docToolbar = h(
+    "div",
+    { className: "cait-proj-search" },
+    h(Icon, { name: "search", size: 13 }),
+    h("input", {
+      className: "cait-search-input",
+      placeholder: t("projects.searchDocs"),
+      value: docQuery,
+      onChange: (event) => setDocQuery(event.target.value)
+    }),
+    docQueryText ? h("span", { className: "cait-hint" }, t("projects.searchCount", { matched: docRows.length, total: rows.length })) : null,
+    docQueryText ? h("button", { type: "button", className: "cait-minibtn", onClick: () => setDocQuery("") }, t("projects.searchClear")) : null
+  );
   const docTable = h(
     "div",
-    { className: "cait-proj-tablewrap" },
+    null,
+    docToolbar,
     h(
-      "table",
-      { className: "cait-table cait-proj-table" },
+      "div",
+      { className: "cait-proj-tablewrap" },
       h(
-        "colgroup",
-        null,
-        h("col", { style: { width: "24%" } }),
-        h("col", { style: { width: "8%" } }),
-        h("col", { style: { width: "12%" } }),
-        h("col", { style: { width: "6%" } }),
-        h("col", { style: { width: "7%" } }),
-        h("col", { style: { width: "11%" } }),
-        h("col", { style: { width: "32%" } })
-      ),
-      h(
-        "thead",
-        null,
+        "table",
+        { className: "cait-table cait-proj-table" },
         h(
-          "tr",
+          "colgroup",
           null,
-          h("th", null, t("projects.colDocument")),
-          h("th", null, t("projects.colStatus")),
-          h("th", null, t("projects.colProgress")),
-          h("th", null, t("projects.colSegments")),
-          h("th", null, t("projects.colWords")),
-          h("th", null, t("projects.colUpdated")),
-          h("th", null, t("projects.colActions"))
-        )
-      ),
-      h(
-        "tbody",
-        null,
-        rows.length ? rows.map(
-          (doc, rowIndex) => h(
+          h("col", { style: { width: "4%" } }),
+          h("col", { style: { width: "21%" } }),
+          h("col", { style: { width: "7%" } }),
+          h("col", { style: { width: "11%" } }),
+          h("col", { style: { width: "6%" } }),
+          h("col", { style: { width: "6%" } }),
+          h("col", { style: { width: "10%" } }),
+          h("col", { style: { width: "35%" } })
+        ),
+        h(
+          "thead",
+          null,
+          h(
             "tr",
-            {
-              key: doc.id,
-              className: `cait-proj-row${doc.id === docId ? " is-current" : ""}`,
-              title: t("projects.openDoc"),
-              onClick: () => onOpenDoc(doc.id)
-            },
-            h(
-              "td",
-              { className: "cait-proj-namecell" },
+            null,
+            h("th", { className: "cait-proj-seq" }, "#"),
+            h("th", null, t("projects.colDocument")),
+            h("th", null, t("projects.colStatus")),
+            h("th", null, t("projects.colProgress")),
+            h("th", null, t("projects.colSegments")),
+            h("th", null, t("projects.colWords")),
+            h("th", null, t("projects.colUpdated")),
+            h("th", null, t("projects.colActions"))
+          )
+        ),
+        h(
+          "tbody",
+          null,
+          docRows.length ? docRows.map(
+            ({ doc, orderIndex }) => h(
+              "tr",
+              {
+                key: doc.id,
+                className: `cait-proj-row${doc.id === docId ? " is-current" : ""}`,
+                title: t("projects.openDoc"),
+                onClick: () => onOpenDoc(doc.id)
+              },
+              h("td", { className: "cait-proj-seq" }, orderIndex + 1),
               h(
-                "button",
-                {
-                  type: "button",
-                  className: "cait-linkbtn cait-proj-docname",
-                  title: doc.name,
-                  onClick: (event) => {
-                    event.stopPropagation();
-                    onOpenDoc(doc.id);
-                  }
-                },
-                doc.name
-              )
-            ),
-            h("td", null, statusChip(t, doc)),
-            h(
-              "td",
-              null,
+                "td",
+                { className: "cait-proj-namecell" },
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "cait-linkbtn cait-proj-docname",
+                    title: doc.name,
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      onOpenDoc(doc.id);
+                    }
+                  },
+                  stripDocExtension(doc.name)
+                )
+              ),
+              h("td", null, statusChip(t, doc)),
               h(
-                "div",
-                { className: "cait-proj-progress" },
+                "td",
+                null,
                 h(
                   "div",
-                  { className: "cait-proj-bar", title: `${doc.percent}%` },
-                  h("span", { style: { width: `${doc.percent}%` } })
-                ),
-                h("span", { className: "cait-proj-percent" }, `${doc.percent}%`)
-              )
-            ),
-            h("td", null, doc.segments),
-            h("td", null, doc.words),
-            h("td", { className: "cait-proj-updated" }, formatStamp(doc.updatedAt)),
-            h(
-              "td",
-              null,
+                  { className: "cait-proj-progress" },
+                  h(
+                    "div",
+                    { className: "cait-proj-bar", title: `${doc.percent}%` },
+                    h("span", { style: { width: `${doc.percent}%` } })
+                  ),
+                  h("span", { className: "cait-proj-percent" }, `${doc.percent}%`)
+                )
+              ),
+              h("td", null, doc.segments),
+              h("td", null, doc.words),
+              h("td", { className: "cait-proj-updated" }, formatStamp(doc.updatedAt)),
               h(
-                "div",
-                { className: "cait-proj-rowactions", onClick: (event) => event.stopPropagation() },
-                h(Menu, {
-                  t,
-                  label: t("projects.sort"),
-                  icon: "swap",
-                  disabled: Boolean(busy),
-                  items: [
+                "td",
+                null,
+                h(
+                  "div",
+                  { className: "cait-proj-rowactions", onClick: (event) => event.stopPropagation() },
+                  h(Menu, {
+                    t,
+                    label: t("projects.sort"),
+                    icon: "swap",
+                    disabled: Boolean(busy),
+                    items: [
+                      {
+                        key: "up",
+                        label: t("projects.moveUp"),
+                        icon: "arrowUp",
+                        disabled: Boolean(busy) || orderIndex === 0,
+                        onClick: () => onReorderDoc(doc.id, "up")
+                      },
+                      {
+                        key: "down",
+                        label: t("projects.moveDown"),
+                        icon: "arrowDown",
+                        disabled: Boolean(busy) || orderIndex === rows.length - 1,
+                        onClick: () => onReorderDoc(doc.id, "down")
+                      }
+                    ]
+                  }),
+                  h(Menu, {
+                    t,
+                    label: t("projects.moveToProject"),
+                    icon: "folder",
+                    disabled: Boolean(busy),
+                    items: moveMenuItems(t, projects, doc, onMoveDoc)
+                  }),
+                  h(
+                    "button",
                     {
-                      key: "up",
-                      label: t("projects.moveUp"),
-                      icon: "arrowUp",
-                      disabled: Boolean(busy) || rowIndex === 0,
-                      onClick: () => onReorderDoc(doc.id, "up")
+                      type: "button",
+                      className: "cait-btn is-mini",
+                      title: t("projects.finalize"),
+                      disabled: Boolean(busy),
+                      onClick: () => onFinalizeDoc(doc, project)
                     },
+                    h(Icon, { name: "check", size: 12 }),
+                    h("span", null, t("projects.finalize"))
+                  ),
+                  h(
+                    "button",
                     {
-                      key: "down",
-                      label: t("projects.moveDown"),
-                      icon: "arrowDown",
-                      disabled: Boolean(busy) || rowIndex === rows.length - 1,
-                      onClick: () => onReorderDoc(doc.id, "down")
-                    }
-                  ]
-                }),
-                h(Menu, {
-                  t,
-                  label: t("projects.moveToProject"),
-                  icon: "folder",
-                  disabled: Boolean(busy),
-                  items: moveMenuItems(t, projects, doc, onMoveDoc)
-                }),
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    className: "cait-btn is-mini",
-                    title: t("projects.finalize"),
-                    disabled: Boolean(busy),
-                    onClick: () => onFinalizeDoc(doc, project)
-                  },
-                  h(Icon, { name: "check", size: 12 }),
-                  h("span", null, t("projects.finalize"))
-                ),
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    className: "cait-btn is-mini",
-                    title: t("projects.docReport"),
-                    disabled: Boolean(busy),
-                    onClick: () => onPickReport({ kind: "doc", documentId: doc.id, name: doc.name })
-                  },
-                  h(Icon, { name: "file", size: 12 }),
-                  h("span", null, t("projects.docReport"))
-                ),
-                h(Menu, {
-                  t,
-                  label: t("projects.colExport"),
-                  icon: "download",
-                  disabled: Boolean(busy),
-                  items: DOC_EXPORT_FORMATS2.map(([format, key]) => ({
-                    key: format,
-                    label: t(key),
+                      type: "button",
+                      className: "cait-btn is-mini",
+                      title: t("projects.docReport"),
+                      disabled: Boolean(busy),
+                      onClick: () => onPickReport({ kind: "doc", documentId: doc.id, name: doc.name })
+                    },
+                    h(Icon, { name: "file", size: 12 }),
+                    h("span", null, t("projects.docReport"))
+                  ),
+                  h(Menu, {
+                    t,
+                    label: t("projects.colExport"),
                     icon: "download",
-                    onClick: () => onExportDoc(doc.id, format)
-                  }))
-                }),
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    className: "cait-btn is-mini is-icon",
-                    title: t("projects.renameDoc"),
-                    "aria-label": t("projects.renameDoc"),
                     disabled: Boolean(busy),
-                    onClick: () => onRenameDoc(doc)
-                  },
-                  h(Icon, { name: "pencil", size: 13 })
-                ),
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    className: "cait-btn is-mini is-icon is-danger",
-                    title: t("projects.deleteDoc"),
-                    "aria-label": t("projects.deleteDoc"),
-                    disabled: Boolean(busy),
-                    onClick: () => onDeleteDoc(doc, project)
-                  },
-                  h(Icon, { name: "trash", size: 13 })
+                    items: DOC_EXPORT_FORMATS2.map(([format, key]) => ({
+                      key: format,
+                      label: t(key),
+                      icon: "download",
+                      onClick: () => onExportDoc(doc.id, format)
+                    }))
+                  }),
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "cait-btn is-mini is-icon",
+                      title: t("projects.renameDoc"),
+                      "aria-label": t("projects.renameDoc"),
+                      disabled: Boolean(busy),
+                      onClick: () => onRenameDoc(doc)
+                    },
+                    h(Icon, { name: "pencil", size: 13 })
+                  ),
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "cait-btn is-mini is-icon is-danger",
+                      title: t("projects.deleteDoc"),
+                      "aria-label": t("projects.deleteDoc"),
+                      disabled: Boolean(busy),
+                      onClick: () => onDeleteDoc(doc, project)
+                    },
+                    h(Icon, { name: "trash", size: 13 })
+                  )
                 )
               )
             )
+          ) : h(
+            "tr",
+            null,
+            h("td", { colSpan: 8 }, h("span", { className: "cait-hint" }, docQueryText ? t("projects.searchEmpty") : t("projects.noDocs")))
           )
-        ) : h(
-          "tr",
-          null,
-          h("td", { colSpan: 7 }, h("span", { className: "cait-hint" }, t("projects.noDocs")))
         )
       )
     )
@@ -14347,6 +14471,12 @@ function ProjectDetail({
     ]
   );
 }
+function stripDocExtension(name) {
+  return String(name || "").replace(
+    /\.(docx|xlsx|pptx|doc|xls|ppt|epub|html|htm|mhtml|json|xml|txt|md|csv|tmx|srt|vtt|po|rtf|xliff|xlf)$/i,
+    ""
+  );
+}
 function AllDocuments({
   t,
   busy,
@@ -14408,10 +14538,10 @@ function AllDocuments({
         h(
           "colgroup",
           null,
-          h("col", { style: { width: "18%" } }),
-          h("col", { style: { width: "10%" } }),
-          h("col", { style: { width: "8%" } }),
+          h("col", { style: { width: "4%" } }),
+          h("col", { style: { width: "16%" } }),
           h("col", { style: { width: "9%" } }),
+          h("col", { style: { width: "8%" } }),
           h("col", { style: { width: "6%" } }),
           h("col", { style: { width: "6%" } }),
           h("col", { style: { width: "11%" } }),
@@ -14423,6 +14553,7 @@ function AllDocuments({
           h(
             "tr",
             null,
+            h("th", { className: "cait-proj-seq" }, "#"),
             h("th", null, t("projects.colDocument")),
             h("th", null, t("projects.colProject")),
             h("th", null, t("projects.colStatus")),
@@ -14437,7 +14568,7 @@ function AllDocuments({
           "tbody",
           null,
           rows.length ? rows.map(
-            (doc) => h(
+            (doc, orderIndex) => h(
               "tr",
               {
                 key: doc.id,
@@ -14445,6 +14576,7 @@ function AllDocuments({
                 title: t("projects.openDoc"),
                 onClick: () => onOpenDoc(doc.id)
               },
+              h("td", { className: "cait-proj-seq" }, orderIndex + 1),
               h(
                 "td",
                 null,
@@ -14554,7 +14686,7 @@ function AllDocuments({
           ) : h(
             "tr",
             null,
-            h("td", { colSpan: 8 }, h("span", { className: "cait-hint" }, t("projects.noMatch")))
+            h("td", { colSpan: 9 }, h("span", { className: "cait-hint" }, t("projects.noMatch")))
           )
         )
       )
@@ -16370,6 +16502,24 @@ function useWorkbenchController({ i18n, translate }) {
     }
     await doConfirmSegment();
   };
+  const copySourceToTarget = async (targetIndex) => {
+    if (!doc?.id || busy) return false;
+    setBusy("copySource");
+    try {
+      const result = await rpc("copySourceToTarget", {
+        documentId: doc.id,
+        indexes: [Number(targetIndex ?? index ?? doc.cursor)]
+      });
+      if (result?.document) await refreshState();
+      notify(t("editor.copySourceDone"));
+      return true;
+    } catch (error) {
+      report(error);
+      return false;
+    } finally {
+      setBusy("");
+    }
+  };
   const adoptSuggestion = async () => {
     if (!doc || busy || !segment?.suggestion) return;
     if (dirtyRef.current) {
@@ -16408,6 +16558,16 @@ function useWorkbenchController({ i18n, translate }) {
   };
   const openDocument = async (documentId, { force = false } = {}) => {
     if (!documentId) return false;
+    const known = (data?.documents || []).some((item) => item.id === documentId) || data?.activeDocument?.id === documentId;
+    if (!known) {
+      const next = await rpc("bootstrap");
+      adoptState(next);
+      const stillKnown = (next.documents || []).some((item) => item.id === documentId) || next.activeDocument?.id === documentId;
+      if (!stillKnown) {
+        notify(t("toast.documentMissing"), "error");
+        return false;
+      }
+    }
     if (documentId === doc?.id) return true;
     if (busy && !force) return false;
     setBusy("open");
@@ -16476,6 +16636,7 @@ function useWorkbenchController({ i18n, translate }) {
       const batch = form.mode === "file" ? form.files || (form.file ? [form.file] : []) : [];
       if (batch.length > 1) {
         const createdIds = [];
+        const createdPairs = [];
         const done = [];
         const failed = [];
         let cancelled = false;
@@ -16505,6 +16666,9 @@ function useWorkbenchController({ i18n, translate }) {
               );
               if (imported.state) adoptState(imported.state);
               if (imported.document?.id) createdIds.push(imported.document.id);
+              if (imported.document?.sourceLang && imported.document?.targetLang && !createdPairs.includes(`${imported.document.sourceLang}>${imported.document.targetLang}`)) {
+                createdPairs.push(`${imported.document.sourceLang}>${imported.document.targetLang}`);
+              }
               done.push(imported.document?.name || entry2.name);
             } catch (error) {
               failed.push({ name: entry2.name, reason: describeError(error, t) });
@@ -16513,8 +16677,19 @@ function useWorkbenchController({ i18n, translate }) {
         } finally {
           setImportProgress(null);
         }
+        if (createdIds.length > 1) {
+          for (const extraId of createdIds.slice(1)) {
+            try {
+              await rpc("closeDocument", { documentId: extraId });
+            } catch {
+            }
+          }
+        }
         setModal(null);
-        if (targetProject) void loadProjectDetail(targetProject, { stale: true }).catch(report);
+        if (targetProject) {
+          void loadProjectDetail(targetProject, { stale: true }).catch(report);
+          void refreshProjectList().catch(report);
+        }
         if (cancelled) {
           notify(
             t("toast.importCancelled", { done: done.length, rest: batch.length - done.length }),
@@ -16537,6 +16712,7 @@ function useWorkbenchController({ i18n, translate }) {
         if (createdIds.length) {
           await openProjectPicker({
             documentIds: createdIds,
+            languages: createdPairs,
             name: createdIds.length > 1 ? "" : done[0],
             afterBrief: createdIds.length === 1
           });
@@ -16585,6 +16761,7 @@ function useWorkbenchController({ i18n, translate }) {
         setModal(null);
         await openProjectPicker({
           documentId: result.document.id,
+          languages: result.document.sourceLang && result.document.targetLang ? [result.document.sourceLang + ">" + result.document.targetLang] : null,
           name: result.document.name ?? "",
           afterBrief: true
         });
@@ -17242,6 +17419,7 @@ function useWorkbenchController({ i18n, translate }) {
     try {
       let result;
       if (action === "confirm") result = await rpc("batchConfirmSegments", { documentId, indexes, addToTm: true });
+      else if (action === "copy") result = await rpc("batchCopySourceToTarget", { documentId, indexes });
       else if (action === "clear") result = await rpc("batchClearTargets", { documentId, indexes });
       else result = await rpc("batchSetLocked", { documentId, indexes, locked: action === "lock" });
       if (result?.state) replaceRemoteState(result.state);
@@ -17525,6 +17703,11 @@ function useWorkbenchController({ i18n, translate }) {
     if (guardProjectNav({ kind: "project", projectId })) return;
     setView("projects");
     void openProjects(projectId);
+  };
+  const openImportFiles = (files) => {
+    const list = Array.isArray(files) ? files.filter(Boolean) : [];
+    if (!list.length) return;
+    setModal({ type: "import", projectId: "", initialFiles: list });
   };
   const newDocumentInProject = (projectId, mode = "text") => {
     if (guardProjectNav({ kind: "new", mode, projectId: projectId || "" })) return;
@@ -17992,7 +18175,13 @@ function useWorkbenchController({ i18n, translate }) {
         await rpc("deleteDocument", { documentId });
         notify(t("projects.docDeleted"));
       }
-      await refreshState();
+      const next = await rpc("bootstrap");
+      adoptState(next);
+      const stillThere = (next.documents || []).some((item) => item.id === documentId) || next.activeDocument?.id === documentId;
+      if (stillThere) {
+        notify(t("projects.docDeleteFailed"), "error");
+        return;
+      }
       const projectId = document2?.projectId;
       if (projectId && projectId !== "project_inbox") {
         await loadProjectDetail(projectId, { stale: true });
@@ -18025,12 +18214,12 @@ function useWorkbenchController({ i18n, translate }) {
     importCancelRef.current = true;
     setImportProgress((current) => current ? { ...current, cancelling: true } : current);
   };
-  const openProjectPicker = async ({ documentId, documentIds, name, afterBrief = false }) => {
+  const openProjectPicker = async ({ documentId, documentIds, name, afterBrief = false, languages = null }) => {
     try {
       const list = await rpc("projectsList");
       const languageIds = [...documentIds || [], ...documentId ? [documentId] : []];
       const docById = new Map((data?.documents || []).map((item) => [item.id, item]));
-      const languages = [
+      const pairs = languages?.length ? languages : [
         ...new Set(
           languageIds.map((id) => docById.get(id)).filter(Boolean).map((item) => item.sourceLang + ">" + item.targetLang)
         )
@@ -18038,7 +18227,7 @@ function useWorkbenchController({ i18n, translate }) {
       setProjectPick({
         documentId,
         documentIds: documentIds || [],
-        languages,
+        languages: pairs,
         name,
         afterBrief,
         projects: list.projects,
@@ -18053,6 +18242,7 @@ function useWorkbenchController({ i18n, translate }) {
     if (!projectPick) return;
     const pending = { ...projectPick };
     let targetId = "";
+    let assigned = false;
     setBusy("projects");
     try {
       targetId = String(projectId ?? "");
@@ -18085,15 +18275,27 @@ function useWorkbenchController({ i18n, translate }) {
         setProjectPick(null);
         notify(t("projects.assigned"));
       }
+      assigned = true;
     } catch (error) {
       report(error);
     } finally {
       setBusy("");
     }
+    if (!assigned) return;
+    try {
+      await refreshProjectList();
+    } catch (error) {
+      report(error);
+    }
     const openId = pending.documentId || (pending.documentIds || [])[0];
     if (!openId) return;
     if (view === "projects" && targetId) await loadProjectDetail(targetId, { stale: true });
-    await openDocument(openId);
+    const opened = await openDocument(openId);
+    if (!opened) {
+      setView("projects");
+      void openProjects(targetId || void 0).catch(report);
+      return;
+    }
     setView("documents");
     if (pending.afterBrief) setModal({ type: "ai", mode: "brief" });
   };
@@ -19167,6 +19369,7 @@ function useWorkbenchController({ i18n, translate }) {
     undoDraft,
     redoDraft,
     confirmSegment,
+    copySourceToTarget,
     rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
@@ -19282,6 +19485,7 @@ function useWorkbenchController({ i18n, translate }) {
     startPreTranslate,
     openProjectFromHome,
     newDocumentInProject,
+    openImportFiles,
     reorderDocument,
     resumeLast,
     projectTab,
@@ -19429,6 +19633,7 @@ function Workbench({ i18n, translate }) {
     undoDraft,
     redoDraft,
     confirmSegment,
+    copySourceToTarget,
     rememberConfirmChoice,
     adoptSuggestion,
     moveSegment,
@@ -19541,6 +19746,7 @@ function Workbench({ i18n, translate }) {
     saveRenameDocument,
     openProjectFromHome,
     newDocumentInProject,
+    openImportFiles,
     resumeLast,
     projectTab,
     projectDrafts,
@@ -19806,6 +20012,7 @@ function Workbench({ i18n, translate }) {
       busy,
       data,
       onPasteCreate: createFromForm,
+      onImportFiles: openImportFiles,
       onDemo: () => createFromForm({ demo: true }),
       onOpenProject: openProjectFromHome,
       onOpenDoc: requestOpenDocument,
@@ -19960,6 +20167,7 @@ function Workbench({ i18n, translate }) {
           onUndo: undoDraft,
           onRedo: redoDraft,
           onConfirm: confirmSegment,
+          onCopySource: copySourceToTarget,
           onUnconfirm: unconfirmCurrent,
           onToggleLock: toggleLock,
           onMerge: mergeCurrent,
@@ -20105,6 +20313,7 @@ function Workbench({ i18n, translate }) {
       projectName: newDocProjectName,
       languageLock: newDocLanguageLock,
       onPreviewImport: previewImportFiles,
+      initialFiles: modal?.initialFiles ?? null,
       progress: importProgress,
       onCancelImport: cancelImport,
       onClose: () => setModal(null),

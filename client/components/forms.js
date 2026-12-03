@@ -132,6 +132,7 @@ function DocumentSourceForm({
   languageLock = null,
   languages = null,
   onPreviewImport = null,
+  initialFiles = null,
 }) {
   const [mode, setMode] = useState(fixedMode || defaultMode)
   const [name, setName] = useState('')
@@ -166,6 +167,13 @@ function DocumentSourceForm({
   useEffect(() => {
     if (fixedMode) setMode(fixedMode)
   }, [fixedMode])
+
+  // 1.2.47：从欢迎页拖进来的文件先落到这个弹窗，由弹窗列清单、改名、识别语言。
+  useEffect(() => {
+    if (!initialFiles?.length) return
+    void pickFiles(initialFiles)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const pickFiles = async (list) => {
     const { ok, skipped: rejected } = filterImportFiles(list)
@@ -453,7 +461,9 @@ function DocModalShell({
   progress,
   onCancelImport,
   languages = null,
+  languageLock = null,
   onPreviewImport = null,
+  initialFiles = null,
 }) {
   return h(
     Modal,
@@ -477,7 +487,9 @@ function DocModalShell({
       progress,
       onCancelImport,
       languages,
+      languageLock,
       onPreviewImport,
+      initialFiles,
     }),
     fixedMode === 'text'
       ? h(
@@ -533,6 +545,7 @@ function ImportDocModal({
   progress = null,
   onCancelImport,
   onPreviewImport = null,
+  initialFiles = null,
   onClose,
   onCreate,
 }) {
@@ -551,6 +564,7 @@ function ImportDocModal({
     onCancelImport,
     languages,
     onPreviewImport,
+    initialFiles,
   })
 }
 

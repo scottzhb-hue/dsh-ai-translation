@@ -69,7 +69,12 @@ function filePayload(file) {
     extension === 'docx' ||
     extension === 'xlsx' ||
     extension === 'pptx' ||
-    extension === 'epub'
+    extension === 'epub' ||
+    extension === 'doc' ||
+    extension === 'docm' ||
+    extension === 'xls' ||
+    extension === 'xlsm' ||
+    extension === 'ppt'
   ) {
     return file.arrayBuffer().then((buffer) => {
       const bytes = new Uint8Array(buffer)
