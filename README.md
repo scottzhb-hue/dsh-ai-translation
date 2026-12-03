@@ -82,6 +82,11 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's recent releases
 
+#### 1.2.52 — staging deletes and list refreshes
+
+- Moving a document from a project into the staging area no longer reports "the delete did not take effect": a move now verifies that the ownership changed, and only a permanent delete verifies that the document is gone.
+- Deleting or moving a document refreshes both the project counts and the current project's document table; the staging area (a pseudo-project) is refreshed too instead of being hardcoded out.
+- The staging-area delete dialog no longer offers "Move to staging" — only "Delete permanently".
 #### 1.2.51 — language pairs by language family, editable staging pairs
 
 - Language pairs are compared by language family now: `en`, `en-GB` and `en-US` accept each other, while `zh-CN` and `zh-TW` stay apart and the direction still has to match.
