@@ -1,5 +1,5 @@
 import { h, useState, useEffect, useRef } from '../react.js'
-import { LanguageField, SwapLanguages } from './language-field.js'
+import { LanguageField, SwapLanguages, languageLabel } from './language-field.js'
 import { formatBytes, stripExtension } from '../rpc.js'
 import { Spinner, Icon, Modal } from './base.js'
 
@@ -150,7 +150,39 @@ function DocumentSourceForm({
   // 1.2.44：文件模式不再只有「一个名字 + 一堆文件」。每个文件一行：勾选、
   // 就地改后的名字、识别到的源语言，导入前把要发生的事全部摆出来。
   const [entries, setEntries] = useState([])
+  // 1.2.55：识别出的语种与用户选的源语言不一致时提醒一句，只提醒不改选。
+  const normBase = (code) => String(code || '').toLowerCase().split('-')[0]
+  const langGuess = entries.find((entry) => entry.checked && entry.detected && entry.confidence && entry.confidence !== 'low')
+  const langHint =
+    !languageLock && langGuess && normBase(langGuess.detected) !== normBase(sourceLang) ? langGuess.detected : ''
   const [previewing, setPreviewing] = useState(false)
+  // 1.2.58：一键清除本次粘贴/已选文件；清掉的内容先存一份，给「撤销」用。
+  const [cleared, setCleared] = useState(null)
+  const clearInput = () => {
+    if (mode === 'file') {
+      if (!files.length) return
+      setCleared({ kind: 'file', files, entries, skipped, name })
+      setFiles([])
+      setEntries([])
+      setSkipped([])
+      return
+    }
+    if (!text.trim()) return
+    setCleared({ kind: 'text', text })
+    setText('')
+  }
+  const undoClear = () => {
+    if (!cleared) return
+    if (cleared.kind === 'file') {
+      setFiles(cleared.files)
+      setEntries(cleared.entries)
+      setSkipped(cleared.skipped)
+      setName(cleared.name)
+    } else {
+      setText(cleared.text)
+    }
+    setCleared(null)
+  }
 
   useEffect(() => {
     // 项目内新建文档：语言对由项目决定，创建后不可改。
@@ -282,22 +314,46 @@ function DocumentSourceForm({
         t('empty.file'),
       ),
     ),
-    mode === 'file' && entries.length > 1
-      ? h('p', { className: 'cait-modal-hint' }, t('modal.import.nameNote', { count: entries.length }))
-      : h(
-          'label',
-          { className: 'cait-field' },
-          h('span', null, t('modal.new.name')),
-          h('input', {
-            className: 'cait-input',
-            value: mode === 'file' && entries.length === 1 ? entries[0].name : name,
-            onChange: (event) =>
-              mode === 'file' && entries.length === 1
-                ? updateEntry(0, { name: event.target.value })
-                : setName(event.target.value),
-            placeholder: t('modal.new.namePlaceholder'),
-          }),
-        ),
+    h(
+      'div',
+      { className: 'cait-name-row' },
+      mode === 'file' && entries.length > 1
+        ? h('p', { className: 'cait-modal-hint' }, t('modal.import.nameNote', { count: entries.length }))
+        : h(
+            'label',
+            { className: 'cait-field' },
+            h('span', null, t('modal.new.name')),
+            h('input', {
+              className: 'cait-input',
+              value: mode === 'file' && entries.length === 1 ? entries[0].name : name,
+              onChange: (event) => {
+                if (cleared?.kind === 'text') setCleared(null)
+                if (mode === 'file' && entries.length === 1) updateEntry(0, { name: event.target.value })
+                else setName(event.target.value)
+              },
+              placeholder: t('modal.new.namePlaceholder'),
+            }),
+          ),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-minibtn cait-clear-btn',
+          disabled: Boolean(busy) || (mode === 'file' ? !files.length : !text.trim()),
+          onClick: clearInput,
+        },
+        mode === 'file' ? t('modal.clearFiles') : t('modal.clearPaste'),
+      ),
+    ),
+    cleared
+      ? h(
+          'div',
+          { className: 'cait-import-hint' },
+          h(Icon, { name: 'alert', size: 12 }),
+          h('span', null, cleared.kind === 'file' ? t('modal.clearedFiles') : t('modal.clearedPaste')),
+          h('button', { type: 'button', className: 'cait-minibtn', onClick: undoClear }, t('modal.undoClear')),
+        )
+      : null,
     h(
       'div',
       { className: 'cait-grid2' },
@@ -332,6 +388,24 @@ function DocumentSourceForm({
         }),
       ),
     ),
+    langHint
+      ? h(
+          'div',
+          { className: 'cait-import-hint' },
+          h(Icon, { name: 'alert', size: 12 }),
+          h('span', null, t('modal.import.langHint', { detected: languageLabel(langHint, t) })),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: 'cait-minibtn',
+              disabled: Boolean(busy),
+              onClick: () => setSourceLang(langHint),
+            },
+            t('modal.import.langUse', { detected: languageLabel(langHint, t) }),
+          ),
+        )
+      : null,
     isCsv
       ? h(
           'div',

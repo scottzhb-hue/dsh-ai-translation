@@ -527,7 +527,25 @@ var ZH_PROJECTS = {
   "projects.finalizeBilingualOff": "该格式暂无双语对照",
   "projects.finalizeExport": "导出定稿",
   "projects.batchHint": "如同一个客户的第几批，可留空",
+  "projects.batchCount": "已选 {count} 篇",
+  "projects.batchClear": "取消选择",
+  "projects.batchMove": "移动",
+  "projects.batchFinalize": "定稿",
+  "projects.batchReport": "报告",
+  "projects.batchExport": "导出",
+  "projects.batchDelete": "删除",
+  "projects.batchDeleteTitle": "批量删除文档",
+  "projects.batchFormatHint": "选一种格式，多篇会合并成一个压缩包或一份报表。",
+  "projects.batchDeleteHint": "{count} 篇文档将被彻底删除，无法恢复（已有译文的一并删除）。",
+  "projects.batchDeleted": "已删除 {count} 篇文档。",
+  "projects.batchDeletePartial": "已删除 {done} 篇，{rest} 篇未能删除。",
+  "projects.more": "更多操作",
+  "modal.import.langHint": "识别为 {detected}，与所选的源语言不一致。",
+  "modal.import.langUse": "改成 {detected}",
   "projects.moveUp": "上移",
+  "projects.moveTop": "置顶",
+  "projects.moveBottom": "置底",
+  "projects.moveGateHint": "AI 辅助功能只对项目内的文档开放，先选一个项目；语言对不符的项目不能选。",
   "projects.moveDown": "下移",
   "projects.moveToProject": "移动",
   "projects.moveTitle": "移到其他项目",
@@ -578,6 +596,11 @@ var ZH_PROJECTS = {
   "projects.assignTitle": "这篇文档属于哪个项目？",
   "projects.assignHint": "「{name}」已创建。选一个项目，或者先放中转站，之后随时可以移动。",
   "projects.assignNew": "新建项目",
+  "projects.leaveTitle": "这篇文档还没归属",
+  "projects.leaveHint": "这次新建的 {count} 篇文档还没放进项目。要留在中转站（之后可随时移出或删除），还是现在就删掉？",
+  "projects.leaveBack": "返回继续选择",
+  "projects.leaveInbox": "留在中转站",
+  "projects.leaveDelete": "删除这 {count} 篇",
   "projects.assignInbox": "放入中转站（之后可改名或转移）",
   "projects.assign": "确定归属",
   "projects.assigned": "文档已归入项目。",
@@ -611,6 +634,8 @@ var ZH_PROJECTS = {
   "home.pasteHint": "源文会按空行/换行切分成句段；创建后在弹窗里选择归属项目。",
   "home.pastePlaceholder": "在此粘贴源文…",
   "home.pasteNote": "创建后会先让你确认项目归属。",
+  "home.undoHint": "本次导入的文档还没定归属，可以整批撤销。",
+  "home.undoImport": "撤销本次导入",
   "home.create": "创建并开始翻译",
   "home.demo": "加载演示文档",
   "home.resume": "接着上次继续",
@@ -718,7 +743,25 @@ var EN_PROJECTS = {
   "projects.finalizeBilingualOff": "No bilingual export for this format",
   "projects.finalizeExport": "Export final",
   "projects.batchHint": "e.g. the second batch for one client; may be empty",
+  "projects.batchCount": "{count} selected",
+  "projects.batchClear": "Clear selection",
+  "projects.batchMove": "Move",
+  "projects.batchFinalize": "Finalize",
+  "projects.batchReport": "Report",
+  "projects.batchExport": "Export",
+  "projects.batchDelete": "Delete",
+  "projects.batchDeleteTitle": "Delete documents",
+  "projects.batchFormatHint": "Pick one format; multiple documents go into one archive or one report.",
+  "projects.batchDeleteHint": "{count} documents will be deleted permanently and cannot be restored.",
+  "projects.batchDeleted": "{count} documents deleted.",
+  "projects.batchDeletePartial": "{done} deleted, {rest} left.",
+  "projects.more": "More actions",
+  "modal.import.langHint": "Detected {detected}, which differs from the chosen source language.",
+  "modal.import.langUse": "Use {detected}",
   "projects.moveUp": "Move up",
+  "projects.moveTop": "Move to top",
+  "projects.moveBottom": "Move to bottom",
+  "projects.moveGateHint": "AI help only works inside a project. Choose one; projects with a different language pair cannot be selected.",
   "projects.moveDown": "Move down",
   "projects.moveToProject": "Move",
   "projects.moveTitle": "Move to another project",
@@ -769,6 +812,11 @@ var EN_PROJECTS = {
   "projects.assignTitle": "Which project does this document belong to?",
   "projects.assignHint": '"{name}" was created. Pick a project, or file it under Unfiled and move it later.',
   "projects.assignNew": "New project",
+  "projects.leaveTitle": "This document has no project yet",
+  "projects.leaveHint": "The {count} document(s) just created are not in a project yet. Keep them in Transit for now, or delete them right away?",
+  "projects.leaveBack": "Back to picker",
+  "projects.leaveInbox": "Keep in Transit",
+  "projects.leaveDelete": "Delete {count}",
   "projects.assignInbox": "File under Transit (rename or move later)",
   "projects.assign": "Assign",
   "projects.assigned": "Document assigned to the project.",
@@ -802,6 +850,8 @@ var EN_PROJECTS = {
   "home.pasteHint": "The source is split into segments at line breaks; pick a project right after creating it.",
   "home.pastePlaceholder": "Paste the source text here…",
   "home.pasteNote": "You will be asked to choose a project after creating.",
+  "home.undoHint": "Documents from this import have no project yet; you can undo the whole batch.",
+  "home.undoImport": "Undo this import",
   "home.create": "Create and start",
   "home.demo": "Load demo document",
   "home.resume": "Resume last session",
@@ -909,7 +959,25 @@ var JA_PROJECTS = {
   "projects.finalizeBilingualOff": "この形式に対訳版はありません",
   "projects.finalizeExport": "確定版を書き出す",
   "projects.batchHint": "同一クライアントの何回目か。空欄可",
+  "projects.batchCount": "{count} 件選択",
+  "projects.batchClear": "選択を解除",
+  "projects.batchMove": "移動",
+  "projects.batchFinalize": "確定",
+  "projects.batchReport": "レポート",
+  "projects.batchExport": "書き出し",
+  "projects.batchDelete": "削除",
+  "projects.batchDeleteTitle": "文書を一括削除",
+  "projects.batchFormatHint": "形式を 1 つ選んでください。複数の文書は 1 つのアーカイブまたはレポートにまとまります。",
+  "projects.batchDeleteHint": "{count} 件の文書を完全に削除します。元に戻せません。",
+  "projects.batchDeleted": "{count} 件の文書を削除しました。",
+  "projects.batchDeletePartial": "{done} 件削除、{rest} 件は削除できませんでした。",
+  "projects.more": "その他の操作",
+  "modal.import.langHint": "{detected} と判定されました。選択した原文言語と異なります。",
+  "modal.import.langUse": "{detected} にする",
   "projects.moveUp": "上へ",
+  "projects.moveTop": "先頭へ",
+  "projects.moveBottom": "末尾へ",
+  "projects.moveGateHint": "AI 補助機能はプロジェクト内の文書でのみ使えます。プロジェクトを選んでください（言語ペアが違うものは選べません）。",
   "projects.moveDown": "下へ",
   "projects.moveToProject": "移動",
   "projects.moveTitle": "別のプロジェクトへ移動",
@@ -960,6 +1028,11 @@ var JA_PROJECTS = {
   "projects.assignTitle": "この文書はどのプロジェクトに属しますか？",
   "projects.assignHint": "「{name}」を作成しました。プロジェクトを選ぶか、中継所に入れて後で移動できます。",
   "projects.assignNew": "新しいプロジェクト",
+  "projects.leaveTitle": "この文書はまだプロジェクトに未所属です",
+  "projects.leaveHint": "今回作成した {count} 件はまだプロジェクトに入っていません。中継所に残すか、今すぐ削除しますか？",
+  "projects.leaveBack": "選択に戻る",
+  "projects.leaveInbox": "中継所に残す",
+  "projects.leaveDelete": "{count} 件を削除",
   "projects.assignInbox": "中継所に入れる（後で改名・移動可）",
   "projects.assign": "決定",
   "projects.assigned": "文書をプロジェクトに割り当てました。",
@@ -993,6 +1066,8 @@ var JA_PROJECTS = {
   "home.pasteHint": "原文は改行でセグメントに分割されます。作成後にプロジェクトを選択します。",
   "home.pastePlaceholder": "ここに原文を貼り付けてください…",
   "home.pasteNote": "作成後にプロジェクトの所属先を確認します。",
+  "home.undoHint": "今回取り込んだ文書はまだプロジェクト未割り当てです。まとめて取り消せます。",
+  "home.undoImport": "今回の取り込みを取り消す",
   "home.create": "作成して開始",
   "home.demo": "デモ文書を読み込む",
   "home.resume": "前回の続きから",
@@ -1049,7 +1124,10 @@ var ZH = {
   "editor.copySource": "不译（复制原文）",
   "editor.copySourceDone": "已复制原文并标记完成，未写入记忆库。",
   "editor.confirm": "确认并写入翻译记忆库",
+  "editor.sameAsTargetTitle": "与目标语相同",
+  "editor.confirmNoTm": "确认译文（不写记忆库）",
   "editor.update": "更新译文并入库",
+  "editor.updateNoTm": "更新译文（不写记忆库）",
   "editor.next": "下一句",
   "editor.prev": "上一句",
   "editor.save": "保存草稿",
@@ -1162,6 +1240,11 @@ var ZH = {
   "modal.new.joinProject": "加入当前项目：{name}",
   "modal.new.title": "新建文档",
   "modal.new.name": "文档名称",
+  "modal.clearPaste": "清除本次粘贴",
+  "modal.clearFiles": "清除已选文件",
+  "modal.clearedPaste": "已清空本次粘贴的内容",
+  "modal.clearedFiles": "已清空已选文件",
+  "modal.undoClear": "撤销",
   "modal.new.namePlaceholder": "例如：产品手册",
   "modal.new.sourceLang": "源语言",
   "modal.new.targetLang": "目标语言",
@@ -1175,6 +1258,8 @@ var ZH = {
   "modal.new.sample": "没有素材？",
   "modal.new.demo": "加载演示文档",
   "panel.title": "CAT 助手",
+  "panel.collapse": "收起 Cat 助手",
+  "panel.expand": "展开 Cat 助手",
   "panel.live": "实时",
   "libraries.open": "管理挂载的资源库",
   "libraries.short": "资源库",
@@ -1335,6 +1420,9 @@ var ZH = {
   "toast.glossaryCleared": "术语库已清空",
   "toast.settingsSaved": "设置已保存",
   "toast.exported": "文件已导出",
+  "toast.importUndone": "已撤销本次导入，删除 {count} 篇。",
+  "toast.importUndoNothing": "这些文档已不属于本次导入，无法撤销。",
+  "toast.importUndoKept": "已跳过 {count} 篇有译文的文档，未删除。",
   "toast.copied": "已复制到剪贴板",
   "toast.mtReady": "译文建议已生成",
   "nav.libraries": "资源库",
@@ -1512,7 +1600,10 @@ var EN = {
   "editor.copySource": "Copy source (no translation)",
   "editor.copySourceDone": "Copied the source and marked it done; nothing was added to translation memory.",
   "editor.confirm": "Confirm & add to translation memory",
+  "editor.sameAsTargetTitle": "Same as the target language",
+  "editor.confirmNoTm": "Confirm without translation memory",
   "editor.update": "Update & add to TM",
+  "editor.updateNoTm": "Update without TM",
   "editor.next": "Next",
   "editor.prev": "Previous",
   "editor.save": "Save draft",
@@ -1625,6 +1716,11 @@ var EN = {
   "modal.new.joinProject": "Add to current project: {name}",
   "modal.new.title": "New document",
   "modal.new.name": "Document name",
+  "modal.clearPaste": "Clear pasted text",
+  "modal.clearFiles": "Clear selected files",
+  "modal.clearedPaste": "Pasted text cleared",
+  "modal.clearedFiles": "Selected files cleared",
+  "modal.undoClear": "Undo",
   "modal.new.namePlaceholder": "e.g. Product handbook",
   "modal.new.sourceLang": "Source language",
   "modal.new.targetLang": "Target language",
@@ -1638,6 +1734,8 @@ var EN = {
   "modal.new.sample": "No material?",
   "modal.new.demo": "Load demo document",
   "panel.title": "CAT assistant",
+  "panel.collapse": "Hide the Cat panel",
+  "panel.expand": "Show the Cat panel",
   "panel.live": "live",
   "libraries.open": "Manage mounted resources",
   "libraries.short": "Resources",
@@ -1798,6 +1896,9 @@ var EN = {
   "toast.glossaryCleared": "Glossary cleared",
   "toast.settingsSaved": "Settings saved",
   "toast.exported": "File exported",
+  "toast.importUndone": "Undid this import: {count} documents removed.",
+  "toast.importUndoNothing": "Those documents are no longer part of this import.",
+  "toast.importUndoKept": "Skipped {count} documents that already have translations.",
   "toast.copied": "Copied to clipboard",
   "toast.mtReady": "Suggestion ready",
   "nav.libraries": "Resources",
@@ -1975,7 +2076,10 @@ var JA = {
   "editor.copySource": "不訳（原文をコピー）",
   "editor.copySourceDone": "原文をコピーして完了にしました。メモリには登録していません。",
   "editor.confirm": "確認して翻訳メモリに保存",
+  "editor.sameAsTargetTitle": "ターゲット言語と同じ",
+  "editor.confirmNoTm": "訳文を確定（TM に保存しない）",
   "editor.update": "訳文を更新して TM に保存",
+  "editor.updateNoTm": "訳文を更新（TM に保存しない）",
   "editor.next": "次のセグメント",
   "editor.prev": "前のセグメント",
   "editor.save": "下書きを保存",
@@ -2088,6 +2192,11 @@ var JA = {
   "modal.new.joinProject": "現在のプロジェクトに追加：{name}",
   "modal.new.title": "新規文書",
   "modal.new.name": "文書名",
+  "modal.clearPaste": "今回の貼り付けをクリア",
+  "modal.clearFiles": "選択したファイルをクリア",
+  "modal.clearedPaste": "貼り付けた内容を消去しました",
+  "modal.clearedFiles": "選択したファイルを消去しました",
+  "modal.undoClear": "元に戻す",
   "modal.new.namePlaceholder": "例：製品マニュアル",
   "modal.new.sourceLang": "原文言語",
   "modal.new.targetLang": "訳文言語",
@@ -2101,6 +2210,8 @@ var JA = {
   "modal.new.sample": "素材がありませんか？",
   "modal.new.demo": "デモ文書を読み込む",
   "panel.title": "CAT アシスタント",
+  "panel.collapse": "Cat パネルを畳む",
+  "panel.expand": "Cat パネルを開く",
   "panel.live": "ライブ",
   "libraries.open": "マウント中のリソースを管理",
   "libraries.short": "リソース",
@@ -2261,6 +2372,9 @@ var JA = {
   "toast.glossaryCleared": "用語集をクリアしました",
   "toast.settingsSaved": "設定を保存しました",
   "toast.exported": "ファイルをエクスポートしました",
+  "toast.importUndone": "今回の取り込みを取り消しました（{count} 件）。",
+  "toast.importUndoNothing": "これらの文書は今回の取り込み対象ではありません。",
+  "toast.importUndoKept": "訳文のある文書 {count} 件は残しました。",
   "toast.copied": "クリップボードにコピーしました",
   "toast.mtReady": "訳文候補を生成しました",
   "nav.libraries": "リソース",
@@ -2432,6 +2546,12 @@ Object.assign(ZH, {
   "brief.placeholder.styleSample": "粘贴一段期望风格的译文…",
   "editor.unconfirm": "撤销确认",
   "editor.unconfirmHint": "回到「已译待确认」状态，不改动翻译记忆",
+  "editor.editSource": "修改原文",
+  "editor.editSourceHint": "改完保留译文；已确认的会退回「已译待确认」，旧的记忆库条目会一并删掉。",
+  "editor.editSourceSave": "保存原文",
+  "editor.sourceEdited": "原文已更新",
+  "editor.sourceRestored": "原文已还原",
+  "editor.sourceFilterMoved": "改完的句段不再符合当前筛选，可能已不在列表里。",
   "editor.undo": "撤销编辑",
   "editor.redo": "重做编辑",
   "editor.lock": "锁定",
@@ -2641,6 +2761,12 @@ Object.assign(EN, {
   "brief.placeholder.styleSample": "Paste a sample of the desired style…",
   "editor.unconfirm": "Unconfirm",
   "editor.unconfirmHint": 'Return to "translated, unconfirmed"; translation memory is untouched',
+  "editor.editSource": "Edit source",
+  "editor.editSourceHint": "The translation is kept. Confirmed segments go back to translated, and the old TM entries are removed.",
+  "editor.editSourceSave": "Save source",
+  "editor.sourceEdited": "Source updated",
+  "editor.sourceRestored": "Source restored",
+  "editor.sourceFilterMoved": "The edited segment no longer matches the current filter.",
   "editor.undo": "Undo edit",
   "editor.redo": "Redo edit",
   "editor.lock": "Lock",
@@ -2850,6 +2976,12 @@ Object.assign(JA, {
   "brief.placeholder.styleSample": "希望するスタイルの訳文を貼り付け…",
   "editor.unconfirm": "確認を取り消す",
   "editor.unconfirmHint": "「翻訳済み（未確認）」に戻します。翻訳メモリは変更しません",
+  "editor.editSource": "原文を編集",
+  "editor.editSourceHint": "訳文は残ります。確認済みは「訳文あり・未確認」に戻り、古い TM 項目は削除されます。",
+  "editor.editSourceSave": "原文を保存",
+  "editor.sourceEdited": "原文を更新しました",
+  "editor.sourceRestored": "原文を元に戻しました",
+  "editor.sourceFilterMoved": "編集後の句段は現在のフィルタに一致しなくなりました。",
   "editor.undo": "編集を元に戻す",
   "editor.redo": "編集をやり直す",
   "editor.lock": "ロック",
@@ -4439,6 +4571,25 @@ var CSS = `
 .cait-cat{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--dsw-alias-border-l1);background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 32%,var(--dsw-alias-bg-base))}
 .cait-cat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px 10px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:0 0 auto}
 .cait-cat-title{font-size:12px;font-weight:650;letter-spacing:.01em}
+.cait-btn-sm{height:25px;padding:0 9px;font-size:11px;border-radius:7px}
+.cait-name-row{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.cait-name-row>.cait-field{flex:1;min-width:0;margin-bottom:0}
+.cait-name-row>.cait-modal-hint{flex:1;min-width:0;margin:0}
+.cait-clear-btn{flex:0 0 auto;white-space:nowrap}
+.cait-source-edit{display:flex;flex-direction:column;gap:6px}
+.cait-source-edit .cait-formtext{min-height:78px}
+.cait-source-edit-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cait-source-edit-actions .cait-modal-hint{margin:0 auto 0 0;font-size:11px;line-height:1.5}
+.cait-segitem.is-flash{animation:cait-flash 1.6s ease-out 1;outline:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 45%,transparent);outline-offset:-2px}
+@keyframes cait-flash{0%{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 22%,transparent)}100%{background:transparent}}
+.cait-main.is-cat-rail{grid-template-columns:minmax(0,1fr) 46px}
+.cait-cat.is-rail{align-items:center;gap:4px;padding:8px 0;border-left:1px solid var(--dsw-alias-border-l1)}
+.cait-rail-toggle{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer;margin-bottom:6px}
+.cait-rail-toggle:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent);color:var(--dsw-alias-label-primary)}
+.cait-rail-btn{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer;font-size:11px}
+.cait-rail-btn:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent);color:var(--dsw-alias-label-primary)}
+.cait-rail-btn.is-active{border-color:var(--dsw-alias-border-l1);background:color-mix(in srgb,var(--dsw-alias-label-primary) 8%,transparent);color:var(--dsw-alias-label-primary)}
+.cait-cat-collapse{margin-right:2px}
 .cait-cat-hint{margin:2px 0 6px;font-size:10.5px;line-height:1.45;color:var(--dsw-alias-label-secondary)}
 .cait-cat-head-actions{display:flex;align-items:center;gap:8px}
 .cait-libopen{height:25px;padding:0 7px;gap:4px;font-size:10px;color:var(--dsw-alias-label-secondary)}
@@ -4828,6 +4979,9 @@ var CSS = `
 .cait-menu-item{display:flex;align-items:center;gap:7px;width:100%;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font-size:12px;text-align:left;cursor:pointer}
 .cait-menu-item:hover{background:var(--dsw-alias-bg-layer-3)}
 .cait-menu-item.is-danger{color:var(--dsw-alias-state-error-primary)}
+.cait-menu-group{padding:6px 8px 3px;color:var(--dsw-alias-label-tertiary);font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.cait-menu-sep{height:1px;margin:4px 6px;background:var(--dsw-alias-border-l1)}
+.cait-menu-item>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cait-menu-caret{font-size:9px;color:var(--dsw-alias-label-secondary)}
 .cait-menu-dots{font-size:14px;line-height:1}
 .cait-btn.is-mini{height:22px;padding:0 7px;font-size:11px;gap:4px}
@@ -4836,8 +4990,25 @@ var CSS = `
 .cait-proj-namecell{vertical-align:middle;max-width:100%}
 .cait-table.cait-proj-table td{vertical-align:middle}
 .cait-proj-seq{width:34px;text-align:right;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}
+.cait-proj-pick{width:34px;text-align:center}
+.cait-proj-pick input{width:13px;height:13px;accent-color:var(--dsw-alias-brand-primary);cursor:pointer}
+.cait-batchbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;padding:5px 8px;border-radius:9px;border:1px solid var(--dsw-alias-line-strong);background:var(--dsw-alias-bg-layer-1)}
+.cait-batchcount{margin-right:auto;font-size:11.5px;font-weight:600;color:var(--dsw-alias-label-primary)}
+.cait-home-undo{display:flex;align-items:center;gap:8px;margin:6px 0 0}
+.cait-import-hint{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11px;color:#f0a04b}
+.cait-import-hint .cait-minibtn{margin-left:auto}
 .cait-proj-search{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 2px}
 .cait-search-input{flex:1 1 auto;min-width:0;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--dsw-alias-line-strong);background:var(--dsw-alias-bg-layer-1);color:inherit;font-size:12px}
+.cait-search-clear{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:0;border-radius:5px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer}
+.cait-search-clear:hover{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
+.cait-seg-same{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:14px;padding:0 3px;border-radius:3px;background:rgba(240,160,75,.16);color:#f0a04b;font-size:9px;font-weight:700;line-height:1}
+/* 1.2.56：插件内所有滚动区统一用主题色，深色底与白底都能看清（验收第 4 条）。 */
+.cait-root,.cait-root *{scrollbar-width:thin;scrollbar-color:var(--dsw-alias-line-strong) transparent}
+.cait-root ::-webkit-scrollbar{width:10px;height:10px}
+.cait-root ::-webkit-scrollbar-track{background:transparent}
+.cait-root ::-webkit-scrollbar-thumb{border-radius:6px;background:var(--dsw-alias-line-strong);border:2px solid transparent;background-clip:content-box}
+.cait-root ::-webkit-scrollbar-thumb:hover{background:var(--dsw-alias-label-secondary);border:2px solid transparent;background-clip:content-box}
+.cait-root ::-webkit-scrollbar-corner{background:transparent}
 .cait-same-lang{color:#f0a04b;border-color:rgba(240,160,75,.5);background:rgba(240,160,75,.12)}
 .cait-same-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border-radius:8px;background:rgba(240,160,75,.1);border:1px solid rgba(240,160,75,.35);font-size:12px;color:#f0c58b}
 .cait-same-hint .cait-minibtn{margin-left:auto}
@@ -5379,6 +5550,8 @@ function Icon({ name, size = 16 }) {
     copy: ["M5.5 5.5h7v8h-7z", "M3.5 3.5h7v2"],
     file: ["M4 1.5h5L13 5v9.5H4z", "M9 1.5V5h4"],
     refresh: ["M13 8a5 5 0 1 1-1.5-3.6", "M13 2v3h-3"],
+    arrowUp: ["M8 13V3", "M4 7l4-4 4 4"],
+    arrowDown: ["M8 3v10", "M4 9l4 4 4-4"],
     arrowRight: ["M2 8h11", "M9 4l4 4-4 4"],
     arrowLeft: ["M14 8H3", "M7 4L3 8l4 4"],
     swap: ["M3 4h8", "M8.5 1.8L11 4l-2.5 2.2", "M13 12H5", "M7.5 9.8L5 12l2.5 2.2"],
@@ -5820,7 +5993,36 @@ function DocumentSourceForm({
   const [csvSourceColumn, setCsvSourceColumn] = useState("");
   const [csvTargetColumn, setCsvTargetColumn] = useState("");
   const [entries, setEntries] = useState([]);
+  const normBase = (code) => String(code || "").toLowerCase().split("-")[0];
+  const langGuess = entries.find((entry2) => entry2.checked && entry2.detected && entry2.confidence && entry2.confidence !== "low");
+  const langHint = !languageLock && langGuess && normBase(langGuess.detected) !== normBase(sourceLang) ? langGuess.detected : "";
   const [previewing, setPreviewing] = useState(false);
+  const [cleared, setCleared] = useState(null);
+  const clearInput = () => {
+    if (mode === "file") {
+      if (!files.length) return;
+      setCleared({ kind: "file", files, entries, skipped, name });
+      setFiles([]);
+      setEntries([]);
+      setSkipped([]);
+      return;
+    }
+    if (!text.trim()) return;
+    setCleared({ kind: "text", text });
+    setText("");
+  };
+  const undoClear = () => {
+    if (!cleared) return;
+    if (cleared.kind === "file") {
+      setFiles(cleared.files);
+      setEntries(cleared.entries);
+      setSkipped(cleared.skipped);
+      setName(cleared.name);
+    } else {
+      setText(cleared.text);
+    }
+    setCleared(null);
+  };
   useEffect(() => {
     if (languageLock?.sourceLang) {
       setSourceLang(languageLock.sourceLang);
@@ -5924,17 +6126,42 @@ function DocumentSourceForm({
         t("empty.file")
       )
     ),
-    mode === "file" && entries.length > 1 ? h("p", { className: "cait-modal-hint" }, t("modal.import.nameNote", { count: entries.length })) : h(
-      "label",
-      { className: "cait-field" },
-      h("span", null, t("modal.new.name")),
-      h("input", {
-        className: "cait-input",
-        value: mode === "file" && entries.length === 1 ? entries[0].name : name,
-        onChange: (event) => mode === "file" && entries.length === 1 ? updateEntry(0, { name: event.target.value }) : setName(event.target.value),
-        placeholder: t("modal.new.namePlaceholder")
-      })
+    h(
+      "div",
+      { className: "cait-name-row" },
+      mode === "file" && entries.length > 1 ? h("p", { className: "cait-modal-hint" }, t("modal.import.nameNote", { count: entries.length })) : h(
+        "label",
+        { className: "cait-field" },
+        h("span", null, t("modal.new.name")),
+        h("input", {
+          className: "cait-input",
+          value: mode === "file" && entries.length === 1 ? entries[0].name : name,
+          onChange: (event) => {
+            if (cleared?.kind === "text") setCleared(null);
+            if (mode === "file" && entries.length === 1) updateEntry(0, { name: event.target.value });
+            else setName(event.target.value);
+          },
+          placeholder: t("modal.new.namePlaceholder")
+        })
+      ),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-minibtn cait-clear-btn",
+          disabled: Boolean(busy) || (mode === "file" ? !files.length : !text.trim()),
+          onClick: clearInput
+        },
+        mode === "file" ? t("modal.clearFiles") : t("modal.clearPaste")
+      )
     ),
+    cleared ? h(
+      "div",
+      { className: "cait-import-hint" },
+      h(Icon, { name: "alert", size: 12 }),
+      h("span", null, cleared.kind === "file" ? t("modal.clearedFiles") : t("modal.clearedPaste")),
+      h("button", { type: "button", className: "cait-minibtn", onClick: undoClear }, t("modal.undoClear"))
+    ) : null,
     h(
       "div",
       { className: "cait-grid2" },
@@ -5969,6 +6196,22 @@ function DocumentSourceForm({
         })
       )
     ),
+    langHint ? h(
+      "div",
+      { className: "cait-import-hint" },
+      h(Icon, { name: "alert", size: 12 }),
+      h("span", null, t("modal.import.langHint", { detected: languageLabel(langHint, t) })),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-minibtn",
+          disabled: Boolean(busy),
+          onClick: () => setSourceLang(langHint)
+        },
+        t("modal.import.langUse", { detected: languageLabel(langHint, t) })
+      )
+    ) : null,
     isCsv ? h(
       "div",
       { className: "cait-grid2" },
@@ -6948,8 +7191,18 @@ function SegmentRail({
   const [gotoText, setGotoText] = useState("");
   const [gotoBad, setGotoBad] = useState(false);
   const lastSelected = useRef(selected);
+  const listRef = useRef(null);
+  const [flash, setFlash] = useState(false);
   useEffect(() => {
-    if (activeRef.current) activeRef.current.scrollIntoView({ block: "nearest" });
+    const node = activeRef.current;
+    const box = listRef.current;
+    if (!node || !box) return;
+    const boxRect = box.getBoundingClientRect();
+    const nodeRect = node.getBoundingClientRect();
+    box.scrollTop += nodeRect.top - boxRect.top - (box.clientHeight - nodeRect.height) / 2;
+    setFlash(true);
+    const timer = setTimeout(() => setFlash(false), 1600);
+    return () => clearTimeout(timer);
   }, [selected, filter]);
   const warns = /* @__PURE__ */ new Map();
   for (const issue of qa?.issues || []) {
@@ -7140,14 +7393,14 @@ function SegmentRail({
     ),
     h(
       "div",
-      { className: "cait-rail-list" },
+      { className: "cait-rail-list", ref: listRef },
       visible.length ? visible.map(
         ({ segment, index }) => h(
           "button",
           {
             key: segment.id,
             ref: index === selected ? activeRef : null,
-            className: `cait-segitem${index === selected ? " active" : ""}`,
+            className: `cait-segitem${index === selected ? " active" : ""}${index === selected && flash ? " is-flash" : ""}`,
             onClick: () => onSelect(index),
             title: segment.source
           },
@@ -7159,6 +7412,11 @@ function SegmentRail({
               { className: "cait-seg-line" },
               h("span", { className: "cait-seg-index" }, String(index + 1).padStart(2, "0")),
               h("span", { className: `cait-dot ${segment.status}` }),
+              segment.sameAsTarget ? h("span", {
+                className: "cait-seg-same",
+                title: t("editor.sameAsTargetTitle"),
+                "aria-label": t("editor.sameAsTargetTitle")
+              }, "同") : null,
               warns.has(index) ? h("span", {
                 className: `cait-seg-warn ${riskByIndex.get(index)?.risk || "low"}`,
                 title: (warns.get(index) || []).map((code) => t(`qa.code.${code}`)).join(" · "),
@@ -7277,6 +7535,7 @@ function EditorPane({
   onAdoptRevise,
   onCopy,
   onCopySource,
+  onEditSource,
   segmentReview,
   onRunReviewSegment,
   onApplyReviewSegment,
@@ -7289,6 +7548,8 @@ function EditorPane({
   const [openCards, setOpenCards] = useState({ suggestion: true, revise: true, review: false });
   const [reviewText, setReviewText] = useState("");
   const [pasteText, setPasteText] = useState("");
+  const [editingSource, setEditingSource] = useState(false);
+  const [sourceDraft, setSourceDraft] = useState("");
   const segmentVerdict = segmentReview?.verdict || null;
   const revise = segment.revise || null;
   useEffect(() => {
@@ -7640,6 +7901,19 @@ function EditorPane({
             },
             h(Icon, { name: "copy", size: 12 })
           ),
+          onEditSource && !segment.locked ? h(
+            "button",
+            {
+              className: "cait-minibtn cait-copy-btn",
+              type: "button",
+              title: t("editor.editSource"),
+              onClick: () => {
+                setSourceDraft(segment.source || "");
+                setEditingSource(true);
+              }
+            },
+            h(Icon, { name: "pencil", size: 12 })
+          ) : null,
           h("span", { className: "cait-langchip" }, doc.sourceLang),
           detail?.sameAsTarget ? h(
             "span",
@@ -7651,7 +7925,51 @@ function EditorPane({
             t("editor.sameLangTag")
           ) : null
         ),
-        h(
+        editingSource ? h(
+          "div",
+          { className: "cait-source-edit" },
+          h("textarea", {
+            className: "cait-formtext",
+            rows: 4,
+            value: sourceDraft,
+            autoFocus: true,
+            onChange: (event) => setSourceDraft(event.target.value),
+            onKeyDown: (event) => {
+              if (event.key === "Escape") setEditingSource(false);
+              if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+                const next = sourceDraft.trim();
+                if (!next) return;
+                setEditingSource(false);
+                onEditSource(index, next);
+              }
+            }
+          }),
+          h(
+            "div",
+            { className: "cait-source-edit-actions" },
+            h("p", { className: "cait-modal-hint" }, t("editor.editSourceHint")),
+            h(
+              "button",
+              { className: "cait-btn cait-btn-ghost cait-btn-sm", type: "button", onClick: () => setEditingSource(false) },
+              t("panel.cancel")
+            ),
+            h(
+              "button",
+              {
+                className: "cait-btn cait-btn-primary cait-btn-sm",
+                type: "button",
+                disabled: !sourceDraft.trim(),
+                onClick: () => {
+                  const next = sourceDraft.trim();
+                  if (!next) return;
+                  setEditingSource(false);
+                  onEditSource(index, next);
+                }
+              },
+              t("editor.editSourceSave")
+            )
+          )
+        ) : h(
           "div",
           {
             className: "cait-source-text",
@@ -7971,7 +8289,7 @@ function EditorPane({
           disabled: Boolean(busy) || Boolean(segment.locked) || !draft.trim()
         },
         busy === "confirm" ? h(Spinner) : h(Icon, { name: "check", size: 14 }),
-        inboxDoc ? t("editor.confirmDraft") : segment.status === "confirmed" ? t("editor.update") : t("editor.confirm")
+        inboxDoc ? t("editor.confirmDraft") : detail?.sameAsTarget ? segment.status === "confirmed" ? t("editor.updateNoTm") : t("editor.confirmNoTm") : segment.status === "confirmed" ? t("editor.update") : t("editor.confirm")
       ),
       segment.status === "confirmed" ? h(
         "button",
@@ -8347,6 +8665,8 @@ function CatPanel({
   onApplyConcordance,
   busy,
   inboxDoc = false,
+  rail = false,
+  onToggleRail = null,
   pre,
   onStartPreTranslate,
   onCancelPreTranslate,
@@ -8375,6 +8695,48 @@ function CatPanel({
     setCollapsed(false);
     if (key !== tab) setTab(key);
   };
+  if (rail) {
+    const railTabs = [
+      ["pre", "sparkles", t("pretranslate.start")],
+      ["tm", "book", t("panel.tm")],
+      ["glossary", "database", t("panel.glossary")],
+      ["concordance", "search", t("panel.concordance")],
+      ["qa", "alert", t("panel.qa")]
+    ];
+    return h(
+      "aside",
+      { className: "cait-cat is-rail" },
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-rail-toggle",
+          title: t("panel.expand"),
+          "aria-label": t("panel.expand"),
+          onClick: () => onToggleRail?.()
+        },
+        h(Icon, { name: "chevronLeft", size: 15 })
+      ),
+      railTabs.map(
+        ([key, icon, label]) => h(
+          "button",
+          {
+            key,
+            type: "button",
+            className: `cait-rail-btn${tab === key ? " is-active" : ""}`,
+            title: label,
+            "aria-label": label,
+            onClick: () => {
+              setCollapsed(false);
+              setTab(key);
+              onToggleRail?.();
+            }
+          },
+          h(Icon, { name: icon, size: 14 })
+        )
+      )
+    );
+  }
   return h(
     "aside",
     { className: "cait-cat" },
@@ -8407,6 +8769,17 @@ function CatPanel({
       h(
         "div",
         { className: "cait-cat-head-actions" },
+        h(
+          "button",
+          {
+            type: "button",
+            className: "cait-iconbtn cait-cat-collapse",
+            title: t("panel.collapse"),
+            "aria-label": t("panel.collapse"),
+            onClick: () => onToggleRail?.()
+          },
+          h(Icon, { name: "chevronRight", size: 13 })
+        ),
         h(
           "button",
           {
@@ -9053,6 +9426,9 @@ function HomePage({
   data,
   onPasteCreate,
   onImportFiles = null,
+  // 1.2.55：本次导入的文档还没定归属时，导入区可以直接撤销整批。
+  canUndoImport = false,
+  onUndoImport = null,
   onDemo,
   onOpenProject,
   onOpenDoc,
@@ -9257,6 +9633,22 @@ function HomePage({
         onPick: pickFiles,
         disabled: Boolean(busy)
       }),
+      canUndoImport && onUndoImport ? h(
+        "div",
+        { className: "cait-home-undo" },
+        h("span", { className: "cait-hint" }, t("home.undoHint")),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "cait-btn cait-btn-ghost",
+            disabled: Boolean(busy),
+            onClick: () => onUndoImport()
+          },
+          h(Icon, { name: "refresh", size: 13 }),
+          t("home.undoImport")
+        )
+      ) : null,
       h(
         "div",
         { className: "cait-modal-actions cait-home-actions" },
@@ -13429,6 +13821,66 @@ function AnalysisModal({ t, analysis, busy, onClose }) {
   );
 }
 
+// client/lang.js
+var LANGUAGE_ALIASES = {
+  eng: "en",
+  zho: "zh-CN",
+  chi: "zh-CN",
+  cmn: "zh-CN",
+  zh: "zh-CN",
+  "zh-hans": "zh-CN",
+  "zh-hant": "zh-TW",
+  jpn: "ja",
+  kor: "ko",
+  deu: "de",
+  ger: "de",
+  fra: "fr",
+  fre: "fr",
+  spa: "es",
+  por: "pt",
+  rus: "ru",
+  ara: "ar",
+  ita: "it",
+  nld: "nl",
+  dut: "nl",
+  pol: "pl",
+  tur: "tr",
+  vie: "vi",
+  tha: "th",
+  ind: "id",
+  hin: "hi"
+};
+function normalizeLanguage(value, fallback = "") {
+  const raw = String(value ?? "").trim();
+  if (!raw) return fallback;
+  const key = raw.toLowerCase().replace(/_/g, "-");
+  let canonical = "";
+  try {
+    canonical = Intl.getCanonicalLocales(key)[0] || "";
+  } catch {
+    canonical = "";
+  }
+  const lower = canonical.toLowerCase();
+  if (LANGUAGE_ALIASES[key]) return LANGUAGE_ALIASES[key];
+  if (canonical && LANGUAGE_ALIASES[lower]) return LANGUAGE_ALIASES[lower];
+  const [base, ...rest] = key.split("-");
+  if (!rest.length && LANGUAGE_ALIASES[base]) return LANGUAGE_ALIASES[base];
+  return canonical || fallback || raw;
+}
+function zhScript(code) {
+  const tag = String(code ?? "").toLowerCase();
+  if (/hant|-tw|-hk|-mo/.test(tag)) return "hant";
+  return "hans";
+}
+function sameLanguageFamily(a, b) {
+  const left = normalizeLanguage(a, "").toLowerCase();
+  const right = normalizeLanguage(b, "").toLowerCase();
+  if (!left || !right) return false;
+  if (left.split("-")[0] !== right.split("-")[0]) return false;
+  if (left.split("-")[0] === "zh") return zhScript(left) === zhScript(right);
+  return true;
+}
+
 // client/components/projects.js
 var FINALIZE_BY_FORMAT = {
   docx: { target: "docx", bilingual: "bilingual-docx" },
@@ -13449,6 +13901,10 @@ function finalizeFormats(format) {
   const entry2 = FINALIZE_BY_FORMAT[String(format || "").toLowerCase()] ?? FINALIZE_BY_FORMAT.docx;
   return entry2;
 }
+var REPORT_FORMATS = [
+  ["html", "projects.reportHtml"],
+  ["csv", "projects.reportCsv"]
+];
 var DOC_EXPORT_FORMATS2 = [
   ["docx", "modal.export.docx"],
   ["bilingual-docx", "modal.export.bilingualDocx"],
@@ -13511,6 +13967,48 @@ function moveMenuItems(t, projects, doc, onMove) {
     icon: "folder",
     onClick: () => onMove(doc.id, project.id)
   }));
+}
+function rowMoreItems(t, projects, doc, options) {
+  const moves = moveMenuItems(t, projects, doc, options.onMove);
+  const exports = DOC_EXPORT_FORMATS2.map(([format, key]) => ({
+    key: "export-" + format,
+    label: t(key),
+    icon: "download",
+    disabled: Boolean(options.busy),
+    onClick: () => options.onExportDoc(doc.id, format)
+  }));
+  return [
+    moves.length ? {
+      key: "move",
+      label: t("projects.moveToProject"),
+      icon: "folder",
+      disabled: Boolean(options.busy),
+      children: moves
+    } : null,
+    {
+      key: "report",
+      label: t("projects.docReport"),
+      icon: "file",
+      disabled: Boolean(options.busy),
+      onClick: () => options.onPickReport({ kind: "doc", documentId: doc.id, name: doc.name })
+    },
+    exports.length ? {
+      key: "export",
+      label: t("projects.colExport"),
+      icon: "download",
+      disabled: Boolean(options.busy),
+      children: exports
+    } : null,
+    { key: "sep-main", kind: "sep" },
+    {
+      key: "delete",
+      label: t("projects.deleteDoc"),
+      icon: "trash",
+      danger: true,
+      disabled: Boolean(options.busy),
+      onClick: () => options.onDeleteDoc(doc)
+    }
+  ].filter(Boolean);
 }
 function formatStamp(value) {
   if (!value) return "—";
@@ -13669,15 +14167,22 @@ function readSections() {
 function Menu({ t, label, icon, items, disabled, align = "right", compact = false }) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState(null);
+  const [sub, setSub] = useState(null);
   const box = useRef(null);
   useEffect(() => {
     if (!open) return void 0;
     const onDoc = (event) => {
       if (!box.current || box.current.contains(event.target)) return;
       setOpen(false);
+      setSub(null);
     };
     const onKey = (event) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      if (sub) {
+        setSub(null);
+        return;
+      }
+      setOpen(false);
     };
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
@@ -13685,7 +14190,74 @@ function Menu({ t, label, icon, items, disabled, align = "right", compact = fals
       document.removeEventListener("mousedown", onDoc);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, sub]);
+  const closeAll = () => {
+    setOpen(false);
+    setSub(null);
+  };
+  const openSub = (item, anchor) => {
+    if (!anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    const width = 196;
+    const estimate = item.children.reduce(
+      (total, child) => total + (child.kind === "sep" ? 9 : 30),
+      16
+    );
+    const height = Math.min(estimate, Math.max(120, window.innerHeight - 16));
+    const left = rect.right + width + 8 > window.innerWidth ? Math.max(8, rect.left - width - 4) : rect.right + 4;
+    const top = Math.min(Math.max(8, rect.top + 2), Math.max(8, window.innerHeight - height - 8));
+    setSub({ key: item.key, items: item.children, left, top, height });
+  };
+  const renderItem = (item, inSub) => {
+    if (item.kind === "group") {
+      return h("div", { key: item.key, className: "cait-menu-group" }, item.label);
+    }
+    if (item.kind === "sep") {
+      return h("div", { key: item.key, className: "cait-menu-sep", role: "separator" });
+    }
+    if (!inSub && Array.isArray(item.children) && item.children.length) {
+      const active = sub?.key === item.key;
+      return h(
+        "button",
+        {
+          key: item.key,
+          type: "button",
+          role: "menuitem",
+          "aria-haspopup": "menu",
+          className: `cait-menu-item has-sub${active ? " is-open" : ""}`,
+          disabled: Boolean(item.disabled),
+          onMouseEnter: (event) => openSub(item, event.currentTarget),
+          onFocus: (event) => openSub(item, event.currentTarget),
+          onClick: (event) => {
+            event.preventDefault();
+            if (active) setSub(null);
+            else openSub(item, event.currentTarget);
+          }
+        },
+        item.icon ? h(Icon, { name: item.icon, size: 12 }) : null,
+        h("span", null, item.label),
+        h(Icon, { name: "chevronRight", size: 11 })
+      );
+    }
+    return h(
+      "button",
+      {
+        key: item.key,
+        type: "button",
+        role: "menuitem",
+        className: `cait-menu-item${item.danger ? " is-danger" : ""}`,
+        disabled: Boolean(item.disabled),
+        // 1.2.56：鼠标移到普通条目上要收起上一项的子菜单，否则两个浮层会同时开着。
+        onMouseEnter: inSub ? void 0 : () => setSub(null),
+        onClick: () => {
+          if (!item.keep) closeAll();
+          item.onClick();
+        }
+      },
+      item.icon ? h(Icon, { name: item.icon, size: 12 }) : null,
+      h("span", null, item.label)
+    );
+  };
   return h(
     "span",
     { className: `cait-menu is-${align}${compact ? " is-compact" : ""}`, ref: box },
@@ -13704,11 +14276,19 @@ function Menu({ t, label, icon, items, disabled, align = "right", compact = fals
             const rect = box.current.getBoundingClientRect();
             const width = 184;
             const left = align === "right" ? Math.max(8, rect.right - width) : Math.min(Math.max(8, rect.left), window.innerWidth - width - 8);
-            const below = rect.bottom + 4;
-            const flip = below + 220 > window.innerHeight && rect.top > 240;
-            setPos({ top: flip ? Math.max(8, rect.top - 224) : below, left });
+            const estimate = items.reduce(
+              (total, item) => total + (item.kind === "group" ? 24 : item.kind === "sep" ? 9 : 30),
+              16
+            );
+            const belowSpace = window.innerHeight - rect.bottom - 12;
+            const aboveSpace = rect.top - 12;
+            const flip = estimate > belowSpace && aboveSpace > belowSpace;
+            const top = flip ? Math.max(8, rect.top - Math.min(estimate, aboveSpace) - 4) : rect.bottom + 4;
+            const maxHeight = Math.max(120, flip ? aboveSpace : belowSpace);
+            setPos({ top, left, maxHeight });
           }
           setOpen((value) => !value);
+          setSub(null);
         }
       },
       compact ? h("span", { className: "cait-menu-dots" }, "⋯") : [
@@ -13722,26 +14302,34 @@ function Menu({ t, label, icon, items, disabled, align = "right", compact = fals
       {
         className: "cait-menu-pop",
         role: "menu",
-        style: pos ? { position: "fixed", top: `${pos.top}px`, left: `${pos.left}px`, right: "auto" } : void 0
+        onMouseLeave: () => setSub(null),
+        style: pos ? {
+          position: "fixed",
+          top: `${pos.top}px`,
+          left: `${pos.left}px`,
+          right: "auto",
+          maxHeight: `${pos.maxHeight}px`,
+          overflowY: "auto"
+        } : void 0
       },
-      items.map(
-        (item) => h(
-          "button",
-          {
-            key: item.key,
-            type: "button",
-            role: "menuitem",
-            className: `cait-menu-item${item.danger ? " is-danger" : ""}`,
-            disabled: Boolean(item.disabled),
-            onClick: () => {
-              if (!item.keep) setOpen(false);
-              item.onClick();
-            }
-          },
-          item.icon ? h(Icon, { name: item.icon, size: 12 }) : null,
-          h("span", null, item.label)
-        )
-      )
+      items.map((item) => renderItem(item, false)),
+      sub ? h(
+        "div",
+        {
+          className: "cait-menu-pop cait-menu-sub",
+          role: "menu",
+          style: {
+            position: "fixed",
+            top: `${sub.top}px`,
+            left: `${sub.left}px`,
+            width: "196px",
+            maxHeight: `${sub.height}px`,
+            overflowY: "auto",
+            zIndex: 81
+          }
+        },
+        sub.items.map((item) => renderItem(item, true))
+      ) : null
     ) : null
   );
 }
@@ -13820,7 +14408,11 @@ function ProjectDetail({
   onEditPreset,
   onOpenAiConsole,
   onRenameDoc,
-  onDeleteDoc
+  onDeleteDoc,
+  onBatchMove,
+  onBatchExport,
+  onBatchReport,
+  onBatchDelete
 }) {
   const project = state?.project ?? null;
   const analysis = state?.analysis ?? null;
@@ -13845,6 +14437,11 @@ function ProjectDetail({
   const [timeNote, setTimeNote] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [docQuery, setDocQuery] = useState("");
+  const [picked, setPicked] = useState(() => /* @__PURE__ */ new Set());
+  const [batchPick, setBatchPick] = useState(null);
+  useEffect(() => {
+    setPicked(/* @__PURE__ */ new Set());
+  }, [docQuery, projectId]);
   const [openSections, setOpenSections] = useState(() => readSections());
   useEffect(() => {
     if (!project || !projectId) return;
@@ -13987,6 +14584,111 @@ function ProjectDetail({
   const nameCounts = duplicatedNames(rows);
   const docQueryText = docQuery.trim().toLowerCase();
   const docRows = rows.map((doc, orderIndex) => ({ doc, orderIndex })).filter(({ doc }) => !docQueryText || String(doc.name || "").toLowerCase().includes(docQueryText));
+  const pickedDocs = rows.filter((doc) => picked.has(doc.id));
+  const pickedIds = pickedDocs.map((doc) => doc.id);
+  const togglePick = (id, on) => {
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  };
+  const allVisiblePicked = docRows.length > 0 && docRows.every(({ doc }) => picked.has(doc.id));
+  const batchBar = pickedIds.length ? h(
+    "div",
+    { className: "cait-batchbar" },
+    h("span", { className: "cait-batchcount" }, t("projects.batchCount", { count: pickedIds.length })),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-btn is-mini",
+        disabled: Boolean(busy),
+        onClick: () => onBatchMove({ documentIds: pickedIds })
+      },
+      h(Icon, { name: "folder", size: 12 }),
+      h("span", null, t("projects.batchMove"))
+    ),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-btn is-mini",
+        disabled: Boolean(busy),
+        onClick: () => onBatchExport({
+          items: pickedDocs.map((doc) => {
+            const entry2 = finalizeFormats(doc.format || "docx");
+            return {
+              documentId: doc.id,
+              formats: [entry2.target, entry2.bilingual].filter(Boolean)
+            };
+          })
+        })
+      },
+      h(Icon, { name: "check", size: 12 }),
+      h("span", null, t("projects.batchFinalize"))
+    ),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-btn is-mini",
+        disabled: Boolean(busy),
+        onClick: () => setBatchPick({ kind: "report", ids: pickedIds })
+      },
+      h(Icon, { name: "file", size: 12 }),
+      h("span", null, t("projects.batchReport"))
+    ),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-btn is-mini",
+        disabled: Boolean(busy),
+        onClick: () => setBatchPick({ kind: "export", ids: pickedIds })
+      },
+      h(Icon, { name: "download", size: 12 }),
+      h("span", null, t("projects.batchExport"))
+    ),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-btn is-mini is-danger",
+        disabled: Boolean(busy),
+        onClick: () => setBatchPick({ kind: "delete", ids: pickedIds })
+      },
+      h(Icon, { name: "trash", size: 12 }),
+      h("span", null, t("projects.batchDelete"))
+    ),
+    h(
+      "button",
+      { type: "button", className: "cait-minibtn", onClick: () => setPicked(/* @__PURE__ */ new Set()) },
+      t("projects.batchClear")
+    )
+  ) : null;
+  const docBatchModals = batchPick ? batchPick.kind === "delete" ? h(BatchDeleteModal, {
+    t,
+    count: batchPick.ids.length,
+    busy: Boolean(busy),
+    onClose: () => setBatchPick(null),
+    onConfirm: () => {
+      onBatchDelete(batchPick.ids, projectId);
+      setBatchPick(null);
+    }
+  }) : h(BatchFormatModal, {
+    t,
+    title: batchPick.kind === "report" ? t("projects.batchReport") : t("projects.batchExport"),
+    options: batchPick.kind === "report" ? REPORT_FORMATS : DOC_EXPORT_FORMATS2,
+    busy: Boolean(busy),
+    onClose: () => setBatchPick(null),
+    onConfirm: (format) => {
+      if (batchPick.kind === "report") onBatchReport(batchPick.ids, format);
+      else onBatchExport({ documentIds: batchPick.ids, formats: [format] });
+      setBatchPick(null);
+    }
+  }) : null;
   const docToolbar = h(
     "div",
     { className: "cait-proj-search" },
@@ -13998,12 +14700,23 @@ function ProjectDetail({
       onChange: (event) => setDocQuery(event.target.value)
     }),
     docQueryText ? h("span", { className: "cait-hint" }, t("projects.searchCount", { matched: docRows.length, total: rows.length })) : null,
-    docQueryText ? h("button", { type: "button", className: "cait-minibtn", onClick: () => setDocQuery("") }, t("projects.searchClear")) : null
+    docQueryText ? h(
+      "button",
+      {
+        type: "button",
+        className: "cait-search-clear",
+        "aria-label": t("projects.searchClear"),
+        title: t("projects.searchClear"),
+        onClick: () => setDocQuery("")
+      },
+      h(Icon, { name: "close", size: 11 })
+    ) : null
   );
   const docTable = h(
     "div",
     null,
     docToolbar,
+    pickedIds.length ? batchBar : null,
     h(
       "div",
       { className: "cait-proj-tablewrap" },
@@ -14013,14 +14726,15 @@ function ProjectDetail({
         h(
           "colgroup",
           null,
+          h("col", { style: { width: "3%" } }),
           h("col", { style: { width: "4%" } }),
-          h("col", { style: { width: "21%" } }),
+          h("col", { style: { width: "19%" } }),
           h("col", { style: { width: "7%" } }),
           h("col", { style: { width: "11%" } }),
           h("col", { style: { width: "6%" } }),
           h("col", { style: { width: "6%" } }),
           h("col", { style: { width: "10%" } }),
-          h("col", { style: { width: "35%" } })
+          h("col", { style: { width: "34%" } })
         ),
         h(
           "thead",
@@ -14028,6 +14742,22 @@ function ProjectDetail({
           h(
             "tr",
             null,
+            h(
+              "th",
+              { className: "cait-proj-pick" },
+              h("input", {
+                type: "checkbox",
+                checked: allVisiblePicked,
+                "aria-label": t("projects.batchCount", { count: docRows.length }),
+                onChange: (event) => {
+                  setPicked(() => {
+                    const next = /* @__PURE__ */ new Set();
+                    if (event.target.checked) for (const { doc } of docRows) next.add(doc.id);
+                    return next;
+                  });
+                }
+              })
+            ),
             h("th", { className: "cait-proj-seq" }, "#"),
             h("th", null, t("projects.colDocument")),
             h("th", null, t("projects.colStatus")),
@@ -14050,6 +14780,16 @@ function ProjectDetail({
                 title: t("projects.openDoc"),
                 onClick: () => onOpenDoc(doc.id)
               },
+              h(
+                "td",
+                { className: "cait-proj-pick", onClick: (event) => event.stopPropagation() },
+                h("input", {
+                  type: "checkbox",
+                  checked: picked.has(doc.id),
+                  "aria-label": doc.name,
+                  onChange: (event) => togglePick(doc.id, event.target.checked)
+                })
+              ),
               h("td", { className: "cait-proj-seq" }, orderIndex + 1),
               h(
                 "td",
@@ -14097,6 +14837,18 @@ function ProjectDetail({
                 h(
                   "div",
                   { className: "cait-proj-rowactions", onClick: (event) => event.stopPropagation() },
+                  h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "cait-btn is-mini is-icon",
+                      title: t("projects.renameDoc"),
+                      "aria-label": t("projects.renameDoc"),
+                      disabled: Boolean(busy),
+                      onClick: () => onRenameDoc(doc)
+                    },
+                    h(Icon, { name: "pencil", size: 13 })
+                  ),
                   h(Menu, {
                     t,
                     label: t("projects.sort"),
@@ -14116,15 +14868,23 @@ function ProjectDetail({
                         icon: "arrowDown",
                         disabled: Boolean(busy) || orderIndex === rows.length - 1,
                         onClick: () => onReorderDoc(doc.id, "down")
+                      },
+                      // 1.2.56：只想挪到两头的场景给两个直达项，不用一格一格点。
+                      {
+                        key: "top",
+                        label: t("projects.moveTop"),
+                        icon: "arrowUp",
+                        disabled: Boolean(busy) || orderIndex === 0,
+                        onClick: () => onReorderDoc(doc.id, "top")
+                      },
+                      {
+                        key: "bottom",
+                        label: t("projects.moveBottom"),
+                        icon: "arrowDown",
+                        disabled: Boolean(busy) || orderIndex === rows.length - 1,
+                        onClick: () => onReorderDoc(doc.id, "bottom")
                       }
                     ]
-                  }),
-                  h(Menu, {
-                    t,
-                    label: t("projects.moveToProject"),
-                    icon: "folder",
-                    disabled: Boolean(busy),
-                    items: moveMenuItems(t, projects, doc, onMoveDoc)
                   }),
                   h(
                     "button",
@@ -14138,61 +14898,27 @@ function ProjectDetail({
                     h(Icon, { name: "check", size: 12 }),
                     h("span", null, t("projects.finalize"))
                   ),
-                  h(
-                    "button",
-                    {
-                      type: "button",
-                      className: "cait-btn is-mini",
-                      title: t("projects.docReport"),
-                      disabled: Boolean(busy),
-                      onClick: () => onPickReport({ kind: "doc", documentId: doc.id, name: doc.name })
-                    },
-                    h(Icon, { name: "file", size: 12 }),
-                    h("span", null, t("projects.docReport"))
-                  ),
                   h(Menu, {
                     t,
-                    label: t("projects.colExport"),
-                    icon: "download",
+                    label: t("projects.rowMore"),
+                    icon: "chevronDown",
+                    compact: true,
                     disabled: Boolean(busy),
-                    items: DOC_EXPORT_FORMATS2.map(([format, key]) => ({
-                      key: format,
-                      label: t(key),
-                      icon: "download",
-                      onClick: () => onExportDoc(doc.id, format)
-                    }))
-                  }),
-                  h(
-                    "button",
-                    {
-                      type: "button",
-                      className: "cait-btn is-mini is-icon",
-                      title: t("projects.renameDoc"),
-                      "aria-label": t("projects.renameDoc"),
-                      disabled: Boolean(busy),
-                      onClick: () => onRenameDoc(doc)
-                    },
-                    h(Icon, { name: "pencil", size: 13 })
-                  ),
-                  h(
-                    "button",
-                    {
-                      type: "button",
-                      className: "cait-btn is-mini is-icon is-danger",
-                      title: t("projects.deleteDoc"),
-                      "aria-label": t("projects.deleteDoc"),
-                      disabled: Boolean(busy),
-                      onClick: () => onDeleteDoc(doc, project)
-                    },
-                    h(Icon, { name: "trash", size: 13 })
-                  )
+                    items: rowMoreItems(t, projects, doc, {
+                      busy,
+                      onMove: onMoveDoc,
+                      onPickReport,
+                      onExportDoc,
+                      onDeleteDoc: (target) => onDeleteDoc(target, project)
+                    })
+                  })
                 )
               )
             )
           ) : h(
             "tr",
             null,
-            h("td", { colSpan: 8 }, h("span", { className: "cait-hint" }, docQueryText ? t("projects.searchEmpty") : t("projects.noDocs")))
+            h("td", { colSpan: 9 }, h("span", { className: "cait-hint" }, docQueryText ? t("projects.searchEmpty") : t("projects.noDocs")))
           )
         )
       )
@@ -14363,6 +15089,7 @@ function ProjectDetail({
         hint: inbox ? void 0 : t("projects.docsHint")
       },
       docTable,
+      docBatchModals,
       addMore
     ),
     ...inbox ? [] : [
@@ -14713,7 +15440,11 @@ function AllDocuments({
   onOpenProject,
   onRenameDoc,
   onDeleteDoc,
-  onCheckDuplicates
+  onCheckDuplicates,
+  onBatchMove,
+  onBatchExport,
+  onBatchReport,
+  onBatchDelete
 }) {
   const [filter, setFilter] = useState("");
   const [query, setQuery] = useState("");
@@ -14725,6 +15456,96 @@ function AllDocuments({
     const text = `${doc.name} ${doc.projectName ?? ""}`.toLowerCase();
     return text.includes(query.trim().toLowerCase());
   });
+  const [picked, setPicked] = useState(() => /* @__PURE__ */ new Set());
+  const [batchPick, setBatchPick] = useState(null);
+  useEffect(() => {
+    setPicked(/* @__PURE__ */ new Set());
+  }, [filter, query]);
+  const pickedIds = rows.filter((doc) => picked.has(doc.id)).map((doc) => doc.id);
+  const togglePick = (id, on) => {
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  };
+  const allVisiblePicked = rows.length > 0 && rows.every((doc) => picked.has(doc.id));
+  const batchBar = pickedIds.length ? h(
+    "div",
+    { className: "cait-batchbar" },
+    h("span", { className: "cait-batchcount" }, t("projects.batchCount", { count: pickedIds.length })),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-btn is-mini",
+        disabled: Boolean(busy),
+        onClick: () => onBatchMove({ documentIds: pickedIds })
+      },
+      h(Icon, { name: "folder", size: 12 }),
+      h("span", null, t("projects.batchMove"))
+    ),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-btn is-mini",
+        disabled: Boolean(busy),
+        onClick: () => setBatchPick({ kind: "report" })
+      },
+      h(Icon, { name: "file", size: 12 }),
+      h("span", null, t("projects.batchReport"))
+    ),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-btn is-mini",
+        disabled: Boolean(busy),
+        onClick: () => setBatchPick({ kind: "export" })
+      },
+      h(Icon, { name: "download", size: 12 }),
+      h("span", null, t("projects.batchExport"))
+    ),
+    h(
+      "button",
+      {
+        type: "button",
+        className: "cait-btn is-mini is-danger",
+        disabled: Boolean(busy),
+        onClick: () => setBatchPick({ kind: "delete" })
+      },
+      h(Icon, { name: "trash", size: 12 }),
+      h("span", null, t("projects.batchDelete"))
+    ),
+    h(
+      "button",
+      { type: "button", className: "cait-minibtn", onClick: () => setPicked(/* @__PURE__ */ new Set()) },
+      t("projects.batchClear")
+    )
+  ) : null;
+  const batchModals = batchPick ? batchPick.kind === "delete" ? h(BatchDeleteModal, {
+    t,
+    count: pickedIds.length,
+    busy: Boolean(busy),
+    onClose: () => setBatchPick(null),
+    onConfirm: () => {
+      onBatchDelete(pickedIds, "");
+      setBatchPick(null);
+    }
+  }) : h(BatchFormatModal, {
+    t,
+    title: batchPick.kind === "report" ? t("projects.batchReport") : t("projects.batchExport"),
+    options: batchPick.kind === "report" ? REPORT_FORMATS : DOC_EXPORT_FORMATS2,
+    busy: Boolean(busy),
+    onClose: () => setBatchPick(null),
+    onConfirm: (format) => {
+      if (batchPick.kind === "report") onBatchReport(pickedIds, format);
+      else onBatchExport({ documentIds: pickedIds, formats: [format] });
+      setBatchPick(null);
+    }
+  }) : null;
   return h(
     "div",
     { className: "cait-proj-alldocs" },
@@ -14747,12 +15568,28 @@ function AllDocuments({
           )
         )
       ),
-      h("input", {
-        className: "cait-input",
-        placeholder: t("projects.search"),
-        value: query,
-        onChange: (event) => setQuery(event.target.value)
-      }),
+      h(
+        "div",
+        { className: "cait-proj-search" },
+        h(Icon, { name: "search", size: 13 }),
+        h("input", {
+          className: "cait-search-input",
+          placeholder: t("projects.search"),
+          value: query,
+          onChange: (event) => setQuery(event.target.value)
+        }),
+        query ? h(
+          "button",
+          {
+            type: "button",
+            className: "cait-search-clear",
+            "aria-label": t("projects.searchClear"),
+            title: t("projects.searchClear"),
+            onClick: () => setQuery("")
+          },
+          h(Icon, { name: "close", size: 11 })
+        ) : null
+      ),
       h(
         "button",
         {
@@ -14763,6 +15600,7 @@ function AllDocuments({
         t("projects.checkDuplicates")
       )
     ),
+    batchBar,
     h(
       "div",
       { className: "cait-proj-tablewrap" },
@@ -14772,15 +15610,16 @@ function AllDocuments({
         h(
           "colgroup",
           null,
+          h("col", { style: { width: "3%" } }),
           h("col", { style: { width: "4%" } }),
-          h("col", { style: { width: "18%" } }),
+          h("col", { style: { width: "17%" } }),
           h("col", { style: { width: "9%" } }),
           h("col", { style: { width: "8%" } }),
           h("col", { style: { width: "7%" } }),
           h("col", { style: { width: "6%" } }),
           h("col", { style: { width: "6%" } }),
           h("col", { style: { width: "10%" } }),
-          h("col", { style: { width: "32%" } })
+          h("col", { style: { width: "30%" } })
         ),
         h(
           "thead",
@@ -14788,6 +15627,22 @@ function AllDocuments({
           h(
             "tr",
             null,
+            h(
+              "th",
+              { className: "cait-proj-pick" },
+              h("input", {
+                type: "checkbox",
+                checked: allVisiblePicked,
+                "aria-label": t("projects.batchCount", { count: rows.length }),
+                onChange: (event) => {
+                  setPicked(() => {
+                    const next = /* @__PURE__ */ new Set();
+                    if (event.target.checked) for (const doc of rows) next.add(doc.id);
+                    return next;
+                  });
+                }
+              })
+            ),
             h("th", { className: "cait-proj-seq" }, "#"),
             h("th", null, t("projects.colDocument")),
             h("th", null, t("projects.colProject")),
@@ -14811,6 +15666,16 @@ function AllDocuments({
                 title: t("projects.openDoc"),
                 onClick: () => onOpenDoc(doc.id)
               },
+              h(
+                "td",
+                { className: "cait-proj-pick", onClick: (event) => event.stopPropagation() },
+                h("input", {
+                  type: "checkbox",
+                  checked: picked.has(doc.id),
+                  "aria-label": doc.name,
+                  onChange: (event) => togglePick(doc.id, event.target.checked)
+                })
+              ),
               h("td", { className: "cait-proj-seq" }, orderIndex + 1),
               h(
                 "td",
@@ -14865,37 +15730,6 @@ function AllDocuments({
                     className: "cait-proj-rowactions",
                     onClick: (event) => event.stopPropagation()
                   },
-                  h(Menu, {
-                    t,
-                    label: t("projects.moveToProject"),
-                    icon: "folder",
-                    disabled: Boolean(busy),
-                    items: moveMenuItems(t, projects, doc, onMove)
-                  }),
-                  h(
-                    "button",
-                    {
-                      type: "button",
-                      className: "cait-btn is-mini",
-                      title: t("projects.docReport"),
-                      disabled: Boolean(busy),
-                      onClick: () => onPickReport({ kind: "doc", documentId: doc.id, name: doc.name })
-                    },
-                    h(Icon, { name: "file", size: 12 }),
-                    h("span", null, t("projects.docReport"))
-                  ),
-                  h(Menu, {
-                    t,
-                    label: t("projects.colExport"),
-                    icon: "download",
-                    disabled: Boolean(busy),
-                    items: DOC_EXPORT_FORMATS2.map(([format, key]) => ({
-                      key: format,
-                      label: t(key),
-                      icon: "download",
-                      onClick: () => onExportDoc(doc.id, format)
-                    }))
-                  }),
                   h(
                     "button",
                     {
@@ -14908,29 +15742,32 @@ function AllDocuments({
                     },
                     h(Icon, { name: "pencil", size: 13 })
                   ),
-                  h(
-                    "button",
-                    {
-                      type: "button",
-                      className: "cait-btn is-mini is-icon is-danger",
-                      title: t("projects.deleteDoc"),
-                      "aria-label": t("projects.deleteDoc"),
-                      disabled: Boolean(busy),
-                      onClick: () => onDeleteDoc(doc, null)
-                    },
-                    h(Icon, { name: "trash", size: 13 })
-                  )
+                  h(Menu, {
+                    t,
+                    label: t("projects.rowMore"),
+                    icon: "chevronDown",
+                    compact: true,
+                    disabled: Boolean(busy),
+                    items: rowMoreItems(t, projects, doc, {
+                      busy,
+                      onMove,
+                      onPickReport,
+                      onExportDoc,
+                      onDeleteDoc: (target) => onDeleteDoc(target, null)
+                    })
+                  })
                 )
               )
             )
           ) : h(
             "tr",
             null,
-            h("td", { colSpan: 9 }, h("span", { className: "cait-hint" }, t("projects.noMatch")))
+            h("td", { colSpan: 10 }, h("span", { className: "cait-hint" }, t("projects.noMatch")))
           )
         )
       )
-    )
+    ),
+    batchModals
   );
 }
 function ProjectsPage({
@@ -14979,7 +15816,11 @@ function ProjectsPage({
   onEditPreset,
   onOpenAiConsole,
   onRenameDoc,
-  onDeleteDoc
+  onDeleteDoc,
+  onBatchMove,
+  onBatchExport,
+  onBatchReport,
+  onBatchDelete
 }) {
   const list = state?.list?.projects ?? projects ?? [];
   const documentsCount = (documents ?? []).length;
@@ -15039,7 +15880,11 @@ function ProjectsPage({
       onMove: onMoveDoc,
       onRenameDoc,
       onDeleteDoc: (doc) => setDeletePick({ doc, project: null }),
-      onCheckDuplicates
+      onCheckDuplicates,
+      onBatchMove,
+      onBatchExport,
+      onBatchReport,
+      onBatchDelete
     }) : h(
       "div",
       { className: "cait-proj-body" },
@@ -15086,6 +15931,10 @@ function ProjectsPage({
         onPickReport: pickReport,
         onFinalizeDoc: (doc, projectRef) => setFinalizePick({ doc, project: projectRef }),
         onDeleteDoc: (doc, projectRef) => setDeletePick({ doc, project: projectRef }),
+        onBatchMove,
+        onBatchExport,
+        onBatchReport,
+        onBatchDelete,
         onOpenQuote: (projectRef, whole = false) => setQuotePick({ project: projectRef, whole }),
         onOpenQuoteSettings,
         onRefreshAnalysis,
@@ -15402,6 +16251,64 @@ function FinalizeModal({ t, busy, doc, project, onClose, onSubmit }) {
     )
   );
 }
+function BatchFormatModal({ t, title, options, busy, onClose, onConfirm }) {
+  const [format, setFormat] = useState(options?.[0]?.[0] ?? "");
+  return h(
+    Modal,
+    { title, onClose },
+    h("p", { className: "cait-hint" }, t("projects.batchFormatHint")),
+    h(
+      "div",
+      { className: "cait-report-pick" },
+      (options ?? []).map(
+        ([value, key]) => h(
+          "label",
+          { key: value, className: "cait-check" },
+          h("input", {
+            type: "radio",
+            name: "batch-format",
+            value,
+            checked: format === value,
+            onChange: () => setFormat(value)
+          }),
+          h("span", null, t(key))
+        )
+      )
+    ),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("panel.cancel")),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cait-btn cait-btn-primary",
+          disabled: Boolean(busy) || !format,
+          onClick: () => onConfirm(format)
+        },
+        title
+      )
+    )
+  );
+}
+function BatchDeleteModal({ t, count, busy, onClose, onConfirm }) {
+  return h(
+    Modal,
+    { title: t("projects.batchDeleteTitle"), onClose },
+    h("p", { className: "cait-mt-hint" }, t("projects.batchDeleteHint", { count })),
+    h(
+      "div",
+      { className: "cait-modal-actions" },
+      h("button", { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose }, t("panel.cancel")),
+      h(
+        "button",
+        { type: "button", className: "cait-btn cait-btn-danger", disabled: Boolean(busy), onClick: onConfirm },
+        t("projects.deletePermanent")
+      )
+    )
+  );
+}
 function DocDeleteModal({ t, busy, doc, project, onClose, onChoose }) {
   return h(
     Modal,
@@ -15464,9 +16371,10 @@ function ReportPick({ t, busy, pick, onPick, onClose }) {
     )
   );
 }
-function ProjectPicker({ t, busy, pick, onPick, onClose }) {
+function ProjectPicker({ t, busy, pick, onPick, onClose, onDeleteCreated = null }) {
   const [projectId, setProjectId] = useState("");
   const [newName, setNewName] = useState("");
+  const [cancelAsk, setCancelAsk] = useState(false);
   const documentId = pick?.documentId ?? "";
   const documentIds = pick?.documentIds ?? [];
   useEffect(() => {
@@ -15476,20 +16384,24 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
   if (!pick) return null;
   const projects = pick.projects ?? [];
   const many = documentIds.length > 1;
+  const created = Array.isArray(pick.created) ? pick.created.filter(Boolean) : [];
   const wanted = Array.isArray(pick.languages) ? pick.languages.filter(Boolean) : [];
-  const allows = (project) => !wanted.length || !project.sourceLang || !project.targetLang || wanted.every((pair) => pair === project.sourceLang + ">" + project.targetLang);
-  return h(
+  const allows = (project) => !wanted.length || !project.sourceLang || !project.targetLang || wanted.every((pair) => {
+    const [source, target] = String(pair).split(">");
+    return sameLanguageFamily(source, project.sourceLang) && normalizeLanguage(target) === normalizeLanguage(project.targetLang);
+  });
+  const dialog = h(
     Modal,
     { title: t("projects.assignTitle"), onClose },
     h(
       "p",
       { className: "cait-hint" },
-      many ? t("projects.pickMany", { count: documentIds.length }) : t("projects.assignHint", { name: pick.name ?? "" })
+      pick.inbox === false ? t("projects.moveGateHint") : many ? t("projects.pickMany", { count: documentIds.length }) : t("projects.assignHint", { name: pick.name ?? "" })
     ),
     h(
       "ul",
       { className: "cait-proj-picklist" },
-      h(
+      pick.inbox === false ? null : h(
         "li",
         null,
         h(
@@ -15545,7 +16457,7 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
       { className: "cait-modal-actions" },
       h(
         "button",
-        { type: "button", className: "cait-btn", onClick: onClose },
+        { type: "button", className: "cait-btn", onClick: created.length ? () => setCancelAsk(true) : onClose },
         t("panel.cancel")
       ),
       h(
@@ -15560,6 +16472,53 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
         h("span", null, t("projects.assign"))
       )
     )
+  );
+  return h(
+    Fragment,
+    null,
+    dialog,
+    cancelAsk ? h(
+      "div",
+      {
+        className: "cait-overlay is-nested",
+        onMouseDown: (event) => {
+          if (event.target === event.currentTarget) setCancelAsk(false);
+        }
+      },
+      h(
+        "div",
+        { className: "cait-modal" },
+        h("div", { className: "cait-modal-head" }, h("h3", null, t("projects.leaveTitle"))),
+        h(
+          "div",
+          { className: "cait-modal-body" },
+          h("p", { className: "cait-hint" }, t("projects.leaveHint", { count: created.length })),
+          h(
+            "div",
+            { className: "cait-modal-actions is-wrap" },
+            h(
+              "button",
+              { type: "button", className: "cait-btn", onClick: () => setCancelAsk(false) },
+              t("projects.leaveBack")
+            ),
+            h("button", { type: "button", className: "cait-btn", onClick: onClose }, t("projects.leaveInbox")),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "cait-btn is-danger",
+                disabled: Boolean(busy),
+                onClick: () => {
+                  onDeleteCreated?.(created);
+                  onClose();
+                }
+              },
+              t("projects.leaveDelete", { count: created.length })
+            )
+          )
+        )
+      )
+    ) : null
   );
 }
 function ProjectUnsaved({ t, onChoose }) {
@@ -15771,87 +16730,6 @@ function RouteRow({ t, task, draft, setDraft, mtRoutes, scope, locked = false, c
       onChange: (event) => setRoute({ temperature: Number(event.currentTarget.value) || 0 })
     }),
     locked && chip ? h("span", { className: "cait-ai-chip" }, chip) : null
-  );
-}
-function ProjectRequiredModal({ t, projects = [], busy, onClose, onResolve }) {
-  const [projectId, setProjectId] = useState("");
-  const [newName, setNewName] = useState("");
-  const usable = (Array.isArray(projects) ? projects : []).filter(
-    (item) => item.id !== "project_inbox"
-  );
-  const picked = Boolean(projectId);
-  const creating = Boolean(newName.trim());
-  const ready = picked || creating;
-  return h(
-    Modal,
-    { title: t("ai.gateTitle"), onClose },
-    h("p", { className: "cait-ai-banner" }, t("ai.gateBody")),
-    h(
-      "div",
-      { className: "cait-gate-grid" },
-      h(
-        "div",
-        { className: `cait-gate-card${picked ? " is-active" : " is-idle"}` },
-        h("div", { className: "cait-gate-head" }, t("ai.gateExisting")),
-        usable.length ? h(
-          "select",
-          {
-            className: "cait-input",
-            value: projectId,
-            onChange: (event) => {
-              setProjectId(event.currentTarget.value);
-              if (event.currentTarget.value) setNewName("");
-            }
-          },
-          h("option", { value: "" }, t("ai.gatePick")),
-          usable.map(
-            (item) => h(
-              "option",
-              { key: item.id, value: item.id },
-              `${item.name} · ${t("ai.gateDocs", { count: Number(item.documents) || 0 })}`
-            )
-          )
-        ) : h("p", { className: "cait-gate-empty" }, t("ai.gateNoProject"))
-      ),
-      h(
-        "div",
-        { className: `cait-gate-card${creating ? " is-active" : " is-idle"}` },
-        h("div", { className: "cait-gate-head" }, t("ai.gateCreate")),
-        h("input", {
-          className: "cait-input",
-          value: newName,
-          placeholder: t("ai.gateNewName"),
-          onChange: (event) => {
-            setNewName(event.currentTarget.value);
-            if (event.currentTarget.value.trim()) setProjectId("");
-          }
-        })
-      )
-    ),
-    h(
-      "div",
-      { className: "cait-gate-foot" },
-      h("span", { className: "cait-gate-hint" }, t("ai.gateContinueHint")),
-      h(
-        "div",
-        { className: "cait-modal-actions" },
-        h(
-          "button",
-          { type: "button", className: "cait-btn cait-btn-ghost", onClick: onClose },
-          t("panel.cancel")
-        ),
-        h(
-          "button",
-          {
-            type: "button",
-            className: "cait-btn",
-            disabled: busy || !ready,
-            onClick: () => onResolve({ projectId, newName })
-          },
-          t("ai.gateContinue")
-        )
-      )
-    )
   );
 }
 function AiConsoleModal({
@@ -16329,7 +17207,7 @@ function useWorkbenchController({ i18n, translate }) {
     if (!nextDoc || selected >= (nextDoc.segments?.length || 0)) adoptState(next);
     else setData(next);
   };
-  const notify = (message, kind = "success", action = null) => setToast({ message, kind, id: Date.now(), action });
+  const notify = (message, kind = "success", action = null, duration = 0) => setToast({ message, kind, id: Date.now(), action, duration });
   const report = (error) => notify(describeError(error, t), "error");
   const reportOrPrompt = (error) => {
     if (error?.code === "PROJECT_LANGUAGE_MISMATCH") {
@@ -16565,7 +17443,7 @@ function useWorkbenchController({ i18n, translate }) {
   }, []);
   useEffect(() => {
     if (!toast) return void 0;
-    const timer = setTimeout(() => setToast(null), 3200);
+    const timer = setTimeout(() => setToast(null), toast.duration || 3200);
     return () => clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
@@ -16770,6 +17648,45 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
+  const editSource = async (targetIndex, source) => {
+    if (!doc?.id || busy) return false;
+    const indexToEdit = Number(targetIndex ?? index ?? doc.cursor);
+    const next = String(source ?? "").trim();
+    if (!next) return false;
+    setBusy("editSource");
+    try {
+      const result = await rpc("editSegmentSource", { documentId: doc.id, index: indexToEdit, source: next });
+      if (result?.document) await refreshState();
+      if (result?.changed && result.previous) {
+        notify(
+          t("editor.sourceEdited"),
+          "success",
+          {
+            label: t("editor.undo"),
+            onClick: () => {
+              void rpc("undoEditSegmentSource", {
+                documentId: doc.id,
+                index: indexToEdit,
+                previous: result.previous
+              }).then(() => refreshState()).then(() => notify(t("editor.sourceRestored"))).catch(report);
+            }
+          },
+          6e3
+        );
+      }
+      if (result?.changed && railFilter && railFilter !== "all") {
+        const nextStatus = result?.current?.status || segment?.status || "";
+        const stillShown = railFilter === nextStatus || railFilter === "translated" || railFilter === "confirmed" || railFilter === "pending";
+        if (!stillShown) notify(t("editor.sourceFilterMoved"), "info");
+      }
+      return true;
+    } catch (error) {
+      report(error);
+      return false;
+    } finally {
+      setBusy("");
+    }
+  };
   const adoptSuggestion = async () => {
     if (!doc || busy || !segment?.suggestion) return;
     if (dirtyRef.current) {
@@ -16918,7 +17835,7 @@ function useWorkbenchController({ i18n, translate }) {
                 entryName
               );
               if (imported.state) adoptState(imported.state);
-              if (imported.document?.id) createdIds.push(imported.document.id);
+              if (imported.document?.id && !imported.reused) createdIds.push(imported.document.id);
               if (imported.document?.sourceLang && imported.document?.targetLang && !createdPairs.includes(`${imported.document.sourceLang}>${imported.document.targetLang}`)) {
                 createdPairs.push(`${imported.document.sourceLang}>${imported.document.targetLang}`);
               }
@@ -16963,11 +17880,13 @@ function useWorkbenchController({ i18n, translate }) {
           return;
         }
         if (createdIds.length) {
+          setImportBatch({ ids: [...createdIds], at: Date.now() });
           await openProjectPicker({
             documentIds: createdIds,
             languages: createdPairs,
             name: createdIds.length > 1 ? "" : done[0],
-            afterBrief: createdIds.length === 1
+            afterBrief: createdIds.length === 1,
+            created: [...createdIds]
           });
         }
         return;
@@ -17012,11 +17931,13 @@ function useWorkbenchController({ i18n, translate }) {
       }
       if (result.document?.id) {
         setModal(null);
+        setImportBatch({ ids: [result.document.id], at: Date.now() });
         await openProjectPicker({
           documentId: result.document.id,
           languages: result.document.sourceLang && result.document.targetLang ? [result.document.sourceLang + ">" + result.document.targetLang] : null,
           name: result.document.name ?? "",
-          afterBrief: true
+          afterBrief: true,
+          created: [result.document.id]
         });
       } else {
         setModal({ type: "ai", mode: "brief" });
@@ -17266,13 +18187,13 @@ function useWorkbenchController({ i18n, translate }) {
     await refreshProjectList();
     if (!doc) return;
     setPendingAi({ kind: "move" });
-    setModal({ type: "projectRequired", reason: "move" });
+    void openProjectRequired("move");
   };
   const openAiConsole = async (projectIdInput, force = false) => {
     const projectId = String(projectIdInput || doc?.projectId || "");
     if (!force && (!projectId || projectId === INBOX_PROJECT_ID)) {
       setPendingAi({ kind: "console", args: { projectId } });
-      setModal({ type: "projectRequired", reason: "console" });
+      void openProjectRequired("console");
       return;
     }
     setModal({ type: "aiConsole", scope: "project" });
@@ -17910,6 +18831,7 @@ function useWorkbenchController({ i18n, translate }) {
   const [projectDrafts, setProjectDrafts] = useState({});
   const [importProgress, setImportProgress] = useState(null);
   const importCancelRef = useRef(false);
+  const [importBatch, setImportBatch] = useState(null);
   const [projectEpoch, setProjectEpoch] = useState(0);
   const [pendingNav, setPendingNav] = useState(null);
   const restoredRef = useRef(false);
@@ -18023,6 +18945,22 @@ function useWorkbenchController({ i18n, translate }) {
     const list = await rpc("projectsList");
     setProjectsState((current) => ({ ...current ?? {}, list }));
     return list;
+  };
+  const openProjectRequired = async (reason) => {
+    const target = doc;
+    try {
+      await refreshProjectList();
+    } catch (error) {
+      report(error);
+    }
+    void reason;
+    void openProjectPicker({
+      documentId: target?.id,
+      name: target?.name ?? "",
+      languages: target ? [target.sourceLang + ">" + target.targetLang] : null,
+      inbox: false,
+      pending: pendingAi
+    });
   };
   const loadProjectDetail = async (projectId, { stale: stale2 = false } = {}) => {
     const detail2 = await rpc("projectDetail", { projectId });
@@ -18484,6 +19422,112 @@ function useWorkbenchController({ i18n, translate }) {
       setBusy("");
     }
   };
+  const deleteDocumentsAction = async (documentIds, projectIdHint = "") => {
+    const ids = (Array.isArray(documentIds) ? documentIds : []).filter(Boolean);
+    if (!ids.length) return;
+    setBusy("doc-batch");
+    try {
+      const result = await rpc("deleteDocuments", { documentIds: ids });
+      const next = await rpc("bootstrap");
+      adoptState(next);
+      const gone = new Set(result?.deleted ?? []);
+      const stillThere = ids.filter((id) => !gone.has(id));
+      if (stillThere.length) {
+        notify(t("projects.batchDeletePartial", { done: gone.size, rest: stillThere.length }), "error");
+      } else {
+        notify(t("projects.batchDeleted", { count: gone.size }));
+      }
+      await refreshProjectList().catch(report);
+      if (projectIdHint) await loadProjectDetail(projectIdHint, { stale: true }).catch(report);
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+    }
+  };
+  const discardCreatedImport = async (documentIds) => {
+    const ids = (Array.isArray(documentIds) ? documentIds : []).filter(Boolean);
+    if (!ids.length) return;
+    const current = await rpc("bootstrap").catch(() => null);
+    const fresh = new Map((current?.documents || []).map((item) => [item.id, item]));
+    const removable = ids.filter((id) => {
+      const item = fresh.get(id);
+      return item && (!item.projectId || item.projectId === "project_inbox") && !item.translated;
+    });
+    if (!removable.length) return;
+    setBusy("doc-batch");
+    try {
+      const result = await rpc("deleteDocuments", { documentIds: removable });
+      const next = await rpc("bootstrap");
+      adoptState(next);
+      notify(t("toast.importUndone", { count: result?.count ?? removable.length }));
+      await refreshProjectList().catch(report);
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+      setImportBatch(null);
+    }
+  };
+  const undoImport = async () => {
+    const ids = importBatch?.ids ?? [];
+    if (!ids.length) return;
+    setBusy("import-undo");
+    try {
+      const current = await rpc("bootstrap");
+      const pending = ids.filter((id) => {
+        const item = (current.documents || []).find((entry2) => entry2.id === id);
+        return item && (!item.projectId || item.projectId === "project_inbox");
+      });
+      let removed = 0;
+      let kept = 0;
+      if (pending.length) {
+        const result = await rpc("deleteDocuments", { documentIds: pending, skipTranslated: true });
+        removed = (result?.deleted || []).length;
+        kept = (result?.skipped || []).length;
+      }
+      const next = await rpc("bootstrap");
+      adoptState(next);
+      setImportBatch(null);
+      if (removed) notify(t("toast.importUndone", { count: removed }));
+      else if (!kept) notify(t("toast.importUndoNothing"), "error");
+      if (kept) notify(t("toast.importUndoKept", { count: kept }), "error");
+      await refreshProjectList().catch(report);
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+    }
+  };
+  const exportDocumentsBundleAction = async (request) => {
+    const payload = request && typeof request === "object" ? request : { documentIds: request };
+    setBusy("export");
+    try {
+      const result = await rpc("exportDocumentsBundle", payload);
+      const content = result.encoding === "base64" ? decodeBase64(result.content) : result.content;
+      downloadFile(result.filename, content, result.mime);
+      notify(t("toast.exported"));
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+    }
+  };
+  const reportDocumentsAction = async (documentIds, format = "html") => {
+    const ids = (Array.isArray(documentIds) ? documentIds : []).filter(Boolean);
+    if (!ids.length) return;
+    setBusy("export");
+    try {
+      const result = await rpc("reportDocuments", { documentIds: ids, format });
+      const content = result.encoding === "base64" ? decodeBase64(result.content) : result.content;
+      downloadFile(result.filename, content, result.mime);
+      notify(t("toast.exported"));
+    } catch (error) {
+      report(error);
+    } finally {
+      setBusy("");
+    }
+  };
   const deleteProjectAction = async () => {
     const projectId = currentProjectId();
     if (!projectId) return;
@@ -18506,7 +19550,16 @@ function useWorkbenchController({ i18n, translate }) {
     importCancelRef.current = true;
     setImportProgress((current) => current ? { ...current, cancelling: true } : current);
   };
-  const openProjectPicker = async ({ documentId, documentIds, name, afterBrief = false, languages = null }) => {
+  const openProjectPicker = async ({
+    documentId,
+    documentIds,
+    name,
+    afterBrief = false,
+    languages = null,
+    inbox = true,
+    pending = null,
+    created = null
+  }) => {
     try {
       const list = await rpc("projectsList");
       const languageIds = [...documentIds || [], ...documentId ? [documentId] : []];
@@ -18522,6 +19575,9 @@ function useWorkbenchController({ i18n, translate }) {
         languages: pairs,
         name,
         afterBrief,
+        inbox,
+        pending,
+        created: Array.isArray(created) ? created.filter(Boolean) : [],
         projects: list.projects,
         newName: ""
       });
@@ -18529,7 +19585,10 @@ function useWorkbenchController({ i18n, translate }) {
       report(error);
     }
   };
-  const closeProjectPicker = () => setProjectPick(null);
+  const closeProjectPicker = () => {
+    setPendingAi(null);
+    setProjectPick(null);
+  };
   const pickProject = async ({ projectId, newName }) => {
     if (!projectPick) return;
     const pending = { ...projectPick };
@@ -18568,6 +19627,17 @@ function useWorkbenchController({ i18n, translate }) {
         notify(t("projects.assigned"));
       }
       assigned = true;
+      setImportBatch(null);
+      if (pending.pending && pending.pending.kind) {
+        const gate = pending.pending;
+        setPendingAi(null);
+        setModal(null);
+        await runPendingAi(gate, targetId);
+        if (gate.kind === "move" && doc) {
+          setModal({ type: "memoryBackfill", projectId: targetId, documentId: doc.id, busy: false });
+        }
+        return;
+      }
     } catch (error) {
       reportOrPrompt(error);
     } finally {
@@ -18765,7 +19835,7 @@ function useWorkbenchController({ i18n, translate }) {
     if (!doc || reviewBusy) return;
     if (!force && aiInInbox()) {
       setPendingAi({ kind: "review", args: { target } });
-      setModal({ type: "projectRequired", reason: "review" });
+      void openProjectRequired("review");
       return;
     }
     const indexes = reviewIndexes(target);
@@ -19182,7 +20252,7 @@ function useWorkbenchController({ i18n, translate }) {
     if (!doc || !segment || segmentReview?.busy) return;
     if (!force && aiInInbox()) {
       setPendingAi({ kind: "segmentReview", args: { pasted } });
-      setModal({ type: "projectRequired", reason: "review" });
+      void openProjectRequired("review");
       return;
     }
     const text = String(pasted ?? "").trim() || String(draft ?? "").trim();
@@ -19264,7 +20334,7 @@ function useWorkbenchController({ i18n, translate }) {
     if (!doc || !segment || reviseBusy) return;
     if (!force && aiInInbox()) {
       setPendingAi({ kind: "revise", args: {} });
-      setModal({ type: "projectRequired", reason: "revise" });
+      void openProjectRequired("revise");
       return;
     }
     setReviseBusy(true);
@@ -19662,6 +20732,7 @@ function useWorkbenchController({ i18n, translate }) {
     redoDraft,
     confirmSegment,
     copySourceToTarget,
+    editSource,
     openLanguagePair,
     saveDocumentLanguages,
     rememberConfirmChoice,
@@ -19672,6 +20743,8 @@ function useWorkbenchController({ i18n, translate }) {
     createFromForm,
     previewImportFiles,
     importProgress,
+    importBatch,
+    undoImport,
     cancelImport,
     loadDemo,
     applyTm,
@@ -19803,6 +20876,10 @@ function useWorkbenchController({ i18n, translate }) {
     exportDocumentAs,
     finalizeDocument,
     deleteDocumentAction,
+    deleteDocumentsAction,
+    discardCreatedImport,
+    exportDocumentsBundleAction,
+    reportDocumentsAction,
     quoteDocumentsAction,
     downloadQuoteText,
     openProjectPicker,
@@ -19929,6 +21006,7 @@ function Workbench({ i18n, translate }) {
     redoDraft,
     confirmSegment,
     copySourceToTarget,
+    editSource,
     openLanguagePair,
     saveDocumentLanguages,
     rememberConfirmChoice,
@@ -20049,6 +21127,8 @@ function Workbench({ i18n, translate }) {
     projectTab,
     projectDrafts,
     importProgress,
+    importBatch,
+    undoImport,
     cancelImport,
     projectEpoch,
     includePrefs,
@@ -20070,6 +21150,10 @@ function Workbench({ i18n, translate }) {
     exportDocumentAs,
     finalizeDocument,
     deleteDocumentAction,
+    deleteDocumentsAction,
+    discardCreatedImport,
+    exportDocumentsBundleAction,
+    reportDocumentsAction,
     quoteDocumentsAction,
     downloadQuoteText,
     openProjectPicker,
@@ -20121,6 +21205,19 @@ function Workbench({ i18n, translate }) {
     const timer = setTimeout(() => setBootStuck(true), 12e3);
     return () => clearTimeout(timer);
   }, [loading]);
+  const [catRail, setCatRail] = useState(() => {
+    try {
+      return window.localStorage.getItem("cait.catRail") === "1";
+    } catch {
+      return false;
+    }
+  });
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("cait.catRail", catRail ? "1" : "0");
+    } catch {
+    }
+  }, [catRail]);
   if (loading) {
     return h(
       "div",
@@ -20311,6 +21408,9 @@ function Workbench({ i18n, translate }) {
       data,
       onPasteCreate: createFromForm,
       onImportFiles: openImportFiles,
+      // 1.2.55：导入后文档还没定归属时，这里可以直接撤销整批导入。
+      canUndoImport: Boolean(importBatch?.ids?.length),
+      onUndoImport: undoImport,
       onDemo: () => createFromForm({ demo: true }),
       onOpenProject: openProjectFromHome,
       onOpenDoc: requestOpenDocument,
@@ -20354,6 +21454,11 @@ function Workbench({ i18n, translate }) {
       onExportDoc: exportDocumentAs,
       onFinalizeDoc: finalizeDocument,
       onDeleteDocument: deleteDocumentAction,
+      // 1.2.55：表格的批量操作条。
+      onBatchDelete: deleteDocumentsAction,
+      onBatchExport: exportDocumentsBundleAction,
+      onBatchReport: reportDocumentsAction,
+      onBatchMove: openProjectPicker,
       onQuoteDocuments: quoteDocumentsAction,
       onCheckDuplicates: openDuplicateCheck,
       onDownloadQuote: downloadQuoteText,
@@ -20410,7 +21515,7 @@ function Workbench({ i18n, translate }) {
       h(
         "div",
         {
-          className: `cait-main${doc ? "" : " cait-main-empty"}`,
+          className: `cait-main${doc ? "" : " cait-main-empty"}${catRail ? " is-cat-rail" : ""}`,
           style: doc ? { gridTemplateRows: "auto minmax(0, 1fr)" } : void 0
         },
         doc ? h(
@@ -20467,6 +21572,7 @@ function Workbench({ i18n, translate }) {
           onRedo: redoDraft,
           onConfirm: confirmSegment,
           onCopySource: copySourceToTarget,
+          onEditSource: editSource,
           onLanguagePair: openLanguagePair,
           onUnconfirm: unconfirmCurrent,
           onToggleLock: toggleLock,
@@ -20518,6 +21624,8 @@ function Workbench({ i18n, translate }) {
         doc ? h(CatPanel, {
           t,
           inboxDoc,
+          rail: catRail,
+          onToggleRail: () => setCatRail((on) => !on),
           doc,
           data,
           settings,
@@ -20814,7 +21922,8 @@ function Workbench({ i18n, translate }) {
       busy,
       pick: projectPick,
       onPick: pickProject,
-      onClose: closeProjectPicker
+      onClose: closeProjectPicker,
+      onDeleteCreated: discardCreatedImport
     }),
     presetModal ? h(PresetModal, {
       t,
@@ -20860,13 +21969,6 @@ function Workbench({ i18n, translate }) {
       onScope: switchAiConsoleScope,
       onSave: saveAiConsole,
       onPreview: previewAiConsole
-    }) : null,
-    modal?.type === "projectRequired" ? h(ProjectRequiredModal, {
-      t,
-      projects: projectsState?.list || [],
-      busy: busy === "ai-gate",
-      onClose: cancelAiGate,
-      onResolve: resolveAiGate
     }) : null,
     modal?.type === "prefillConfirm" ? h(PrefillConfirmModal, {
       t,

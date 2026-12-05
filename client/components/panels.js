@@ -128,6 +128,8 @@ function CatPanel({
   onApplyConcordance,
   busy,
   inboxDoc = false,
+  rail = false,
+  onToggleRail = null,
   pre,
   onStartPreTranslate,
   onCancelPreTranslate,
@@ -163,6 +165,51 @@ function CatPanel({
     }
     setCollapsed(false)
     if (key !== tab) setTab(key)
+  }
+
+  // 1.2.57：整列收起。窄条上仍保留五个入口，点一下直接展开到对应标签，
+  // 省得"先展开、再找标签"两步。
+  if (rail) {
+    const railTabs = [
+      ['pre', 'sparkles', t('pretranslate.start')],
+      ['tm', 'book', t('panel.tm')],
+      ['glossary', 'database', t('panel.glossary')],
+      ['concordance', 'search', t('panel.concordance')],
+      ['qa', 'alert', t('panel.qa')],
+    ]
+    return h(
+      'aside',
+      { className: 'cait-cat is-rail' },
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-rail-toggle',
+          title: t('panel.expand'),
+          'aria-label': t('panel.expand'),
+          onClick: () => onToggleRail?.(),
+        },
+        h(Icon, { name: 'chevronLeft', size: 15 }),
+      ),
+      railTabs.map(([key, icon, label]) =>
+        h(
+          'button',
+          {
+            key,
+            type: 'button',
+            className: `cait-rail-btn${tab === key ? ' is-active' : ''}`,
+            title: label,
+            'aria-label': label,
+            onClick: () => {
+              setCollapsed(false)
+              setTab(key)
+              onToggleRail?.()
+            },
+          },
+          h(Icon, { name: icon, size: 14 }),
+        ),
+      ),
+    )
   }
 
   return h(
@@ -201,6 +248,17 @@ function CatPanel({
       h(
         'div',
         { className: 'cait-cat-head-actions' },
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-iconbtn cait-cat-collapse',
+            title: t('panel.collapse'),
+            'aria-label': t('panel.collapse'),
+            onClick: () => onToggleRail?.(),
+          },
+          h(Icon, { name: 'chevronRight', size: 13 }),
+        ),
         h(
           'button',
           {

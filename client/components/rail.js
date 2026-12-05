@@ -32,8 +32,20 @@ function SegmentRail({
   const [gotoText, setGotoText] = useState('')
   const [gotoBad, setGotoBad] = useState(false)
   const lastSelected = useRef(selected)
+  const listRef = useRef(null)
+  const [flash, setFlash] = useState(false)
   useEffect(() => {
-    if (activeRef.current) activeRef.current.scrollIntoView({ block: 'nearest' })
+    // 1.2.58：回到上次编辑的句段时把它放到列表中间并短暂高亮。原来只做
+    // nearest 滚动，长段落点常常贴在列表边缘，看不出停在哪里。
+    const node = activeRef.current
+    const box = listRef.current
+    if (!node || !box) return
+    const boxRect = box.getBoundingClientRect()
+    const nodeRect = node.getBoundingClientRect()
+    box.scrollTop += nodeRect.top - boxRect.top - (box.clientHeight - nodeRect.height) / 2
+    setFlash(true)
+    const timer = setTimeout(() => setFlash(false), 1600)
+    return () => clearTimeout(timer)
   }, [selected, filter])
 
   // Advisory QA marks: the check never blocks editing or exporting, it only
@@ -266,7 +278,7 @@ function SegmentRail({
     ),
     h(
       'div',
-      { className: 'cait-rail-list' },
+      { className: 'cait-rail-list', ref: listRef },
       visible.length
         ? visible.map(({ segment, index }) =>
             h(
@@ -274,7 +286,7 @@ function SegmentRail({
               {
                 key: segment.id,
                 ref: index === selected ? activeRef : null,
-                className: `cait-segitem${index === selected ? ' active' : ''}`,
+                className: `cait-segitem${index === selected ? ' active' : ''}${index === selected && flash ? ' is-flash' : ''}`,
                 onClick: () => onSelect(index),
                 title: segment.source,
               },
@@ -286,6 +298,13 @@ function SegmentRail({
                   { className: 'cait-seg-line' },
                   h('span', { className: 'cait-seg-index' }, String(index + 1).padStart(2, '0')),
                   h('span', { className: `cait-dot ${segment.status}` }),
+                  segment.sameAsTarget
+                    ? h('span', {
+                        className: 'cait-seg-same',
+                        title: t('editor.sameAsTargetTitle'),
+                        'aria-label': t('editor.sameAsTargetTitle'),
+                      }, '同')
+                    : null,
                   warns.has(index)
                     ? h('span', {
                         className: `cait-seg-warn ${riskByIndex.get(index)?.risk || 'low'}`,

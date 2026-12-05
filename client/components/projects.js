@@ -6,9 +6,10 @@
  * 顶部次级标签切到「所有文档」，跨项目按状态筛文档。
  */
 
-import { h, useState, useEffect, useRef } from '../react.js'
+import { h, Fragment, useState, useEffect, useRef } from '../react.js'
 import { Spinner, Icon, Modal } from './base.js'
 import { LanguageField, SwapLanguages } from './language-field.js'
+import { normalizeLanguage, sameLanguageFamily } from '../lang.js'
 
 // 「所有文档」草稿导出：客户/评审最常用的六种，完整格式仍在文档视图的导出对话框里。
 /**
@@ -35,6 +36,10 @@ function finalizeFormats(format) {
   const entry = FINALIZE_BY_FORMAT[String(format || '').toLowerCase()] ?? FINALIZE_BY_FORMAT.docx
   return entry
 }
+const REPORT_FORMATS = [
+  ['html', 'projects.reportHtml'],
+  ['csv', 'projects.reportCsv'],
+]
 const DOC_EXPORT_FORMATS = [
   ['docx', 'modal.export.docx'],
   ['bilingual-docx', 'modal.export.bilingualDocx'],
@@ -118,6 +123,53 @@ function moveMenuItems(t, projects, doc, onMove) {
       icon: 'folder',
       onClick: () => onMove(doc.id, project.id),
     }))
+}
+
+function rowMoreItems(t, projects, doc, options) {
+  const moves = moveMenuItems(t, projects, doc, options.onMove)
+  const exports = DOC_EXPORT_FORMATS.map(([format, key]) => ({
+    key: 'export-' + format,
+    label: t(key),
+    icon: 'download',
+    disabled: Boolean(options.busy),
+    onClick: () => options.onExportDoc(doc.id, format),
+  }))
+  return [
+    moves.length
+      ? {
+          key: 'move',
+          label: t('projects.moveToProject'),
+          icon: 'folder',
+          disabled: Boolean(options.busy),
+          children: moves,
+        }
+      : null,
+    {
+      key: 'report',
+      label: t('projects.docReport'),
+      icon: 'file',
+      disabled: Boolean(options.busy),
+      onClick: () => options.onPickReport({ kind: 'doc', documentId: doc.id, name: doc.name }),
+    },
+    exports.length
+      ? {
+          key: 'export',
+          label: t('projects.colExport'),
+          icon: 'download',
+          disabled: Boolean(options.busy),
+          children: exports,
+        }
+      : null,
+    { key: 'sep-main', kind: 'sep' },
+    {
+      key: 'delete',
+      label: t('projects.deleteDoc'),
+      icon: 'trash',
+      danger: true,
+      disabled: Boolean(options.busy),
+      onClick: () => options.onDeleteDoc(doc),
+    },
+  ].filter(Boolean)
 }
 
 function formatStamp(value) {
@@ -292,17 +344,24 @@ function readSections() {
 /** 小菜单：点外部或按 Esc 关闭；item.keep 为真时点击后不收起。 */
 function Menu({ t, label, icon, items, disabled, align = 'right', compact = false }) {
   const [open, setOpen] = useState(false)
-  // 弹层用 fixed 定位：表格容器是 overflow:auto，绝对定位会被裁掉。
+  // 浮层用 fixed 定位：表格容器是 overflow:auto，绝对定位会被裁掉。
   const [pos, setPos] = useState(null)
+  const [sub, setSub] = useState(null)
   const box = useRef(null)
   useEffect(() => {
     if (!open) return undefined
     const onDoc = (event) => {
       if (!box.current || box.current.contains(event.target)) return
       setOpen(false)
+      setSub(null)
     }
     const onKey = (event) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key !== 'Escape') return
+      if (sub) {
+        setSub(null)
+        return
+      }
+      setOpen(false)
     }
     document.addEventListener('mousedown', onDoc)
     document.addEventListener('keydown', onKey)
@@ -310,7 +369,77 @@ function Menu({ t, label, icon, items, disabled, align = 'right', compact = fals
       document.removeEventListener('mousedown', onDoc)
       document.removeEventListener('keydown', onKey)
     }
-  }, [open])
+  }, [open, sub])
+  const closeAll = () => {
+    setOpen(false)
+    setSub(null)
+  }
+  const openSub = (item, anchor) => {
+    if (!anchor) return
+    const rect = anchor.getBoundingClientRect()
+    const width = 196
+    const estimate = item.children.reduce(
+      (total, child) => total + (child.kind === 'sep' ? 9 : 30),
+      16,
+    )
+    const height = Math.min(estimate, Math.max(120, window.innerHeight - 16))
+    const left =
+      rect.right + width + 8 > window.innerWidth
+        ? Math.max(8, rect.left - width - 4)
+        : rect.right + 4
+    const top = Math.min(Math.max(8, rect.top + 2), Math.max(8, window.innerHeight - height - 8))
+    setSub({ key: item.key, items: item.children, left, top, height })
+  }
+  const renderItem = (item, inSub) => {
+    if (item.kind === 'group') {
+      return h('div', { key: item.key, className: 'cait-menu-group' }, item.label)
+    }
+    if (item.kind === 'sep') {
+      return h('div', { key: item.key, className: 'cait-menu-sep', role: 'separator' })
+    }
+    if (!inSub && Array.isArray(item.children) && item.children.length) {
+      const active = sub?.key === item.key
+      return h(
+        'button',
+        {
+          key: item.key,
+          type: 'button',
+          role: 'menuitem',
+          'aria-haspopup': 'menu',
+          className: `cait-menu-item has-sub${active ? ' is-open' : ''}`,
+          disabled: Boolean(item.disabled),
+          onMouseEnter: (event) => openSub(item, event.currentTarget),
+          onFocus: (event) => openSub(item, event.currentTarget),
+          onClick: (event) => {
+            event.preventDefault()
+            if (active) setSub(null)
+            else openSub(item, event.currentTarget)
+          },
+        },
+        item.icon ? h(Icon, { name: item.icon, size: 12 }) : null,
+        h('span', null, item.label),
+        h(Icon, { name: 'chevronRight', size: 11 }),
+      )
+    }
+    return h(
+      'button',
+      {
+        key: item.key,
+        type: 'button',
+        role: 'menuitem',
+        className: `cait-menu-item${item.danger ? ' is-danger' : ''}`,
+        disabled: Boolean(item.disabled),
+        // 1.2.56：鼠标移到普通条目上要收起上一项的子菜单，否则两个浮层会同时开着。
+        onMouseEnter: inSub ? undefined : () => setSub(null),
+        onClick: () => {
+          if (!item.keep) closeAll()
+          item.onClick()
+        },
+      },
+      item.icon ? h(Icon, { name: item.icon, size: 12 }) : null,
+      h('span', null, item.label),
+    )
+  }
   return h(
     'span',
     { className: `cait-menu is-${align}${compact ? ' is-compact' : ''}`, ref: box },
@@ -332,11 +461,22 @@ function Menu({ t, label, icon, items, disabled, align = 'right', compact = fals
               align === 'right'
                 ? Math.max(8, rect.right - width)
                 : Math.min(Math.max(8, rect.left), window.innerWidth - width - 8)
-            const below = rect.bottom + 4
-            const flip = below + 220 > window.innerHeight && rect.top > 240
-            setPos({ top: flip ? Math.max(8, rect.top - 224) : below, left })
+            const estimate = items.reduce(
+              (total, item) =>
+                total + (item.kind === 'group' ? 24 : item.kind === 'sep' ? 9 : 30),
+              16,
+            )
+            const belowSpace = window.innerHeight - rect.bottom - 12
+            const aboveSpace = rect.top - 12
+            const flip = estimate > belowSpace && aboveSpace > belowSpace
+            const top = flip
+              ? Math.max(8, rect.top - Math.min(estimate, aboveSpace) - 4)
+              : rect.bottom + 4
+            const maxHeight = Math.max(120, flip ? aboveSpace : belowSpace)
+            setPos({ top, left, maxHeight })
           }
           setOpen((value) => !value)
+          setSub(null)
         },
       },
       compact
@@ -353,34 +493,43 @@ function Menu({ t, label, icon, items, disabled, align = 'right', compact = fals
           {
             className: 'cait-menu-pop',
             role: 'menu',
+            onMouseLeave: () => setSub(null),
             style: pos
-              ? { position: 'fixed', top: `${pos.top}px`, left: `${pos.left}px`, right: 'auto' }
+              ? {
+                  position: 'fixed',
+                  top: `${pos.top}px`,
+                  left: `${pos.left}px`,
+                  right: 'auto',
+                  maxHeight: `${pos.maxHeight}px`,
+                  overflowY: 'auto',
+                }
               : undefined,
           },
-          items.map((item) =>
-            h(
-              'button',
-              {
-                key: item.key,
-                type: 'button',
-                role: 'menuitem',
-                className: `cait-menu-item${item.danger ? ' is-danger' : ''}`,
-                disabled: Boolean(item.disabled),
-                onClick: () => {
-                  if (!item.keep) setOpen(false)
-                  item.onClick()
+          items.map((item) => renderItem(item, false)),
+          sub
+            ? h(
+                'div',
+                {
+                  className: 'cait-menu-pop cait-menu-sub',
+                  role: 'menu',
+                  style: {
+                    position: 'fixed',
+                    top: `${sub.top}px`,
+                    left: `${sub.left}px`,
+                    width: '196px',
+                    maxHeight: `${sub.height}px`,
+                    overflowY: 'auto',
+                    zIndex: 81,
+                  },
                 },
-              },
-              item.icon ? h(Icon, { name: item.icon, size: 12 }) : null,
-              h('span', null, item.label),
-            ),
-          ),
+                sub.items.map((item) => renderItem(item, true)),
+              )
+            : null,
         )
       : null,
   )
 }
 
-/** 分区卡片：可折叠（onToggle 缺省时标题不可点，用于文档区）。 */
 function Panel({ title, count, actions, open = true, onToggle, hint, children }) {
   const collapsible = typeof onToggle === 'function'
   const head = [
@@ -468,6 +617,10 @@ function ProjectDetail({
   onOpenAiConsole,
   onRenameDoc,
   onDeleteDoc,
+  onBatchMove,
+  onBatchExport,
+  onBatchReport,
+  onBatchDelete,
 }) {
   const project = state?.project ?? null
   const analysis = state?.analysis ?? null
@@ -493,6 +646,13 @@ function ProjectDetail({
   const [confirmDelete, setConfirmDelete] = useState(false)
   // 1.2.47：表格上方的文档名搜索（只匹配名字）。
   const [docQuery, setDocQuery] = useState('')
+  // 1.2.55：多选与批量操作的状态，同样要放在提前 return 之前。
+  const [picked, setPicked] = useState(() => new Set())
+  const [batchPick, setBatchPick] = useState(null)
+  // 切换筛选或换项目都清空选择，免得选中的行已经不在表里（1.2.55）。
+  useEffect(() => {
+    setPicked(new Set())
+  }, [docQuery, projectId])
   // 折叠状态必须在任何提前 return 之前声明：ProjectDetail 在没有项目时先渲染占位，
   // 如果 useState 放在 return 之后，第二次渲染的 hook 数量会变，React 直接抛 #310。
   const [openSections, setOpenSections] = useState(() => readSections())
@@ -665,6 +825,119 @@ function ProjectDetail({
     .map((doc, orderIndex) => ({ doc, orderIndex }))
     .filter(({ doc }) => !docQueryText || String(doc.name || '').toLowerCase().includes(docQueryText))
 
+  const pickedDocs = rows.filter((doc) => picked.has(doc.id))
+  const pickedIds = pickedDocs.map((doc) => doc.id)
+  const togglePick = (id, on) => {
+    setPicked((prev) => {
+      const next = new Set(prev)
+      if (on) next.add(id)
+      else next.delete(id)
+      return next
+    })
+  }
+  const allVisiblePicked = docRows.length > 0 && docRows.every(({ doc }) => picked.has(doc.id))
+  const batchBar = pickedIds.length
+    ? h(
+        'div',
+        { className: 'cait-batchbar' },
+        h('span', { className: 'cait-batchcount' }, t('projects.batchCount', { count: pickedIds.length })),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn is-mini',
+            disabled: Boolean(busy),
+            onClick: () => onBatchMove({ documentIds: pickedIds }),
+          },
+          h(Icon, { name: 'folder', size: 12 }),
+          h('span', null, t('projects.batchMove')),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn is-mini',
+            disabled: Boolean(busy),
+            onClick: () =>
+              onBatchExport({
+                items: pickedDocs.map((doc) => {
+                  const entry = finalizeFormats(doc.format || 'docx')
+                  return {
+                    documentId: doc.id,
+                    formats: [entry.target, entry.bilingual].filter(Boolean),
+                  }
+                }),
+              }),
+          },
+          h(Icon, { name: 'check', size: 12 }),
+          h('span', null, t('projects.batchFinalize')),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn is-mini',
+            disabled: Boolean(busy),
+            onClick: () => setBatchPick({ kind: 'report', ids: pickedIds }),
+          },
+          h(Icon, { name: 'file', size: 12 }),
+          h('span', null, t('projects.batchReport')),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn is-mini',
+            disabled: Boolean(busy),
+            onClick: () => setBatchPick({ kind: 'export', ids: pickedIds }),
+          },
+          h(Icon, { name: 'download', size: 12 }),
+          h('span', null, t('projects.batchExport')),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn is-mini is-danger',
+            disabled: Boolean(busy),
+            onClick: () => setBatchPick({ kind: 'delete', ids: pickedIds }),
+          },
+          h(Icon, { name: 'trash', size: 12 }),
+          h('span', null, t('projects.batchDelete')),
+        ),
+        h(
+          'button',
+          { type: 'button', className: 'cait-minibtn', onClick: () => setPicked(new Set()) },
+          t('projects.batchClear'),
+        ),
+      )
+    : null
+
+  const docBatchModals = batchPick
+    ? batchPick.kind === 'delete'
+      ? h(BatchDeleteModal, {
+          t,
+          count: batchPick.ids.length,
+          busy: Boolean(busy),
+          onClose: () => setBatchPick(null),
+          onConfirm: () => {
+            onBatchDelete(batchPick.ids, projectId)
+            setBatchPick(null)
+          },
+        })
+      : h(BatchFormatModal, {
+          t,
+          title: batchPick.kind === 'report' ? t('projects.batchReport') : t('projects.batchExport'),
+          options: batchPick.kind === 'report' ? REPORT_FORMATS : DOC_EXPORT_FORMATS,
+          busy: Boolean(busy),
+          onClose: () => setBatchPick(null),
+          onConfirm: (format) => {
+            if (batchPick.kind === 'report') onBatchReport(batchPick.ids, format)
+            else onBatchExport({ documentIds: batchPick.ids, formats: [format] })
+            setBatchPick(null)
+          },
+        })
+    : null
   const docToolbar = h(
     'div',
     { className: 'cait-proj-search' },
@@ -679,7 +952,17 @@ function ProjectDetail({
       ? h('span', { className: 'cait-hint' }, t('projects.searchCount', { matched: docRows.length, total: rows.length }))
       : null,
     docQueryText
-      ? h('button', { type: 'button', className: 'cait-minibtn', onClick: () => setDocQuery('') }, t('projects.searchClear'))
+      ? h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-search-clear',
+            'aria-label': t('projects.searchClear'),
+            title: t('projects.searchClear'),
+            onClick: () => setDocQuery(''),
+          },
+          h(Icon, { name: 'close', size: 11 }),
+        )
       : null,
   )
 
@@ -687,6 +970,7 @@ function ProjectDetail({
     'div',
     null,
     docToolbar,
+    pickedIds.length ? batchBar : null,
     h(
       'div',
       { className: 'cait-proj-tablewrap' },
@@ -696,14 +980,15 @@ function ProjectDetail({
       h(
         'colgroup',
         null,
+        h('col', { style: { width: '3%' } }),
         h('col', { style: { width: '4%' } }),
-        h('col', { style: { width: '21%' } }),
+        h('col', { style: { width: '19%' } }),
         h('col', { style: { width: '7%' } }),
         h('col', { style: { width: '11%' } }),
         h('col', { style: { width: '6%' } }),
         h('col', { style: { width: '6%' } }),
         h('col', { style: { width: '10%' } }),
-        h('col', { style: { width: '35%' } }),
+        h('col', { style: { width: '34%' } }),
       ),
       h(
         'thead',
@@ -711,6 +996,22 @@ function ProjectDetail({
         h(
           'tr',
           null,
+          h(
+            'th',
+            { className: 'cait-proj-pick' },
+            h('input', {
+              type: 'checkbox',
+              checked: allVisiblePicked,
+              'aria-label': t('projects.batchCount', { count: docRows.length }),
+              onChange: (event) => {
+                setPicked(() => {
+                  const next = new Set()
+                  if (event.target.checked) for (const { doc } of docRows) next.add(doc.id)
+                  return next
+                })
+              },
+            }),
+          ),
           h('th', { className: 'cait-proj-seq' }, '#'),
           h('th', null, t('projects.colDocument')),
           h('th', null, t('projects.colStatus')),
@@ -734,6 +1035,16 @@ function ProjectDetail({
                   title: t('projects.openDoc'),
                   onClick: () => onOpenDoc(doc.id),
                 },
+                h(
+                  'td',
+                  { className: 'cait-proj-pick', onClick: (event) => event.stopPropagation() },
+                  h('input', {
+                    type: 'checkbox',
+                    checked: picked.has(doc.id),
+                    'aria-label': doc.name,
+                    onChange: (event) => togglePick(doc.id, event.target.checked),
+                  }),
+                ),
                 h('td', { className: 'cait-proj-seq' }, orderIndex + 1),
                 h(
                   'td',
@@ -783,6 +1094,18 @@ function ProjectDetail({
                   h(
                     'div',
                     { className: 'cait-proj-rowactions', onClick: (event) => event.stopPropagation() },
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'cait-btn is-mini is-icon',
+                        title: t('projects.renameDoc'),
+                        'aria-label': t('projects.renameDoc'),
+                        disabled: Boolean(busy),
+                        onClick: () => onRenameDoc(doc),
+                      },
+                      h(Icon, { name: 'pencil', size: 13 }),
+                    ),
                     h(Menu, {
                       t,
                       label: t('projects.sort'),
@@ -803,14 +1126,22 @@ function ProjectDetail({
                           disabled: Boolean(busy) || orderIndex === rows.length - 1,
                           onClick: () => onReorderDoc(doc.id, 'down'),
                         },
+                        // 1.2.56：只想挪到两头的场景给两个直达项，不用一格一格点。
+                        {
+                          key: 'top',
+                          label: t('projects.moveTop'),
+                          icon: 'arrowUp',
+                          disabled: Boolean(busy) || orderIndex === 0,
+                          onClick: () => onReorderDoc(doc.id, 'top'),
+                        },
+                        {
+                          key: 'bottom',
+                          label: t('projects.moveBottom'),
+                          icon: 'arrowDown',
+                          disabled: Boolean(busy) || orderIndex === rows.length - 1,
+                          onClick: () => onReorderDoc(doc.id, 'bottom'),
+                        },
                       ],
-                    }),
-                    h(Menu, {
-                      t,
-                      label: t('projects.moveToProject'),
-                      icon: 'folder',
-                      disabled: Boolean(busy),
-                      items: moveMenuItems(t, projects, doc, onMoveDoc),
                     }),
                     h(
                       'button',
@@ -824,54 +1155,20 @@ function ProjectDetail({
                       h(Icon, { name: 'check', size: 12 }),
                       h('span', null, t('projects.finalize')),
                     ),
-                    h(
-                      'button',
-                      {
-                        type: 'button',
-                        className: 'cait-btn is-mini',
-                        title: t('projects.docReport'),
-                        disabled: Boolean(busy),
-                        onClick: () => onPickReport({ kind: 'doc', documentId: doc.id, name: doc.name }),
-                      },
-                      h(Icon, { name: 'file', size: 12 }),
-                      h('span', null, t('projects.docReport')),
-                    ),
                     h(Menu, {
                       t,
-                      label: t('projects.colExport'),
-                      icon: 'download',
+                      label: t('projects.rowMore'),
+                      icon: 'chevronDown',
+                      compact: true,
                       disabled: Boolean(busy),
-                      items: DOC_EXPORT_FORMATS.map(([format, key]) => ({
-                        key: format,
-                        label: t(key),
-                        icon: 'download',
-                        onClick: () => onExportDoc(doc.id, format),
-                      })),
+                      items: rowMoreItems(t, projects, doc, {
+                        busy,
+                        onMove: onMoveDoc,
+                        onPickReport,
+                        onExportDoc,
+                        onDeleteDoc: (target) => onDeleteDoc(target, project),
+                      }),
                     }),
-                    h(
-                      'button',
-                      {
-                        type: 'button',
-                        className: 'cait-btn is-mini is-icon',
-                        title: t('projects.renameDoc'),
-                        'aria-label': t('projects.renameDoc'),
-                        disabled: Boolean(busy),
-                        onClick: () => onRenameDoc(doc),
-                      },
-                      h(Icon, { name: 'pencil', size: 13 }),
-                    ),
-                    h(
-                      'button',
-                      {
-                        type: 'button',
-                        className: 'cait-btn is-mini is-icon is-danger',
-                        title: t('projects.deleteDoc'),
-                        'aria-label': t('projects.deleteDoc'),
-                        disabled: Boolean(busy),
-                        onClick: () => onDeleteDoc(doc, project),
-                      },
-                      h(Icon, { name: 'trash', size: 13 }),
-                    ),
                   ),
                 ),
               ),
@@ -879,7 +1176,7 @@ function ProjectDetail({
           : h(
               'tr',
               null,
-              h('td', { colSpan: 8 }, h('span', { className: 'cait-hint' }, docQueryText ? t('projects.searchEmpty') : t('projects.noDocs'))),
+              h('td', { colSpan: 9 }, h('span', { className: 'cait-hint' }, docQueryText ? t('projects.searchEmpty') : t('projects.noDocs'))),
             ),
       ),
     ),
@@ -1070,6 +1367,7 @@ function ProjectDetail({
         hint: inbox ? undefined : t('projects.docsHint'),
       },
       docTable,
+      docBatchModals,
       addMore,
     ),
     ...(inbox
@@ -1438,6 +1736,10 @@ function AllDocuments({
   onRenameDoc,
   onDeleteDoc,
   onCheckDuplicates,
+  onBatchMove,
+  onBatchExport,
+  onBatchReport,
+  onBatchDelete,
 }) {
   const [filter, setFilter] = useState('')
   const [query, setQuery] = useState('')
@@ -1449,6 +1751,104 @@ function AllDocuments({
     const text = `${doc.name} ${doc.projectName ?? ''}`.toLowerCase()
     return text.includes(query.trim().toLowerCase())
   })
+  const [picked, setPicked] = useState(() => new Set())
+  const [batchPick, setBatchPick] = useState(null)
+  // 换筛选或换关键词都清空选择（1.2.55）。
+  useEffect(() => {
+    setPicked(new Set())
+  }, [filter, query])
+  const pickedIds = rows.filter((doc) => picked.has(doc.id)).map((doc) => doc.id)
+  const togglePick = (id, on) => {
+    setPicked((prev) => {
+      const next = new Set(prev)
+      if (on) next.add(id)
+      else next.delete(id)
+      return next
+    })
+  }
+  const allVisiblePicked = rows.length > 0 && rows.every((doc) => picked.has(doc.id))
+  const batchBar = pickedIds.length
+    ? h(
+        'div',
+        { className: 'cait-batchbar' },
+        h('span', { className: 'cait-batchcount' }, t('projects.batchCount', { count: pickedIds.length })),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn is-mini',
+            disabled: Boolean(busy),
+            onClick: () => onBatchMove({ documentIds: pickedIds }),
+          },
+          h(Icon, { name: 'folder', size: 12 }),
+          h('span', null, t('projects.batchMove')),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn is-mini',
+            disabled: Boolean(busy),
+            onClick: () => setBatchPick({ kind: 'report' }),
+          },
+          h(Icon, { name: 'file', size: 12 }),
+          h('span', null, t('projects.batchReport')),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn is-mini',
+            disabled: Boolean(busy),
+            onClick: () => setBatchPick({ kind: 'export' }),
+          },
+          h(Icon, { name: 'download', size: 12 }),
+          h('span', null, t('projects.batchExport')),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'cait-btn is-mini is-danger',
+            disabled: Boolean(busy),
+            onClick: () => setBatchPick({ kind: 'delete' }),
+          },
+          h(Icon, { name: 'trash', size: 12 }),
+          h('span', null, t('projects.batchDelete')),
+        ),
+        h(
+          'button',
+          { type: 'button', className: 'cait-minibtn', onClick: () => setPicked(new Set()) },
+          t('projects.batchClear'),
+        ),
+      )
+    : null
+
+  const batchModals = batchPick
+    ? batchPick.kind === 'delete'
+      ? h(BatchDeleteModal, {
+          t,
+          count: pickedIds.length,
+          busy: Boolean(busy),
+          onClose: () => setBatchPick(null),
+          onConfirm: () => {
+            onBatchDelete(pickedIds, '')
+            setBatchPick(null)
+          },
+        })
+      : h(BatchFormatModal, {
+          t,
+          title: batchPick.kind === 'report' ? t('projects.batchReport') : t('projects.batchExport'),
+          options: batchPick.kind === 'report' ? REPORT_FORMATS : DOC_EXPORT_FORMATS,
+          busy: Boolean(busy),
+          onClose: () => setBatchPick(null),
+          onConfirm: (format) => {
+            if (batchPick.kind === 'report') onBatchReport(pickedIds, format)
+            else onBatchExport({ documentIds: pickedIds, formats: [format] })
+            setBatchPick(null)
+          },
+        })
+    : null
 
   return h(
     'div',
@@ -1472,12 +1872,30 @@ function AllDocuments({
           ),
         ),
       ),
-      h('input', {
-        className: 'cait-input',
-        placeholder: t('projects.search'),
-        value: query,
-        onChange: (event) => setQuery(event.target.value),
-      }),
+      h(
+        'div',
+        { className: 'cait-proj-search' },
+        h(Icon, { name: 'search', size: 13 }),
+        h('input', {
+          className: 'cait-search-input',
+          placeholder: t('projects.search'),
+          value: query,
+          onChange: (event) => setQuery(event.target.value),
+        }),
+        query
+          ? h(
+              'button',
+              {
+                type: 'button',
+                className: 'cait-search-clear',
+                'aria-label': t('projects.searchClear'),
+                title: t('projects.searchClear'),
+                onClick: () => setQuery(''),
+              },
+              h(Icon, { name: 'close', size: 11 }),
+            )
+          : null,
+      ),
       h(
         'button',
         {
@@ -1488,6 +1906,7 @@ function AllDocuments({
         t('projects.checkDuplicates'),
       ),
     ),
+    batchBar,
     h(
       'div',
       { className: 'cait-proj-tablewrap' },
@@ -1497,15 +1916,16 @@ function AllDocuments({
         h(
           'colgroup',
           null,
+          h('col', { style: { width: '3%' } }),
           h('col', { style: { width: '4%' } }),
-          h('col', { style: { width: '18%' } }),
+          h('col', { style: { width: '17%' } }),
           h('col', { style: { width: '9%' } }),
           h('col', { style: { width: '8%' } }),
           h('col', { style: { width: '7%' } }),
           h('col', { style: { width: '6%' } }),
           h('col', { style: { width: '6%' } }),
           h('col', { style: { width: '10%' } }),
-          h('col', { style: { width: '32%' } }),
+          h('col', { style: { width: '30%' } }),
         ),
         h(
           'thead',
@@ -1513,6 +1933,20 @@ function AllDocuments({
           h(
             'tr',
             null,
+            h('th', { className: 'cait-proj-pick' },
+              h('input', {
+                type: 'checkbox',
+                checked: allVisiblePicked,
+                'aria-label': t('projects.batchCount', { count: rows.length }),
+                onChange: (event) => {
+                  setPicked(() => {
+                    const next = new Set()
+                    if (event.target.checked) for (const doc of rows) next.add(doc.id)
+                    return next
+                  })
+                },
+              }),
+            ),
             h('th', { className: 'cait-proj-seq' }, '#'),
             h('th', null, t('projects.colDocument')),
             h('th', null, t('projects.colProject')),
@@ -1538,6 +1972,16 @@ function AllDocuments({
                     title: t('projects.openDoc'),
                     onClick: () => onOpenDoc(doc.id),
                   },
+                  h(
+                    'td',
+                    { className: 'cait-proj-pick', onClick: (event) => event.stopPropagation() },
+                    h('input', {
+                      type: 'checkbox',
+                      checked: picked.has(doc.id),
+                      'aria-label': doc.name,
+                      onChange: (event) => togglePick(doc.id, event.target.checked),
+                    }),
+                  ),
                   h('td', { className: 'cait-proj-seq' }, orderIndex + 1),
                   h(
                     'td',
@@ -1596,37 +2040,6 @@ function AllDocuments({
                         className: 'cait-proj-rowactions',
                         onClick: (event) => event.stopPropagation(),
                       },
-                      h(Menu, {
-                        t,
-                        label: t('projects.moveToProject'),
-                        icon: 'folder',
-                        disabled: Boolean(busy),
-                        items: moveMenuItems(t, projects, doc, onMove),
-                      }),
-                      h(
-                        'button',
-                        {
-                          type: 'button',
-                          className: 'cait-btn is-mini',
-                          title: t('projects.docReport'),
-                          disabled: Boolean(busy),
-                          onClick: () => onPickReport({ kind: 'doc', documentId: doc.id, name: doc.name }),
-                        },
-                        h(Icon, { name: 'file', size: 12 }),
-                        h('span', null, t('projects.docReport')),
-                      ),
-                      h(Menu, {
-                        t,
-                        label: t('projects.colExport'),
-                        icon: 'download',
-                        disabled: Boolean(busy),
-                        items: DOC_EXPORT_FORMATS.map(([format, key]) => ({
-                          key: format,
-                          label: t(key),
-                          icon: 'download',
-                          onClick: () => onExportDoc(doc.id, format),
-                        })),
-                      }),
                       h(
                         'button',
                         {
@@ -1639,18 +2052,20 @@ function AllDocuments({
                         },
                         h(Icon, { name: 'pencil', size: 13 }),
                       ),
-                      h(
-                        'button',
-                        {
-                          type: 'button',
-                          className: 'cait-btn is-mini is-icon is-danger',
-                          title: t('projects.deleteDoc'),
-                          'aria-label': t('projects.deleteDoc'),
-                          disabled: Boolean(busy),
-                          onClick: () => onDeleteDoc(doc, null),
-                        },
-                        h(Icon, { name: 'trash', size: 13 }),
-                      ),
+                      h(Menu, {
+                        t,
+                        label: t('projects.rowMore'),
+                        icon: 'chevronDown',
+                        compact: true,
+                        disabled: Boolean(busy),
+                        items: rowMoreItems(t, projects, doc, {
+                          busy,
+                          onMove,
+                          onPickReport,
+                          onExportDoc,
+                          onDeleteDoc: (target) => onDeleteDoc(target, null),
+                        }),
+                      }),
                     ),
                   ),
                 ),
@@ -1658,11 +2073,12 @@ function AllDocuments({
             : h(
                 'tr',
                 null,
-                h('td', { colSpan: 9 }, h('span', { className: 'cait-hint' }, t('projects.noMatch'))),
+                h('td', { colSpan: 10 }, h('span', { className: 'cait-hint' }, t('projects.noMatch'))),
               ),
         ),
       ),
     ),
+    batchModals,
   )
 }
 
@@ -1713,6 +2129,10 @@ function ProjectsPage({
   onOpenAiConsole,
   onRenameDoc,
   onDeleteDoc,
+  onBatchMove,
+  onBatchExport,
+  onBatchReport,
+  onBatchDelete,
 }) {
   const list = state?.list?.projects ?? projects ?? []
   const documentsCount = (documents ?? []).length
@@ -1777,6 +2197,10 @@ function ProjectsPage({
           onRenameDoc,
           onDeleteDoc: (doc) => setDeletePick({ doc, project: null }),
           onCheckDuplicates,
+          onBatchMove,
+          onBatchExport,
+          onBatchReport,
+          onBatchDelete,
         })
       : h(
           'div',
@@ -1824,6 +2248,10 @@ function ProjectsPage({
             onPickReport: pickReport,
             onFinalizeDoc: (doc, projectRef) => setFinalizePick({ doc, project: projectRef }),
             onDeleteDoc: (doc, projectRef) => setDeletePick({ doc, project: projectRef }),
+            onBatchMove,
+            onBatchExport,
+            onBatchReport,
+            onBatchDelete,
             onOpenQuote: (projectRef, whole = false) => setQuotePick({ project: projectRef, whole }),
             onOpenQuoteSettings,
             onRefreshAnalysis,
@@ -2177,6 +2605,68 @@ function FinalizeModal({ t, busy, doc, project, onClose, onSubmit }) {
   )
 }
 
+/** 批量导出/报告：先选格式，再交给 controller 打包成 zip 或合并报表。 */
+function BatchFormatModal({ t, title, options, busy, onClose, onConfirm }) {
+  const [format, setFormat] = useState(options?.[0]?.[0] ?? '')
+  return h(
+    Modal,
+    { title, onClose },
+    h('p', { className: 'cait-hint' }, t('projects.batchFormatHint')),
+    h(
+      'div',
+      { className: 'cait-report-pick' },
+      (options ?? []).map(([value, key]) =>
+        h(
+          'label',
+          { key: value, className: 'cait-check' },
+          h('input', {
+            type: 'radio',
+            name: 'batch-format',
+            value,
+            checked: format === value,
+            onChange: () => setFormat(value),
+          }),
+          h('span', null, t(key)),
+        ),
+      ),
+    ),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('panel.cancel')),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'cait-btn cait-btn-primary',
+          disabled: Boolean(busy) || !format,
+          onClick: () => onConfirm(format),
+        },
+        title,
+      ),
+    ),
+  )
+}
+
+/** 批量删除：一次确认，写清篇数与不可恢复。 */
+function BatchDeleteModal({ t, count, busy, onClose, onConfirm }) {
+  return h(
+    Modal,
+    { title: t('projects.batchDeleteTitle'), onClose },
+    h('p', { className: 'cait-mt-hint' }, t('projects.batchDeleteHint', { count })),
+    h(
+      'div',
+      { className: 'cait-modal-actions' },
+      h('button', { type: 'button', className: 'cait-btn cait-btn-ghost', onClick: onClose }, t('panel.cancel')),
+      h(
+        'button',
+        { type: 'button', className: 'cait-btn cait-btn-danger', disabled: Boolean(busy), onClick: onConfirm },
+        t('projects.deletePermanent'),
+      ),
+    ),
+  )
+}
+
 /** 删除文档：项目里可以「移到未分类」或「彻底删除」，所有文档页只给彻底删除。 */
 function DocDeleteModal({ t, busy, doc, project, onClose, onChoose }) {
   return h(
@@ -2247,9 +2737,12 @@ function ReportPick({ t, busy, pick, onPick, onClose }) {
 }
 
 /** 新建文档后的归属确认：已有项目 / 新建项目 / 未分类。 */
-function ProjectPicker({ t, busy, pick, onPick, onClose }) {
+function ProjectPicker({ t, busy, pick, onPick, onClose, onDeleteCreated = null }) {
+  // 1.2.56：从编辑器闸门（移动 / 控制台 / 审校 / 重译）进来时不能选未分类，
+  // 否则选完还在中转站，原动作照样做不成。
   const [projectId, setProjectId] = useState('')
   const [newName, setNewName] = useState('')
+  const [cancelAsk, setCancelAsk] = useState(false)
   const documentId = pick?.documentId ?? ''
   const documentIds = pick?.documentIds ?? []
   useEffect(() => {
@@ -2259,40 +2752,55 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
   if (!pick) return null
   const projects = pick.projects ?? []
   const many = documentIds.length > 1
+  // 1.2.58：只有「这次流程刚创建的文档」才在取消时问一句要不要删除。
+  const created = Array.isArray(pick.created) ? pick.created.filter(Boolean) : []
   // 1.2.45：语言对在项目创建时锁死，把不同方向的文档加进去会被服务端拒绝。
   // 这里提前把「进不去」的项目标灰，用户不用先撞一次错误提示。
   const wanted = Array.isArray(pick.languages) ? pick.languages.filter(Boolean) : []
+  // 1.2.58：服务端按语言族放行（en/en-GB/en-US 同族），客户端不能再用整串相等提前置灰。
   const allows = (project) =>
     !wanted.length ||
     !project.sourceLang ||
     !project.targetLang ||
-    wanted.every((pair) => pair === project.sourceLang + '>' + project.targetLang)
-  return h(
+    wanted.every((pair) => {
+      const [source, target] = String(pair).split('>')
+      return (
+        sameLanguageFamily(source, project.sourceLang) &&
+        normalizeLanguage(target) === normalizeLanguage(project.targetLang)
+      )
+    })
+  const dialog = h(
     Modal,
     { title: t('projects.assignTitle'), onClose },
     h(
       'p',
       { className: 'cait-hint' },
-      many ? t('projects.pickMany', { count: documentIds.length }) : t('projects.assignHint', { name: pick.name ?? '' }),
+      pick.inbox === false
+        ? t('projects.moveGateHint')
+        : many
+          ? t('projects.pickMany', { count: documentIds.length })
+          : t('projects.assignHint', { name: pick.name ?? '' }),
     ),
     h(
       'ul',
       { className: 'cait-proj-picklist' },
-      h(
-        'li',
-        null,
-        h(
-          'label',
-          { className: 'cait-check' },
-          h('input', {
-            type: 'radio',
-            name: 'project-pick',
-            checked: projectId === '',
-            onChange: () => setProjectId(''),
-          }),
-          h('span', null, t('projects.assignInbox')),
-        ),
-      ),
+      pick.inbox === false
+        ? null
+        : h(
+            'li',
+            null,
+            h(
+              'label',
+              { className: 'cait-check' },
+              h('input', {
+                type: 'radio',
+                name: 'project-pick',
+                checked: projectId === '',
+                onChange: () => setProjectId(''),
+              }),
+              h('span', null, t('projects.assignInbox')),
+            ),
+          ),
       projects
         .filter((project) => !project.inbox)
         .map((project) =>
@@ -2340,7 +2848,7 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
       { className: 'cait-modal-actions' },
       h(
         'button',
-        { type: 'button', className: 'cait-btn', onClick: onClose },
+        { type: 'button', className: 'cait-btn', onClick: created.length ? () => setCancelAsk(true) : onClose },
         t('panel.cancel'),
       ),
       h(
@@ -2355,6 +2863,56 @@ function ProjectPicker({ t, busy, pick, onPick, onClose }) {
         h('span', null, t('projects.assign')),
       ),
     ),
+  )
+  // 点「取消」时再问一次：留下、删掉这次新建的、还是回去继续选（1.2.58）。
+  return h(
+    Fragment,
+    null,
+    dialog,
+    cancelAsk
+      ? h(
+          'div',
+          {
+            className: 'cait-overlay is-nested',
+            onMouseDown: (event) => {
+              if (event.target === event.currentTarget) setCancelAsk(false)
+            },
+          },
+          h(
+            'div',
+            { className: 'cait-modal' },
+            h('div', { className: 'cait-modal-head' }, h('h3', null, t('projects.leaveTitle'))),
+            h(
+              'div',
+              { className: 'cait-modal-body' },
+              h('p', { className: 'cait-hint' }, t('projects.leaveHint', { count: created.length })),
+              h(
+                'div',
+                { className: 'cait-modal-actions is-wrap' },
+                h(
+                  'button',
+                  { type: 'button', className: 'cait-btn', onClick: () => setCancelAsk(false) },
+                  t('projects.leaveBack'),
+                ),
+                h('button', { type: 'button', className: 'cait-btn', onClick: onClose }, t('projects.leaveInbox')),
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'cait-btn is-danger',
+                    disabled: Boolean(busy),
+                    onClick: () => {
+                      onDeleteCreated?.(created)
+                      onClose()
+                    },
+                  },
+                  t('projects.leaveDelete', { count: created.length }),
+                ),
+              ),
+            ),
+          ),
+        )
+      : null,
   )
 }
 

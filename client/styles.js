@@ -290,6 +290,25 @@ const CSS = `
 .cait-cat{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--dsw-alias-border-l1);background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 32%,var(--dsw-alias-bg-base))}
 .cait-cat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px 10px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:0 0 auto}
 .cait-cat-title{font-size:12px;font-weight:650;letter-spacing:.01em}
+.cait-btn-sm{height:25px;padding:0 9px;font-size:11px;border-radius:7px}
+.cait-name-row{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.cait-name-row>.cait-field{flex:1;min-width:0;margin-bottom:0}
+.cait-name-row>.cait-modal-hint{flex:1;min-width:0;margin:0}
+.cait-clear-btn{flex:0 0 auto;white-space:nowrap}
+.cait-source-edit{display:flex;flex-direction:column;gap:6px}
+.cait-source-edit .cait-formtext{min-height:78px}
+.cait-source-edit-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cait-source-edit-actions .cait-modal-hint{margin:0 auto 0 0;font-size:11px;line-height:1.5}
+.cait-segitem.is-flash{animation:cait-flash 1.6s ease-out 1;outline:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 45%,transparent);outline-offset:-2px}
+@keyframes cait-flash{0%{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 22%,transparent)}100%{background:transparent}}
+.cait-main.is-cat-rail{grid-template-columns:minmax(0,1fr) 46px}
+.cait-cat.is-rail{align-items:center;gap:4px;padding:8px 0;border-left:1px solid var(--dsw-alias-border-l1)}
+.cait-rail-toggle{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer;margin-bottom:6px}
+.cait-rail-toggle:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent);color:var(--dsw-alias-label-primary)}
+.cait-rail-btn{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer;font-size:11px}
+.cait-rail-btn:hover{background:color-mix(in srgb,var(--dsw-alias-label-primary) 6%,transparent);color:var(--dsw-alias-label-primary)}
+.cait-rail-btn.is-active{border-color:var(--dsw-alias-border-l1);background:color-mix(in srgb,var(--dsw-alias-label-primary) 8%,transparent);color:var(--dsw-alias-label-primary)}
+.cait-cat-collapse{margin-right:2px}
 .cait-cat-hint{margin:2px 0 6px;font-size:10.5px;line-height:1.45;color:var(--dsw-alias-label-secondary)}
 .cait-cat-head-actions{display:flex;align-items:center;gap:8px}
 .cait-libopen{height:25px;padding:0 7px;gap:4px;font-size:10px;color:var(--dsw-alias-label-secondary)}
@@ -679,6 +698,9 @@ const CSS = `
 .cait-menu-item{display:flex;align-items:center;gap:7px;width:100%;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-primary);font-size:12px;text-align:left;cursor:pointer}
 .cait-menu-item:hover{background:var(--dsw-alias-bg-layer-3)}
 .cait-menu-item.is-danger{color:var(--dsw-alias-state-error-primary)}
+.cait-menu-group{padding:6px 8px 3px;color:var(--dsw-alias-label-tertiary);font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.cait-menu-sep{height:1px;margin:4px 6px;background:var(--dsw-alias-border-l1)}
+.cait-menu-item>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cait-menu-caret{font-size:9px;color:var(--dsw-alias-label-secondary)}
 .cait-menu-dots{font-size:14px;line-height:1}
 .cait-btn.is-mini{height:22px;padding:0 7px;font-size:11px;gap:4px}
@@ -687,8 +709,25 @@ const CSS = `
 .cait-proj-namecell{vertical-align:middle;max-width:100%}
 .cait-table.cait-proj-table td{vertical-align:middle}
 .cait-proj-seq{width:34px;text-align:right;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}
+.cait-proj-pick{width:34px;text-align:center}
+.cait-proj-pick input{width:13px;height:13px;accent-color:var(--dsw-alias-brand-primary);cursor:pointer}
+.cait-batchbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;padding:5px 8px;border-radius:9px;border:1px solid var(--dsw-alias-line-strong);background:var(--dsw-alias-bg-layer-1)}
+.cait-batchcount{margin-right:auto;font-size:11.5px;font-weight:600;color:var(--dsw-alias-label-primary)}
+.cait-home-undo{display:flex;align-items:center;gap:8px;margin:6px 0 0}
+.cait-import-hint{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11px;color:#f0a04b}
+.cait-import-hint .cait-minibtn{margin-left:auto}
 .cait-proj-search{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 2px}
 .cait-search-input{flex:1 1 auto;min-width:0;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--dsw-alias-line-strong);background:var(--dsw-alias-bg-layer-1);color:inherit;font-size:12px}
+.cait-search-clear{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:0;border-radius:5px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer}
+.cait-search-clear:hover{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
+.cait-seg-same{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:14px;padding:0 3px;border-radius:3px;background:rgba(240,160,75,.16);color:#f0a04b;font-size:9px;font-weight:700;line-height:1}
+/* 1.2.56：插件内所有滚动区统一用主题色，深色底与白底都能看清（验收第 4 条）。 */
+.cait-root,.cait-root *{scrollbar-width:thin;scrollbar-color:var(--dsw-alias-line-strong) transparent}
+.cait-root ::-webkit-scrollbar{width:10px;height:10px}
+.cait-root ::-webkit-scrollbar-track{background:transparent}
+.cait-root ::-webkit-scrollbar-thumb{border-radius:6px;background:var(--dsw-alias-line-strong);border:2px solid transparent;background-clip:content-box}
+.cait-root ::-webkit-scrollbar-thumb:hover{background:var(--dsw-alias-label-secondary);border:2px solid transparent;background-clip:content-box}
+.cait-root ::-webkit-scrollbar-corner{background:transparent}
 .cait-same-lang{color:#f0a04b;border-color:rgba(240,160,75,.5);background:rgba(240,160,75,.12)}
 .cait-same-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border-radius:8px;background:rgba(240,160,75,.1);border:1px solid rgba(240,160,75,.35);font-size:12px;color:#f0c58b}
 .cait-same-hint .cait-minibtn{margin-left:auto}

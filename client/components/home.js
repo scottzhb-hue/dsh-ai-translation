@@ -27,6 +27,9 @@ export function HomePage({
   data,
   onPasteCreate,
   onImportFiles = null,
+  // 1.2.55：本次导入的文档还没定归属时，导入区可以直接撤销整批。
+  canUndoImport = false,
+  onUndoImport = null,
   onDemo,
   onOpenProject,
   onOpenDoc,
@@ -246,6 +249,24 @@ export function HomePage({
             onPick: pickFiles,
             disabled: Boolean(busy),
           }),
+      canUndoImport && onUndoImport
+        ? h(
+            'div',
+            { className: 'cait-home-undo' },
+            h('span', { className: 'cait-hint' }, t('home.undoHint')),
+            h(
+              'button',
+              {
+                type: 'button',
+                className: 'cait-btn cait-btn-ghost',
+                disabled: Boolean(busy),
+                onClick: () => onUndoImport(),
+              },
+              h(Icon, { name: 'refresh', size: 13 }),
+              t('home.undoImport'),
+            ),
+          )
+        : null,
       h(
         'div',
         { className: 'cait-modal-actions cait-home-actions' },

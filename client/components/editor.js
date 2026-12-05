@@ -59,6 +59,7 @@ function EditorPane({
   onAdoptRevise,
   onCopy,
   onCopySource,
+  onEditSource,
   segmentReview,
   onRunReviewSegment,
   onApplyReviewSegment,
@@ -74,6 +75,9 @@ function EditorPane({
   const [openCards, setOpenCards] = useState({ suggestion: true, revise: true, review: false })
   const [reviewText, setReviewText] = useState('')
   const [pasteText, setPasteText] = useState('')
+  // 1.2.58：改原文。只改本段的 source；锁定段在上层被禁用。
+  const [editingSource, setEditingSource] = useState(false)
+  const [sourceDraft, setSourceDraft] = useState('')
   const segmentVerdict = segmentReview?.verdict || null
   const revise = segment.revise || null
   useEffect(() => {
@@ -466,6 +470,21 @@ function EditorPane({
             },
             h(Icon, { name: 'copy', size: 12 }),
           ),
+          onEditSource && !segment.locked
+            ? h(
+                'button',
+                {
+                  className: 'cait-minibtn cait-copy-btn',
+                  type: 'button',
+                  title: t('editor.editSource'),
+                  onClick: () => {
+                    setSourceDraft(segment.source || '')
+                    setEditingSource(true)
+                  },
+                },
+                h(Icon, { name: 'pencil', size: 12 }),
+              )
+            : null,
           h('span', { className: 'cait-langchip' }, doc.sourceLang),
           detail?.sameAsTarget
             ? h(
@@ -479,16 +498,62 @@ function EditorPane({
               )
             : null,
         ),
-        h(
-          'div',
-          {
-            className: 'cait-source-text',
-            onMouseUp: captureSourcePick,
-            onKeyUp: captureSourcePick,
-            onContextMenu: openTermMenu,
-          },
-          highlightSource(segment.source, hits),
-        ),
+        editingSource
+          ? h(
+              'div',
+              { className: 'cait-source-edit' },
+              h('textarea', {
+                className: 'cait-formtext',
+                rows: 4,
+                value: sourceDraft,
+                autoFocus: true,
+                onChange: (event) => setSourceDraft(event.target.value),
+                onKeyDown: (event) => {
+                  if (event.key === 'Escape') setEditingSource(false)
+                  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                    const next = sourceDraft.trim()
+                    if (!next) return
+                    setEditingSource(false)
+                    onEditSource(index, next)
+                  }
+                },
+              }),
+              h(
+                'div',
+                { className: 'cait-source-edit-actions' },
+                h('p', { className: 'cait-modal-hint' }, t('editor.editSourceHint')),
+                h(
+                  'button',
+                  { className: 'cait-btn cait-btn-ghost cait-btn-sm', type: 'button', onClick: () => setEditingSource(false) },
+                  t('panel.cancel'),
+                ),
+                h(
+                  'button',
+                  {
+                    className: 'cait-btn cait-btn-primary cait-btn-sm',
+                    type: 'button',
+                    disabled: !sourceDraft.trim(),
+                    onClick: () => {
+                      const next = sourceDraft.trim()
+                      if (!next) return
+                      setEditingSource(false)
+                      onEditSource(index, next)
+                    },
+                  },
+                  t('editor.editSourceSave'),
+                ),
+              ),
+            )
+          : h(
+              'div',
+              {
+                className: 'cait-source-text',
+                onMouseUp: captureSourcePick,
+                onKeyUp: captureSourcePick,
+                onContextMenu: openTermMenu,
+              },
+              highlightSource(segment.source, hits),
+            ),
         hits.length
           ? h(
               'div',
@@ -845,9 +910,13 @@ function EditorPane({
         busy === 'confirm' ? h(Spinner) : h(Icon, { name: 'check', size: 14 }),
         inboxDoc
           ? t('editor.confirmDraft')
-          : segment.status === 'confirmed'
-            ? t('editor.update')
-            : t('editor.confirm'),
+          : detail?.sameAsTarget
+            ? segment.status === 'confirmed'
+              ? t('editor.updateNoTm')
+              : t('editor.confirmNoTm')
+            : segment.status === 'confirmed'
+              ? t('editor.update')
+              : t('editor.confirm'),
       ),
       segment.status === 'confirmed'
         ? h(

@@ -242,8 +242,8 @@ export function useWorkbenchController({ i18n, translate }) {
     else setData(next)
   }
 
-  const notify = (message, kind = 'success', action = null) =>
-    setToast({ message, kind, id: Date.now(), action })
+  const notify = (message, kind = 'success', action = null, duration = 0) =>
+    setToast({ message, kind, id: Date.now(), action, duration })
   const report = (error) => notify(describeError(error, t), 'error')
   // 1.2.51：语言对不一致必须原位弹窗，其它错误仍走 toast。
   const reportOrPrompt = (error) => {
@@ -537,7 +537,7 @@ export function useWorkbenchController({ i18n, translate }) {
 
   useEffect(() => {
     if (!toast) return undefined
-    const timer = setTimeout(() => setToast(null), 3200)
+    const timer = setTimeout(() => setToast(null), toast.duration || 3200)
     return () => clearTimeout(timer)
   }, [toast])
 
@@ -759,6 +759,55 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
+  // 1.2.58：改原文（锁定段由界面拦住，服务端再挡一次）。撤销走同一个
+  // 入口，5 秒内可以点 toast 上的「撤销」把原文/译文/状态一起放回去。
+  const editSource = async (targetIndex, source) => {
+    if (!doc?.id || busy) return false
+    const indexToEdit = Number(targetIndex ?? index ?? doc.cursor)
+    const next = String(source ?? '').trim()
+    if (!next) return false
+    setBusy('editSource')
+    try {
+      const result = await rpc('editSegmentSource', { documentId: doc.id, index: indexToEdit, source: next })
+      if (result?.document) await refreshState()
+      if (result?.changed && result.previous) {
+        notify(
+          t('editor.sourceEdited'),
+          'success',
+          {
+            label: t('editor.undo'),
+            onClick: () => {
+              void rpc('undoEditSegmentSource', {
+                documentId: doc.id,
+                index: indexToEdit,
+                previous: result.previous,
+              })
+                .then(() => refreshState())
+                .then(() => notify(t('editor.sourceRestored')))
+                .catch(report)
+            },
+          },
+          6000,
+        )
+      }
+      if (result?.changed && railFilter && railFilter !== 'all') {
+        const nextStatus = result?.current?.status || segment?.status || ''
+        const stillShown =
+          railFilter === nextStatus ||
+          railFilter === 'translated' ||
+          railFilter === 'confirmed' ||
+          railFilter === 'pending'
+        if (!stillShown) notify(t('editor.sourceFilterMoved'), 'info')
+      }
+      return true
+    } catch (error) {
+      report(error)
+      return false
+    } finally {
+      setBusy('')
+    }
+  }
+
   const adoptSuggestion = async () => {
     if (!doc || busy || !segment?.suggestion) return
     if (dirtyRef.current) {
@@ -932,7 +981,8 @@ export function useWorkbenchController({ i18n, translate }) {
                 entryName,
               )
               if (imported.state) adoptState(imported.state)
-              if (imported.document?.id) createdIds.push(imported.document.id)
+              // 1.2.56：判重命中时复用的是库里已有文档，撤销导入不能把它当成本次新建的。
+              if (imported.document?.id && !imported.reused) createdIds.push(imported.document.id)
               if (imported.document?.sourceLang && imported.document?.targetLang && !createdPairs.includes(`${imported.document.sourceLang}>${imported.document.targetLang}`)) {
                 createdPairs.push(`${imported.document.sourceLang}>${imported.document.targetLang}`)
               }
@@ -983,11 +1033,14 @@ export function useWorkbenchController({ i18n, translate }) {
         }
         // 欢迎页批量导入：整批只问一次归属，选完打开第一篇，其余留在项目里。
         if (createdIds.length) {
+          // 1.2.55：这批文档还没定归属，记下来，用户随时可以撤销整批导入。
+          setImportBatch({ ids: [...createdIds], at: Date.now() })
           await openProjectPicker({
             documentIds: createdIds,
             languages: createdPairs,
             name: createdIds.length > 1 ? '' : done[0],
             afterBrief: createdIds.length === 1,
+            created: [...createdIds],
           })
         }
         return
@@ -1035,6 +1088,7 @@ export function useWorkbenchController({ i18n, translate }) {
       // so the picker opens right here instead of leaving it to the user.
       if (result.document?.id) {
         setModal(null)
+        setImportBatch({ ids: [result.document.id], at: Date.now() })
         await openProjectPicker({
           documentId: result.document.id,
           languages:
@@ -1043,6 +1097,7 @@ export function useWorkbenchController({ i18n, translate }) {
               : null,
           name: result.document.name ?? '',
           afterBrief: true,
+          created: [result.document.id],
         })
       } else {
         setModal({ type: 'ai', mode: 'brief' })
@@ -1325,14 +1380,14 @@ export function useWorkbenchController({ i18n, translate }) {
     await refreshProjectList()
     if (!doc) return
     setPendingAi({ kind: 'move' })
-    setModal({ type: 'projectRequired', reason: 'move' })
+    void openProjectRequired('move')
   }
 
   const openAiConsole = async (projectIdInput, force = false) => {
     const projectId = String(projectIdInput || doc?.projectId || '')
     if (!force && (!projectId || projectId === INBOX_PROJECT_ID)) {
       setPendingAi({ kind: 'console', args: { projectId } })
-      setModal({ type: 'projectRequired', reason: 'console' })
+      void openProjectRequired('console')
       return
     }
     setModal({ type: 'aiConsole', scope: 'project' })
@@ -2037,6 +2092,9 @@ export function useWorkbenchController({ i18n, translate }) {
   const [importProgress, setImportProgress] = useState(null)
   // 批量导入的取消标记：循环每轮开头读一次，取消后已导入的文档保留。
   const importCancelRef = useRef(false)
+  // 1.2.55：本次导入的文档 id（还没定项目归属时），供「撤销本次导入」使用。
+  // 只在前端存，刷新页面即清空；撤销只删这些 id 里仍待归属的文档。
+  const [importBatch, setImportBatch] = useState(null)
   const [projectEpoch, setProjectEpoch] = useState(0)
   const [pendingNav, setPendingNav] = useState(null)
   // 恢复上次界面只做一次；restoringRef 防止「自动打开项目」的 effect 抢先加载。
@@ -2178,6 +2236,30 @@ export function useWorkbenchController({ i18n, translate }) {
     const list = await rpc('projectsList')
     setProjectsState((current) => ({ ...(current ?? {}), list }))
     return list
+  }
+
+  /**
+   * 1.2.55：打开「先选项目」弹窗之前先把项目列表拉一遍。
+   * 从「已打开文档」直接进中转站编辑器时，projectsState.list 是空的，
+   * 弹窗就会一直说「还没有其它项目」。
+   */
+  const openProjectRequired = async (reason) => {
+    const target = doc
+    try {
+      await refreshProjectList()
+    } catch (error) {
+      report(error)
+    }
+    // 1.2.56：闸门（移动 / 控制台 / 审校 / 重译）也走同一个项目选择器，
+    // 语言对不符的项目在里面直接置灰，不再用另一个只有下拉框的旧弹窗（验收第 10 条 B）。
+    void reason
+    void openProjectPicker({
+      documentId: target?.id,
+      name: target?.name ?? '',
+      languages: target ? [target.sourceLang + '>' + target.targetLang] : null,
+      inbox: false,
+      pending: pendingAi,
+    })
   }
 
   const loadProjectDetail = async (projectId, { stale = false } = {}) => {
@@ -2721,6 +2803,129 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
+  /**
+   * 1.2.55：批量删除。一次请求、一次落盘，返回每篇的成败。
+   * 项目页的「移到中转站」仍然走单篇归属接口（它要逐篇过语言对门禁）。
+   */
+  const deleteDocumentsAction = async (documentIds, projectIdHint = '') => {
+    const ids = (Array.isArray(documentIds) ? documentIds : []).filter(Boolean)
+    if (!ids.length) return
+    setBusy('doc-batch')
+    try {
+      const result = await rpc('deleteDocuments', { documentIds: ids })
+      const next = await rpc('bootstrap')
+      adoptState(next)
+      const gone = new Set(result?.deleted ?? [])
+      const stillThere = ids.filter((id) => !gone.has(id))
+      if (stillThere.length) {
+        notify(t('projects.batchDeletePartial', { done: gone.size, rest: stillThere.length }), 'error')
+      } else {
+        notify(t('projects.batchDeleted', { count: gone.size }))
+      }
+      await refreshProjectList().catch(report)
+      if (projectIdHint) await loadProjectDetail(projectIdHint, { stale: true }).catch(report)
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  /**
+   * 1.2.58：归属弹窗里点「取消 → 删除这篇」，只删「本次刚建、还没归属、没有译文」的；
+   * 已经翻过、已经进项目的都不动，避免误删。
+   */
+  const discardCreatedImport = async (documentIds) => {
+    const ids = (Array.isArray(documentIds) ? documentIds : []).filter(Boolean)
+    if (!ids.length) return
+    const current = await rpc('bootstrap').catch(() => null)
+    const fresh = new Map((current?.documents || []).map((item) => [item.id, item]))
+    const removable = ids.filter((id) => {
+      const item = fresh.get(id)
+      return item && (!item.projectId || item.projectId === 'project_inbox') && !item.translated
+    })
+    if (!removable.length) return
+    setBusy('doc-batch')
+    try {
+      const result = await rpc('deleteDocuments', { documentIds: removable })
+      const next = await rpc('bootstrap')
+      adoptState(next)
+      notify(t('toast.importUndone', { count: result?.count ?? removable.length }))
+      await refreshProjectList().catch(report)
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+      setImportBatch(null)
+    }
+  }
+
+  /** 1.2.55：撤销本次导入——只删「本次导入且仍待归属」的文档，别的都不碰。 */
+  const undoImport = async () => {
+    const ids = importBatch?.ids ?? []
+    if (!ids.length) return
+    setBusy('import-undo')
+    try {
+      const current = await rpc('bootstrap')
+      const pending = ids.filter((id) => {
+        const item = (current.documents || []).find((entry) => entry.id === id)
+        return item && (!item.projectId || item.projectId === 'project_inbox')
+      })
+      let removed = 0
+      let kept = 0
+      if (pending.length) {
+        // 1.2.56：已经开始翻译/确认的文档不自动删，只提示用户保留了几篇。
+        const result = await rpc('deleteDocuments', { documentIds: pending, skipTranslated: true })
+        removed = (result?.deleted || []).length
+        kept = (result?.skipped || []).length
+      }
+      const next = await rpc('bootstrap')
+      adoptState(next)
+      setImportBatch(null)
+      if (removed) notify(t('toast.importUndone', { count: removed }))
+      else if (!kept) notify(t('toast.importUndoNothing'), 'error')
+      if (kept) notify(t('toast.importUndoKept', { count: kept }), 'error')
+      await refreshProjectList().catch(report)
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  /** 1.2.55：批量导出/批量定稿——多篇打成同一个 zip 下载。 */
+  const exportDocumentsBundleAction = async (request) => {
+    const payload = request && typeof request === 'object' ? request : { documentIds: request }
+    setBusy('export')
+    try {
+      const result = await rpc('exportDocumentsBundle', payload)
+      const content = result.encoding === 'base64' ? decodeBase64(result.content) : result.content
+      downloadFile(result.filename, content, result.mime)
+      notify(t('toast.exported'))
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  /** 1.2.55：批量报告——多篇合成一份 CSV 或 HTML。 */
+  const reportDocumentsAction = async (documentIds, format = 'html') => {
+    const ids = (Array.isArray(documentIds) ? documentIds : []).filter(Boolean)
+    if (!ids.length) return
+    setBusy('export')
+    try {
+      const result = await rpc('reportDocuments', { documentIds: ids, format })
+      const content = result.encoding === 'base64' ? decodeBase64(result.content) : result.content
+      downloadFile(result.filename, content, result.mime)
+      notify(t('toast.exported'))
+    } catch (error) {
+      report(error)
+    } finally {
+      setBusy('')
+    }
+  }
+
   const deleteProjectAction = async () => {
     const projectId = currentProjectId()
     if (!projectId) return
@@ -2749,7 +2954,16 @@ export function useWorkbenchController({ i18n, translate }) {
     setImportProgress((current) => (current ? { ...current, cancelling: true } : current))
   }
 
-  const openProjectPicker = async ({ documentId, documentIds, name, afterBrief = false, languages = null }) => {
+  const openProjectPicker = async ({
+    documentId,
+    documentIds,
+    name,
+    afterBrief = false,
+    languages = null,
+    inbox = true,
+    pending = null,
+    created = null,
+  }) => {
     try {
       const list = await rpc('projectsList')
       const languageIds = [...(documentIds || []), ...(documentId ? [documentId] : [])]
@@ -2772,6 +2986,9 @@ export function useWorkbenchController({ i18n, translate }) {
         languages: pairs,
         name,
         afterBrief,
+        inbox,
+        pending,
+        created: Array.isArray(created) ? created.filter(Boolean) : [],
         projects: list.projects,
         newName: '',
       })
@@ -2780,7 +2997,11 @@ export function useWorkbenchController({ i18n, translate }) {
     }
   }
 
-  const closeProjectPicker = () => setProjectPick(null)
+  const closeProjectPicker = () => {
+    // 关掉选择器等于放弃这次闸门，别让待办动作悬在内存里。
+    setPendingAi(null)
+    setProjectPick(null)
+  }
 
   const pickProject = async ({ projectId, newName }) => {
     if (!projectPick) return
@@ -2822,6 +3043,19 @@ export function useWorkbenchController({ i18n, translate }) {
         notify(t('projects.assigned'))
       }
       assigned = true
+      // 归属已定，这批文档就不再属于「可撤销的导入」（1.2.55）。
+      setImportBatch(null)
+      // 1.2.56：如果这次归属是闸门触发的，归属成功后接着做原来的动作。
+      if (pending.pending && pending.pending.kind) {
+        const gate = pending.pending
+        setPendingAi(null)
+        setModal(null)
+        await runPendingAi(gate, targetId)
+        if (gate.kind === 'move' && doc) {
+          setModal({ type: 'memoryBackfill', projectId: targetId, documentId: doc.id, busy: false })
+        }
+        return
+      }
     } catch (error) {
       reportOrPrompt(error)
     } finally {
@@ -3043,7 +3277,7 @@ export function useWorkbenchController({ i18n, translate }) {
     if (!doc || reviewBusy) return
     if (!force && aiInInbox()) {
       setPendingAi({ kind: 'review', args: { target } })
-      setModal({ type: 'projectRequired', reason: 'review' })
+      void openProjectRequired('review')
       return
     }
     const indexes = reviewIndexes(target)
@@ -3499,7 +3733,7 @@ export function useWorkbenchController({ i18n, translate }) {
     if (!doc || !segment || segmentReview?.busy) return
     if (!force && aiInInbox()) {
       setPendingAi({ kind: 'segmentReview', args: { pasted } })
-      setModal({ type: 'projectRequired', reason: 'review' })
+      void openProjectRequired('review')
       return
     }
     const text = String(pasted ?? '').trim() || String(draft ?? '').trim()
@@ -3590,7 +3824,7 @@ export function useWorkbenchController({ i18n, translate }) {
     if (!doc || !segment || reviseBusy) return
     if (!force && aiInInbox()) {
       setPendingAi({ kind: 'revise', args: {} })
-      setModal({ type: 'projectRequired', reason: 'revise' })
+      void openProjectRequired('revise')
       return
     }
     setReviseBusy(true)
@@ -4026,6 +4260,7 @@ export function useWorkbenchController({ i18n, translate }) {
     redoDraft,
     confirmSegment,
     copySourceToTarget,
+    editSource,
     openLanguagePair,
     saveDocumentLanguages,
     rememberConfirmChoice,
@@ -4036,6 +4271,8 @@ export function useWorkbenchController({ i18n, translate }) {
     createFromForm,
     previewImportFiles,
     importProgress,
+    importBatch,
+    undoImport,
     cancelImport,
     loadDemo,
     applyTm,
@@ -4167,6 +4404,10 @@ export function useWorkbenchController({ i18n, translate }) {
     exportDocumentAs,
     finalizeDocument,
     deleteDocumentAction,
+    deleteDocumentsAction,
+    discardCreatedImport,
+    exportDocumentsBundleAction,
+    reportDocumentsAction,
     quoteDocumentsAction,
     downloadQuoteText,
     openProjectPicker,

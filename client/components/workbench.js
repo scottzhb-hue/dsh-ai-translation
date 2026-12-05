@@ -33,7 +33,7 @@ import {
 } from './dialogs.js'
 import { DeliveryModal, BatchModal, QuoteModal } from './workflow.js'
 import { ProjectsPage, ProjectPicker, ProjectUnsaved, QuoteSettingsModal } from './projects.js'
-import { AiConsoleModal, ProjectRequiredModal } from './ai-console.js'
+import { AiConsoleModal } from './ai-console.js'
 import { useWorkbenchController } from '../workbench/controller.js'
 import { UsageModal } from './usage.js'
 
@@ -128,6 +128,7 @@ function Workbench({ i18n, translate }) {
     redoDraft,
     confirmSegment,
     copySourceToTarget,
+  editSource,
   openLanguagePair,
   saveDocumentLanguages,
     rememberConfirmChoice,
@@ -248,6 +249,8 @@ function Workbench({ i18n, translate }) {
     projectTab,
     projectDrafts,
   importProgress,
+  importBatch,
+  undoImport,
   cancelImport,
     projectEpoch,
     includePrefs,
@@ -269,6 +272,10 @@ function Workbench({ i18n, translate }) {
     exportDocumentAs,
   finalizeDocument,
   deleteDocumentAction,
+  deleteDocumentsAction,
+  discardCreatedImport,
+  exportDocumentsBundleAction,
+  reportDocumentsAction,
   quoteDocumentsAction,
   downloadQuoteText,
     openProjectPicker,
@@ -330,6 +337,22 @@ function Workbench({ i18n, translate }) {
     const timer = setTimeout(() => setBootStuck(true), 12000)
     return () => clearTimeout(timer)
   }, [loading])
+
+  // CAT 助手整列收起是界面偏好：存 localStorage，下次打开沿用（1.2.57）。
+  const [catRail, setCatRail] = useState(() => {
+    try {
+      return window.localStorage.getItem('cait.catRail') === '1'
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('cait.catRail', catRail ? '1' : '0')
+    } catch {
+      // 存不了就只在本次会话生效
+    }
+  }, [catRail])
 
   if (loading) {
     return h(
@@ -528,6 +551,9 @@ function Workbench({ i18n, translate }) {
           data,
           onPasteCreate: createFromForm,
           onImportFiles: openImportFiles,
+          // 1.2.55：导入后文档还没定归属时，这里可以直接撤销整批导入。
+          canUndoImport: Boolean(importBatch?.ids?.length),
+          onUndoImport: undoImport,
           onDemo: () => createFromForm({ demo: true }),
           onOpenProject: openProjectFromHome,
           onOpenDoc: requestOpenDocument,
@@ -573,6 +599,11 @@ function Workbench({ i18n, translate }) {
           onExportDoc: exportDocumentAs,
           onFinalizeDoc: finalizeDocument,
           onDeleteDocument: deleteDocumentAction,
+          // 1.2.55：表格的批量操作条。
+          onBatchDelete: deleteDocumentsAction,
+          onBatchExport: exportDocumentsBundleAction,
+          onBatchReport: reportDocumentsAction,
+          onBatchMove: openProjectPicker,
           onQuoteDocuments: quoteDocumentsAction,
           onCheckDuplicates: openDuplicateCheck,
           onDownloadQuote: downloadQuoteText,
@@ -637,7 +668,7 @@ function Workbench({ i18n, translate }) {
           h(
             'div',
             {
-              className: `cait-main${doc ? '' : ' cait-main-empty'}`,
+              className: `cait-main${doc ? '' : ' cait-main-empty'}${catRail ? ' is-cat-rail' : ''}`,
               style: doc ? { gridTemplateRows: 'auto minmax(0, 1fr)' } : undefined,
             },
             doc
@@ -698,6 +729,7 @@ function Workbench({ i18n, translate }) {
                   onRedo: redoDraft,
                   onConfirm: confirmSegment,
                   onCopySource: copySourceToTarget,
+                onEditSource: editSource,
                   onLanguagePair: openLanguagePair,
                   onUnconfirm: unconfirmCurrent,
                   onToggleLock: toggleLock,
@@ -751,6 +783,8 @@ function Workbench({ i18n, translate }) {
               ? h(CatPanel, {
                   t,
                   inboxDoc,
+                  rail: catRail,
+                  onToggleRail: () => setCatRail((on) => !on),
                   doc,
                   data,
                   settings,
@@ -1099,6 +1133,7 @@ function Workbench({ i18n, translate }) {
       pick: projectPick,
       onPick: pickProject,
       onClose: closeProjectPicker,
+      onDeleteCreated: discardCreatedImport,
     }),
     presetModal
       ? h(PresetModal, {
@@ -1151,15 +1186,6 @@ function Workbench({ i18n, translate }) {
           onScope: switchAiConsoleScope,
           onSave: saveAiConsole,
           onPreview: previewAiConsole,
-        })
-      : null,
-    modal?.type === 'projectRequired'
-      ? h(ProjectRequiredModal, {
-          t,
-          projects: projectsState?.list || [],
-          busy: busy === 'ai-gate',
-          onClose: cancelAiGate,
-          onResolve: resolveAiGate,
         })
       : null,
     modal?.type === 'prefillConfirm'
