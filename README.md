@@ -82,6 +82,18 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's recent releases
 
+#### 1.2.55–1.2.58 — batch operations, undo import, collapsible CAT rail and source editing
+
+Four releases folded into one (1.2.55–1.2.58 were packaged and installed but never published separately).
+
+- Batch operations on the project detail, Transit and All documents tables: move / finalize / report / export / delete in bulk; reports merge into one file, exports into one zip.
+- Undo this import: available on the home screen and the project page; only removes documents created by that import that are still unassigned, skipping any with translations.
+- Row actions collapse to rename / order / finalize / ⋯; order includes move-to-top and move-to-bottom, and the ⋯ menu nests move and export.
+- The CAT assistant can collapse to a narrow rail; clicking an entry expands it and switches to that tab.
+- Every CSV now carries a UTF-8 BOM, so Excel on Chinese Windows stops garbling them; reports, finalize and export bundles follow "project-first-document-verb-date" naming.
+- Import and assignment compare language pairs by language family (en ≡ en-GB ≡ en-US); the editor can edit the source text of a segment, locked segments are refused, and confirmed ones go back to translated with TM rows migrated.
+- Server scripts changed, so restart DSH after upgrading.
+
 #### 1.2.54 — finer dedupe, cleaner language lists, duplicate check
 
 - **Sharper duplicate detection**: the same source text translated into British and American English can now coexist; an identical pair, or a pair that differs only in source-language variant (en / en-GB / en-US) with the same target, is still blocked by default and can be imported by force.
