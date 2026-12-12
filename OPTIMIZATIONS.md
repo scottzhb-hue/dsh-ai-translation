@@ -1,17 +1,17 @@
 # dsh-ai-translation 本地优化清单
 
-> 发布名：`@scottzhb-hue/dsh-ai-translation@1.2.54`
+> 发布名：`@scottzhb-hue/dsh-ai-translation@1.2.59`
 > 上游：CAIT `dsh-cait@1.1.8`（作者 Jovi Lecca，Apache-2.0）→ 本分支 <https://github.com/scottzhb-hue/dsh-ai-translation>
 > 基线：DSH Desktop `0.2.2-rc.5`，profile `desktop`，数据目录 `%USERPROFILE%\.dsh\cait\`
-> 最后更新：2026-12-03
+> 最后更新：2026-12-12
 
 这份文档登记本分支相对上游 CAIT 1.1.8 的全部本地改动。**按主题分组**，每组先一句话说明“译员能得到什么”，再逐条写动机、实现位置、验证方式与边界。
 
 ### 术语约定
 
-本文的表格、文件地图与维护须知以**当前版本（1.2.58）的界面用词**为准：翻译记忆库（早期章节称「记忆库」）、AI 翻译（早期称「机器翻译」「MT」）、本地端点（早期称「本地 MT」）、图像识别路由（早期称「识图包装」）、AI 助理（早期称「AI 助手」「agent」）、已译待确认（早期称「已翻译」）。
+全文统一使用**当前版本（1.2.59）的界面用词**，历史章节也一并改成现名，不再保留旧称：「未分类」→「中转站」、「记忆库」→「翻译记忆库」、「机器翻译 / MT」→「AI 翻译」、「本地 MT」→「本地端点」、「识图包装」→「图像识别路由」、「AI 助手 / agent」→「AI 助理」、「已翻译」→「已译待确认」。只有记录改名本身的条目（如第 65 章）保留「原「未分类」」这种说明。
 
-第一至八章按时间记录当时的做法，保留原文用词；涉及现名的条目用「现「…」」或「原「…」」标注，不追溯改写历史结论。
+总览表新增「来源」列：「上游基线」＝对 CAIT 1.1.8 已有能力的改动或增强；「本分支新增」＝CAIT 没有、由本分支新加的能力。
 
 阅读建议：
 
@@ -23,47 +23,80 @@
 
 ## 一、总览
 
-| 编号 | 主题 | 对译员意味着什么 | 主要改动位置 |
-|---|---|---|---|
-| 01 | 句段合并放行（同段落、Shift 跨段落、中英拼接、缩写识别） | 被缩写点号切碎的句子可以合回去，中英混排不再多空格 | `lib/segment-edit.js`、`lib/segmenter.js`、`lib/export-document.js`、`client/components/editor.js` |
-| 02 | DOCX 同段落拆分 | 一句原文里两句译文能拆开，导出仍写回同一个段落（`<w:br/>`） | `lib/segment-edit.js`、`lib/export-document.js` |
-| 03 | AI 对话框（新建后 brief / 预翻译前 / 顶部常驻指令条） | 能用对话补 brief、问术语、让 AI 直接改译法 | `lib/ai-chat.js`、`lib/api.js`、`client/components/dialogs.js` |
-| 04 | 选中即建术语（右键 / Ctrl+Alt+T） | 读到生词当场入库，不用切到库页面 | `lib/term-capture.js`、`client/components/editor.js` |
-| 05 | 未确认译文自动暂存 | 崩溃或误关后译文还能找回 | `lib/draft-recovery.js` |
-| 06 | 路由健壮性（跳过图像识别路由、真实错误透出） | 模型报错时能看到原因，而不是“转圈” | `lib/mt.js`、`lib/routes.js` |
-| 07 | Token 消耗统计与预估费用 | 每次调用花了多少、累计多少，心里有数 | `lib/usage.js`、`lib/pricing.js`、`client/components/usage.js` |
-| 08 | AI 消息形状防御 + 整理为项目说明 | 模型返回怪格式不崩；对话结论一键写回 brief | `lib/ai-chat.js`、`client/components/dialogs.js` |
-| 09 | 界面名称统一（CAIT → AI辅助翻译） | 界面上不再出现上游旧名 | `client/components/shell.js`、`locale/*.json` |
-| 10 | 插件图标重制 | 与上游 CAIT 一眼区分 | `icon.svg`、`client/components/base.js` |
-| 11 | 旧版 Office 导入（.doc/.xls/.ppt） | 老客户发来的旧格式也能直接开 | `lib/legacy-office.js`、`lib/import-file.js` |
-| 12 | 术语库导入/导出入口 | 术语表能带着走，不必手工整理 | `lib/library-view.js`、`client/components/panels.js` |
-| 13 | 插件详情页本地化 | 市场页有中/英/日说明与插图 | `docs/DETAIL*.md`、`locale/*.json` |
-| 14 | 交付包与交付前检查 | 交稿前一次看清空译/未确认/高危，并打包交付 | `lib/deliver.js`、`lib/zip.js` |
-| 15 | 批量动作与筛选 | 未确认、风险句、重复句一次处理 | `lib/batch.js` |
-| 16 | 本地端点（OpenAI 兼容） | 保密项目可接本机模型 | `lib/mt-local.js` |
-| 17 | 报价单 + 译后编辑度量 + 项目/批次标签 | 报价有据可依，返工投入可量化 | `lib/quote.js`、`lib/workflow.js` |
-| 18 | 项目（project）层 | 多文件共享 brief / TM / 术语库，项目级分析、报价、报告、交付与工时 | `lib/projects.js`、`client/components/projects.js` |
-| 19 | 欢迎页、项目内建文档、可见失败 | 打开插件先看清“从哪开始”；出错不再白屏 | `client/components/home.js`、`client/components/error-boundary.js` |
-| 20 | 打开/关闭文档与加载兜底 | 关文档回到项目；库和项目有超时与重试 | `client/workbench/controller.js`、`client/components/pages.js` |
-| 21 | 顶栏按场景分组 | 项目页才有新建/导入；编辑器只留常用动作 | `client/components/shell.js` |
-| 22 | 欢迎页单入口 + 「继续工作」列表 | 粘贴与导入合成一张卡；最近项目/文档合成一张表 | `client/components/home.js` |
-| 23 | 项目详情重排 | 文档清单上提放大，设置收进可折叠分区 | `client/components/projects.js`、`client/styles.js` |
-| 24 | 项目详情崩溃修复（hooks 顺序） | 点“项目”不再崩 | `client/components/projects.js` |
-| 25 | 独立弹窗、文档排序与移动、库详情对话框 | 新建/导入各自独立；文档可上下移、跨项目移；库条目在对话框里改 | `client/components/forms.js`、`client/components/projects.js`、`lib/projects.js` |
-| 26 | 统一导入器、导入进度与取消、整批归属 | 欢迎页与项目页的导入完全一致；多选导入可取消 | `client/components/forms.js`、`client/workbench/controller.js` |
-| 27 | 项目头部、报告与「回到上次界面」 | 头部五项操作一步直达；报告/导出就地选格式；重开插件回到离开时的界面 | `client/components/projects.js`、`client/rpc.js`、`client/workbench/controller.js`、`lib/xlsx.js` |
-| 28 | 项目列表收窄、名称换行与移动交互统一 | 左侧列表更窄、长名称不被截断，移动只有一个入口 | `client/components/projects.js`、`client/styles.js`、`client/workbench/controller.js` |
-| 29 | AI 工作区（预翻译 / AI 重译 / AI 审校）与标题整行可点、动作胶囊 | 三张卡并排给出建议、重译与审校；点标题任意处即可展开 | `client/components/editor.js`、`client/workbench/revise.js`、`lib/revise.js`、`lib/review.js` |
-| 30 | 翻译预设对话框：归纳区与模式控件 | 从参考文档归纳预设，模式一眼可选 | `client/components/dialogs.js`、`lib/brief-learn.js` |
-| 31 | 预设文件的导入与导出 | 预设能存成 DOCX 模板带团队间流转 | `lib/preset-file.js`、`lib/preset-methods.js` |
-| 32 | CAT 助手分色折叠、术语按光标插入、预设三源合并 | 计数一眼分辨；术语插在光标处并按目的语补空格；AI 写回不再冲掉手工内容 | `client/components/panels.js`、`client/workbench/insertion.js`、`lib/brief.js` |
-| 33 | 计数配色失效：DSH token 的真实取值 | 记住 `brand-primary` 是墨色、不存在的 token 会被整条丢弃 | `client/styles.js` |
-| 34 | 死 token 治理 | 引用 DSH 不存在的 token 会立刻失败，不再静默丢样式 | `scripts/check-tokens.mjs`、`scripts/token-allowlist.json` |
-| 35 | AI 控制台：两层配置、上下文预算与未分类门禁 | 每个项目可单独调 AI；未分类文档先归属再执行 | `lib/ai-config.js`、`lib/ai-console.js`、`client/components/ai-console.js` |
-| 36 | AI 控制台首帧草稿 | 数据没到就挂载不再把 0 写进项目覆盖 | `client/components/ai-console.js`、`client/workbench/controller.js` |
-| 37 | 文案的指代方向与被遮住的失效控件 | 说明指向正确的字段，本地端点启用时不再给互相矛盾的提示 | `client/locales.js`、`client/components/ai-console.js` |
-| 38 | 设置页文案与实现对齐 | 设置页只描述它真正管的东西，AI 设置统一指向 AI 控制台 | `client/components/dialogs.js`、`client/locales.js` |
-| 39 | 死键检查：三种引用写法与允许清单 | 删功能后残留的文案键会被检查出来 | `scripts/check-locales.mjs`、`scripts/lib/locale-usage.mjs` |
+| 编号 | 来源 | 主题 | 对译员意味着什么 | 主要改动位置 |
+|---|---|---|---|---|
+| 01 | 上游基线 | 句段合并放行（同段落、Shift 跨段落、中英拼接、缩写识别） | 被缩写点号切碎的句子可以合回去，中英混排不再多空格 | `lib/segment-edit.js`、`lib/segmenter.js`、`lib/export-document.js`、`client/components/editor.js` |
+| 02 | 上游基线 | DOCX 同段落拆分 | 一句原文里两句译文能拆开，导出仍写回同一个段落（`<w:br/>`） | `lib/segment-edit.js`、`lib/export-document.js` |
+| 03 | 本分支新增 | AI 对话框（新建后 brief / 预翻译前 / 顶部常驻指令条） | 能用对话补 brief、问术语、让 AI 直接改译法 | `lib/ai-chat.js`、`lib/api.js`、`client/components/dialogs.js` |
+| 04 | 本分支新增 | 选中即建术语（右键 / Ctrl+Alt+T） | 读到生词当场入库，不用切到库页面 | `lib/term-capture.js`、`client/components/editor.js` |
+| 05 | 本分支新增 | 未确认译文自动暂存 | 崩溃或误关后译文还能找回 | `lib/draft-recovery.js` |
+| 06 | 上游基线 | 路由健壮性（跳过图像识别路由、真实错误透出） | 模型报错时能看到原因，而不是“转圈” | `lib/mt.js`、`lib/routes.js` |
+| 07 | 本分支新增 | Token 消耗统计与预估费用 | 每次调用花了多少、累计多少，心里有数 | `lib/usage.js`、`lib/pricing.js`、`client/components/usage.js` |
+| 08 | 本分支新增 | AI 消息形状防御 + 整理为项目说明 | 模型返回怪格式不崩；对话结论一键写回 brief | `lib/ai-chat.js`、`client/components/dialogs.js` |
+| 09 | 上游基线 | 界面名称统一（CAIT → AI辅助翻译） | 界面上不再出现上游旧名 | `client/components/shell.js`、`locale/*.json` |
+| 10 | 上游基线 | 插件图标重制 | 与上游 CAIT 一眼区分 | `icon.svg`、`client/components/base.js` |
+| 11 | 上游基线 | 旧版 Office 导入（.doc/.xls/.ppt） | 老客户发来的旧格式也能直接开 | `lib/legacy-office.js`、`lib/import-file.js` |
+| 12 | 上游基线 | 术语库导入/导出入口 | 术语表能带着走，不必手工整理 | `lib/library-view.js`、`client/components/panels.js` |
+| 13 | 本分支新增 | 插件详情页本地化 | 市场页有中/英/日说明与插图 | `docs/DETAIL*.md`、`locale/*.json` |
+| 14 | 本分支新增 | 交付包与交付前检查 | 交稿前一次看清空译/未确认/高危，并打包交付 | `lib/deliver.js`、`lib/zip.js` |
+| 15 | 本分支新增 | 批量动作与筛选 | 未确认、风险句、重复句一次处理 | `lib/batch.js` |
+| 16 | 本分支新增 | 本地端点（OpenAI 兼容） | 保密项目可接本机模型 | `lib/mt-local.js` |
+| 17 | 本分支新增 | 报价单 + 译后编辑度量 + 项目/批次标签 | 报价有据可依，返工投入可量化 | `lib/quote.js`、`lib/workflow.js` |
+| 18 | 本分支新增 | 项目（project）层 | 多文件共享 brief / TM / 术语库，项目级分析、报价、报告、交付与工时 | `lib/projects.js`、`client/components/projects.js` |
+| 19 | 本分支新增 | 欢迎页、项目内建文档、可见失败 | 打开插件先看清“从哪开始”；出错不再白屏 | `client/components/home.js`、`client/components/error-boundary.js` |
+| 20 | 上游基线 | 打开/关闭文档与加载兜底 | 关文档回到项目；库和项目有超时与重试 | `client/workbench/controller.js`、`client/components/pages.js` |
+| 21 | 上游基线 | 顶栏按场景分组 | 项目页才有新建/导入；编辑器只留常用动作 | `client/components/shell.js` |
+| 22 | 上游基线 | 欢迎页单入口 + 「继续工作」列表 | 粘贴与导入合成一张卡；最近项目/文档合成一张表 | `client/components/home.js` |
+| 23 | 上游基线 | 项目详情重排 | 文档清单上提放大，设置收进可折叠分区 | `client/components/projects.js`、`client/styles.js` |
+| 24 | 上游基线 | 项目详情崩溃修复（hooks 顺序） | 点“项目”不再崩 | `client/components/projects.js` |
+| 25 | 上游基线 | 独立弹窗、文档排序与移动、库详情对话框 | 新建/导入各自独立；文档可上下移、跨项目移；库条目在对话框里改 | `client/components/forms.js`、`client/components/projects.js`、`lib/projects.js` |
+| 26 | 上游基线 | 统一导入器、导入进度与取消、整批归属 | 欢迎页与项目页的导入完全一致；多选导入可取消 | `client/components/forms.js`、`client/workbench/controller.js` |
+| 27 | 本分支新增 | 项目头部、报告与「回到上次界面」 | 头部五项操作一步直达；报告/导出就地选格式；重开插件回到离开时的界面 | `client/components/projects.js`、`client/rpc.js`、`client/workbench/controller.js`、`lib/xlsx.js` |
+| 28 | 上游基线 | 项目列表收窄、名称换行与移动交互统一 | 左侧列表更窄、长名称不被截断，移动只有一个入口 | `client/components/projects.js`、`client/styles.js`、`client/workbench/controller.js` |
+| 29 | 本分支新增 | AI 工作区（预翻译 / AI 重译 / AI 审校）与标题整行可点、动作胶囊 | 三张卡并排给出建议、重译与审校；点标题任意处即可展开 | `client/components/editor.js`、`client/workbench/revise.js`、`lib/revise.js`、`lib/review.js` |
+| 30 | 上游基线 | 翻译预设对话框：归纳区与模式控件 | 从参考文档归纳预设，模式一眼可选 | `client/components/dialogs.js`、`lib/brief-learn.js` |
+| 31 | 本分支新增 | 预设文件的导入与导出 | 预设能存成 DOCX 模板带团队间流转 | `lib/preset-file.js`、`lib/preset-methods.js` |
+| 32 | 上游基线 | CAT 助手分色折叠、术语按光标插入、预设三源合并 | 计数一眼分辨；术语插在光标处并按目的语补空格；AI 写回不再冲掉手工内容 | `client/components/panels.js`、`client/workbench/insertion.js`、`lib/brief.js` |
+| 33 | 上游基线 | 计数配色失效：DSH token 的真实取值 | 记住 `brand-primary` 是墨色、不存在的 token 会被整条丢弃 | `client/styles.js` |
+| 34 | 本分支新增 | 死 token 治理 | 引用 DSH 不存在的 token 会立刻失败，不再静默丢样式 | `scripts/check-tokens.mjs`、`scripts/token-allowlist.json` |
+| 35 | 本分支新增 | AI 控制台：两层配置、上下文预算与中转站门禁 | 每个项目可单独调 AI；中转站文档先归属再执行 | `lib/ai-config.js`、`lib/ai-console.js`、`client/components/ai-console.js` |
+| 36 | 上游基线 | AI 控制台首帧草稿 | 数据没到就挂载不再把 0 写进项目覆盖 | `client/components/ai-console.js`、`client/workbench/controller.js` |
+| 37 | 上游基线 | 文案的指代方向与被遮住的失效控件 | 说明指向正确的字段，本地端点启用时不再给互相矛盾的提示 | `client/locales.js`、`client/components/ai-console.js` |
+| 38 | 上游基线 | 设置页文案与实现对齐 | 设置页只描述它真正管的东西，AI 设置统一指向 AI 控制台 | `client/components/dialogs.js`、`client/locales.js` |
+| 39 | 本分支新增 | 死键检查：三种引用写法与允许清单 | 删功能后残留的文案键会被检查出来 | `scripts/check-locales.mjs`、`scripts/lib/locale-usage.mjs` |
+| 40 | 本分支新增 | 当前句段跟随、品牌名节点与入口收拢 | AI 对话跟着当前句段走，品牌名不被误当术语；CAT 入口收进一处 | `client/components/editor.js`、`client/components/panels.js` |
+| 41 | 本分支新增 | 中转站暂存区、文档改名与顶栏返回 | 未归属文档有固定去处；改名即时生效；顶栏能回到项目 | `lib/projects.js`、`client/components/projects.js`、`client/workbench/controller.js` |
+| 42 | 本分支新增 | 语言对：规范标签、项目锁定与可读下拉 | 语言只按规范标签存，项目锁死后文档不能各写各的 | `client/components/language-field.js`、`lib/projects.js` |
+| 43 | 本分支新增 | 预设归纳：多份参考、合并策略与项目配额 | 能拿多份参考归纳 brief，字段冲突可选策略 | `client/components/dialogs.js`、`lib/brief-learn.js` |
+| 44 | 本分支新增 | 参考文件归纳的帮助入口 | 归纳卡旁边直接看到「怎么做」 | `client/components/dialogs.js`、`client/locales.js` |
+| 45 | 本分支新增 | 提醒按钮：把策略说明从常驻改成按需 | 说明不再长期占版面，需要时再展开 | `client/styles.js`、`client/components/shell.js` |
+| 45b | 本分支新增 | 补写记忆库：共享写入、二次确认与撤销 | 确认译文同时入库，可撤回 | `lib/documents.js`、`client/workbench/controller.js` |
+| 46 | 上游基线 | 小修三则：对象当名字、列表未加载与说明分散 | 项目名显示正常，列表不再空等 | `client/components/projects.js`、`client/workbench/controller.js` |
+| 47 | 本分支新增 | 翻译预设字段卡与命名收敛 | 字段名跟界面走，旧名保留别名 | `client/components/dialogs.js`、`lib/preset-file.js` |
+| 48 | 本分支新增 | 预设弹窗可读性：默认折叠、字段滚动与差异查看 | 弹窗不再一屏塞满，冲突能看差异 | `client/components/dialogs.js`、`client/styles.js`、`lib/preset-file.js` |
+| 49 | 本分支新增 | 非文档视图的「已打开文档」入口 | 不在文档视图也能切回已开的文档 | `client/components/shell.js`、`client/styles.js` |
+| 50 | 本分支新增 | 表格整理与逐篇交付 | 报告并入操作列，逐篇能出交付包 | `client/components/projects.js`、`lib/projects.js` |
+| 51 | 上游基线 | 入口收拢：CAT 助手承接预翻译、查找替换与批量 | 三个散落的入口收进 CAT 助手 | `client/components/panels.js`、`client/components/shell.js` |
+| 52 | 上游基线 | 1.2.40 验收修复：命名、标签条与导入 | 语言名可读、单标签条不抢位、导入判重与正文提取 | `client/components/projects.js`、`client/lang.js` |
+| 53 | 本分支新增 | 1.2.41：定稿同梱、整项目报价与文档删除 | 定稿带双语稿，整项目也能报价，文档可删 | `client/workbench/controller.js`、`lib/file-ops.js`、`lib/quote.js` |
+| 54 | 上游基线 | 1.2.42：正文提取与表格行整理 | HTML/MHTML 只取正文，行操作不再挤在一起 | `lib/projects.js`、`lib/html.js`、`lib/xlsx.js` |
+| 55 | 本分支新增 | 1.2.43：预翻译改 CAT 面板功能页 | 预翻译有独立面板与进度 | `client/components/panels.js`、`client/workbench/controller.js` |
+| 56 | 本分支新增 | 导入体系：先看清单，再决定导什么 | 导入前逐篇确认名称、语言与跳过项 | `client/components/forms.js`、`client/workbench/controller.js`、`lib/import-file.js` |
+| 57 | 本分支新增 | 1.2.45：移入项目前标出语言对不符 | 选项目时就知道哪些项目进不去 | `client/components/projects.js`、`lib/projects.js` |
+| 58 | 上游基线 | 1.2.46：语言对门禁、批次、旧格式与文档 id | 语言对成硬门禁；旧 Office 可导；坏 id 不再白屏 | `lib/lang.js`、`lib/projects.js`、`lib/import-file.js` |
+| 59 | 上游基线 | 1.2.47：不译段与表格可操作性 | 不译段单独显示，表格可搜索、有序号 | `client/components/editor.js`、`client/components/projects.js` |
+| 60 | 上游基线 | 1.2.48：语言对回补与表格对齐 | 旧项目语言对能补回，列宽不再挤掉按钮 | `lib/projects.js`、`client/workbench/controller.js` |
+| 61 | 上游基线 | 1.2.49：把「内容对不上」说清楚 | 报错带文档名与双方语言对 | `lib/segments.js`、`client/workbench/controller.js` |
+| 62 | 上游基线 | 1.2.50：判重只看内容 | 同名不同内容不再拦 | `lib/documents.js`、`client/workbench/controller.js` |
+| 63 | 上游基线 | 1.2.51：语言族判定与中转站改语言对 | en-GB 与 en-US 视为同族；中转站里的文档可改语言对 | `client/lang.js`、`lib/lang.js`、`client/components/projects.js` |
+| 64 | 上游基线 | 1.2.52：中转站的删除与刷新修复 | 移到中转站不再误报，列表即时刷新 | `client/workbench/controller.js`、`client/components/dialogs.js` |
+| 65 | 上游基线 | 1.2.53：原「中转站」改名「中转站」、格式标签与全库判重 | 文件名后带格式标签；判重覆盖全库 | `lib/projects.js`、`lib/documents.js`、`client/components/projects.js` |
+| 66 | 本分支新增 | 1.2.54：非对称判重、语言下拉清理与查重 | 方向相反也拦；下拉不再重复基础码；新增查重入口 | `lib/documents.js`、`client/components/language-field.js`、`client/components/dialogs.js` |
+| 67 | 本分支新增 | 1.2.55：批量操作、撤销导入与行内收敛 | 三处表格可批量动作；本次导入可撤销；行内只剩四个控件 | `client/components/projects.js`、`client/components/workbench.js`、`lib/projects.js` |
+| 68 | 本分支新增 | 1.2.56：报告命名、CSV、语言族与置顶置底 | 报告/导出包有统一文件名；CSV 中文不乱码；可置顶置底 | `lib/report-name.js`、`lib/text-utils.js`、`client/lang.js` |
+| 69 | 本分支新增 | 1.2.57：CAT 助手整列收起 | 右栏能收成窄条，编辑器变宽 | `client/components/rail.js`、`client/styles.js`、`client/components/workbench.js` |
+| 70 | 本分支新增 | 1.2.58：CSV BOM、归属取消三选、清除粘贴与改原文 | Excel 中文正常；取消归属有三选；导入可清除；原文可改 | `lib/text-utils.js`、`client/components/projects.js`、`client/components/forms.js`、`client/components/editor.js` |
+| 71 | 上游基线 | 1.2.59：预翻译排队、项目报告命名与宽表导入 | 停止后马上继续不会被吞；项目报告按统一规则命名；宽表逐格导入 | `lib/xlsx.js`、`lib/projects.js`、`client/workbench/controller.js` |
 
 ## 二、翻译内核
 
@@ -208,7 +241,7 @@
 - **数据模型**：
   - 新增实体 `project`（`lib/projects.js`）：`{ id, name, client, dueAt, note, archivedAt, brief, tmIds, glossaryIds, defaultWriteTmId, time: { entries, since } }`，随 `store.json` 落在 `projects` 数组里。
   - 文档新增 `projectId`；资源继承链 `mounts → project → doc`，`doc.tmIds` 为 `null` 时先看项目，再回退全局挂载，因此旧数据不需要迁移。
-  - 「未分类」（`project_inbox`）由 `ensureInboxProject()` 自动建立，无归属或悬空 `projectId` 的文档一律兜进来；它不可删除（`INBOX_PROJECT`），但可以改名。
+  - 「中转站」（`project_inbox`）由 `ensureInboxProject()` 自动建立，无归属或悬空 `projectId` 的文档一律兜进来；它不可删除（`INBOX_PROJECT`），但可以改名。
   - store 版本仍是 8：旧的 `jobs` / `jobId` 在 restore 时自动转成 `projects` / `projectId`。
   - `lib/libraries.js`：`effectiveTmBinding` / `effectiveGlossaryBinding` 返回 `{ source: 'document'|'project'|'mounts', ids }`，`documentResourcesView` 多回 `tmSource` / `glossarySource` / `projectId`。
   - `lib/brief.js`：`mergeBriefs(projectBrief, docBrief)` 以项目为底、文档非空字段覆盖；`briefForDocument(doc)` 成为 AI 对话、MT、审校取 brief 的唯一入口。
@@ -218,8 +251,8 @@
   - `exportProjectDelivery` 打包每篇文档的目标稿与双语稿，外加合并的 `*.analysis.csv`、术语表、`*.qa.csv`、批注汇总、`*.time.csv` 与交付说明。
   - 工时：`time.since` 是秒表起点（同一时间只跑一个项目），`time.entries` 是补记；重启后仍在走的秒表继续计时。
 - **客户端**：`client/components/projects.js` 的 `ProjectsPage` 两栏（左项目列表、右项目详情：文档表、状态 chip 与进度条、项目级/文档级报告、brief、资源、工时、交付），次级标签「所有文档」提供跨项目四档筛选；`ProjectPicker` 在新建 / 导入文档后弹出选归属。顶栏标签改为 项目 / 术语库 / 对齐，从项目点开文档后文档栏左侧有返回按钮。顺带修掉顶栏「交付 / 批量 / 报价」没有接点击处理的上游遗留问题。
-- **验证**：`audit-workflow.mjs` 的项目段覆盖建项目 / 归集 / 未分类 / brief 继承 / TM 继承与覆盖 / 改名 / 四档状态 / 秒表与补记 / 分析与报价 / HTML+CSV 报告 / 交付 ZIP / 错误码 / 重启还原 / 删项目退回未分类，脚本总计 **137 项 PASS**。
-- **边界**：项目不删文档（删项目把文档退回未分类）；`projectAnalysis` 的 TM 查询随句段数线性增长，只在打开项目页、出报告和打包时调用；项目级 TM 只影响该项目下的文档，全局挂载仍是默认值。
+- **验证**：`audit-workflow.mjs` 的项目段覆盖建项目 / 归集 / 中转站 / brief 继承 / TM 继承与覆盖 / 改名 / 四档状态 / 秒表与补记 / 分析与报价 / HTML+CSV 报告 / 交付 ZIP / 错误码 / 重启还原 / 删项目退回中转站，脚本总计 **137 项 PASS**。
+- **边界**：项目不删文档（删项目把文档退回中转站）；`projectAnalysis` 的 TM 查询随句段数线性增长，只在打开项目页、出报告和打包时调用；项目级 TM 只影响该项目下的文档，全局挂载仍是默认值。
 
 ### 23 项目详情重排
 
@@ -264,10 +297,10 @@
 - 表单聚焦：`DocumentSourceForm` 增加 `fixedMode`（`'text'` | `'file'`），为真时不渲染标签页、只显示该模式需要的字段；`DocModalShell` 负责标题、项目标签（`modal.new.joinProject`）与提交按钮。对外只有两个薄组件：`NewDocModal`（文本域 + 「创建文档」）与 `ImportDocModal`（拖放区 + 「导入文件」）。
 - 项目归属：`newDocumentInProject(projectId, mode)` 直接开对应弹窗并带上 `projectId`，创建成功后用该 id 落库、直接进编辑器，不再弹归属对话框；无项目上下文时仍走原来的归属对话框。
 - 排序：项目新增 `docOrder` 数组，`projectDocuments()` 按它排序（未列入的殿后），`assignDocumentProject` 在移出/移入两侧同步维护，新增 `moveProjectDocument({ projectId, documentId, direction })` 做相邻交换（`DOCUMENT_NOT_IN_PROJECT` 409 / `INVALID_DIRECTION` 422，越界返回 `{ changed:false }`）。同时删掉 `projectDetail` 里多余的按名排序——这是「排序无效」的真正原因。
-- 行内操作：`→ 打开` / `↑` / `↓`（首末行禁用）/ `移动`（唯一项「移到其他项目…」，未分类等价于移出）/ `更多`（HTML、CSV 报告）。`Menu` 浮层由 `absolute` 改为 `fixed`，按按钮矩形定位，空间不足向上翻。
+- 行内操作：`→ 打开` / `↑` / `↓`（首末行禁用）/ `移动`（唯一项「移到其他项目…」，中转站等价于移出）/ `更多`（HTML、CSV 报告）。`Menu` 浮层由 `absolute` 改为 `fixed`，按按钮矩形定位，空间不足向上翻。
 - 库详情：第三栏换成 `Modal`，关闭时清 `adding` / `draft` / `selectedId`，主区恢复两栏；按钮区吸底、`Esc` 可关。
 - 批量导入：`DocumentSourceForm` 的 `files` 改为数组，input 加 `multiple`，拖放取 `dataTransfer.files`；前端软上限 20 个文件 / 单文件 28 MB，超出即跳过并在对话框列出文件名。控制器按顺序逐个 `importFile`，用 `importProgress` 显示「正在导入 3/8…」，结束后 toast 汇总成功与失败，失败带具体原因。
-- 顺带修掉一个归属 bug：`importFile` 之前不接收 `projectId`，从项目里导入的文件会落到「未分类」；现在 `context.projectId` 一路传到各解析器的 `createDocument`。
+- 顺带修掉一个归属 bug：`importFile` 之前不接收 `projectId`，从项目里导入的文件会落到「中转站」；现在 `context.projectId` 一路传到各解析器的 `createDocument`。
 - 行内交互：`移动` 由「只有一项的菜单」改成直接按钮（一次点击进项目选择器）；表头拆成「操作」与「报告」，报告列的 `⋯` 只放 HTML / CSV。
 
 验证：`_dev/test-ui-projects.mjs` 44 项（两个独立弹窗、表头「操作 / 报告」、上移/下移禁用态、移动一步直达）、`_dev/test-workbench-mount.mjs` 37 项（库对话框可开可关）、`_dev/test-report-contract.mjs` 29 项（排序契约含越界与错误码）；四套测试全过，`audit-workflow` 138/138，`check-locales` 916×3，`check-api` 127 handler / 78 写操作。
@@ -284,7 +317,7 @@
 - `accept` 保持**字面量字符串**：`scripts/check-formats.mjs` 用 `/accept:\s*'([^']+)'/` 读取它来核对导入扩展名，抽成常量会让检查退化成 19 种。
 - 控制器批量循环每轮检查 `importCancelRef`，并写 `importProgress {done,total,name}`；取消时 `break`，已导入的文档保留，收尾提示「已取消：成功 n 篇」。
 - 欢迎页批量导入后只弹一次归属：`openProjectPicker({documentIds})` → `pickProject` 走 `assignProjectDocuments`，用返回的 `documents` 逐个 `applyDocumentSummary`，只打开第一篇。
-- 「把已有文档加入本项目」先按 `item.projectId !== projectId` 过滤，过滤后为空就整块隐藏；勾选框固定为未选中，加入/移出各自只有一种动作（移出走行内「移动 → 未分类」）。
+- 「把已有文档加入本项目」先按 `item.projectId !== projectId` 过滤，过滤后为空就整块隐藏；勾选框固定为未选中，加入/移出各自只有一种动作（移出走行内「移动 → 中转站」）。
 - 顶栏的「新建 / 导入」改成 `projectsView && !projectOpen` 才渲染：选中项目时由项目详情的文档卡提供入口，避免同一屏两套按钮。
 
 **验证**：`_dev/test-ui-controller.mjs` 42 项（取消只留正在导入的一篇、批量两篇整批同项目）、`_dev/test-ui-projects.mjs` 49 项（上限文案、进度与取消、整批归属文案）、`_dev/test-workbench-mount.mjs` 39 项（欢迎页拖放区与上限说明）、`test-report-contract.mjs` 29 项；`audit-workflow.mjs` 138 项。
@@ -297,9 +330,9 @@
 
 **做法**
 
-- 项目头部改为并排：保存设置（primary）、导出项目交付包、删除项目（红色，两步确认）、更多（刷新分析 / 项目报告）。删除按钮对「未分类」不渲染。
+- 项目头部改为并排：保存设置（primary）、导出项目交付包、删除项目（红色，两步确认）、更多（刷新分析 / 项目报告）。删除按钮对「中转站」不渲染。
 - 「项目报告」改成先弹 `ReportPick` 选 HTML / CSV，再下载；文档行的「报告」列不再套二级菜单，按钮直接写「格式 ▾」→ 弹 HTML / CSV 选择。
-- 「所有文档」拆成三列：操作 = 打开 + 「移动 ▾」菜单（列出去重后的目标；当前项目按 id 归一后排除，未分类的 `project_inbox` 与空 id 视为同一项）；导出 = 「格式 ▾」菜单（6 种格式）；报告 = 「格式 ▾」菜单（HTML / CSV）。裸下拉框去掉，和项目详情页的交互对齐。
+- 「所有文档」拆成三列：操作 = 打开 + 「移动 ▾」菜单（列出去重后的目标；当前项目按 id 归一后排除，中转站的 `project_inbox` 与空 id 视为同一项）；导出 = 「格式 ▾」菜单（6 种格式）；报告 = 「格式 ▾」菜单（HTML / CSV）。裸下拉框去掉，和项目详情页的交互对齐。
 - 新增 `bilingual-xlsx` 导出：`lib/xlsx.js` 的 `sheetXml` 原本写死 `A1:B{lastRow}`，改成按列数计算 dimension，并把打包逻辑抽成 `xlsxPackage(sheets)`；`buildBilingualXlsx(doc)` 输出单表 Source / Target / Status。
 - 恢复上次界面：`SESSION_KEY = 'cait.session.view'` 存 `{view, projectId, tab, documentId}`；控制器挂载时读一次，`documents` 先 `openDocument(force)` 成功再切视图，失败回项目视图。`settings.startAtHome` 默认 false，设置里可打开「总是从欢迎页开始」。
 - 表头与对齐：`th` / `td` 一律左对齐、表头 12px；列宽改百分比（22/10/14/7/8/13/18/8 与 18/10/9/10/6/6/11/13/8/9），避免固定像素总宽超出面板；`th+th` / `td+td` 加左竖线、行线用 `border-l2`，层次更清楚；超长文档名省略号 + `title`。
@@ -398,7 +431,7 @@
 - `HomePage` 只保留一张主卡片，`mode` 在 `text` / `file` 之间切换：文本页是 textarea，文件页是可拖放的虚线区（`onDrop` 取 `dataTransfer.files[0]`），两页共用名称/源语言/目标语言与同一个提交按钮。
 - 提交仍走 `createFromForm`，文件模式传 `{ mode:'file', file, name, sourceLang, targetLang }`，因此项目归属对话框、重复文件复用等逻辑与弹窗完全一致。
 - “接着上次”是 `cait-home-resume` 药丸，文案 `home.resumeShow` 带目标名；无目标时不渲染。
-- “继续工作”把 `projects`（排除未分类）与 `openDocuments` 合并，按 `updatedAt` 倒序取 6 行；每行 `52px | 1fr | 84px | 96px | 66px` 网格（类型标签、名称、进度条、meta、相对时间），≤700px 时隐藏进度条与 meta。
+- “继续工作”把 `projects`（排除中转站）与 `openDocuments` 合并，按 `updatedAt` 倒序取 6 行；每行 `52px | 1fr | 84px | 96px | 66px` 网格（类型标签、名称、进度条、meta、相对时间），≤700px 时隐藏进度条与 meta。
 - “加载演示文档”仅在 `projects.length === 0 && openDocs.length === 0` 时以 `cait-linkbtn` 出现。
 - 文案：新增 `home.tabsPaste/tabsFile/fileHint/pickFile/startImport/workTitle/allProjects/kindProject/kindDoc/resumeShow/timeNow/timeMins/timeHours/timeDays`，删除不再使用的 `home.pasteTitle/import/importHint/demoHint/resumeEmpty/recentProjects/openDocs`（三语同步，`check-locales` 771 键）。
 
@@ -505,14 +538,14 @@
 **做法**
 
 - 列宽：`.cait-proj-body` 由 `minmax(0,236px) 1fr` 改为 `minmax(180px,208px) 1fr`，`@media(max-width:1180px)` 固定在 180px；列表项内边距 7px → 6px 抵消收窄带来的拥挤。
-- 名称换行：`.cait-proj-item-name` 去掉 `white-space:nowrap` 与 `text-overflow:ellipsis`，改 `overflow-wrap:anywhere; line-height:1.35`；`.cait-proj-item-title` 由 `align-items:center` 改 `flex-start`，长名称换行时「未分类」标签仍贴顶。
+- 名称换行：`.cait-proj-item-name` 去掉 `white-space:nowrap` 与 `text-overflow:ellipsis`，改 `overflow-wrap:anywhere; line-height:1.35`；`.cait-proj-item-title` 由 `align-items:center` 改 `flex-start`，长名称换行时「中转站」标签仍贴顶。
 - 折叠标题：`.cait-proj-addmore summary` 11.5px → 13px、`font-weight:500`、颜色由 secondary 提为 primary，并在 `summary` 前加 `Icon plus`；位置保持在文档表下方——挪到文档卡头部会与「新建文档 / 导入文件」挤在一行，项目多、文档名长时反而更乱。
 - 打开项目一律落到「项目」页签：从「所有文档」点项目名时，`requestProject` 先 `setProjectTab('projects')`，未保存拦截后 `resolvePendingNav` 的 `kind === 'project'` 分支也同样切页签——此前详情只在后台载入，界面仍停在表格上，看起来像点击无效。
 - AI 审校（单句段）：`reviewSegment({documentId,index,target?,before=3})` 只审当前句段，`target` 可传草稿或粘贴文本；上下文取前 3 条有译文句段的「原文 => 译文」、项目/文档 brief 与术语库命中；结果不写入整页 QA 报告，回填沿用「只改草稿并标脏」。
 - 列表行去重：项目列表每行原本还挂一颗报告按钮，与详情页顶部的「项目报告 ▾」重复，且作为整行按钮的兄弟节点只能换行落到下一行左侧（看起来像多出来的小图标）。直接删除该按钮与 `.cait-proj-report` 样式，`ProjectList` 不再需要 `onPickReport`。
-- 未分类去重：默认项目的名称就是「未分类」，再渲染一枚「未分类」标签会重复；改为 `project.inbox && project.name !== t('projects.inboxTag')` 才显示标签，改名后仍能识别它的特殊身份。
+- 中转站去重：默认项目的名称就是「中转站」，再渲染一枚「中转站」标签会重复；改为 `project.inbox && project.name !== t('projects.inboxTag')` 才显示标签，改名后仍能识别它的特殊身份。
 - 本地 MT 移入设置：`LocalMtFields` 抽成共用组件（设置弹窗与右栏 `LocalMtModal` 都渲染它），设置里新增「翻译方式」二选一与「清除已保存的 API Key」；保存时 `saveSettings` 把 `mtLocal` 摘出来交给 `setMtLocal`，右栏 MT 头部改为显示实际生效的 `本地端点 · 模型` / `DSH 路由 · 模型`。
-- 移动统一：抽出模块级 `moveMenuItems(t, projects, doc, onMove)`，项目详情行与「所有文档」都用它生成「移动 ▾」菜单（列出其他项目 + 未分类，按 `project_inbox` ↔ `''` 归一排除当前项目）；删除 `MoveDocModal` 与 controller 的 `openMoveDocPicker` / `pickMoveTarget`，少一条无人走的路径。
+- 移动统一：抽出模块级 `moveMenuItems(t, projects, doc, onMove)`，项目详情行与「所有文档」都用它生成「移动 ▾」菜单（列出其他项目 + 中转站，按 `project_inbox` ↔ `''` 归一排除当前项目）；删除 `MoveDocModal` 与 controller 的 `openMoveDocPicker` / `pickMoveTarget`，少一条无人走的路径。
 
 **验证**：`_dev/test-ui-projects.mjs` 增加「项目详情移动菜单列出其他项目 / 不列当前项目 / 点目标直接回传」，以及三条样式静态断言（列宽、名称换行、折叠标题字号），80 项全过；`run-tests` 五套全过；`audit-workflow` 138/138。
 
@@ -629,7 +662,7 @@
 
 **边界**：快照只能证明「DSH 自己的样式引用过这个名字」，不能证明它在当前主题下有可见颜色（§33 的 `brand-primary` 就是反例）；语义与观感仍需人看。快照会随 DSH 版本过期，升级后第一次跑检查若报「缺 token」，先确认是新版本新增的名字再 refresh。
 
-### 35 AI 控制台：两层配置、上下文预算与未分类门禁
+### 35 AI 控制台：两层配置、上下文预算与中转站门禁
 
 **问题**：1.2.12 的「AI 译审」是 CAT 助手右侧栏里的一张设置页，把 MT 路由、三个功能开关和一个上下文条数挤在一起。它有三个结构性缺陷：①只有一份全局设置，多项目并行时互相踩；②上下文只能填「前几句」，重译/审校永远看不到后文；③开关与上下文混在 MT 设置里，用户分不清「这是给机器翻译的还是给 AI 的」。
 
@@ -637,7 +670,7 @@
 
 **上下文预算**：单侧上限 8 句，**前后合计也是 8**（`clampWindow`），顺序为先夹后文再夹前文——用户把后文调到 8 时前文自动归零，而不是两边都留 8 再偷偷截断。每条上下文 600 字符截断（`MAX_CONTEXT_CHARS`），既防止长段落吃满 token，又保留术语与语气线索。默认值：重译 `{3,0}`、审校 `{3,1}`、对话 `{0,0}`。
 
-**门禁位置**：未分类文档调 AI 前要先移出，这个判断**只在客户端与服务端写设置处**做（`requireAiProject` / 客户端 `aiInInbox`），没有塞进 `reviseSegment` / `reviewSegment` / `reviewDocument` / `aiChat`。原因：`_dev` 里有 3 套测试直接对 inbox 文档调这些方法，把门禁放进调用层会让测试与「导入后立刻试一下」的正常用法一起坏掉。移动成功后由客户端重放原动作（`pendingAi` + `runPendingAi`），批量审校按原批次去重、对话只回填输入框。
+**门禁位置**：中转站文档调 AI 前要先移出，这个判断**只在客户端与服务端写设置处**做（`requireAiProject` / 客户端 `aiInInbox`），没有塞进 `reviseSegment` / `reviewSegment` / `reviewDocument` / `aiChat`。原因：`_dev` 里有 3 套测试直接对 inbox 文档调这些方法，把门禁放进调用层会让测试与「导入后立刻试一下」的正常用法一起坏掉。移动成功后由客户端重放原动作（`pendingAi` + `runPendingAi`），批量审校按原批次去重、对话只回填输入框。
 
 **预览不花钱**：`previewAiContext` 只调 `buildRevisePrompt` / `buildReviewPrompt` / `buildChatContext` 拼字符串，不碰模型；UI 显示 provider/model、字符数与完整提示词。这让「我到底发了什么」可验证，也是排查上下文配置的唯一直接手段。
 
@@ -651,7 +684,7 @@
 
 **修法**：渲染时把「数据是否就绪」纳入 `key`（`scope + ready/loading`），数据到达即重建组件、重跑初始化；加载中只渲染 Spinner 与文案，不渲染表单，保存按钮保持禁用。另加「恢复跟随全局」：把全局草稿交给 `onSave`，`sparseFromDraft` 与全局相等 → 空对象 → 服务端 `delete project.ai`，一条路径完成清除，不需要第二个接口。
 
-- 未分类文档确认时只推进状态，不写记忆库；库导入与「替换现有预设」都先给一次确认。
+- 中转站文档确认时只推进状态，不写记忆库；库导入与「替换现有预设」都先给一次确认。
 
 - 暂存区的确认改为「确认并写入草稿」：按钮右侧不再常驻说明，第一次点击弹一次说明（可勾「不再提醒」，记在本机浏览器）。
 
@@ -710,21 +743,21 @@
 - 品牌名节点只在可达文案里生效，别把 `{brand}` 写进错误提示与加载失败这类纯文本通道。
 - 句段序号按 1 起显示，请求仍用 0 基 `index`；两者不要在同一层混用。
 
-### 41 未分类暂存区、文档改名与顶栏返回
+### 41 中转站暂存区、文档改名与顶栏返回
 
-问题：未分类既是「项目」又是暂存区，语义重叠。它出现在「项目 N」的计数里，详情页带着项目名称、预设、资源绑定、交付内容与工时，用户可以直接给项目预设、绑翻译记忆库，甚至从 API 绕过界面调用预翻译与 AI 接口——而它本该只是「还没归类的一批文档」。
+问题：中转站既是「项目」又是暂存区，语义重叠。它出现在「项目 N」的计数里，详情页带着项目名称、预设、资源绑定、交付内容与工时，用户可以直接给项目预设、绑翻译记忆库，甚至从 API 绕过界面调用预翻译与 AI 接口——而它本该只是「还没归类的一批文档」。
 
 做法：
 
-- 列表层：projectCount 只数真项目，未分类固定排在最前，标题旁标「未分类」。
-- 详情层：未分类走独立分支，只保留说明与文档表；设置、预设、资源、交付、工时五个分区整体不渲染（用 inbox 条件包住数组），文档表保留打开、移动、改名、单文档报告与导出。
+- 列表层：projectCount 只数真项目，中转站固定排在最前，标题旁标「中转站」。
+- 详情层：中转站走独立分支，只保留说明与文档表；设置、预设、资源、交付、工时五个分区整体不渲染（用 inbox 条件包住数组），文档表保留打开、移动、改名、单文档报告与导出。
 - 命名层：updateProject 在 inbox 上拒绝名称、翻译预设与资源绑定字段，抛 INBOX_PROJECT_LOCKED；deleteProject 依旧拒绝删除。
-- 入口层：预翻译、AI 重译、单段审校、批量审校、AI 对话、AI 控制台（含 Ctrl+Shift+A）六个入口先查项目归属，未分类则弹「先移入项目」，移动成功后重放原动作；服务端五个 AI 接口在入口处补 requireWritableDocumentProject，防止绕过界面直接调用。
+- 入口层：预翻译、AI 重译、单段审校、批量审校、AI 对话、AI 控制台（含 Ctrl+Shift+A）六个入口先查项目归属，中转站则弹「先移入项目」，移动成功后重放原动作；服务端五个 AI 接口在入口处补 requireWritableDocumentProject，防止绕过界面直接调用。
 - 改名层：文档改名只改名称，不动句段与译文；服务端 renameDocument 校验空名、清洗换行与制表符、截断到 120 字并写 updatedAt。
-- 置灰层：文档视图打开未分类文档时，AI 控制台、预翻译、交付与「更多」按钮直接置灰并给出「先移入项目」提示，查找替换不受影响——比点了才弹框更早告诉用户边界。
+- 置灰层：文档视图打开中转站文档时，AI 控制台、预翻译、交付与「更多」按钮直接置灰并给出「先移入项目」提示，查找替换不受影响——比点了才弹框更早告诉用户边界。
 - 返回层：顶栏「← 返回」按 文档 → 项目 → 欢迎页 逐层退，库与对齐直接回欢迎页，Alt+← 等效；「退出到 DSH」只在欢迎页渲染，跳根路径而不是关闭窗口。
 
-边界：历史数据里未分类可能残留项目级字段（预设、绑定库、brief），读取时忽略、保存时清空；文档详情里若手动绕过入口，服务端会以 PROJECT_REQUIRED 拒绝，而不是静默写入。
+边界：历史数据里中转站可能残留项目级字段（预设、绑定库、brief），读取时忽略、保存时清空；文档详情里若手动绕过入口，服务端会以 PROJECT_REQUIRED 拒绝，而不是静默写入。
 
 教训：当同一条记录被两种语义共用时，先把它拆成两个概念（这里拆成「项目」与「暂存区」），再在每个入口做归属检查——只在界面上隐藏按钮，挡不住 API 调用。
 
@@ -761,19 +794,19 @@
 
 ### 45 提醒按钮：把策略说明从常驻改成按需
 
-**问题**：1.2.21 起，CAT 助手顶部常驻一行「未分类文档默认挂载全局记忆库与术语库」。1.2.28 放开未分类的预翻译与 AI 助理后，这行说明已经不够：用户更需要知道「命中用什么」「确认会不会写库」「导入清空影响谁」。三行常驻会挤掉窄窗版面，只留一句又说不清楚。
+**问题**：1.2.21 起，CAT 助手顶部常驻一行「中转站文档默认挂载全局记忆库与术语库」。1.2.28 放开中转站的预翻译与 AI 助理后，这行说明已经不够：用户更需要知道「命中用什么」「确认会不会写库」「导入清空影响谁」。三行常驻会挤掉窄窗版面，只留一句又说不清楚。
 
-**做法**：同一个形态导出「提醒」按钮（感叹号 + 文字），点了才展开三行说明；CAT 助手与未分类文档的 AI 说明共用它，但内容各自贴合场景。未分类文档的提醒末尾给「移至」入口，标题行不再重复放一个。
+**做法**：同一个形态导出「提醒」按钮（感叹号 + 文字），点了才展开三行说明；CAT 助手与中转站文档的 AI 说明共用它，但内容各自贴合场景。中转站文档的提醒末尾给「移至」入口，标题行不再重复放一个。
 
 **边界**：提醒不是警告弹窗，不打断操作、不需要「不再提示」；移动入口只放在标题行，提醒里只说明原因。
 
 **教训**：说明文字从「结论」升级到「规则」时，先问它要不要常驻；常驻的代价是版面，按需的代价是发现性——这一版选按需，并把入口放在标题旁。
 
-### 45 补写记忆库：共享写入、二次确认与撤销
+### 45b 补写记忆库：共享写入、二次确认与撤销
 
 #### 问题
 
-把文档从未分类移进项目时，之前只改归属，早已确认的译文仍只留在文档里；用户希望顺手补进项目记忆库，但记忆库是共享的，静默写入会影响别的项目。
+把文档从中转站移进项目时，之前只改归属，早已确认的译文仍只留在文档里；用户希望顺手补进项目记忆库，但记忆库是共享的，静默写入会影响别的项目。
 
 #### 做法
 
@@ -790,13 +823,13 @@
 
 #### 问题
 
-新建项目名变成 `[object Object]`；文档视图打开「移至」时误报没有项目；未分类页的说明散在三处。
+新建项目名变成 `[object Object]`；文档视图打开「移至」时误报没有项目；中转站页的说明散在三处。
 
 #### 做法
 
 - 创建项目把整个表单对象当成了 `name`：统一改成 `payload`（对象或字符串都接受），服务端只收字符串。
-- 门禁弹窗的数据来自「项目视图才加载的列表」：打开前先刷新列表；弹窗仍过滤「未分类」。
-- 未分类页把说明收到标题卡（一句话 + 支持/暂不支持两行），移除页内重复提示。
+- 门禁弹窗的数据来自「项目视图才加载的列表」：打开前先刷新列表；弹窗仍过滤「中转站」。
+- 中转站页把说明收到标题卡（一句话 + 支持/暂不支持两行），移除页内重复提示。
 
 #### 教训
 
@@ -851,19 +884,19 @@
 | 1.2.17 | CAT 计数分色与折叠、术语按光标插入（按目的语补空格）、预设三源合并与来源显示、预设对话框空表单 | 32 |
 | 1.2.18 | 修正计数配色（`brand-primary` 是墨色、`state-warning-primary` 不存在），改用 `state-*` 语义色并加兜底与样式守卫 | 33 |
 | 1.2.19 | 清掉 6 个 DSH 不存在的 token；新增 `check:tokens` 死 token 守卫与快照 | 34 |
-| 1.2.20 | AI 控制台（全局/项目两层、稀疏覆盖与来源标记）、后文上下文与合计上限、未分类门禁与动作重放、对话独立路由 | 35 |
+| 1.2.20 | AI 控制台（全局/项目两层、稀疏覆盖与来源标记）、后文上下文与合计上限、中转站门禁与动作重放、对话独立路由 | 35 |
 | 1.2.21 | 修 AI 控制台首帧空草稿（项目设置被写成全 0）、底栏未本地化、路由命名与本地端点说明 | 36 |
 | 1.2.22 | 「AI 翻译」命名与定义、本地端点启用时置灰并显示 chip、修正「下面的路由」方向错误 | 37 |
 | 1.2.23 | 设置页重写、术语统一、清理 44 个死键 | 38 |
 | 1.2.24 | 死键检查默认严格、三种引用写法、允许清单 | 39 |
 | 1.2.25 | 当前句段跟随（`aiChat` 带 `index`）、句段卡、品牌名节点、CAT 入口收拢与细高亮、AI 控制台崩溃与预设按钮文案 | 40 |
-| 1.2.26 | 未分类暂存区、文档改名、顶栏返回与用量用途 | 41 |
+| 1.2.26 | 中转站暂存区、文档改名、顶栏返回与用量用途 | 41 |
 | 1.2.27 | 语言对选择器、项目语言对锁定与继承、旧代码规范化 | 42 |
-| 1.2.28 | 预设归纳多份参考、合并策略、项目配额、未分类可用预翻译与 AI 助理 | 43 |
+| 1.2.28 | 预设归纳多份参考、合并策略、项目配额、中转站可用预翻译与 AI 助理 | 43 |
 | 1.2.29 | 归纳帮助入口、文档数字校正 | 44 |
 | 1.2.30 | 提醒按钮、资源库改名与入口收拢 | 45 |
-| 1.2.31 | 补写记忆库、预设折叠与清空、排版保真说明 | 45 |
-| 1.2.32 | 项目名、门禁列表与未分类说明的小修 | 46 |
+| 1.2.31 | 补写记忆库、预设折叠与清空、排版保真说明 | 45b |
+| 1.2.32 | 项目名、门禁列表与中转站说明的小修 | 46 |
 | 1.2.33 | 预设字段卡与命名收敛 | 47 |
 | 1.2.34 | 预设模板字段名跟随界面（旧名保留别名） | 47 |
 | 1.2.35 | 预设弹窗默认折叠、字段可滚动、冲突按钮与差异查看 | 48 |
@@ -882,14 +915,15 @@
 | 1.2.48 | 语言对回补、文档列对齐、所有文档列宽与字数 | 60 |
 | 1.2.49 | 语言对不一致提示带对象名 | 61 |
 | 1.2.50 | 判重只看内容、语言对提示改弹窗 | 62 |
-| 1.2.51 | 语言族判定、未分类改语言对、导入死锁 | 63 |
-| 1.2.52 | 未分类的删除与刷新修复 | 64 |
+| 1.2.51 | 语言族判定、中转站改语言对、导入死锁 | 63 |
+| 1.2.52 | 中转站的删除与刷新修复 | 64 |
 | 1.2.53 | 中转站改名、格式标签、全库判重 | 65 |
 | 1.2.54 | 非对称判重、语言下拉清理、查重入口 | 66 |
 | 1.2.55 | 批量操作、撤销导入、行内收敛与二级菜单 | 67 |
 | 1.2.56 | 报告命名、CSV、语言族、置顶置底、导入框清理 | 68 |
 | 1.2.57 | CAT 助手整列收起 | 69 |
 | 1.2.58 | CSV BOM、取消归属三选、清除粘贴、改原文 | 70 |
+| 1.2.59 | 预翻译排队、项目报告命名、宽表逐格导入 | 71 |
 
 
 更早的版本（1.0.1–1.1.1）见 `CHANGELOG.md`。
@@ -923,7 +957,7 @@
 | `components/home.js` | 欢迎页（粘贴/导入/继续工作） |
 | `components/projects.js` | 项目列表、项目详情、所有文档、归属与移动弹窗 |
 | `components/forms.js` | 新建/导入对话框与共用拖放区 |
-| `components/ai-console.js` | AI 控制台弹窗（双作用域五分区）与未分类门禁对话框 |
+| `components/ai-console.js` | AI 控制台弹窗（双作用域五分区）与中转站门禁对话框 |
 | `components/pages.js` | 库页面（含条目对话框） |
 | `components/workflow.js` | 交付、批量、报价与共用的本地端点字段 |
 | `components/editor.js` / `rail.js` / `panels.js` | 编辑器、句段栏、右侧面板 |
@@ -948,19 +982,19 @@
 
 - 问题：文档视图工具栏塞了八个控件，脚本类动作（预翻译、查找替换、批量）与视图类动作混在一起。
 - 做法：三个动作入口移到右侧「CAT 助手」标签行之首；查找替换带 ↗ 提示它打开弹窗而不是切标签；工具栏只保留 AI 控制台、用量、返回、设置。
-- 边界：三个入口在未分类收件箱中禁用；预翻译运行中的进度与取消仍留在工具栏；「更多」按钮与交付入口已在 1.2.38 移除。
+- 边界：三个入口在中转站收件箱中禁用；预翻译运行中的进度与取消仍留在工具栏；「更多」按钮与交付入口已在 1.2.38 移除。
 
 ### 52 1.2.40 验收修复：命名、标签条与导入
 
-- 问题：1.2.39 验收后集中暴露——中文变体名不符合国内习惯、多标签挤在一条上、改名不回显、导入被判重挡掉、HTML 导入只剩占位符、未分类入口被误禁。
+- 问题：1.2.39 验收后集中暴露——中文变体名不符合国内习惯、多标签挤在一条上、改名不回显、导入被判重挡掉、HTML 导入只剩占位符、中转站入口被误禁。
 - 做法：`language-field.js` 对中文变体做显式覆盖（其余语言仍走 `Intl.DisplayNames`）；`shell.js` 的 `DocTabs` 只渲染当前一篇，其余进下拉；改名后按 `projectId` 重拉一次 `projectDetail`；`documents.js` 的判重改为「文件名 + 内容指纹」都相同才命中，并允许 `force` 二次确认；`formats.js` 的 `parseHtml` 只保留可见文字；`panels.js` 去掉 `inboxDoc` 禁用条件。
 - 边界：HTML 不再保留行内格式；判重命中仍默认导入（弹窗默认按钮）；折叠与下拉开合状态不持久化。
 
 ### 53 1.2.41：定稿同梱、整项目报价与文档删除
 
 - 问题：勾了双语却只导出双语、定稿不带项目客户/批次、报价只能勾选、报价数字挤成一串、文档无法删除、MHTML 打不开。
-- 做法：`file-ops.js` 新增 `exportBundle({documentId, formats})`（`createZip` 打包，`api.js` 转 base64），定稿改走它；`FinalizeModal` 用 `||` 而不是 `??` 回退项目值；`QuoteModal` 增加整项目、文件名规则与「字数 / 字符」分列；新增 `DocDeleteModal` 与 `deleteDocumentAction`（`deleteDocument` 或 `assignDocumentProject` 到未分类）；`formats.js` 新增 `parseMhtml`（MIME 分段 + base64/quoted-printable 解码后交给 `parseHtml`）并注册进 `STRUCTURED_FORMATS`。
-- 边界：MHTML 内嵌图片（cid:）不处理；删除不可恢复，只有项目内可选移到未分类；报价文件名里的非法字符替换为下划线。
+- 做法：`file-ops.js` 新增 `exportBundle({documentId, formats})`（`createZip` 打包，`api.js` 转 base64），定稿改走它；`FinalizeModal` 用 `||` 而不是 `??` 回退项目值；`QuoteModal` 增加整项目、文件名规则与「字数 / 字符」分列；新增 `DocDeleteModal` 与 `deleteDocumentAction`（`deleteDocument` 或 `assignDocumentProject` 到中转站）；`formats.js` 新增 `parseMhtml`（MIME 分段 + base64/quoted-printable 解码后交给 `parseHtml`）并注册进 `STRUCTURED_FORMATS`。
+- 边界：MHTML 内嵌图片（cid:）不处理；删除不可恢复，只有项目内可选移到中转站；报价文件名里的非法字符替换为下划线。
 
 ### 54 1.2.42：正文提取与表格行整理
 
@@ -972,7 +1006,7 @@
 ### 55 1.2.43：预翻译改 CAT 面板功能页
 
 - 问题：预翻译一直是独立弹窗，1.2.39 把入口搬进 CAT 助手后，点标签仍是弹窗；顶栏还留着一条进度条。
-- 做法：`panels.js` 的「预翻译」标签改为真实标签页，新增 `PreTranslatePane`（四个计数器、进度条、停止 / 继续）；`controller.js` 的 `pre` 状态增加 `cancelled`，停止后保留本次已翻数量；未分类文档确认过一次后记在 `preConfirmedRef`，继续时不再重复弹窗；`shell.js` 删除顶栏进度条。
+- 做法：`panels.js` 的「预翻译」标签改为真实标签页，新增 `PreTranslatePane`（四个计数器、进度条、停止 / 继续）；`controller.js` 的 `pre` 状态增加 `cancelled`，停止后保留本次已翻数量；中转站文档确认过一次后记在 `preConfirmedRef`，继续时不再重复弹窗；`shell.js` 删除顶栏进度条。
 - 边界：服务端 `preTranslate` 未变（仍是客户端逐块驱动、每块落盘）；面板不持久化展开状态；停止后「继续」从文档开头重新扫描，服务端自动跳过已有译文。
 
 ### 56 导入体系：先看清单，再决定导什么
@@ -1031,25 +1065,25 @@
 
 **边界**。判重仍然覆盖整篇文档，不做局部相似。
 
-### 63 1.2.51：语言族判定与未分类改语言对
+### 63 1.2.51：语言族判定与中转站改语言对
 
-**问题**。`en` / `en-GB` / `en-US` 被当成三种不同语言对，同一语言的项目与文档无法互通；未分类文档想改语言对没有任何入口；移动被拦时有的路径仍只弹 toast；同名导入确认框会被忙碌状态锁死。
+**问题**。`en` / `en-GB` / `en-US` 被当成三种不同语言对，同一语言的项目与文档无法互通；中转站文档想改语言对没有任何入口；移动被拦时有的路径仍只弹 toast；同名导入确认框会被忙碌状态锁死。
 
-**做法**。新增 `sameLanguageFamily`（主语言子标签一致；中文再比简繁），项目语言对校验改用它；新增 `setDocumentLanguages`，项目内拒绝、未分类可改，编辑器头部语言标签变成可点按钮；`reportOrPrompt` 统一三处拦截路径；同名导入确认框不再接收导入忙碌状态；项目页删除时把项目 id 带下去以刷新列表；语言下拉恢复基础码并加「通用」前缀。
+**做法**。新增 `sameLanguageFamily`（主语言子标签一致；中文再比简繁），项目语言对校验改用它；新增 `setDocumentLanguages`，项目内拒绝、中转站可改，编辑器头部语言标签变成可点按钮；`reportOrPrompt` 统一三处拦截路径；同名导入确认框不再接收导入忙碌状态；项目页删除时把项目 id 带下去以刷新列表；语言下拉恢复基础码并加「通用」前缀。
 
 **边界**。改语言对只改文档头与语言对标记，不迁移已有译文，也不动记忆库里旧语言对的条目。
 
-### 64 1.2.52：未分类的删除与刷新修复
+### 64 1.2.52：中转站的删除与刷新修复
 
-**问题**。1.2.51 验收时发现三件事：从项目把文档移到未分类会误报「删除没有生效，请刷新页面后重试」并中断刷新；删除或移出后项目列表的篇数、当前项目的文档表都不更新；未分类的删除弹窗还提供「移到未分类」。
+**问题**。1.2.51 验收时发现三件事：从项目把文档移到中转站会误报「删除没有生效，请刷新页面后重试」并中断刷新；删除或移出后项目列表的篇数、当前项目的文档表都不更新；中转站的删除弹窗还提供「移到中转站」。
 
-**做法**。`deleteDocumentAction` 按模式分开核对：`inbox` 只确认文档的 `projectId` 已变成未分类（文档当然还在），`permanent` 才确认 `bootstrap` 里已经找不到它；两者成功后都 `refreshProjectList()` 再按 `document.projectId || projectIdHint` 重拉详情，未分类也重拉；`DocDeleteModal` 在 `project.inbox` 为真时不渲染「移到未分类」。
+**做法**。`deleteDocumentAction` 按模式分开核对：`inbox` 只确认文档的 `projectId` 已变成中转站（文档当然还在），`permanent` 才确认 `bootstrap` 里已经找不到它；两者成功后都 `refreshProjectList()` 再按 `document.projectId || projectIdHint` 重拉详情，中转站也重拉；`DocDeleteModal` 在 `project.inbox` 为真时不渲染「移到中转站」。
 
-**边界**。只改客户端；未分类仍是伪项目，行为差异（语言对自由、部分功能、不写记忆库、不进交付包）一律不动。
+**边界**。只改客户端；中转站仍是伪项目，行为差异（语言对自由、部分功能、不写记忆库、不进交付包）一律不动。
 
-### 65 1.2.53：中转站改名、格式标签与全库判重
+### 65 1.2.53：原「未分类」改名「中转站」、格式标签与全库判重
 
-**问题**：默认名「未分类」既像状态又像功能；文档名有的带扩展名有的不带，列表里两行同名难以区分；判重把源语言变体（en / en-GB）算成两篇，同一原文能重复导入。
+**问题**：默认名「中转站」既像状态又像功能；文档名有的带扩展名有的不带，列表里两行同名难以区分；判重把源语言变体（en / en-GB）算成两篇，同一原文能重复导入。
 
 **做法**：服务端 `INBOX_PROJECT_NAME` 改为「中转站」，加载时只迁移仍等于旧默认名的记录（`INBOX_LEGACY_NAMES`），保留名集合同时含新旧两个名字，错误文案改读 `inboxName()`。客户端在名称后渲染 `formatTagOf()` 的格式标签，`duplicatedNames()` 计数大于一才加点。判重的新键 `documentSourceKey()` 只哈希每段原文，目标语一侧用 `sameLanguageFamily()` 比较。项目内导入成功后不再切视图。
 
@@ -1087,3 +1121,11 @@ CAT 助手原来是固定 344px 的一列，长标题和长译文在窄窗口里
 - 清除本次粘贴：导入弹窗的文档名称行加按钮，清空后给一次撤销；文件模式清空已选文件与逐篇改名。
 - 改原文：原文卡片加铅笔，锁定段禁止；改完保留译文，已确认退回「已译待确认」；旧原文的记忆库对删除、新原文→译文写入；6 秒内可撤销；改完不在当前筛选里提示一句。
 - 编辑器恢复上次句段时把当前项滚到列表中间并短暂高亮。
+
+### 71 1.2.59：预翻译排队、项目报告命名与宽表导入
+
+- 预翻译「停止后立刻再点继续」偶发不生效：`startPreTranslate` 在 `pre.running` 为真时直接 return，而「停止」时循环可能正卡在一次请求里。改为：运行中收到「继续」记到 `preRestartRef`，本轮收尾后自动重开，并重置取消/填充标记。
+- 项目级报告文件名：`projectReport` 原来用 `${项目名}.report`，改为 `reportBaseName()`，与文档报告同规则（`项目名-文档名-报告-日期.csv`）。
+- `.xls` 宽表只取前两列：`lib/xlsx.js` 无表头时固定 A/B 两列。改为列数 > 2 且无表头时逐格导入（保留单元格坐标），两列表格与有表头的行为不变。
+
+**验证**：`_dev/test-xlsx-cells.mjs` 11 项；全套 38 个测试套件通过；`npm run check-client`、`check-locales`、`check-undef` 均通过。

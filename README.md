@@ -39,7 +39,7 @@ translated document.
 This repository is a **modified fork of CAIT**, not an original project:
 
 - **Upstream**: CAIT (`dsh-cait`) by **Jovi Lecca** — <https://github.com/JoviLecca/dsh-CAIT>, Apache-2.0.
-- **This fork**: `@scottzhb-hue/dsh-ai-translation`, based on upstream `1.1.8`, with 39 documented enhancements (numbered 01–39) in [OPTIMIZATIONS.md](OPTIMIZATIONS.md) — most notably a **project layer** (multi-file briefs, shared TM/glossaries, project-level analysis / quote / report / delivery / time tracking), a delivery and business workflow (pre-delivery checks, batch actions, quotes, post-editing metrics, local endpoints), and a reworked, task-oriented UI.
+- **This fork**: `@scottzhb-hue/dsh-ai-translation`, developed on top of upstream `1.1.8`; [OPTIMIZATIONS.md](OPTIMIZATIONS.md) lists 71 numbered changes (01–71, plus 45b), each marked with its source — "upstream baseline" means a change to a capability inherited from CAIT, everything else is new in this fork. Most notable: a **project layer** (multi-file briefs, shared TM/glossaries, project-level analysis / quote / report / delivery / time tracking), a delivery and business workflow (pre-delivery checks, batch actions, quotes, post-editing metrics, local endpoints), and a reworked, task-oriented UI.
 - **Naming**: this fork shows up in DSH as **AI Translation** (Chinese 「AI辅助翻译」, Japanese 「AI翻訳」) — sidebar entry, workbench header and in-app hints all use that name; `CAIT` / `dsh-cait` appear only as the upstream project name.
 - **License and attribution**: still Apache-2.0. [LICENSE](LICENSE) is kept verbatim; [NOTICE](NOTICE) keeps the upstream notice and adds this fork's information. Any redistribution must keep both files.
 - **Thanks**: the vast majority of this code base is upstream work — the CAT workbench, translation memory, glossary, multi-format import/export and the 21 MCP tools are all Jovi Lecca's design and implementation. The upstream project's documentation and full release history are maintained in its own repository: <https://github.com/JoviLecca/dsh-CAIT>.
@@ -82,6 +82,12 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's recent releases
 
+#### 1.2.59 — pre-translation restart queue, project report naming, wide-sheet import
+
+- Pre-translation: clicking Continue right after Stop is no longer swallowed — the request in flight finishes, then a new pass starts automatically.
+- Project-level reports now follow the same naming rule as batch reports (project-document-Report-date.csv).
+- XLSX import: a sheet without source/target headers is read cell by cell instead of only the first two columns; two-column sheets behave as before.
+
 #### 1.2.55–1.2.58 — batch operations, undo import, collapsible CAT rail and source editing
 
 Four releases folded into one (1.2.55–1.2.58 were packaged and installed but never published separately).
@@ -103,24 +109,24 @@ Four releases folded into one (1.2.55–1.2.58 were packaged and installed but n
 
 #### 1.2.53 — Transit rename, format tags and library-wide dedupe
 
-- The staging pseudo-project is now called Transit (中文「中转站」/ 日本語「中継所」); the default name migrates, custom names stay.
+- The pseudo-project formerly called staging is now called Transit (中文「中转站」/ 日本語「中継所」); the default name migrates, custom names stay.
 - Document lists show a small format tag, plus a dot when two rows share a name.
 - Duplicate detection spans the whole library and compares source text plus target language family.
 - Importing inside a project now stays on the project page instead of jumping into the editor.
 
-#### 1.2.52 — staging deletes and list refreshes
+#### 1.2.52 — Transit deletes and list refreshes
 
-- Moving a document from a project into the staging area no longer reports "the delete did not take effect": a move now verifies that the ownership changed, and only a permanent delete verifies that the document is gone.
-- Deleting or moving a document refreshes both the project counts and the current project's document table; the staging area (a pseudo-project) is refreshed too instead of being hardcoded out.
-- The staging-area delete dialog no longer offers "Move to staging" — only "Delete permanently".
-#### 1.2.51 — language pairs by language family, editable staging pairs
+- Moving a document from a project into the Transit area no longer reports "the delete did not take effect": a move now verifies that the ownership changed, and only a permanent delete verifies that the document is gone.
+- Deleting or moving a document refreshes both the project counts and the current project's document table; the Transit area (a pseudo-project) is refreshed too instead of being hardcoded out.
+- The Transit-area delete dialog no longer offers "Move to Transit" — only "Delete permanently".
+#### 1.2.51 — language pairs by language family, editable Transit pairs
 
 - Language pairs are compared by language family now: `en`, `en-GB` and `en-US` accept each other, while `zh-CN` and `zh-TW` stay apart and the direction still has to match.
-- A document in the staging area can change its language pair from the language chip in the editor header; documents inside a project still follow the project.
+- A document in the Transit area can change its language pair from the language chip in the editor header; documents inside a project still follow the project.
 - The language list offers the base codes again, prefixed with "General" (`General English · en`), so you can switch back from `en-US` to `en`.
 - A blocked move now opens a confirmation dialog naming the document, both language pairs and the target project; the row action, the project checkboxes and the AI gate all use it.
 - The language pair picked on the home screen is pre-filled into the import dialog.
-- Fixes: the duplicate-import confirmation could be locked by the busy state; deleting a document from a project did not refresh the list; the English and Japanese staging notes were still Chinese.
+- Fixes: the duplicate-import confirmation could be locked by the busy state; deleting a document from a project did not refresh the list; the English and Japanese Transit notes were still Chinese.
 #### Added in 1.2.36 — an open-documents entry in every view
 
 - The top bar now shows an **Open N** button in every non-document view (projects, libraries, alignment, home), in the same slot the document tabs occupy while editing. Click it to list the open documents with their progress, click a row to jump back to that document, or press × to close one without leaving the current page. The button is hidden when nothing is open.
@@ -135,7 +141,7 @@ Four releases folded into one (1.2.55–1.2.58 were packaged and installed but n
 #### Added in 1.2.33
 
 - **Preset fields are six stacked collapsible cards** (Subject / Audience / Tone / Notes / Do-not-translate / Style sample), each with a summary line, all inside the "Preset fields" fold.
-- Field and learning-section labels renamed; the staging note now lists supported vs unavailable actions.
+- Field and learning-section labels renamed; the Transit note now lists supported vs unavailable actions.
 
 #### 1.2.48 — fix: project language pair is restored on load, table alignment
 
@@ -205,7 +211,7 @@ Four releases folded into one (1.2.55–1.2.58 were packaged and installed but n
 - The report column merged into the row actions behind one Report button; the Open button is gone and rename moved next to the document name.
 - Move up / down folded into a Sort menu, export joined the row actions, and cells wrap instead of being clipped.
 
-#### 1.2.32 — fixes for project name, move dialog and staging copy
+#### 1.2.32 — fixes for project name, move dialog and Transit copy
 
 - New projects no longer show `[object Object]` as their name.
 - The move dialog loads the project list first, so it no longer claims there are no projects.
@@ -741,7 +747,7 @@ Next candidates: multimodal image/vision input through DSH routes, Office paragr
 
 ## Changelog and versioning
 
-See [CHANGELOG.md](CHANGELOG.md). This fork has been numbered independently since `1.0.1`: `1.0.x` brought the plugin into DSH, settled the trilingual naming and set up the release pipeline; `1.1.x` completed the delivery package, batch actions, quoting, local endpoints and post-editing metrics; `1.2.x` introduced the project layer, reports and delivery bundles, the AI workspace, the AI console and the preset system. The current release is `1.2.24`. Versions `1.1.8` and earlier belong to upstream CAIT — see <https://github.com/JoviLecca/dsh-CAIT> for their history.
+See [CHANGELOG.md](CHANGELOG.md). This fork has been numbered independently since `1.0.1`: `1.0.x` brought the plugin into DSH, settled the trilingual naming and set up the release pipeline; `1.1.x` completed the delivery package, batch actions, quoting, local endpoints and post-editing metrics; `1.2.x` introduced the project layer, reports and delivery bundles, the AI workspace, the AI console and the preset system. The current release is `1.2.59`. The two numbering schemes are unrelated: upstream CAIT's release history (including `1.1.8` and earlier) is maintained only in <https://github.com/JoviLecca/dsh-CAIT>; this repository does not list those releases and does not reuse their numbers.
 
 > **License:** Apache License 2.0 — see [LICENSE](LICENSE). Redistributions must
 > retain the attribution in [NOTICE](NOTICE).

@@ -17252,6 +17252,7 @@ function useWorkbenchController({ i18n, translate }) {
     }
   };
   const preCancelRef = useRef(false);
+  const preRestartRef = useRef(false);
   const preConfirmedRef = useRef("");
   const reviewCancelRef = useRef(false);
   const reviewRunRef = useRef(0);
@@ -17289,7 +17290,11 @@ function useWorkbenchController({ i18n, translate }) {
   };
   const startPreTranslate = async () => {
     const active = data?.activeDocument;
-    if (!active || pre.running) return;
+    if (!active) return;
+    if (pre.running) {
+      if (preCancelRef.current) preRestartRef.current = true;
+      return;
+    }
     const progress = active.progress || { confirmed: 0, translated: 0, total: 0 };
     const pending = Math.max(
       0,
@@ -17313,6 +17318,7 @@ function useWorkbenchController({ i18n, translate }) {
       return;
     }
     preCancelRef.current = false;
+    preRestartRef.current = false;
     const initial = active.progress || { confirmed: 0, translated: 0, total: 0 };
     setPre({
       running: true,
@@ -17353,6 +17359,10 @@ function useWorkbenchController({ i18n, translate }) {
       report(error);
     } finally {
       setPre((current) => ({ ...current, running: false, cancelled: preCancelRef.current }));
+      if (preRestartRef.current) {
+        preRestartRef.current = false;
+        void runPreTranslate(true);
+      }
     }
   };
   const cancelPreTranslate = () => {

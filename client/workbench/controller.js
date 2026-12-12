@@ -301,6 +301,9 @@ export function useWorkbenchController({ i18n, translate }) {
   }
 
   const preCancelRef = useRef(false)
+  // 1.2.59：停止发生在一次 RPC 途中时 running 仍为 true，此时点「继续」
+  // 要排队等这一轮收尾后再开，否则会被直接 return 吞掉。
+  const preRestartRef = useRef(false)
   // 未分类文档只需确认一次上下文，之后「继续」不再重复弹窗
   const preConfirmedRef = useRef('')
   const reviewCancelRef = useRef(false)
@@ -357,7 +360,11 @@ export function useWorkbenchController({ i18n, translate }) {
    */
   const startPreTranslate = async () => {
     const active = data?.activeDocument
-    if (!active || pre.running) return
+    if (!active) return
+    if (pre.running) {
+      if (preCancelRef.current) preRestartRef.current = true
+      return
+    }
     const progress = active.progress || { confirmed: 0, translated: 0, total: 0 }
     const pending = Math.max(
       0,
@@ -385,6 +392,7 @@ export function useWorkbenchController({ i18n, translate }) {
       return
     }
     preCancelRef.current = false
+    preRestartRef.current = false
     const initial = active.progress || { confirmed: 0, translated: 0, total: 0 }
     setPre({
       running: true,
@@ -426,6 +434,10 @@ export function useWorkbenchController({ i18n, translate }) {
     } finally {
       // 取消后保留已翻的数量，面板据此显示「本次已翻 X 段，剩余 Y 段」
       setPre((current) => ({ ...current, running: false, cancelled: preCancelRef.current }))
+      if (preRestartRef.current) {
+        preRestartRef.current = false
+        void runPreTranslate(true)
+      }
     }
   }
 
