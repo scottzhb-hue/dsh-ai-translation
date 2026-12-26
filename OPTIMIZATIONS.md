@@ -1,15 +1,15 @@
 # dsh-ai-translation 本地优化清单
 
-> 发布名：`@scottzhb-hue/dsh-ai-translation@1.2.59`
+> 发布名：`@scottzhb-hue/dsh-ai-translation@1.2.60`
 > 上游：CAIT `dsh-cait@1.1.8`（作者 Jovi Lecca，Apache-2.0）→ 本分支 <https://github.com/scottzhb-hue/dsh-ai-translation>
 > 基线：DSH Desktop `0.2.2-rc.5`，profile `desktop`，数据目录 `%USERPROFILE%\.dsh\cait\`
-> 最后更新：2026-12-12
+> 最后更新：2026-12-26
 
 这份文档登记本分支相对上游 CAIT 1.1.8 的全部本地改动。**按主题分组**，每组先一句话说明“译员能得到什么”，再逐条写动机、实现位置、验证方式与边界。
 
 ### 术语约定
 
-全文统一使用**当前版本（1.2.59）的界面用词**，历史章节也一并改成现名，不再保留旧称：「未分类」→「中转站」、「记忆库」→「翻译记忆库」、「机器翻译 / MT」→「AI 翻译」、「本地 MT」→「本地端点」、「识图包装」→「图像识别路由」、「AI 助手 / agent」→「AI 助理」、「已翻译」→「已译待确认」。只有记录改名本身的条目（如第 65 章）保留「原「未分类」」这种说明。
+全文统一使用**当前版本（1.2.60）的界面用词**，历史章节也一并改成现名，不再保留旧称：「未分类」→「中转站」、「记忆库」→「翻译记忆库」、「机器翻译 / MT」→「AI 翻译」、「本地 MT」→「本地端点」、「识图包装」→「图像识别路由」、「AI 助手 / agent」→「AI 助理」、「已翻译」→「已译待确认」。只有记录改名本身的条目（如第 65 章）保留「原「未分类」」这种说明。
 
 总览表新增「来源」列：「上游基线」＝对 CAIT 1.1.8 已有能力的改动或增强；「本分支新增」＝CAIT 没有、由本分支新加的能力。
 
@@ -97,6 +97,7 @@
 | 69 | 本分支新增 | 1.2.57：CAT 助手整列收起 | 右栏能收成窄条，编辑器变宽 | `client/components/rail.js`、`client/styles.js`、`client/components/workbench.js` |
 | 70 | 本分支新增 | 1.2.58：CSV BOM、归属取消三选、清除粘贴与改原文 | Excel 中文正常；取消归属有三选；导入可清除；原文可改 | `lib/text-utils.js`、`client/components/projects.js`、`client/components/forms.js`、`client/components/editor.js` |
 | 71 | 上游基线 | 1.2.59：预翻译排队、项目报告命名与宽表导入 | 停止后马上继续不会被吞；项目报告按统一规则命名；宽表逐格导入 | `lib/xlsx.js`、`lib/projects.js`、`client/workbench/controller.js` |
+| 72 | 上游基线 | 1.2.60：兼容 DSH 0.3.0 的 Web 鉴权 | 升级 DSH 后工作台不再报「服务发生内部错误」 | `lib/api.js` |
 
 ## 二、翻译内核
 
@@ -924,6 +925,7 @@
 | 1.2.57 | CAT 助手整列收起 | 69 |
 | 1.2.58 | CSV BOM、取消归属三选、清除粘贴、改原文 | 70 |
 | 1.2.59 | 预翻译排队、项目报告命名、宽表逐格导入 | 71 |
+| 1.2.60 | 兼容 DSH 0.3.0 Web 鉴权 | 72 |
 
 
 更早的版本（1.0.1–1.1.1）见 `CHANGELOG.md`。
@@ -1129,3 +1131,10 @@ CAT 助手原来是固定 344px 的一列，长标题和长译文在窄窗口里
 - `.xls` 宽表只取前两列：`lib/xlsx.js` 无表头时固定 A/B 两列。改为列数 > 2 且无表头时逐格导入（保留单元格坐标），两列表格与有表头的行为不变。
 
 **验证**：`_dev/test-xlsx-cells.mjs` 11 项；全套 38 个测试套件通过；`npm run check-client`、`check-locales`、`check-undef` 均通过。
+
+### 72 1.2.60：兼容 DSH 0.3.0 的 Web 鉴权
+
+- DSH 0.3.0 的 `connection` 服务移除了 `requestRejection`。`lib/api.js` 的处理函数开头调用它，导致所有 `/cait/api/rpc` 请求抛异常并返回内部错误，工作台首屏显示「加载工作台失败：AI 辅助翻译服务发生内部错误。」。
+- 修复：检测到 `connection.requestRejection` 仍是函数时沿用原来的同源检查；DSH 0.3.0 起在 `webServer.register` 上传入 `auth: 'required'`，未认证的外部请求在进入处理函数之前就被 DSH Web 服务拒绝。接口逻辑、数据与界面均不变。
+
+**验证**：本地探针分别模拟旧版与 0.3.0 两种契约，bootstrap 与 health 均正常；全套 38 个测试套件通过；三语 1269 键齐平；108 个文件无未声明变量；升级安装后用户在 DSH 中刷新确认功能恢复。

@@ -82,6 +82,10 @@ The CAT capabilities listed below — translation memory, glossary, library work
 
 ### This fork's recent releases
 
+#### 1.2.60 — compatibility with DSH 0.3.0 (workbench failed to load)
+
+- DSH 0.3.0 removed the old `connection.requestRejection` hook, so every server endpoint threw and the workbench showed "failed to load". Older DSH keeps the original same-origin check; from 0.3.0 on, the plugin relies on DSH's own web authentication. No translation data or UI features change.
+
 #### 1.2.59 — pre-translation restart queue, project report naming, wide-sheet import
 
 - Pre-translation: clicking Continue right after Stop is no longer swallowed — the request in flight finishes, then a new pass starts automatically.
